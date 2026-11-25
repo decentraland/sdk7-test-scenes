@@ -11,7 +11,7 @@ import { executionCases } from '../tools/catalog/execution'
 import { gridCases } from '../tools/catalog/grid'
 import { groundCases } from '../tools/catalog/ground'
 import { nativeRegressionCases } from '../tools/catalog/native-regressions'
-import { renderPerformanceReport, replacePerformanceReport } from '../tools/catalog/performance-report'
+import { PERFORMANCE_DOCUMENT, renderPerformanceReport, replacePerformanceReport } from '../tools/catalog/performance-report'
 import { authoringRecipeCases } from '../tools/catalog/recipe-authoring'
 import { creatorBehaviorCases } from '../tools/catalog/recipe-creator-behavior'
 import { creatorGeometryCases } from '../tools/catalog/recipe-creator-geometry'
@@ -32,11 +32,11 @@ const verifyOnly = args.includes('--verify-only')
 const measuredTrials = verifyOnly ? 0 : 5
 const selectedId = args.find((arg) => arg.startsWith('--case='))?.slice('--case='.length)
 const detourWasm = args.find((arg) => arg.startsWith('--detour-wasm='))?.slice('--detour-wasm='.length)
-const updateReadme = args.includes('--update-readme')
+const updateReport = args.includes('--update-report') || args.includes('--update-readme')
 const selectedEntries = selectedId === undefined ? manifest : manifest.filter((entry) => entry.id === selectedId)
 if (!selectedEntries.length) throw new Error('Unknown catalogue case: ' + selectedId)
-if (selectedId !== undefined && updateReadme) throw new Error('Updating README.md requires the complete catalogue.')
-if (verifyOnly && updateReadme) throw new Error('Updating README.md requires measured trials.')
+if (selectedId !== undefined && updateReport) throw new Error('Updating the performance document requires the complete catalogue.')
+if (verifyOnly && updateReport) throw new Error('Updating the performance document requires measured trials.')
 const outputName = verifyOnly ? 'catalog-verification' + (selectedId ? '-' + selectedId : '')
   : selectedId === undefined ? 'catalog-comparison' : 'catalog-' + selectedId
 process.env.DCL_MAPF_DATA ??= resolve('.comparison/movingai')
@@ -177,9 +177,9 @@ await writeFile('.comparison/' + outputName + '.json', JSON.stringify(report, nu
 if (!verifyOnly) {
   const performanceReport = renderPerformanceReport(report, measuredTrials, detourWasmHash)
   await writeFile('.comparison/' + (selectedId === undefined ? 'catalog-performance' : outputName) + '.md', performanceReport + '\n')
-  if (updateReadme) {
-    const readme = await readFile('README.md', 'utf8')
-    await writeFile('README.md', replacePerformanceReport(readme, performanceReport))
+  if (updateReport) {
+    const document = await readFile(PERFORMANCE_DOCUMENT, 'utf8')
+    await writeFile(PERFORMANCE_DOCUMENT, replacePerformanceReport(document, performanceReport))
   }
 }
 for (const backend of comparisons) {

@@ -5,6 +5,7 @@ import type { CatalogResult } from './types'
 const backends = ['navcat', 'detour'] as const
 type PerformanceRow = { id: string; title: string; catalog: string; layer: string; coverage: string } & Record<typeof backends[number], CatalogResult>
 
+export const PERFORMANCE_DOCUMENT = 'docs/performance.md'
 export const PERFORMANCE_BEGIN = '<!-- catalog-performance:begin -->'
 export const PERFORMANCE_END = '<!-- catalog-performance:end -->'
 
@@ -71,9 +72,9 @@ export function renderPerformanceReport(rows: readonly PerformanceRow[], measure
   ].join('\n')
 }
 
-export function replacePerformanceReport(readme: string, report: string) {
-  const start = readme.indexOf(PERFORMANCE_BEGIN)
-  const end = readme.indexOf(PERFORMANCE_END)
-  if (start < 0 || end < start) throw new Error('Missing catalogue performance markers in README.md.')
-  return readme.slice(0, start) + report + readme.slice(end + PERFORMANCE_END.length)
+export function replacePerformanceReport(document: string, report: string) {
+  const start = document.indexOf(PERFORMANCE_BEGIN)
+  const end = document.indexOf(PERFORMANCE_END)
+  if (start < 0 || end < start) throw new Error(`Missing catalogue performance markers in ${PERFORMANCE_DOCUMENT}.`)
+  return document.slice(0, start) + report + document.slice(end + PERFORMANCE_END.length)
 }
