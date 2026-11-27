@@ -24,6 +24,8 @@ The four selectable seeds generate repeatable three-deck layouts using one notch
 
 The cached navcat tiles use the same box dimensions and tile width as TileCache. The engines use their own rasterization and region rules. The late publication step can contribute to the longest callback. A superseding edit discards pending replacements. Portal routing waits until the newest batch is published. The cache rebuilds tile columns and can republish other floor polygons in those columns. The upper-floor control checks reachability after the edit.
 
+The fixture uses four fixed layouts built from one room template and applies one passage edit at a time. The 104 measured combinations cover layouts, NPC sizes, methods and supported edits. For a larger generated level, extend the fixture with layouts that vary room count and topology, edits on more than one floor, and several agents replanning together. For isolated movement and crowd tests, see [Traversal tests](lab.md#traversal-tests) and the [recipe bank](recipes.md#recipe-bank).
+
 ## Reproduce the measurements
 
 ```sh
@@ -43,6 +45,14 @@ pnpm compare:procedural-native --write-replays
 ```
 
 The first command runs pinned release binaries and writes inputs and measurements to `.comparison/procedural-native/`. It needs a Rust toolchain. The second also refreshes the scene's replay snapshot. Standard SDK builds load the saved routes. Native Polyanya times the planar path query, while navcat's Node measurement includes endpoint projection. Their route lengths are directly comparable on the fixture. [Polyanya](https://github.com/vleue/polyanya) · [Landmass islands](https://docs.rs/landmass/0.9.3/landmass/struct.Archipelago.html)
+
+### Running the algorithms in a creator scene
+
+Polyanya's upstream WASM demo shows that its Rust algorithm can run on the web. A creator-scene version would need a small JS binding that accepts scene geometry and endpoints and returns path points. The standalone landmass crate is another candidate for a Rust-to-WASM binding. Its island and agent APIs are useful if a game needs the full runtime behaviour tested by landmass. The current SDK7 modular recipe implements a graph of rooms and transitions in TypeScript. [Polyanya WASM demos](https://github.com/vleue/polyanya#polyanya---compromise-free-pathfinding-on-a-navigation-mesh) · [landmass API](https://docs.rs/landmass/0.9.3/landmass/) · [Rust-to-JS bindings](https://rustwasm.github.io/docs/wasm-bindgen/)
+
+DotsNav's implementation uses Unity DOTS. A standalone SDK7 port would need to extract the planar triangulation, obstacle updates and radius-aware search or reimplement them in TypeScript. The native reference and its shared-mesh checks are in [Changing passage width](planar-width.md).
+
+Treat a successful WASM build as the first check. The creator integration also needs to initialize the module and return a route in the target SDK7 runtime. Validate Detour or any new WASM binding separately in Bevy Desktop and Bevy Web. [Desktop scene runtime](https://github.com/decentraland/bevy-explorer/blob/main/crates/dcl_deno/src/js/mod.rs) · [Web scene sandbox](https://github.com/decentraland/bevy-explorer/blob/main/deploy/web/engine/sandbox_worker.js)
 
 <!-- procedural-results:begin -->
 ## Recorded results

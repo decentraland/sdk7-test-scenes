@@ -46,9 +46,27 @@ If you use a coding agent, give it this README and the recipe closest to your me
 
 ## Procedural floors
 
-In **Traversal tests → Procedural floors**, pick a seed, NPC profile and navigation method. Compare prepared rooms, direct polygons, full bake, Detour TileCache, navcat cached tiles and a cell graph on the same layout. Watch an NPC reroute after a passage changes. **Polyanya and landmass replays** shows the recorded planar and modular references. [Controls and measured comparisons](docs/procedural.md)
+In **Traversal tests → Procedural floors**, pick a three-floor layout, NPC profile and navigation method. **Run round** closes the first stair route while the NPC is moving. **Run connector** shows a scout-only ladder, a lift with a wait, or a one-way drop, depending on the layout. [Controls, source and measured comparisons](docs/procedural.md)
 
-**Changing passage width** shows two NPC sizes reacting to a moving obstacle. In this fixture, Detour TileCache updates took 0.20–0.41 ms p95 per size in Node. Full updates took 11–30 ms with Detour and 113–144 ms with navcat. The DotsNav replay shows both sizes on one edited planar triangulation. [All measured cases and reproduction](docs/planar-width.md)
+| What changes in your game | Live scene recipe |
+| --- | --- |
+| The next round rearranges known rooms | Use prepared navcat meshes and a graph of stairs, ladders and other transitions. The direct-polygon mode works with authored convex room shapes. |
+| The round starts with new walkable geometry | Bake the round with navcat or Detour before releasing NPCs. |
+| A door or box changes access mid-round | Disable an authored portal, update a Detour TileCache obstacle or rebuild the affected navcat tile columns. |
+| A floor segment disappears | Rebuild from the remaining surfaces or update the cached navcat columns. |
+| The level already lives on a grid | Use the `ngraph.path` cell graph with per-floor clearance. |
+| NPCs of different sizes share a changing passage | Open **Changing passage width**. Its live modes check each route against the agent's swept body. Detour TileCache edits took 0.20–0.41 ms p95 per size in Node on this fixture. |
+
+These are lab source examples. The [copy kits above](#choose-and-copy-a-navigation-kit) provide the prepared-mesh API and two-floor starter.
+
+<details>
+<summary>Reference algorithms and how to rerun them</summary>
+
+- **Polyanya and landmass replays** shows native Polyanya paths on shared planar geometry and landmass routes after a room connection changes. Run `pnpm compare:procedural-native` with Rust. [Fixtures, commands and results](docs/procedural.md#native-route-replays)
+- **Changing passage width → DotsNav / LCT replay** shows two radii querying one triangulation after obstacle edits. Run the supplied Unity batch probe to regenerate the native paths. [Live modes, timings and exact commands](docs/planar-width.md)
+- Run `pnpm compare:procedural` for the seven live SDK7 modes in Node. [Measurement scope and SDK7 observations](docs/procedural.md#reproduce-the-measurements)
+
+</details>
 
 ## Creator recipes
 
