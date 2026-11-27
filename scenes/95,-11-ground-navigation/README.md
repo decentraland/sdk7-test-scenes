@@ -48,6 +48,8 @@ If you use a coding agent, give it this README and the recipe closest to your me
 
 In **Traversal tests → Procedural floors**, pick a seed, NPC profile and navigation method. Compare prepared rooms, direct polygons, full bake, Detour TileCache, navcat cached tiles and a cell graph on the same layout. Watch an NPC reroute after a passage changes. **Polyanya and landmass replays** shows the recorded planar and modular references. [Controls and measured comparisons](docs/procedural.md)
 
+**Changing passage width** shows two NPC sizes reacting to a moving obstacle. In this fixture, Detour TileCache updates took 0.20–0.41 ms p95 per size in Node. Full updates took 11–30 ms with Detour and 113–144 ms with navcat. The DotsNav replay shows both sizes on one edited planar triangulation. [All measured cases and reproduction](docs/planar-width.md)
+
 ## Creator recipes
 
 | If you need to… | Start here |

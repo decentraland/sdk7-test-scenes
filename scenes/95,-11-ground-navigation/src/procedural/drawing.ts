@@ -15,9 +15,9 @@ export function slabPose(slab: Slab) {
   }
 }
 
-export function segmentPose(from: Point, to: Point, height: number) {
+export function segmentPose(from: Point, to: Point, height: number, minimumLength = .03) {
   const d = distance(from, to)
-  if (d < .03) return
+  if (d < minimumLength) return
   const [dx, dy, dz] = [to[0] - from[0], to[1] - from[1], to[2] - from[2]]
   return {
     position: [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2 + height, (from[2] + to[2]) / 2] as Point,

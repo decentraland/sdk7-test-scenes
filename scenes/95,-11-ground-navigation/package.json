@@ -15,6 +15,7 @@
     "compare:fixtures": "tsx scripts/export-fixtures.ts",
     "compare:procedural": "tsx scripts/compare-procedural.ts",
     "compare:procedural-native": "tsx scripts/compare-procedural-native.ts",
+    "compare:planar-width": "tsx scripts/compare-planar-width.ts",
     "compare": "tsx scripts/compare.ts",
     "compare:crowd-load": "tsx scripts/compare-crowd-load.ts",
     "compare:traversal": "tsx scripts/compare-traversal.ts",
