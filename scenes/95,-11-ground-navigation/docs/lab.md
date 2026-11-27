@@ -4,6 +4,21 @@
 
 Run the commands in this guide from the Ground Navigation Lab directory with Node 24.
 
+## Maintain a recipe or benchmark
+
+Use the check for the layer you changed. Preserve the manifest entry, an expected success and an adverse control. Use the same input and expectations when comparing backends.
+
+| Change | Start in the source | Verify and keep |
+| --- | --- | --- |
+| New catalogue case or creator recipe | Register the case in the [manifest](../tools/catalog/manifest.json) and its Node implementation. For creator recipes, add the search terms and source links to the [recipe index](../tools/catalog/creator-recipes.json), the menu entry and the [cookbook](recipes.md#recipe-bank). | Run `pnpm compare:catalog --case=<case-id>`. Keep the JSON verdict and the expected outcomes. For a menu case, also record its Explorer behavior. |
+| Traversal action or movement controller | Find the fixture in the [traversal registry](../src/traversal/registry.ts) and its [catalogue coverage mapping](../src/traversal/catalog-coverage.ts). | Run `pnpm test test/traversal.test.ts` and `pnpm compare:traversal`. Use `[ground-traversal]` for scene phases and `[traversal-compare]` for the dedicated SDK preview. |
+| Creator kit or prepared mesh | Change the [runtime adapter](../src/navmesh) or the [kit generator](../scripts/package-navmesh.mjs) and review the offline bake inputs. | Run `pnpm navmesh:pack --verify` and `pnpm navmesh:check-kits`. Run both copied starters on the target client when the runtime changes. Save the `[navmesh-two-floors]` verdict and timings. |
+| Procedural or native backend experiment | Start with the [procedural documentation](procedural.md#reproduce-the-measurements) or [planar-width probe](planar-width.md#reproduce). | Keep the input geometry, runtime version, raw results and replay snapshot together. Capture `[ground-procedural]` for the live procedural scene and record the tested SDK client. |
+| SDK-only physics, input or multiplayer | Use the [SDK integration probe](#check-live-sdk7-collisions-and-transforms) or [remote landing recipe](#remote-landing-pads). | Save `[sdk-navigation-integration]` verdicts in JSON. The combined acceptance input to `pnpm verify:coverage` needs the four live SDK cases, including the two-guest result. |
+| Published performance table | Start with the [existing measurement recipe](performance.md#reproduce-and-retain-measurements). | Keep raw timing alongside its fixture, variant, engine and client versions. Separate unsupported or inapplicable entries from measured passes. |
+
+The checked-in code and replay snapshots let you regenerate comparisons. Save run-specific JSON from `.comparison/` with the corresponding report before removing the checkout. For SDK results, retain structured verdicts and the runtime identity. Keep any temporary client logs you need for local diagnosis outside the report.
+
 ## Run the scene
 
 With Node 24:

@@ -13,6 +13,23 @@ Use a case with similar geometry, agent size and traffic. Check which runtime an
 | Can agents move through a crowded doorway? | Crowd updates and pose readback, arrival, sustained stalls and clearance. Keep inputs and deadlines the same. |
 | How fast does a closed route recover? | Edit accepted, queue wait, bake or tile replacement, snapshot publication, revalidation and first usable route. |
 
+## Reproduce and retain measurements
+
+Run each comparison from the scene root. Keep the raw JSON and the revision and runtime that produced it. A replay is useful for inspecting a route. Use the benchmark that produced it to repeat a timing or vary the input.
+
+| Evidence | Command or procedure | Raw report |
+| --- | --- | --- |
+| Per-case ground catalogue and recipe phases | `pnpm compare:catalog` or a single case with `--case=<case-id>`. Record stock versus custom Detour WASM. | `.comparison/catalog-comparison.json` or `.comparison/catalog-<case-id>.json` |
+| Four-backend arena | `pnpm compare` with native adapters. See [fixture and toolchain setup](lab.md#reproduce-the-comparison). | `.comparison/results.json` |
+| Traversal controller and link variants | `pnpm compare:traversal`. The [live SDK preview](lab.md#compare-traversal-planners) records its own verdicts. | `.comparison/traversal-node.json` and the structured SDK verdicts |
+| Crowd load | `pnpm compare:crowd-load` and the [Explorer crowd probe](#crowd-load-comparison). | `.comparison/crowd-load-node.json` and the structured Explorer crowd result |
+| Procedural rounds | `pnpm compare:procedural` for layouts, profiles and edits. | `.comparison/procedural-rounds.json` |
+| Polyanya and landmass | `pnpm compare:procedural-native` with the pinned Rust adapters. | `.comparison/procedural-native/report.json` and its fixture and result JSON |
+| Passage width and DotsNav/LCT | `pnpm compare:planar-width` for the SDK backends. Generate native paths with the [Unity batch harness](planar-width.md#reproduce) and pass its JSON to the comparison. | The comparison JSON written to standard output, native probe JSON and structured Explorer results |
+| Clean creator-kit and live SDK acceptance | Use the [copy-kit](lab.md#rebuild-the-copy-kits) and [SDK integration](lab.md#check-live-sdk7-collisions-and-transforms) procedures. | `[navmesh-two-floors]` and `[sdk-navigation-integration]` event JSON |
+
+For catalogue coverage across runtimes, pass both preserved inputs to `pnpm verify:coverage <catalogue-json> <combined-explorer-json>`. The combined Explorer input includes the live remote-avatar result. Capture the exact commit, SDK and client version, backend build, seed, agent dimensions and whether the observed time is startup, query, update or movement. [Coverage and client boundaries](coverage-audit.md#what-the-lab-proves)
+
 The Node runner measures repeatable CPU work. Check target Explorer frame and queue costs with [SDK7 performance tools](https://docs.decentraland.org/creator/scenes-sdk7/optimizing/performance-optimization). Batch small queries when only `Date.now` is available and check the timer resolution. The optional `measure.mjs` from either offline ZIP records initial open and timed route batches for your own input data. Its archive README gives the command and sample inputs.
 
 ## Two-floor menu example
