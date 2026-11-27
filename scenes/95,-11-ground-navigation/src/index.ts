@@ -1,6 +1,7 @@
 import { mountGroundLab } from './ground-lab'
 import { twoFloorTests } from './navmesh/examples/live-comparison'
 import { proceduralRoundTest } from './procedural/scene'
+import { nativeReferenceTest } from './procedural/reference-scene'
 import { authoringLiveRecipes } from './recipes/recipe-authoring-scene'
 import { creatorBehaviorLiveRecipes } from './recipes/recipe-creator-behavior-scene'
 import { creatorGeometryRecipes } from './recipes/recipe-creator-geometry'
@@ -22,7 +23,7 @@ export function mountNavigationLab(playbackRate = 1) {
     { id: 'gameplay', label: 'Gameplay', simulations: [...recipeRuntimeScenarios, ...gameplayRecipeScenarios] },
     { id: 'navigation-apis', label: 'Navigation APIs', simulations: engineRecipeScenarios },
     { id: 'runtime-operations', label: 'Runtime operations', simulations: creatorOpsRecipes }
-  ], playbackRate, [proceduralRoundTest, remoteLandingTest, ...twoFloorTests])
+  ], playbackRate, [proceduralRoundTest, remoteLandingTest, ...twoFloorTests, nativeReferenceTest])
 }
 
 export function main() {

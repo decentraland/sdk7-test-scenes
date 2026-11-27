@@ -61,7 +61,7 @@ describe('Procedural floors', () => {
       nav.setGate(true)
       expect(nav.plan()).toBeUndefined()
       const changes = updateUntilReady(nav)
-      if (mode === 'tilecache') expect(changes).toBeGreaterThan(1)
+      if (mode === 'tilecache' || mode === 'retained') expect(changes).toBeGreaterThan(1)
       if (nav.physicalGate) expect(nav.physicalGate()).toBe(false)
       expect(nav.plan({ deck: 2, point: [6.5, 6, 6] }, { deck: 2, point: [9.5, 6, 6] })?.portals).toEqual([])
       const reroute = nav.plan({ deck: 0, point: beforeEdit.position })
@@ -113,6 +113,40 @@ describe('Procedural floors', () => {
       expect(route?.legs.find((leg) => leg.portalId === lift.id)?.wait).toBeGreaterThan(0)
     } finally {
       elevatorNav.dispose()
+    }
+  })
+
+  test.each(seeds)('retained columns remove and restore support on seed %i', async (seed) => {
+    const round = generateRound(seed)
+    const nav = await openRound(round, 'heavy', 'retained', rooms)
+    try {
+      const first = nav.plan()
+      expect(first?.portals).toContain(round.gatePortal)
+      nav.setGate(true, 'gap')
+      expect(nav.update()).toBe(false)
+      expect(nav.physicalGate?.()).toBe(true)
+      expect(nav.plan()).toBeUndefined()
+      nav.setGate(false, 'gap')
+      updateUntilReady(nav)
+      expect(nav.plan()?.revision).toBe(2)
+      expect(nav.plan()?.portals).toContain(round.gatePortal)
+      nav.setGate(true, 'gap')
+      updateUntilReady(nav)
+      expect(nav.physicalGate?.()).toBe(false)
+      const detour = nav.plan()
+      expect(detour?.revision).toBe(3)
+      expect(detour?.portals).not.toContain(round.gatePortal)
+      if (!detour) throw new Error('No safe route after removing support.')
+      expectWalkingSupport(round, detour)
+      expect(nav.plan({ deck: 2, point: [6.5, 6, 6] }, { deck: 2, point: [9.5, 6, 6] })?.portals).toEqual([])
+      expect(nav.counts.retainedColumns).toBe(nav.counts.appliedColumns)
+      expect(nav.counts.appliedColumns).toBeLessThan(nav.counts.totalTiles)
+      nav.setGate(false, 'gap')
+      updateUntilReady(nav)
+      expect(nav.physicalGate?.()).toBe(true)
+      expect(nav.plan()?.portals).toContain(round.gatePortal)
+    } finally {
+      nav.dispose()
     }
   })
 

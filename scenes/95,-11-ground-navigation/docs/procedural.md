@@ -20,6 +20,9 @@ The four selectable seeds generate repeatable three-deck layouts using one notch
 | Full bake · Detour | Same round inputs, stock Recast/Detour WASM and a full bake after the edit. |
 | Local edits · Detour TileCache | Prepare tiled layers and add a native box obstacle across the tile seam. Apply one TileCache update per SDK tick while the bot holds. Replan once the queue reports ready. |
 | Cell graph · ngraph.path | Build a floor-local 25 cm cardinal graph with conservative footprint checks. The shared portal graph supplies direction, profile and floor IDs. |
+| Cached tiles · navcat | Cache static heightfields in the columns whose bake borders intersect the passage. Re-rasterize the support and box contributions on a copy of the cached field. Bake one affected column per update, then publish the complete batch. The gap variant leaves the removable support out. |
+
+The cached navcat tiles use the same box dimensions and tile width as TileCache. The engines use their own rasterization and region rules. The late publication step can contribute to the longest callback. A superseding edit discards pending replacements. Portal routing waits until the newest batch is published. The cache rebuilds tile columns and can republish other floor polygons in those columns. The upper-floor control checks reachability after the edit.
 
 ## Reproduce the measurements
 
@@ -28,88 +31,193 @@ pnpm test test/procedural-rounds.test.ts
 pnpm compare:procedural
 ```
 
-The comparison writes `.comparison/procedural-rounds.json` with every seed, profile and backend. It records generation, preparation, first request, repeated query p50/p95, edit-to-route delay, route distance, data size when serializable and final outcomes. Each row uses a warm-up and five measured trials with 24 repeated queries per trial. The headless runner drains queued work immediately. Its timings describe Node work and query latency. In Explorer, `[ground-procedural]` records the equivalent end-to-end outcome, update ticks, coarse wall measurements and peak work of the whole scene callback, including drawing the route. TileCache's byte count describes the serialized Detour navmesh and excludes the tile-cache heap.
+The comparison writes `.comparison/procedural-rounds.json` with every seed, profile, backend and supported edit. It records generation, preparation, first request, repeated query p50/p95, edit-to-route delay, route distance, data size when serializable and final outcomes. Each row uses a warm-up and five measured trials with 24 repeated queries per trial. The headless runner drains queued work immediately. Its timings describe Node work and query latency. In Explorer, `[ground-procedural]` records the equivalent end-to-end outcome, update ticks, coarse wall measurements and peak work of the whole scene callback, including drawing the route. TileCache's byte count describes the serialized Detour navmesh and excludes the tile-cache heap.
+
+## Native route replays
+
+Open **Traversal tests → Polyanya and landmass replays**. **Replay · Polyanya** overlays A* + funnel in cyan, the checked navcat shortcut in pink and Polyanya in gold. All three take the same planar triangles and endpoints. The control checks the centerline against the walkable triangles and compares geometric lengths. The fixtures describe already authored polygons. The radius metadata does not erode them. **Replay · landmass** shows the cyan open route and the gold route after closing the marked transition. A native test instantiates three independently transformed room islands and an unlinked shelf. It removes the lower gate link, removes the middle room and restores it. The recorded slabs and endpoints are kept with both sets of routes.
+
+```sh
+pnpm compare:procedural-native
+pnpm compare:procedural-native --write-replays
+```
+
+The first command runs pinned release binaries and writes inputs and measurements to `.comparison/procedural-native/`. It needs a Rust toolchain. The second also refreshes the scene's replay snapshot. Standard SDK builds load the saved routes. Native Polyanya times the planar path query, while navcat's Node measurement includes endpoint projection. Their route lengths are directly comparable on the fixture. [Polyanya](https://github.com/vleue/polyanya) · [Landmass islands](https://docs.rs/landmass/0.9.3/landmass/struct.Archipelago.html)
 
 <!-- procedural-results:begin -->
 ## Recorded results
 
-All 48 Node configurations rerouted after the obstacle and reached the upper floor. v24.22.1, win32 10.0.26300 x64, Intel(R) Core(TM) Ultra 9 275HX. The runner initialized Detour once before these timings. Tables show elapsed milliseconds.
+All 104 Node configurations rerouted and reached the upper floor (56 box and 48 gap). v24.22.1, win32 10.0.26300 x64, Intel(R) Core(TM) Ultra 9 275HX. Detour was initialized once before the timings. Each summary cell is the range across the seed/profile rows in milliseconds.
 
-| Method | First usable route p50 across rows | Warm query p95 across rows | Close-to-route p50 across rows |
-| --- | ---: | ---: | ---: |
-| Prepared rooms | 0.36–0.94 | 0.13–0.59 | 0.09–0.17 |
-| Direct polygons | 0.29–0.71 | 0.12–0.24 | 0.07–0.17 |
-| Full navcat | 16.61–23.22 | 0.16–0.41 | 16.16–20.97 |
-| Full Detour | 5.79–9.47 | 0.14–0.61 | 5.81–8.41 |
-| Detour TileCache | 10.19–16.67 | 0.13–0.27 | 0.39–0.65 |
-| Cell graph | 10.59–16.21 | 0.53–2.13 | 0.42–1.30 |
+| Event | Method | First usable route p50 | Warm query p95 | Edit to route p50 |
+| --- | --- | ---: | ---: | ---: |
+| Box | Prepared rooms | 0.30–0.65 | 0.11–0.40 | 0.09–0.17 |
+| Box | Direct polygons | 0.26–0.75 | 0.11–0.23 | 0.07–0.10 |
+| Box | Full navcat | 14.87–22.84 | 0.11–0.33 | 15.59–21.03 |
+| Box | Full Detour | 5.40–6.57 | 0.12–0.42 | 5.41–6.75 |
+| Box | Detour TileCache | 9.48–11.90 | 0.12–0.22 | 0.35–0.49 |
+| Box | Cell graph | 9.08–12.89 | 0.46–1.38 | 0.34–1.03 |
+| Box | Cached navcat tiles | 34.46–48.34 | 0.12–0.20 | 5.21–7.89 |
+| Gap | Prepared rooms | 0.26–0.50 | 0.10–0.19 | 0.08–0.12 |
+| Gap | Direct polygons | 0.25–0.43 | 0.08–0.13 | 0.07–0.08 |
+| Gap | Full navcat | 15.69–19.01 | 0.10–0.19 | 15.07–18.88 |
+| Gap | Full Detour | 5.26–6.73 | 0.10–0.25 | 5.54–6.45 |
+| Gap | Cell graph | 9.89–13.20 | 0.53–1.64 | 0.32–1.13 |
+| Gap | Cached navcat tiles | 34.39–45.80 | 0.11–0.25 | 4.70–7.30 |
 
 <details>
-<summary>All 48 Node rows</summary>
+<summary>All 104 Node rows</summary>
 
-| Seed | Profile | Method | First usable p50 | Query p50 / p95 | Close-to-route p50 | Peak update work |
-| --- | --- | --- | ---: | ---: | ---: | ---: |
-| Stair loop | heavy | Prepared rooms | 0.39 | 0.10 / 0.19 | 0.13 | 0.00 |
-| Stair loop | heavy | Direct polygons | 0.49 | 0.12 / 0.22 | 0.12 | 0.00 |
-| Stair loop | heavy | Full navcat | 18.15 | 0.10 / 0.20 | 18.81 | 19.29 |
-| Stair loop | heavy | Full Detour | 6.48 | 0.11 / 0.33 | 6.36 | 6.02 |
-| Stair loop | heavy | Detour TileCache | 16.67 | 0.15 / 0.23 | 0.61 | 0.11 |
-| Stair loop | heavy | Cell graph | 12.12 | 1.12 / 1.73 | 1.04 | 0.00 |
-| Stair loop | scout | Prepared rooms | 0.94 | 0.18 / 0.59 | 0.17 | 0.00 |
-| Stair loop | scout | Direct polygons | 0.71 | 0.12 / 0.24 | 0.17 | 0.00 |
-| Stair loop | scout | Full navcat | 23.22 | 0.16 / 0.41 | 20.16 | 33.62 |
-| Stair loop | scout | Full Detour | 9.47 | 0.15 / 0.61 | 8.41 | 9.47 |
-| Stair loop | scout | Detour TileCache | 12.32 | 0.10 / 0.13 | 0.50 | 0.12 |
-| Stair loop | scout | Cell graph | 14.00 | 1.23 / 2.13 | 1.30 | 0.00 |
-| Service ladder | heavy | Prepared rooms | 0.36 | 0.11 / 0.15 | 0.10 | 0.00 |
-| Service ladder | heavy | Direct polygons | 0.45 | 0.08 / 0.19 | 0.08 | 0.00 |
-| Service ladder | heavy | Full navcat | 22.36 | 0.14 / 0.19 | 20.97 | 22.41 |
-| Service ladder | heavy | Full Detour | 6.29 | 0.11 / 0.16 | 6.17 | 6.52 |
-| Service ladder | heavy | Detour TileCache | 11.81 | 0.11 / 0.27 | 0.41 | 0.06 |
-| Service ladder | heavy | Cell graph | 13.74 | 0.60 / 1.05 | 0.59 | 0.00 |
-| Service ladder | scout | Prepared rooms | 0.39 | 0.10 / 0.14 | 0.10 | 0.00 |
-| Service ladder | scout | Direct polygons | 0.40 | 0.08 / 0.13 | 0.08 | 0.00 |
-| Service ladder | scout | Full navcat | 18.57 | 0.10 / 0.26 | 16.98 | 19.37 |
-| Service ladder | scout | Full Detour | 6.17 | 0.11 / 0.19 | 6.41 | 7.86 |
-| Service ladder | scout | Detour TileCache | 14.65 | 0.16 / 0.23 | 0.65 | 0.07 |
-| Service ladder | scout | Cell graph | 16.21 | 0.58 / 1.18 | 0.55 | 0.00 |
-| Service lift | heavy | Prepared rooms | 0.37 | 0.11 / 0.20 | 0.11 | 0.00 |
-| Service lift | heavy | Direct polygons | 0.31 | 0.07 / 0.14 | 0.07 | 0.00 |
-| Service lift | heavy | Full navcat | 16.61 | 0.09 / 0.20 | 16.16 | 21.42 |
-| Service lift | heavy | Full Detour | 5.79 | 0.10 / 0.14 | 5.81 | 5.51 |
-| Service lift | heavy | Detour TileCache | 11.26 | 0.09 / 0.21 | 0.41 | 0.09 |
-| Service lift | heavy | Cell graph | 11.17 | 0.43 / 0.64 | 0.51 | 0.00 |
-| Service lift | scout | Prepared rooms | 0.38 | 0.09 / 0.13 | 0.10 | 0.00 |
-| Service lift | scout | Direct polygons | 0.31 | 0.08 / 0.12 | 0.08 | 0.00 |
-| Service lift | scout | Full navcat | 18.79 | 0.13 / 0.16 | 18.07 | 22.76 |
-| Service lift | scout | Full Detour | 6.19 | 0.10 / 0.18 | 6.63 | 6.47 |
-| Service lift | scout | Detour TileCache | 10.19 | 0.10 / 0.21 | 0.45 | 0.06 |
-| Service lift | scout | Cell graph | 13.23 | 0.40 / 0.53 | 0.42 | 0.00 |
-| Rotated rooms | heavy | Prepared rooms | 0.46 | 0.13 / 0.20 | 0.15 | 0.00 |
-| Rotated rooms | heavy | Direct polygons | 0.45 | 0.11 / 0.15 | 0.12 | 0.00 |
-| Rotated rooms | heavy | Full navcat | 18.69 | 0.11 / 0.24 | 16.57 | 21.33 |
-| Rotated rooms | heavy | Full Detour | 6.46 | 0.11 / 0.19 | 6.96 | 8.40 |
-| Rotated rooms | heavy | Detour TileCache | 14.58 | 0.10 / 0.19 | 0.39 | 0.05 |
-| Rotated rooms | heavy | Cell graph | 10.59 | 0.66 / 1.02 | 0.73 | 0.00 |
-| Rotated rooms | scout | Prepared rooms | 0.50 | 0.10 / 0.20 | 0.09 | 0.00 |
-| Rotated rooms | scout | Direct polygons | 0.29 | 0.09 / 0.17 | 0.09 | 0.00 |
-| Rotated rooms | scout | Full navcat | 18.96 | 0.10 / 0.16 | 18.09 | 19.33 |
-| Rotated rooms | scout | Full Detour | 6.16 | 0.10 / 0.20 | 6.33 | 6.26 |
-| Rotated rooms | scout | Detour TileCache | 10.27 | 0.09 / 0.19 | 0.39 | 0.05 |
-| Rotated rooms | scout | Cell graph | 12.60 | 0.62 / 0.83 | 0.61 | 0.00 |
+| Event | Seed | Profile | Method | First usable p50 | Query p50 / p95 | Edit to route p50 | Peak update work |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| Gap | Stair loop | heavy | Prepared rooms | 0.39 | 0.11 / 0.15 | 0.12 | 0.00 |
+| Gap | Stair loop | heavy | Direct polygons | 0.31 | 0.08 / 0.11 | 0.08 | 0.00 |
+| Gap | Stair loop | heavy | Full navcat | 16.70 | 0.10 / 0.16 | 17.25 | 18.48 |
+| Gap | Stair loop | heavy | Full Detour | 6.10 | 0.11 / 0.25 | 6.16 | 5.85 |
+| Gap | Stair loop | heavy | Cell graph | 9.90 | 1.06 / 1.40 | 1.05 | 0.00 |
+| Gap | Stair loop | heavy | Cached navcat tiles | 42.20 | 0.10 / 0.17 | 6.55 | 2.00 |
+| Gap | Stair loop | scout | Prepared rooms | 0.50 | 0.10 / 0.18 | 0.11 | 0.00 |
+| Gap | Stair loop | scout | Direct polygons | 0.43 | 0.08 / 0.13 | 0.08 | 0.00 |
+| Gap | Stair loop | scout | Full navcat | 19.01 | 0.10 / 0.19 | 18.88 | 24.24 |
+| Gap | Stair loop | scout | Full Detour | 6.57 | 0.10 / 0.17 | 6.45 | 6.07 |
+| Gap | Stair loop | scout | Cell graph | 11.68 | 1.03 / 1.64 | 1.13 | 0.00 |
+| Gap | Stair loop | scout | Cached navcat tiles | 45.80 | 0.14 / 0.21 | 7.20 | 2.32 |
+| Gap | Service ladder | heavy | Prepared rooms | 0.30 | 0.08 / 0.15 | 0.09 | 0.00 |
+| Gap | Service ladder | heavy | Direct polygons | 0.33 | 0.07 / 0.08 | 0.08 | 0.00 |
+| Gap | Service ladder | heavy | Full navcat | 16.67 | 0.09 / 0.17 | 15.97 | 15.87 |
+| Gap | Service ladder | heavy | Full Detour | 5.61 | 0.09 / 0.21 | 5.63 | 5.71 |
+| Gap | Service ladder | heavy | Cell graph | 11.74 | 0.46 / 0.63 | 0.47 | 0.00 |
+| Gap | Service ladder | heavy | Cached navcat tiles | 37.46 | 0.09 / 0.15 | 5.77 | 2.73 |
+| Gap | Service ladder | scout | Prepared rooms | 0.35 | 0.09 / 0.19 | 0.10 | 0.00 |
+| Gap | Service ladder | scout | Direct polygons | 0.25 | 0.06 / 0.08 | 0.07 | 0.00 |
+| Gap | Service ladder | scout | Full navcat | 17.05 | 0.09 / 0.16 | 17.92 | 19.01 |
+| Gap | Service ladder | scout | Full Detour | 6.73 | 0.10 / 0.19 | 6.03 | 6.62 |
+| Gap | Service ladder | scout | Cell graph | 13.20 | 0.49 / 0.77 | 0.50 | 0.00 |
+| Gap | Service ladder | scout | Cached navcat tiles | 34.39 | 0.10 / 0.25 | 4.70 | 1.92 |
+| Gap | Service lift | heavy | Prepared rooms | 0.30 | 0.08 / 0.10 | 0.09 | 0.00 |
+| Gap | Service lift | heavy | Direct polygons | 0.26 | 0.07 / 0.08 | 0.07 | 0.00 |
+| Gap | Service lift | heavy | Full navcat | 15.69 | 0.09 / 0.10 | 15.07 | 16.01 |
+| Gap | Service lift | heavy | Full Detour | 5.63 | 0.10 / 0.16 | 5.62 | 5.36 |
+| Gap | Service lift | heavy | Cell graph | 9.89 | 0.33 / 0.60 | 0.32 | 0.00 |
+| Gap | Service lift | heavy | Cached navcat tiles | 40.41 | 0.08 / 0.11 | 7.30 | 2.91 |
+| Gap | Service lift | scout | Prepared rooms | 0.31 | 0.09 / 0.15 | 0.09 | 0.00 |
+| Gap | Service lift | scout | Direct polygons | 0.30 | 0.07 / 0.09 | 0.08 | 0.00 |
+| Gap | Service lift | scout | Full navcat | 16.80 | 0.09 / 0.15 | 16.92 | 17.05 |
+| Gap | Service lift | scout | Full Detour | 5.26 | 0.09 / 0.10 | 5.54 | 5.67 |
+| Gap | Service lift | scout | Cell graph | 12.62 | 0.35 / 0.53 | 0.35 | 0.00 |
+| Gap | Service lift | scout | Cached navcat tiles | 35.48 | 0.09 / 0.17 | 6.28 | 1.89 |
+| Gap | Rotated rooms | heavy | Prepared rooms | 0.26 | 0.08 / 0.11 | 0.08 | 0.00 |
+| Gap | Rotated rooms | heavy | Direct polygons | 0.26 | 0.07 / 0.09 | 0.07 | 0.00 |
+| Gap | Rotated rooms | heavy | Full navcat | 16.31 | 0.09 / 0.13 | 16.04 | 16.14 |
+| Gap | Rotated rooms | heavy | Full Detour | 5.82 | 0.10 / 0.17 | 5.77 | 6.81 |
+| Gap | Rotated rooms | heavy | Cell graph | 10.00 | 0.51 / 0.81 | 0.50 | 0.00 |
+| Gap | Rotated rooms | heavy | Cached navcat tiles | 42.53 | 0.09 / 0.14 | 5.64 | 1.89 |
+| Gap | Rotated rooms | scout | Prepared rooms | 0.34 | 0.09 / 0.18 | 0.09 | 0.00 |
+| Gap | Rotated rooms | scout | Direct polygons | 0.29 | 0.07 / 0.11 | 0.07 | 0.00 |
+| Gap | Rotated rooms | scout | Full navcat | 17.06 | 0.09 / 0.15 | 18.54 | 18.58 |
+| Gap | Rotated rooms | scout | Full Detour | 5.92 | 0.09 / 0.10 | 5.82 | 5.75 |
+| Gap | Rotated rooms | scout | Cell graph | 11.15 | 0.54 / 0.76 | 0.52 | 0.00 |
+| Gap | Rotated rooms | scout | Cached navcat tiles | 34.83 | 0.11 / 0.15 | 5.36 | 1.90 |
+| Box | Stair loop | heavy | Prepared rooms | 0.42 | 0.12 / 0.19 | 0.11 | 0.00 |
+| Box | Stair loop | heavy | Direct polygons | 0.34 | 0.08 / 0.12 | 0.08 | 0.00 |
+| Box | Stair loop | heavy | Full navcat | 17.12 | 0.09 / 0.12 | 17.39 | 22.62 |
+| Box | Stair loop | heavy | Full Detour | 5.86 | 0.11 / 0.21 | 5.66 | 6.88 |
+| Box | Stair loop | heavy | Detour TileCache | 11.49 | 0.11 / 0.22 | 0.44 | 0.10 |
+| Box | Stair loop | heavy | Cell graph | 10.08 | 1.00 / 1.38 | 0.93 | 0.00 |
+| Box | Stair loop | heavy | Cached navcat tiles | 45.19 | 0.10 / 0.17 | 7.43 | 2.11 |
+| Box | Stair loop | scout | Prepared rooms | 0.65 | 0.15 / 0.40 | 0.17 | 0.00 |
+| Box | Stair loop | scout | Direct polygons | 0.75 | 0.13 / 0.23 | 0.10 | 0.00 |
+| Box | Stair loop | scout | Full navcat | 22.84 | 0.13 / 0.33 | 21.03 | 36.99 |
+| Box | Stair loop | scout | Full Detour | 6.57 | 0.12 / 0.42 | 6.75 | 8.54 |
+| Box | Stair loop | scout | Detour TileCache | 10.28 | 0.09 / 0.13 | 0.49 | 0.08 |
+| Box | Stair loop | scout | Cell graph | 12.08 | 1.00 / 1.38 | 1.03 | 0.00 |
+| Box | Stair loop | scout | Cached navcat tiles | 48.34 | 0.11 / 0.19 | 6.87 | 1.87 |
+| Box | Service ladder | heavy | Prepared rooms | 0.33 | 0.08 / 0.12 | 0.09 | 0.00 |
+| Box | Service ladder | heavy | Direct polygons | 0.30 | 0.07 / 0.15 | 0.07 | 0.00 |
+| Box | Service ladder | heavy | Full navcat | 16.28 | 0.09 / 0.13 | 15.75 | 16.03 |
+| Box | Service ladder | heavy | Full Detour | 5.40 | 0.09 / 0.26 | 5.55 | 5.47 |
+| Box | Service ladder | heavy | Detour TileCache | 11.16 | 0.10 / 0.18 | 0.37 | 0.05 |
+| Box | Service ladder | heavy | Cell graph | 12.02 | 0.44 / 0.61 | 0.45 | 0.00 |
+| Box | Service ladder | heavy | Cached navcat tiles | 42.21 | 0.10 / 0.20 | 6.04 | 2.50 |
+| Box | Service ladder | scout | Prepared rooms | 0.36 | 0.10 / 0.20 | 0.11 | 0.00 |
+| Box | Service ladder | scout | Direct polygons | 0.33 | 0.08 / 0.11 | 0.08 | 0.00 |
+| Box | Service ladder | scout | Full navcat | 16.18 | 0.09 / 0.15 | 16.12 | 16.87 |
+| Box | Service ladder | scout | Full Detour | 5.42 | 0.09 / 0.14 | 5.41 | 5.30 |
+| Box | Service ladder | scout | Detour TileCache | 9.48 | 0.09 / 0.19 | 0.35 | 0.05 |
+| Box | Service ladder | scout | Cell graph | 12.89 | 0.49 / 0.85 | 0.48 | 0.00 |
+| Box | Service ladder | scout | Cached navcat tiles | 34.46 | 0.09 / 0.13 | 5.21 | 1.54 |
+| Box | Service lift | heavy | Prepared rooms | 0.43 | 0.13 / 0.17 | 0.13 | 0.00 |
+| Box | Service lift | heavy | Direct polygons | 0.30 | 0.07 / 0.12 | 0.07 | 0.00 |
+| Box | Service lift | heavy | Full navcat | 14.87 | 0.09 / 0.11 | 15.59 | 18.15 |
+| Box | Service lift | heavy | Full Detour | 5.95 | 0.10 / 0.24 | 5.60 | 6.51 |
+| Box | Service lift | heavy | Detour TileCache | 11.90 | 0.10 / 0.21 | 0.39 | 0.22 |
+| Box | Service lift | heavy | Cell graph | 10.62 | 0.33 / 0.48 | 0.34 | 0.00 |
+| Box | Service lift | heavy | Cached navcat tiles | 43.69 | 0.08 / 0.12 | 7.89 | 2.62 |
+| Box | Service lift | scout | Prepared rooms | 0.32 | 0.09 / 0.16 | 0.09 | 0.00 |
+| Box | Service lift | scout | Direct polygons | 0.31 | 0.07 / 0.12 | 0.08 | 0.00 |
+| Box | Service lift | scout | Full navcat | 16.37 | 0.09 / 0.12 | 17.20 | 17.44 |
+| Box | Service lift | scout | Full Detour | 5.93 | 0.09 / 0.18 | 5.82 | 5.82 |
+| Box | Service lift | scout | Detour TileCache | 10.51 | 0.09 / 0.12 | 0.38 | 0.16 |
+| Box | Service lift | scout | Cell graph | 10.96 | 0.34 / 0.46 | 0.36 | 0.00 |
+| Box | Service lift | scout | Cached navcat tiles | 36.46 | 0.09 / 0.17 | 6.62 | 1.75 |
+| Box | Rotated rooms | heavy | Prepared rooms | 0.30 | 0.09 / 0.11 | 0.09 | 0.00 |
+| Box | Rotated rooms | heavy | Direct polygons | 0.26 | 0.07 / 0.11 | 0.08 | 0.00 |
+| Box | Rotated rooms | heavy | Full navcat | 15.77 | 0.09 / 0.12 | 15.77 | 16.92 |
+| Box | Rotated rooms | heavy | Full Detour | 5.69 | 0.10 / 0.12 | 5.62 | 5.49 |
+| Box | Rotated rooms | heavy | Detour TileCache | 11.33 | 0.09 / 0.22 | 0.36 | 0.05 |
+| Box | Rotated rooms | heavy | Cell graph | 9.08 | 0.48 / 0.62 | 0.56 | 0.00 |
+| Box | Rotated rooms | heavy | Cached navcat tiles | 42.85 | 0.09 / 0.15 | 6.21 | 1.88 |
+| Box | Rotated rooms | scout | Prepared rooms | 0.31 | 0.09 / 0.17 | 0.10 | 0.00 |
+| Box | Rotated rooms | scout | Direct polygons | 0.30 | 0.07 / 0.12 | 0.08 | 0.00 |
+| Box | Rotated rooms | scout | Full navcat | 17.44 | 0.09 / 0.16 | 17.70 | 20.19 |
+| Box | Rotated rooms | scout | Full Detour | 5.80 | 0.09 / 0.22 | 5.91 | 5.87 |
+| Box | Rotated rooms | scout | Detour TileCache | 9.58 | 0.09 / 0.20 | 0.35 | 0.05 |
+| Box | Rotated rooms | scout | Cell graph | 10.25 | 0.51 / 0.73 | 0.51 | 0.00 |
+| Box | Rotated rooms | scout | Cached navcat tiles | 35.73 | 0.09 / 0.15 | 5.26 | 1.66 |
 
 </details>
 
-Desktop Explorer v0.200.0-alpha-main, SDK7 7.30.1, local scene. One run per row using the scout. The first full Detour row includes WASM initialization within this test order. The millisecond clock can report zero for short spans. Explorer edit time includes the wait between updates and differs from Node update work.
+### Local Desktop Explorer
 
-| Seed | Method | Event | Open | Edit to route | Update ticks |
-| --- | --- | --- | ---: | ---: | ---: |
-| Stair loop | Prepared rooms | Box | 2 | 0 | 1 |
-| Stair loop | Direct polygons | Box | 4 | 1 | 1 |
-| Stair loop | Full navcat | Box | 75 | 36 | 1 |
-| Stair loop | Full Detour | Box | 56 | 7 | 1 |
-| Stair loop | Detour TileCache | Box | 22 | 22 | 4 |
-| Stair loop | Cell graph | Box | 18 | 2 | 1 |
-| Service lift | Prepared rooms | Support removed | 2 | 0 | 1 |
-| Service lift | Prepared rooms | Lift | 3 | — | 0 |
+Desktop Explorer v0.200.0-alpha-main, SDK7 7.30.1. One run per row with the scout. Millisecond clock readings can be zero for short spans. Edit time includes the wait between updates. The earlier six-mode smoke and the cached-tile checks ran separately.
+
+| Run | Seed | Method | Event | Open (ms) | Edit to route (ms) | Update ticks |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| Earlier smoke | Stair loop | Prepared rooms | Box | 2 | 0 | 1 |
+| Earlier smoke | Stair loop | Direct polygons | Box | 4 | 1 | 1 |
+| Earlier smoke | Stair loop | Full navcat | Box | 75 | 36 | 1 |
+| Earlier smoke | Stair loop | Full Detour | Box | 56 | 7 | 1 |
+| Earlier smoke | Stair loop | Detour TileCache | Box | 22 | 22 | 4 |
+| Earlier smoke | Stair loop | Cell graph | Box | 18 | 2 | 1 |
+| Earlier smoke | Service lift | Prepared rooms | Gap | 2 | 0 | 1 |
+| Earlier smoke | Service lift | Prepared rooms | Lift | 3 | — | 0 |
+| Cached tiles | Stair loop | Cached navcat tiles | Box | 73 | 28 | 6 |
+| Cached tiles | Stair loop | Cached navcat tiles | Gap | 40 | 23 | 6 |
+
+### Native route evidence
+
+Five planar controls passed, including the disconnected platform. Distances below are centerline lengths in metres on the same triangles. The p95 columns describe their separate native and Node query scopes in milliseconds.
+
+| Planar fixture | Funnel / shortcut / Polyanya (m) | Funnel / shortcut / Polyanya p95 (ms) |
+| --- | ---: | ---: |
+| Across the offset island | 10.40 / 10.40 / 10.00 | 0.174 / 0.126 / 0.006 |
+| Same-side shortcut | 7.71 / 7.71 / 7.71 | 0.054 / 0.057 / 0.004 |
+| Around the lower corner | 5.50 / 5.50 / 5.50 | 0.013 / 0.036 / 0.003 |
+| Across both diagonal bands | 12.13 / 12.13 / 12.13 | 0.026 / 0.040 / 0.009 |
+| Disconnected platform | — / — / — | 0.082 / 0.040 / <0.001 |
+
+Landmass rerouted in all eight cases, sampled the unlinked shelf and confirmed it was disconnected and rejected a route after the middle room was removed. Reattaching the room restored the route. Times are single observations from the native lifecycle runner.
+
+| Seed | Profile | Build (ms) | Close to route (ms) |
+| --- | --- | ---: | ---: |
+| Stair loop | scout | 0.296 | 0.035 |
+| Stair loop | heavy | 0.036 | 0.023 |
+| Service ladder | scout | 0.029 | 0.021 |
+| Service ladder | heavy | 0.033 | 0.020 |
+| Service lift | scout | 0.037 | 0.016 |
+| Service lift | heavy | 0.025 | 0.014 |
+| Rotated rooms | scout | 0.027 | 0.017 |
+| Rotated rooms | heavy | 0.024 | 0.016 |
+
+Both stored route views were opened through the SDK menu in Desktop Explorer. Their calculation ran in the native and Node tools.
 <!-- procedural-results:end -->

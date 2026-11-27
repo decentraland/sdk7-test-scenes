@@ -46,7 +46,7 @@ If you use a coding agent, give it this README and the recipe closest to your me
 
 ## Procedural floors
 
-In **Traversal tests → Procedural floors**, pick a seed, NPC profile and navigation method. Run the same three-deck layout with prepared rooms, direct polygons, a full navcat or Detour bake, local Detour TileCache edits or a cell graph. Watch an NPC reroute after a passage changes. Run a service connector separately to see a ladder, lift or one-way drop. [Controls and measured comparison](docs/procedural.md)
+In **Traversal tests → Procedural floors**, pick a seed, NPC profile and navigation method. Compare prepared rooms, direct polygons, full bake, Detour TileCache, navcat cached tiles and a cell graph on the same layout. Watch an NPC reroute after a passage changes. **Polyanya and landmass replays** shows the recorded planar and modular references. [Controls and measured comparisons](docs/procedural.md)
 
 ## Creator recipes
 

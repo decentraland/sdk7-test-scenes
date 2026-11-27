@@ -3,6 +3,7 @@ import { cpus, platform, release, arch } from 'node:os'
 import { initializeDetour } from '../src/navmesh/detour-runtime'
 import { AGENT_RADII, generateRound, ROUND_SEEDS, type Profile } from '../src/procedural/layout'
 import { openRound, ROUND_MODES, type Mode, type PreparedRooms } from '../src/procedural/navigation'
+import type { PassageEdit } from '../src/procedural/retained-tiles'
 import { createRouteFollower, distance } from '../src/procedural/routes'
 import { bakeRoom } from '../tools/navmesh/bake-procedural-room'
 import versions from '../package.json'
@@ -16,7 +17,7 @@ function percentile(values: number[], fraction: number) {
   return sorted[Math.max(0, Math.ceil(sorted.length * fraction) - 1)]
 }
 
-async function measure(seed: number, profile: Profile, mode: Mode) {
+async function measure(seed: number, profile: Profile, mode: Mode, event: PassageEdit) {
   const generated = now()
   const round = generateRound(seed)
   const generationMs = now() - generated
@@ -38,7 +39,7 @@ async function measure(seed: number, profile: Profile, mode: Mode) {
     const bot = createRouteFollower(round.start.point, initial)
     bot.step(.13)
     const edit = now()
-    nav.setGate(true)
+    nav.setGate(true, event)
     if (nav.plan()) throw new Error('Route accepted before revision commit.')
     let peakUpdateWorkMs = 0
     let updateTicks = 0
@@ -85,13 +86,16 @@ const rows = []
 for (let seed = 0; seed < ROUND_SEEDS.length; seed++) {
   for (const profile of profiles) {
     const order = ROUND_MODES.map((_, index) => ROUND_MODES[(index + seed) % ROUND_MODES.length])
-    for (const { id } of order) {
+    const variants = order.flatMap(({ id }): { id: Mode; event: PassageEdit }[] => id === 'tilecache'
+      ? [{ id, event: 'obstacle' }]
+      : [{ id, event: 'obstacle' }, { id, event: 'gap' }])
+    for (const { id, event } of variants) {
       const samples = []
       try {
-        await measure(seed, profile, id)
-        for (let i = 0; i < trials; i++) samples.push(await measure(seed, profile, id))
+        await measure(seed, profile, id, event)
+        for (let i = 0; i < trials; i++) samples.push(await measure(seed, profile, id, event))
       } catch (error) {
-        throw new Error('Procedural comparison failed: seed ' + seed + ' · ' + profile + ' · ' + id + '\n' + String(error))
+        throw new Error('Procedural comparison failed: seed ' + seed + ' · ' + profile + ' · ' + id + ' · ' + event + '\n' + String(error))
       }
       const summary = {
         firstUsableP50Ms: percentile(samples.map((sample) => sample.firstUsableMs), .5),
@@ -100,7 +104,7 @@ for (let seed = 0; seed < ROUND_SEEDS.length; seed++) {
         replanP50Ms: percentile(samples.map((sample) => sample.replanMs), .5),
         peakUpdateWorkMs: Math.max(...samples.map((sample) => sample.peakUpdateWorkMs))
       }
-      rows.push({ seed, profile, mode: id, summary, samples })
+      rows.push({ seed, profile, mode: id, event, summary, samples })
     }
   }
 }
@@ -114,4 +118,4 @@ const report = {
 }
 await mkdir('.comparison', { recursive: true })
 await writeFile('.comparison/procedural-rounds.json', JSON.stringify(report, null, 2) + '\n')
-console.log(rows.length + ' seed/profile/backend combinations reached the upper floor after closing the gate.')
+console.log(rows.length + ' seed/profile/backend/event combinations reached the upper floor after closing the passage.')

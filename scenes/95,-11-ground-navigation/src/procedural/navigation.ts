@@ -9,6 +9,7 @@ import { bakeNavcatMesh, createNavcatNavigatorFromMesh } from '../navigation'
 import { bakeDetourMesh } from '../../tools/navmesh/bake-detour'
 import { createDirectRoom } from './direct-room'
 import { AGENT_RADII, type Anchor, type Profile, type Round, roundSurfaces, toRoom, toWorld } from './layout'
+import { openRetainedTiles, ROUND_TILE_VOXELS, type PassageEdit } from './retained-tiles'
 import { createRoomGrid, routeRound, type Leg } from './routes'
 
 export const ROUND_MODES = [
@@ -17,7 +18,8 @@ export const ROUND_MODES = [
   { id: 'navcat', label: 'Full bake · navcat' },
   { id: 'detour', label: 'Full bake · Detour' },
   { id: 'tilecache', label: 'Local edits · Detour TileCache' },
-  { id: 'grid', label: 'Cell graph · ngraph.path' }
+  { id: 'grid', label: 'Cell graph · ngraph.path' },
+  { id: 'retained', label: 'Cached tiles · navcat' }
 ] as const
 export type Mode = typeof ROUND_MODES[number]['id']
 export type PreparedRooms = Record<Profile, NavMesh>
@@ -25,7 +27,7 @@ export type PreparedRooms = Record<Profile, NavMesh>
 type RoundMap = {
   route(from: Anchor, to: Anchor): ReturnType<Navigator['route']>
   physicalGate?(): boolean
-  request(closed: boolean): void
+  request(closed: boolean, edit: PassageEdit): void
   update(): boolean
   dispose(): void
   counts?: Record<string, number>
@@ -115,7 +117,7 @@ function tileCacheMap(round: Round, profile: Profile): RoundMap {
   const { cellSize: cs, cellHeight: ch, height, climb, slope } = NAVIGATION_BAKE
   const made = generateTileCache(geometry.positions, geometry.indices, {
     // Put a tile seam through the gate for both possible Z bounds of the round.
-    cs, ch, tileSize: 17,
+    cs, ch, tileSize: ROUND_TILE_VOXELS,
     walkableHeight: Math.ceil(height / ch), walkableRadius: Math.ceil(radius / cs),
     walkableClimb: Math.round(climb / ch), walkableSlopeAngle: slope,
     expectedLayersPerTile: 4, maxObstacles: 8
@@ -169,22 +171,35 @@ export async function openRound(round: Round, profile: Profile, mode: Mode, prep
   } else if (mode === 'grid') {
     const grid = createRoomGrid(profile)
     map = moduleMap(round, grid, () => ({ gridNodes: grid.nodes, gridEdges: grid.edges }))
+  } else if (mode === 'retained') {
+    const retained = openRetainedTiles(round, profile)
+    map = {
+      route: (from, to) => retained.navigator.route(from.point, to.point),
+      physicalGate: () => gateCrossing(round, retained.navigator),
+      request: retained.request,
+      update: retained.update,
+      dispose() {},
+      get counts() { return retained.counts }
+    }
   } else {
     map = mode === 'tilecache' ? tileCacheMap(round, profile) : bakedMap(round, mode, profile)
   }
   let revision = 0
   let closed = false
+  let activeEdit: PassageEdit | undefined
   let ready = true
   const paths = new Map<string, Leg | undefined>()
   return {
     get revision() { return revision },
-    get counts() { return { ...map.counts, cachedLocalRoutes: paths.size } },
+    get counts(): Record<string, number> { return { ...map.counts, cachedLocalRoutes: paths.size } },
     physicalGate: map.physicalGate,
-    setGate(value: boolean) {
-      if (closed === value) return
-      map.request(value)
+    setGate(value: boolean, edit: PassageEdit = 'obstacle') {
+      if (closed === value && (!value || activeEdit === edit)) return
+      if (edit === 'gap' && mode === 'tilecache') throw new Error('Detour TileCache requires a temporary obstacle.')
+      map.request(value, edit)
       if (map.physicalGate) paths.clear()
       closed = value
+      activeEdit = edit
       revision++
       ready = false
     },

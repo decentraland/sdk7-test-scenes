@@ -3,6 +3,7 @@ import { Color4, Quaternion, Vector3 } from '@dcl/sdk/math'
 import rooms from '../generated/procedural-rooms'
 import type { Point } from '../navmesh/types'
 import type { LiveRecipe, LiveRecipeResult } from '../recipes/types'
+import { segmentPose, slabPose } from './drawing'
 import { ROUND_SEEDS, generateRound, type Portal, type Profile, type Round } from './layout'
 import { openRound, ROUND_MODES } from './navigation'
 import { createRouteFollower, distance, type ProceduralRoute } from './routes'
@@ -80,15 +81,12 @@ export const proceduralRoundTest: LiveRecipe = {
       round = generateRound(seed)
       generationMs = ROUND_CLOCK() - started
       for (const slab of round.slabs) {
-        const dz = slab.z1 - slab.z0
         const dy = slab.y1 - slab.y0
-        const angle = Math.atan2(dy, dz)
+        const pose = slabPose(slab)
         const id = spawn(
-          [(slab.x0 + slab.x1) / 2, (slab.y0 + slab.y1) / 2 - Math.cos(angle) * .06,
-            (slab.z0 + slab.z1) / 2 + Math.sin(angle) * .06],
-          [slab.x1 - slab.x0, .12, Math.hypot(dy, dz)],
+          pose.position, pose.scale,
           slab.gate ? Color4.fromHexString('#2ac5ac') : FLOOR_COLORS[Math.round(slab.y0 / 3)],
-          geometry, Quaternion.fromEulerDegrees(-angle * 180 / Math.PI, 0, 0)
+          geometry, pose.rotation
         )
         MeshRenderer.setBox(id)
         if (dy || slab.y0 > 0) MeshCollider.setBox(id, ColliderLayer.CL_PHYSICS)
@@ -116,19 +114,10 @@ export const proceduralRoundTest: LiveRecipe = {
       remove(lines)
       for (const leg of route.legs) {
         for (let i = 1; i < leg.points.length; i++) {
-          const from = leg.points[i - 1]
-          const to = leg.points[i]
-          const d = distance(from, to)
-          if (d < .03) continue
-          const delta = Vector3.subtract(point(to), point(from))
-          const direction = Quaternion.fromEulerDegrees(
-            -Math.atan2(delta.y, Math.hypot(delta.x, delta.z)) * 180 / Math.PI,
-            Math.atan2(delta.x, delta.z) * 180 / Math.PI,
-            0
-          )
+          const pose = segmentPose(leg.points[i - 1], leg.points[i], .08)
+          if (!pose) continue
           const marker = spawn(
-            [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2 + .08, (from[2] + to[2]) / 2],
-            [.055, .055, d], leg.portal ? Color4.Yellow() : Color4.fromHexString('#4ee0e2'), lines, direction
+            pose.position, pose.scale, leg.portal ? Color4.Yellow() : Color4.fromHexString('#4ee0e2'), lines, pose.rotation
           )
           MeshRenderer.setBox(marker)
         }
@@ -231,7 +220,7 @@ export const proceduralRoundTest: LiveRecipe = {
           closingAt = started
           changed = true
           changePassage()
-          navigation.setGate(true)
+          navigation.setGate(true, edit)
           setText((edit === 'gap' ? 'Support removed' : 'Passage blocked') + '\nHolding on the lower floor')
         }
         if (closingAt !== undefined) {

@@ -6,6 +6,8 @@ use landmass::{
 };
 use serde::{Deserialize, Serialize};
 
+mod procedural;
+
 type Point = [f32; 3];
 
 const HORIZONTAL_SNAP: f32 = 0.55;
@@ -304,6 +306,14 @@ fn run_crowd(
 fn main() -> Result<(), Box<dyn Error>> {
     let mut args = env::args_os().skip(1);
     let fixture_path = args.next().ok_or("missing input fixture path")?;
+    if fixture_path == "--procedural" {
+        let input = args.next().ok_or("missing procedural fixture path")?;
+        let output = args.next().ok_or("missing procedural result path")?;
+        if args.next().is_some() {
+            return Err("expected --procedural <fixture.json> <result.json>".into());
+        }
+        return procedural::compare(std::path::Path::new(&input), std::path::Path::new(&output));
+    }
     let result_path = args.next().ok_or("missing output result path")?;
     if args.next().is_some() {
         return Err("expected exactly two arguments: <fixture.json> <result.json>".into());
