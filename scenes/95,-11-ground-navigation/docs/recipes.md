@@ -528,6 +528,8 @@ A measured single-case run writes a JSON and Markdown report under `.comparison/
 
 The procedural demo uses four three-floor layouts and one changing passage. Larger generated layouts with many simultaneous edits and agents need their own combined stress test. The bank contains separate fixtures for several of those ingredients. Flight and swimming need their own movement models. [Procedural fixtures and measured limits](procedural.md#layouts-and-search)
 
+For source-backed proposals that combine several mechanisms, see the [coverage audit](coverage-audit.md). It tracks the boundaries of the existing evidence and gives pass criteria for multi-floor edits, timed transfers and the HTN/HFSM integration.
+
 ### Give your coding agent a concrete task
 
 Share the live menu path or exact case name, the Source links in that recipe, your collider settings, NPC profile and target runtime. Include what should happen when the route is impossible. Here is a starting brief you can adapt.
