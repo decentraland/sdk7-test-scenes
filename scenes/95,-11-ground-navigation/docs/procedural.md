@@ -26,6 +26,22 @@ The cached navcat tiles use the same box dimensions and tile width as TileCache.
 
 The fixture uses four fixed layouts built from one room template and applies one passage edit at a time. The 104 measured combinations cover layouts, NPC sizes, methods and supported edits. For a larger generated level, extend the fixture with layouts that vary room count and topology, edits on more than one floor, and several agents replanning together. For isolated movement and crowd tests, see [Traversal tests](lab.md#traversal-tests) and the [recipe bank](recipes.md#recipe-bank).
 
+## Use these recipes in your generator
+
+1. Generate room instances, world transforms, floor IDs and directed transitions together. Give every transition a stable ID, entry and exit anchors, an allowed profile and an action type. Replay the same seed when comparing two methods. The sample exposes this data as the `Round` type. [Layout contract and example generator](../src/procedural/layout.ts)
+2. For each NPC profile, choose a local navigation representation using the table below. Give the floor planner the corridor from its own representation and let the shared portal graph enforce inter-floor transitions. If floor IDs or access rules differ between modes, fix the fixture before comparing runtimes. [Shared room routing and follower](../src/procedural/routes.ts)
+3. On a geometry or access update, advance the revision before handing out new paths. Stop at a safe position or hold until the active snapshot is ready. A query from the NPC's current location must clear the edited geometry and reach the goal. Test a simultaneous same-XZ route on an unaffected floor as a separate control. [Update lifecycle in the lab](../src/procedural/navigation.ts)
+4. Reproduce one equivalent layout on the target client. Measure round preparation, first valid route, edit-to-route latency and peak work per update separately. Repeat with a route leaving an edited sector, an unreachable destination, and the heavier NPC. [Measurement command and scope](#reproduce-the-measurements)
+
+| Use this approach | Prepare and update | Keep these checks |
+| --- | --- | --- |
+| Prepared rooms | Bake each reusable room shape per profile. Transform queries into the room's frame and back. Reconnect the directed portal graph when room placement changes. | Rotated room, legal seam across two rooms, rejected transition and reopening. |
+| Direct polygons | Author convex walkable polygons and their adjacency. Offset the walkable boundary for the intended footprint. Update the graph when a portal changes. | Notched room, near-edge clearance and correct adjacency after a transform. [Direct navcat mesh](../src/procedural/direct-room.ts) |
+| Full bake | Feed the round's current collision surfaces to navcat or Detour using the profile's radius, clearance and climb. Replace the active mesh after validation. | Region preservation, tile or stair seams, unreachable shelf and no stale corridor after replacement. [navcat bake](../src/navigation.ts) · [Detour bake](../tools/navmesh/bake-detour.ts) |
+| Detour TileCache | Build tiled layers from static surfaces, then queue a supported obstacle update. Drain the update before querying. | Box clears the expected route. Verify queue limits, reopening and route clearance near a tile seam. Use a separate surface update method when a floor disappears. |
+| Cached navcat tile columns | Keep static heightfields for columns covering known edits. Rebuild edits from the retained fields and publish the completed column batch together. | A second edit supersedes a pending one. One floor disappears and another stays walkable. Initial cache construction and peak publish cost are both measured. [Retained tile implementation](../src/procedural/retained-tiles.ts) |
+| Cell graph | Build passable cells per floor with conservative clearance and explicit transitions. Rebuild connectivity when blocked cells change. | No diagonal corner cuts, valid floor ID and an alternate route through a narrow corridor. [Cell graph and portal routing](../src/procedural/routes.ts) |
+
 ## Reproduce the measurements
 
 ```sh

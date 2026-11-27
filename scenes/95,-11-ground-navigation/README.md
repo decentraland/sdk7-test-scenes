@@ -1,8 +1,24 @@
 # Ground navigation for Decentraland SDK7
 
-Give an NPC a route through ramps, stacked floors and changing access rules. Try the same two-floor example with navcat and Detour, then copy the kit that fits your scene.
+This cookbook helps you choose and implement ground navigation for NPCs in an SDK7 scene. Try a recipe in Ground Navigation Lab, inspect the case that should fail, then take the matching code and bake settings into your own scene.
 
 [Open Ground Navigation Lab in Explorer](https://decentraland.zone/jump/?dclenv=zone&realm=sdk7testscenes.dcl.eth&position=95,-11). Open **Traversal tests** and pick **Two floors · navcat live** or **Two floors · Detour live**. The yellow NPC should reach the upper-floor marker. The isolated platform should report unreachable. The label shows **PASS** when both checks succeed. Switch examples to compare the same route and see the timing for a batch of 64 queries.
+
+## Find your recipe
+
+| Your game or symptom | Try this in the lab |
+| --- | --- |
+| A shooter or dungeon has several floors, stairs and balconies | **Two floors** for baseline movement. **Creator recipes → SDK7 authoring → Click destination on stacked floors** for target selection. [Wrong-floor shortcut and floor targeting](docs/recipes.md#recipe-click-floor) |
+| Bots walk through a GLB wall or ignore a ramp | **Creator recipes → SDK7 authoring**. Try **GLB collision masks** and **Mirrored GLB ramp**. [Model and collider recipes](docs/recipes.md#sdk7-authoring) |
+| Rooms or walkable geometry change each round | **Procedural floors**. Switch prepared rooms, runtime bake or cell graph on the same layout. [Procedural recipes by edit type](#procedural-floors) |
+| Doors, hazards, debris or missing floor change a route in play | **Procedural floors** and **Creator recipes → Gameplay → Door sweeps the waiting point**. [Door checks and recovery](docs/recipes.md#recipe-swing-door) |
+| A scout fits somewhere a heavy NPC cannot | **Changing passage width**, then **Stand, crouch, stand** for a height change or **Crowd access policies** for permissions. [Width, stance and access choices](docs/recipes.md#choose-by-game-problem) |
+| NPCs jump across gaps, climb, vault or board a lift | Open the traversal fixture directly under **Traversal tests** and try a blocked variant after the default. [Traversal and recovery cookbook](docs/recipes.md#traversal-and-recovery) |
+| NPCs patrol, intercept, seek cover or ride a conveyor | **Creator recipes → Gameplay** and **Navigation APIs → Patrol on one floor**. [Patrol and gameplay recipes](docs/recipes.md#gameplay) |
+| Bots meet in a chokepoint or several need a replan at once | **Opposing groups** in the arena, then **Creator recipes → Runtime operations**. [Crowd measurements](docs/performance.md#crowd-load-comparison) · [Queue and streaming recipes](docs/recipes.md#runtime-operations) |
+| A hitch or a fullscreen UI pause leaves stale movement | **Two turns in one long frame** and **Resume after fullscreen UI**. [Hitches](docs/recipes.md#recipe-long-frame) · [Resume](docs/recipes.md#recipe-scene-resume) |
+
+In **Traversal tests → Creator recipes**, pick a group and the named example. A simulation offers **Run**, variants and **Reset**. Live panels provide their own controls. A pass can mean the NPC arrived, or that it correctly refused unsafe movement. [Menu walkthrough and how to read each result](docs/recipes.md#use-the-scene-to-make-a-choice)
 
 ## Choose an engine
 
@@ -70,15 +86,11 @@ These are lab source examples. The [copy kits above](#choose-and-copy-a-navigati
 
 ## Creator recipes
 
-| If you need to… | Start here |
-| --- | --- |
-| Pick the clicked floor, respect collision masks or bake a transformed GLB | [SDK7 authoring](docs/recipes.md#sdk7-authoring) |
-| Avoid a wrong-floor shortcut, time a swinging door or change stance under a beam | [Gameplay](docs/recipes.md#gameplay) |
-| Apply a spill to one floor, dispatch an off-mesh action or use per-agent access rules | [Navigation APIs](docs/recipes.md#navigation-apis) |
-| Swap meshes safely, stream tiles or prioritize replans | [Runtime operations](docs/recipes.md#runtime-operations) |
-| Detect stale output when colliders or bake settings change | [Offline bake](docs/recipes.md#offline) |
+The [full cookbook](docs/recipes.md) covers 29 recipes, including 28 Explorer menu examples and one offline bake check. Each entry gives the tested behavior, the failure control, the code to adapt and a command to run that case on its own.
 
-The [recipe bank](docs/recipes.md#recipe-bank) has 29 recipes with expected outcomes and 28 Explorer menu examples. Use the [machine-readable index](tools/catalog/creator-recipes.json) to find relevant fixtures, runners and source files by symptom or case ID. Use the [SDK7 navigation practices](docs/practices.md) when adapting a recipe to your own geometry, agents and movement controller.
+- If you already have a scene, follow [the adaptation workflow](docs/recipes.md#adapt-a-recipe-to-your-scene) to connect your geometry, planner and movement controller.
+- If a menu example falls short, search [the 164-case catalogue](docs/recipes.md#find-more-cases-beyond-the-menu) for a smaller regression and build on its inputs and assertions. See [how to extend coverage](docs/recipes.md#if-your-combination-is-missing).
+- If you work with a coding agent, share the exact menu path or case name and [the handoff brief](docs/recipes.md#give-your-coding-agent-a-concrete-task). The [machine-readable English and Russian index](tools/catalog/creator-recipes.json) links recipe symptoms to source and expected results.
 
 ## Per-case performance
 
