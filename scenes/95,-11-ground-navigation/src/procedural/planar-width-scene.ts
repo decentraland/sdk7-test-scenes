@@ -3,12 +3,13 @@ import { Color4, Quaternion, Vector3 } from '@dcl/sdk/math'
 import type { Point } from '../navmesh/types'
 import type { LiveRecipe, LiveRecipeResult } from '../recipes/types'
 import { segmentPose } from './drawing'
+import type { Rect } from './clearance'
 import { readDotsNavReplay } from './dotsnav-replay'
 import replay from './dotsnav-width-replay'
 import { openWidthMap, WIDTH_MODES } from './planar-width-navigation'
 import {
   checkWidthRoute, widthLeaf, widthStart, WIDTH_BOUNDS, WIDTH_GOAL, WIDTH_ISLAND, WIDTH_MOVED, WIDTH_PROFILES,
-  WIDTH_RADII, WIDTH_START, WIDTH_STEPS, type Rect, type WidthProfile
+  WIDTH_RADII, WIDTH_START, WIDTH_STEPS, type WidthProfile
 } from './planar-width'
 
 const labels = {

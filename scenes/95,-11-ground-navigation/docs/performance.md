@@ -24,6 +24,7 @@ Run each comparison from the scene root. Keep the raw JSON and the revision and 
 | Traversal controller and link variants | `pnpm compare:traversal`. The [live SDK preview](lab.md#compare-traversal-planners) records its own verdicts. | `.comparison/traversal-node.json` and the structured SDK verdicts |
 | Crowd load | `pnpm compare:crowd-load` and the [Explorer crowd probe](#crowd-load-comparison). | `.comparison/crowd-load-node.json` and the structured Explorer crowd result |
 | Procedural rounds | `pnpm compare:procedural` for layouts, profiles and edits. | `.comparison/procedural-rounds.json` |
+| Coupled floor edits | `pnpm compare:coupled-floors` compares per-floor publication against a monolithic reference. | `.comparison/coupled-floors.json` and the Explorer `coupled-floor-topology` verdict |
 | Polyanya and landmass | `pnpm compare:procedural-native` with the pinned Rust adapters. | `.comparison/procedural-native/report.json` and its fixture and result JSON |
 | Passage width and DotsNav/LCT | `pnpm compare:planar-width` for the SDK backends. Generate native paths with the [Unity batch harness](planar-width.md#reproduce) and pass its JSON to the comparison. | The comparison JSON written to standard output, native probe JSON and structured Explorer results |
 | Clean creator-kit and live SDK acceptance | Use the [copy-kit](lab.md#rebuild-the-copy-kits) and [SDK integration](lab.md#check-live-sdk7-collisions-and-transforms) procedures. | `[navmesh-two-floors]` and `[sdk-navigation-integration]` event JSON |

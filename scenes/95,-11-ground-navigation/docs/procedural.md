@@ -51,6 +51,37 @@ pnpm compare:procedural
 
 The comparison writes `.comparison/procedural-rounds.json` with every seed, profile, backend and supported edit. It records generation, preparation, first request, repeated query p50/p95, edit-to-route delay, route distance, data size when serializable and final outcomes. Each row uses a warm-up and five measured trials with 24 repeated queries per trial. The headless runner drains queued work immediately. Its timings describe Node work and query latency. In Explorer, `[ground-procedural]` records the equivalent end-to-end outcome, update ticks, coarse wall measurements and peak work of the whole scene callback, including drawing the route. TileCache's byte count describes the serialized Detour navmesh and excludes the tile-cache heap.
 
+## Coupled floor edits
+
+Open **Traversal tests → Coupled floor edits**, select **navcat** or **detour**, and choose **Run two-floor edit**. The gold NPC starts toward a lower bridge. One event removes that bridge and opens an upper crossing in the same XZ. Before the staged pair becomes visible to queries, a second edit shifts the upper bridge. The cyan NPC waits for the final snapshot. The green NPC keeps walking along the permanent upper bypass.
+
+| Stage | What to check |
+| --- | --- |
+| Before the edit | Lower route uses its near bridge. Both upper routes use the bypass. A goal on the other floor at the same XZ is unreachable. |
+| Physical edit and staged results | Only the connector colliders change. The swept footprint rejects an old movement step across the removed support. Queries still read revision 0, and the green NPC keeps its safe route. |
+| Superseded result and commit | The earlier upper bake is discarded when the second edit starts. A late earlier lower result is rejected and disposed. Both current floor navigators become visible together as revision 2. |
+| End | The lower NPC takes the bypass, the cyan NPC uses the shifted bridge and all three reach their destinations. The full-bake reference checks both directions inside each edited bridge span as well as the three destination routes. |
+
+Each result in this example is a real navcat or Detour bake of an affected floor running on the scene thread. The fixture controls when each result is delivered to exercise out-of-order completion. It uses a 0.30 m physical radius and a 0.40 m bake radius, which leaves one cell of clearance at the bridge entrances. Movement checks the swept disc against gaps between rooms and the expected floor height. The scene changes the connector colliders. The runner checks analytic support and compares against a fresh monolithic bake. A reusable worker import pipeline and atomic replacement of smaller tile batches are follow-up comparisons.
+
+```sh
+pnpm test test/coupled-topology.test.ts
+pnpm compare:coupled-floors
+```
+
+The runner writes `.comparison/coupled-floors.json` with both delivery orders for the final revision. It measures preparation, summed work for the edit sequence, the longest individual stage, and a fresh full bake plus reference queries. The edit includes discarded work from the first revision. Explorer records `[ground-recipe]` for `coupled-floor-topology`. Its edit-to-route time also includes the fixture's scheduled delays. [Snapshot implementation](../src/procedural/coupled-topology.ts) · [Deterministic event and movement fixture](../src/procedural/coupled-run.ts)
+
+Node 24.22.1, Windows x64, Intel Core Ultra 9 275HX. Each row uses a warmup and 20 measured trials. All 80 measured trials published revision 2, rejected one stale result and finished with all three NPCs at their goals.
+
+| Engine and final delivery order | Prepare p95 ms | Edit work p95 ms | Longest stage p95 ms | Full reference bake and queries p95 ms |
+| --- | ---: | ---: | ---: | ---: |
+| navcat, upper first | 19.63 | 36.63 | 10.35 | 19.31 |
+| navcat, lower first | 22.32 | 40.40 | 12.21 | 20.18 |
+| Detour, upper first | 6.70 | 12.84 | 3.48 | 6.40 |
+| Detour, lower first | 6.63 | 12.77 | 3.81 | 6.14 |
+
+Local Unity-based Desktop Explorer with SDK7 7.30.1 confirmed all three arrivals in both modes. One run per mode gave a longest scene callback of 24 ms for navcat and 5 ms for Detour on the coarse scene clock. Edit-to-route wall time was 1.218 s and 1.216 s respectively, including the scheduler's waiting intervals. The Node edit column sums both revisions. The full-bake column measures only the final reference operation.
+
 ## Native route replays
 
 Open **Traversal tests → Polyanya and landmass replays**. **Replay · Polyanya** overlays A* + funnel in cyan, the checked navcat shortcut in pink and Polyanya in gold. All three take the same planar triangles and endpoints. The control checks the centerline against the walkable triangles and compares geometric lengths. The fixtures describe already authored polygons. The radius metadata does not erode them. **Replay · landmass** shows the cyan open route and the gold route after closing the marked transition. A native test instantiates three independently transformed room islands and an unlinked shelf. It removes the lower gate link, removes the middle room and restores it. The recorded slabs and endpoints are kept with both sets of routes.
