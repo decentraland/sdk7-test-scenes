@@ -11,6 +11,12 @@ importers:
       navcat:
         specifier: 0.4.1
         version: 0.4.1
+      ngraph.graph:
+        specifier: 20.1.2
+        version: 20.1.2
+      ngraph.path:
+        specifier: 1.6.1
+        version: 1.6.1
       recast-navigation:
         specifier: 0.44.0
         version: 0.44.0
@@ -1538,6 +1544,15 @@ packages:
     peerDependenciesMeta:
       three:
         optional: true
+
+  ngraph.events@1.4.0:
+    resolution: {integrity: sha512-NeDGI4DSyjBNBRtA86222JoYietsmCXbs8CEB0dZ51Xeh4lhVl1y3wpWLumczvnha8sFQIW4E0vvVWwgmX2mGw==}
+
+  ngraph.graph@20.1.2:
+    resolution: {integrity: sha512-W/G3GBR3Y5UxMLHTUCPP9v+pbtpzwuAEIqP5oZV+9IwgxAIEZwh+Foc60iPc1idlnK7Zxu0p3puxAyNmDvBd0Q==}
+
+  ngraph.path@1.6.1:
+    resolution: {integrity: sha512-NiA52wAoRo/t36/1dBAZkXPeX+rQ1mn82bc9LSfnfywGY9TxH/jXw3x3fZ1mOCblyln26lHtfHHEzssjjyX+aw==}
 
   node-fetch@2.7.0:
     resolution: {integrity: sha512-c4FRfUm/dbcWZ7U+1Wq0AwCyFL+3nt2bEw05wfxSz+DWpWsitgmSgYmy2dQdWyKC1694ELPqMs/YzUSNozLt8A==}
@@ -3455,6 +3470,14 @@ snapshots:
   navcat@0.4.1:
     dependencies:
       mathcat: 0.0.12
+
+  ngraph.events@1.4.0: {}
+
+  ngraph.graph@20.1.2:
+    dependencies:
+      ngraph.events: 1.4.0
+
+  ngraph.path@1.6.1: {}
 
   node-fetch@2.7.0:
     dependencies:

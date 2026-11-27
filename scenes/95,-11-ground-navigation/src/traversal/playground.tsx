@@ -25,7 +25,7 @@ type RecipeSelection = {
   recipe: LiveRecipe
   dispose?: () => void
   result?: LiveRecipeResult
-  action?: LiveRecipeAction
+  action?: LiveRecipeAction | LiveRecipeAction[]
 }
 
 type RecipeGroup = {
@@ -150,6 +150,7 @@ export function mountTraversalPlayground(
 
   ReactEcsRenderer.setUiRenderer(() => {
     const current = selection
+    const live = liveSelection
     const frame = current?.simulation.frame()
     const running = frame?.verdict === 'running'
     const browsing = open && !current && !liveSelection
@@ -184,19 +185,25 @@ export function mountTraversalPlayground(
           {browsing && recipeGroup?.live?.map((recipe) =>
             item(recipe.id, recipe.label, () => spawnLive(recipe))
           )}
-          {open && liveSelection && (
+          {open && live && (
             <UiEntity uiTransform={{ flexDirection: 'column' }}>
-              <UiEntity uiTransform={{ width: WIDTH, height: 26 }} uiText={{ value: liveSelection.recipe.label, fontSize: 15, color: TEXT }} />
+              <UiEntity uiTransform={{ width: WIDTH, height: 26 }} uiText={{ value: live.recipe.label, fontSize: 15, color: TEXT }} />
               <UiEntity
                 uiTransform={{ width: WIDTH, height: 70, margin: { top: 4 } }}
                 uiText={{
-                  value: liveSelection.result ? liveSelection.result.status.toUpperCase() + '\n' + liveSelection.result.detail : 'Running SDK7 check…',
+                  value: live.result ? live.result.status.toUpperCase() + '\n' + live.result.detail :
+                    Array.isArray(live.action) ? 'Choose settings and follow the status in the scene.' : 'Running SDK7 check…',
                   fontSize: 12, textWrap: 'wrap', textAlign: 'middle-left',
-                  color: liveSelection.result?.status === 'fail' ? FAILED : MUTED
+                  color: live.result?.status === 'fail' ? FAILED : MUTED
                 }}
               />
-              {!liveSelection.result && liveSelection.action &&
-                item('live-action', liveSelection.action.label, liveSelection.action.run)}
+              {Array.isArray(live.action)
+                ? live.action.map((action, index) => item('live-action-' + index, action.label, () => {
+                  if (liveSelection !== live) return
+                  live.result = undefined
+                  action.run()
+                }))
+                : !live.result && live.action && item('live-action', live.action.label, live.action.run)}
               {item('retry-live', 'Restart', () => { if (liveSelection) spawnLive(liveSelection.recipe) })}
               {item('other-live', 'Choose another test', disposeLiveRecipe)}
             </UiEntity>

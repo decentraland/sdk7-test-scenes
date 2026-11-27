@@ -13,6 +13,7 @@
     "navmesh:pack": "tsx scripts/package-navmesh.mjs",
     "navmesh:check-kits": "node scripts/check-navmesh-kits.mjs",
     "compare:fixtures": "tsx scripts/export-fixtures.ts",
+    "compare:procedural": "tsx scripts/compare-procedural.ts",
     "compare": "tsx scripts/compare.ts",
     "compare:crowd-load": "tsx scripts/compare-crowd-load.ts",
     "compare:traversal": "tsx scripts/compare-traversal.ts",
@@ -24,6 +25,8 @@
   },
   "dependencies": {
     "navcat": "0.4.1",
+    "ngraph.graph": "20.1.2",
+    "ngraph.path": "1.6.1",
     "recast-navigation": "0.44.0"
   },
   "devDependencies": {

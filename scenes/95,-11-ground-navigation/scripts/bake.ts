@@ -3,6 +3,7 @@ import { exportNavMesh, init } from 'recast-navigation'
 import { getSurfaces } from '../src/arena'
 import { bakeNavcatMesh } from '../src/navigation'
 import { bakeDetourMesh } from '../test/detour'
+import { bakeRoom } from '../tools/navmesh/bake-procedural-room'
 
 function detourBytes(doorOpen: boolean) {
   const mesh = bakeDetourMesh(getSurfaces(doorOpen))
@@ -24,6 +25,9 @@ async function main() {
     "const meshes: { open: NavMesh; closed: NavMesh } = " + JSON.stringify(meshes) +
     '\n\nexport default meshes\n'
   await writeFile(new URL('meshes.ts', output), source)
+  const rooms = { scout: bakeRoom('scout'), heavy: bakeRoom('heavy') }
+  await writeFile(new URL('procedural-rooms.ts', output), "import type { PreparedRooms } from '../procedural/navigation'\n\n" +
+    'const rooms: PreparedRooms = ' + JSON.stringify(rooms) + '\n\nexport default rooms\n')
   await init()
   const detour = { open: detourBytes(true), closed: detourBytes(false) }
   await writeFile(new URL('detour-meshes.ts', output), 'export default ' + JSON.stringify(detour) + '\n')

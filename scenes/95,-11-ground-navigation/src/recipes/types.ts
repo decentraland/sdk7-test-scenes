@@ -14,6 +14,6 @@ export type LiveRecipe = {
   label: string
   mount(
     onResult: (result: LiveRecipeResult) => void,
-    setAction: (action: LiveRecipeAction | undefined) => void
+    setAction: (action: LiveRecipeAction | LiveRecipeAction[] | undefined) => void
   ): () => void
 }

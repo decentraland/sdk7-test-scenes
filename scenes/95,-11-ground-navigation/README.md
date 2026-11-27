@@ -44,6 +44,10 @@ If you use a coding agent, give it this README and the recipe closest to your me
 
 > Add the selected navigation kit to my existing SDK7 scene. Copy `src/navmesh` from its ZIP, wire the two-floor starter into the current `main()`, then use the recipe to adapt my NPC. Preserve the current SDK dependencies. Check both an arrival and a route that should fail.
 
+## Procedural floors
+
+In **Traversal tests → Procedural floors**, pick a seed, NPC profile and navigation method. Run the same three-deck layout with prepared rooms, direct polygons, a full navcat or Detour bake, local Detour TileCache edits or a cell graph. Watch an NPC reroute after a passage changes. Run a service connector separately to see a ladder, lift or one-way drop. [Controls and measured comparison](docs/procedural.md)
+
 ## Creator recipes
 
 | If you need to… | Start here |
