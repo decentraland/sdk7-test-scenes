@@ -53,8 +53,17 @@ export function createCoupledRun(nav: Nav, reverse = false) {
     if (step === 6 && !walkActor(actors[1], dt)) throw new Error('The upper controller attempted unsafe movement.')
   }
 
+  function nextCompletion() {
+    if (step === 1) return first[1]
+    if (step === 3) return first[0]
+    if (step === 4) return newest[reverse ? 0 : 1]
+    if (step === 5) return newest[reverse ? 1 : 0]
+  }
+
   function advance() {
     if (step >= 6) return
+    const completed = nextCompletion()
+    const outcome = completed && nav.finish(completed)
     if (step === 0) {
       world = COUPLED_STATES[1]
       first = nav.request(world)
@@ -62,17 +71,17 @@ export function createCoupledRun(nav: Nav, reverse = false) {
       held = !walkActor(actors[0], .6)
       if (!held) throw new Error('The old lower route was accepted after the support disappeared.')
     } else if (step === 1) {
-      if (nav.finish(first[1]) !== 'staged') throw new Error('First revision was published with only one floor.')
+      if (outcome !== 'staged') throw new Error('First revision was published with only one floor.')
     } else if (step === 2) {
       world = COUPLED_STATES[2]
       newest = nav.request(world)
     } else if (step === 3) {
-      if (nav.finish(first[0]) !== 'stale') throw new Error('A result from the superseded revision was accepted.')
+      if (outcome !== 'stale') throw new Error('A result from the superseded revision was accepted.')
       staleRejected++
     } else if (step === 4) {
-      if (nav.finish(newest[reverse ? 0 : 1]) !== 'staged') throw new Error('New revision was published with only one floor.')
+      if (outcome !== 'staged') throw new Error('New revision was published with only one floor.')
     } else {
-      if (nav.finish(newest[reverse ? 1 : 0]) !== 'published') throw new Error('The complete batch did not publish.')
+      if (outcome !== 'published') throw new Error('The complete batch did not publish.')
       lastStarts = actors.map(({ position }) => position)
       crossing = actors.map((actor, i) => {
         // The witness keeps following the same unaffected bypass even if it is mid-bridge.
@@ -124,7 +133,7 @@ export function createCoupledRun(nav: Nav, reverse = false) {
   }
 
   return {
-    actors, advance, walk, checkFullBake,
+    actors, advance, walk, checkFullBake, nextCompletion,
     get world() { return world },
     get phase() { return step },
     get revision() { return nav.published },

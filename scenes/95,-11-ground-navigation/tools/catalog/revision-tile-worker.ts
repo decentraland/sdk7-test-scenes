@@ -6,7 +6,8 @@ import {
   polyMeshToTilePolys, rasterizeTriangles, WALKABLE_AREA, type NavMeshTile
 } from 'navcat'
 import {
-  FloatArray, init, IntArray, Raw, RecastChunkyTriMesh
+  FloatArray, freeCompactHeightfield, freeContourSet, freeHeightfield, freePolyMesh, freePolyMeshDetail,
+  init, IntArray, Raw, RecastChunkyTriMesh
 } from 'recast-navigation'
 import { buildTiledNavMeshRcConfig, generateTileNavMeshData, tiledNavMeshGeneratorConfigDefaults } from 'recast-navigation/generators'
 import { CELL_SIZE, TILE_EDGE } from './native-tiles'
@@ -21,6 +22,7 @@ export type TileJob = {
   positions: Float32Array
   indices: Uint32Array
   progress: SharedArrayBuffer
+  radius?: number
 }
 export type TilePatch =
   | { backend: 'navcat'; coordinates: TileCoordinate; tile?: NavMeshTile }
@@ -29,12 +31,13 @@ export type TilePatch =
 const REVISION_RADIUS = 0.18
 const cellHeight = 0.05
 const tileVoxels = Math.round(TILE_EDGE / CELL_SIZE)
-const radiusVoxels = Math.ceil(REVISION_RADIUS / CELL_SIZE)
-const border = radiusVoxels + 3
 const climbVoxels = 2
 const heightVoxels = 28
 
 function buildNavcat(job: TileJob): TilePatch {
+  const radius = job.radius ?? REVISION_RADIUS
+  const radiusVoxels = Math.ceil(radius / CELL_SIZE)
+  const border = radiusVoxels + 3
   const [x, y] = job.coordinates
   const [min, max] = job.bounds
   const startX = min[0] + x * TILE_EDGE
@@ -69,12 +72,14 @@ function buildNavcat(job: TileJob): TilePatch {
   const tile = buildTile({
     ...polyData, ...polyMeshDetailToTileDetailMesh(polyData.polys, detail),
     bounds: polygons.bounds, tileX: x, tileY: y, tileLayer: 0,
-    cellSize: CELL_SIZE, cellHeight, walkableHeight: 1.4, walkableClimb: 0.1, walkableRadius: REVISION_RADIUS
+    cellSize: CELL_SIZE, cellHeight, walkableHeight: 1.4, walkableClimb: 0.1, walkableRadius: radius
   })
   return { backend: 'navcat', coordinates: job.coordinates, tile }
 }
 
 function buildDetour(job: TileJob): TilePatch {
+  const radiusVoxels = Math.ceil((job.radius ?? REVISION_RADIUS) / CELL_SIZE)
+  const border = radiusVoxels + 3
   const { config } = buildTiledNavMeshRcConfig({
     recastConfig: {
       ...tiledNavMeshGeneratorConfigDefaults,
@@ -98,12 +103,24 @@ function buildDetour(job: TileJob): TilePatch {
       x, y,
       bmin: [min[0] + x * TILE_EDGE, min[1], min[2] + y * TILE_EDGE],
       bmax: [min[0] + (x + 1) * TILE_EDGE, max[1], min[2] + (y + 1) * TILE_EDGE]
-    }, { buildBvTree: true })
-    if (!result.success) throw new Error(result.error)
+    }, { buildBvTree: true }, true)
+    const { heightfield, compactHeightfield, contourSet, polyMesh, polyMeshDetail } = result.intermediates
     try {
+      if (!result.success) {
+        // A removed surface can leave a tile without walkable polygons after erosion.
+        if (result.error === 'Failed to create Detour navmesh data' && polyMesh?.npolys() === 0) {
+          return { backend: 'detour', coordinates: job.coordinates }
+        }
+        throw new Error(result.error + ' at tile ' + x + ',' + y)
+      }
       return { backend: 'detour', coordinates: job.coordinates, bytes: result.data?.toTypedArray() }
     } finally {
-      result.data?.destroy()
+      if (result.success) result.data?.destroy()
+      if (polyMeshDetail) freePolyMeshDetail(polyMeshDetail)
+      if (polyMesh) freePolyMesh(polyMesh)
+      if (contourSet) freeContourSet(contourSet)
+      if (compactHeightfield) freeCompactHeightfield(compactHeightfield)
+      if (heightfield) freeHeightfield(heightfield)
     }
   } finally {
     tree.destroy()

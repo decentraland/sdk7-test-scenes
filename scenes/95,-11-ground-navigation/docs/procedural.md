@@ -62,7 +62,7 @@ Open **Traversal tests → Coupled floor edits**, select **navcat** or **detour*
 | Superseded result and commit | The earlier upper bake is discarded when the second edit starts. A late earlier lower result is rejected and disposed. Both current floor navigators become visible together as revision 2. |
 | End | The lower NPC takes the bypass, the cyan NPC uses the shifted bridge and all three reach their destinations. The full-bake reference checks both directions inside each edited bridge span as well as the three destination routes. |
 
-Each result in this example is a real navcat or Detour bake of an affected floor running on the scene thread. The fixture controls when each result is delivered to exercise out-of-order completion. It uses a 0.30 m physical radius and a 0.40 m bake radius, which leaves one cell of clearance at the bridge entrances. Movement checks the swept disc against gaps between rooms and the expected floor height. The scene changes the connector colliders. The runner checks analytic support and compares against a fresh monolithic bake. A reusable worker import pipeline and atomic replacement of smaller tile batches are follow-up comparisons.
+Each result in this example is a real navcat or Detour bake of an affected floor running on the scene thread. The fixture controls when each result is delivered to exercise out-of-order completion. It uses a 0.30 m physical radius and a 0.40 m bake radius, which leaves one cell of clearance at the bridge entrances. Movement checks the swept disc against gaps between rooms and the expected floor height. The scene changes the connector colliders. The runner checks analytic support and compares against a fresh monolithic bake.
 
 ```sh
 pnpm test test/coupled-topology.test.ts
@@ -81,6 +81,30 @@ Node 24.22.1, Windows x64, Intel Core Ultra 9 275HX. Each row uses a warmup and 
 | Detour, lower first | 6.63 | 12.77 | 3.81 | 6.14 |
 
 Local Unity-based Desktop Explorer with SDK7 7.30.1 confirmed all three arrivals in both modes. One run per mode gave a longest scene callback of 24 ms for navcat and 5 ms for Detour on the coarse scene clock. Edit-to-route wall time was 1.218 s and 1.216 s respectively, including the scheduler's waiting intervals. The Node edit column sums both revisions. The full-bake column measures only the final reference operation.
+
+### Node worker tile comparison
+
+Use this companion when topology edits touch a few tiles across stacked floors. Four Node worker threads build only the tiles intersecting the previous or new bridge plus the rasterization border. The runner holds one tile per batch before dispatch to exercise both final completion orders and a real late reply from revision 1. Each valid batch is imported into a copy of its floor snapshot. The two active floors switch together when revision 2 is ready. An empty tile removes old walkable polygons. If an import fails, both published floor snapshots stay available and the failed batch can be retried.
+
+```sh
+pnpm test test/coupled-worker-floors.test.ts
+pnpm compare:coupled-workers
+```
+
+The runner writes `.comparison/coupled-workers.json` with individual trials, tile counts and timings. The four replies contain 15, 15, 10 and 15 tiles out of 42 per floor, with the final two in either order. Every run checks the unchanged bypass, three arrivals, and agreement with the full-bake routes and reachability. The initial tiled snapshot and each candidate copy have separate costs from the tile builds.
+
+Edit-to-route includes the forced delivery schedule, worker queue, tile transfer, import and fixture work. The longest main-thread stage measures a single synchronous edit step. The final stage includes the second floor import, publication and replanning. The reference uses a single final full bake at 0.10 m resolution plus reference queries. The worker batches use 0.05 m voxels across two edit revisions.
+
+Node 24.22.1, Windows x64, Intel Core Ultra 9 275HX. One warmup and 20 measured trials per row. All 80 runs finished with three arrivals and rejected one stale reply.
+
+| Engine and final delivery order | Initial snapshots p95 ms | Edit to route p95 ms | Sum of reply waits p95 ms | Longest main-thread stage p95 ms | Final stage p95 ms | Full reference p95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| navcat, upper first | 200.44 | 51.43 | 43.67 | 3.75 | 3.75 | 38.23 |
+| navcat, lower first | 191.33 | 42.22 | 36.66 | 2.65 | 2.65 | 36.54 |
+| Detour, upper first | 78.36 | 21.72 | 19.05 | 1.00 | 1.00 | 12.15 |
+| Detour, lower first | 69.75 | 21.68 | 19.72 | 0.76 | 0.76 | 11.90 |
+
+The SDK menu runs the same publication and movement checks with scene-thread bakes. The worker harness runs in Node tooling. Bevy Web removes `Worker` and `SharedWorker` from the scene sandbox. [Worker fixture](../tools/catalog/coupled-floor-workers.ts) · [Shared publication](../src/procedural/coupled-publication.ts) · [Bevy Web sandbox](https://github.com/decentraland/bevy-explorer/blob/main/deploy/web/engine/sandbox_worker.js#L103-L115)
 
 ## Native route replays
 

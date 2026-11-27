@@ -2,12 +2,10 @@ import { addTile, buildTile, getTileAt, removeTile, type NavMesh as NavcatMesh }
 import { exportNavMesh, importNavMesh, Raw, statusSucceed, UnsignedCharArray, type NavMesh as DetourMesh } from 'recast-navigation'
 import type { Surface } from '../../src/arena'
 import { createNavcatNavigatorFromMesh } from '../../src/navigation'
-import { createDetourNavigatorFromMesh } from '../../test/detour'
+import { createDetourNavigatorFromMesh } from '../../src/navmesh/detour-query'
 import type { TraversalBackend } from '../sdk-detour-probe/traversal-routing'
 import { detourTiles, navcatTiles } from './native-tiles'
 import type { TilePatch } from './revision-tile-worker'
-
-const radius = 0.18
 
 function navcatSnapshot(mesh: NavcatMesh) {
   return {
@@ -29,7 +27,7 @@ function detourSnapshot(mesh: DetourMesh, buffers: UnsignedCharArray[] = []) {
 
 type Snapshot = ReturnType<typeof navcatSnapshot> | ReturnType<typeof detourSnapshot>
 
-export function initialSnapshot(backend: TraversalBackend, faces: readonly Surface[]) {
+export function initialSnapshot(backend: TraversalBackend, faces: readonly Surface[], radius = .18) {
   return backend === 'navcat' ? navcatSnapshot(navcatTiles(faces, radius)) : detourSnapshot(detourTiles(faces, radius))
 }
 
@@ -47,11 +45,15 @@ export function patchedSnapshot(base: Snapshot, patches: readonly TilePatch[]): 
   const mesh = importNavMesh(exportNavMesh(base.mesh)).navMesh
   const buffers: UnsignedCharArray[] = []
   try {
+    if (!mesh.getMaxTiles()) throw new Error('Could not import the Detour floor snapshot.')
     for (const patch of patches) {
       if (patch.backend !== 'detour') throw new Error('Mismatched Detour revision patch.')
       const [x, y] = patch.coordinates
       const old = mesh.getTileRefAt(x, y, 0)
-      if (old) Raw.destroy(mesh.removeTile(old).raw)
+      if (old) {
+        Raw.destroy(mesh.removeTile(old).raw)
+        if (mesh.getTileRefAt(x, y, 0)) throw new Error('Could not remove Detour tile ' + x + ',' + y)
+      }
       if (!patch.bytes) continue
       const buffer = new UnsignedCharArray()
       buffers.push(buffer)

@@ -1,3 +1,5 @@
+import { createRequire } from 'node:module'
+import { pathToFileURL } from 'node:url'
 import { Worker } from 'node:worker_threads'
 import type { TraversalBackend } from '../sdk-detour-probe/traversal-routing'
 import type { TileJob, TilePatch } from './revision-tile-worker'
@@ -14,6 +16,7 @@ export function createRevisionWorkers(backend: TraversalBackend) {
   let nextId = 0
   let closed = false
   let failure: Error | undefined
+  const loader = pathToFileURL(createRequire(import.meta.url).resolve('tsx/esm/api')).href
   const bootstrap = `
     const { workerData } = require('node:worker_threads');
     import(workerData.loader).then(({ register }) => {
@@ -24,7 +27,7 @@ export function createRevisionWorkers(backend: TraversalBackend) {
   const slots = Array.from({ length: 4 }, () => {
     const worker = new Worker(bootstrap, {
       eval: true, execArgv: [],
-      workerData: { backend, loader: import.meta.resolve('tsx/esm/api'), entry: new URL('./revision-tile-worker.ts', import.meta.url).href }
+      workerData: { backend, loader, entry: new URL('./revision-tile-worker.ts', import.meta.url).href }
     })
     return { worker, ready: false, current: undefined as PendingJob | undefined }
   })

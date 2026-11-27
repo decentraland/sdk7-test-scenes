@@ -64,7 +64,7 @@ If you use a coding agent, give it this README and the recipe closest to your me
 
 In **Traversal tests → Procedural floors**, pick a three-floor layout, NPC profile and navigation method. **Run round** closes the first stair route while the NPC is moving. **Run connector** shows a scout-only ladder, a lift with a wait, or a one-way drop, depending on the layout. [Controls, source and measured comparisons](docs/procedural.md)
 
-**Coupled floor edits** shows what happens when a lower bridge disappears while an upper bridge opens at the same XZ, and a second change overtakes an unfinished bake. [How atomic publication and the safe bypass are checked](docs/procedural.md#coupled-floor-edits)
+**Coupled floor edits** shows what happens when a lower bridge disappears while an upper bridge opens at the same XZ, and a second change overtakes an unfinished bake. [Scene walkthrough](docs/procedural.md#coupled-floor-edits) · [Dirty-tile worker comparison in Node](docs/procedural.md#node-worker-tile-comparison)
 
 | What changes in your game | Live scene recipe |
 | --- | --- |
