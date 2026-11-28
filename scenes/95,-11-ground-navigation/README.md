@@ -70,6 +70,8 @@ In **Traversal tests → Procedural floors**, pick a three-floor layout, NPC pro
 
 **Destructible bridge** shows when a widening hole needs a graph update, a polygon edit or a tile rebuild. [Scenario, methods and measurements](docs/procedural.md#wide-destructible-bridge)
 
+**Random bridge damage** generates holes and rebuilds their SDK colliders during play. [Runtime recipe and seed replay](docs/procedural.md#random-bridge-damage)
+
 | What changes in your game | Live scene recipe |
 | --- | --- |
 | The next round rearranges known rooms | Use prepared navcat meshes and a graph of stairs, ladders and other transitions. The direct-polygon mode works with authored convex room shapes. |

@@ -224,6 +224,39 @@ pnpm exec tsx tools/dotsnav/destructible-fixture.ts .comparison/destructible-dot
 
 Use the same pinned DotsNav checkout and Unity setup as the [passage-width reference](planar-width.md).
 
+## Random bridge damage
+
+Open **Traversal tests → Random bridge damage**, choose a method, then click **Drop a random hole**. The scene starts with a solid deck and chooses a 32-bit seed when it opens. Each click draws a new position and size from that seed's generator. The sample uses axis-aligned rectangles with off-grid coordinates. It can remove support near either route endpoint and allows overlapping damage.
+
+**Repair last hole** restores the last change. **Replay seed** restarts the current sequence. Repeat the same actions to get the same geometry. **New seed** starts a different sequence. Cycling the method preserves the seed and restarts with a solid deck.
+
+This example constructs the remaining floor out of SDK box renderers and colliders at runtime. The support rectangles and navigation read the same holes. The authored graph mode cuts whole one-metre cells. Other modes use the exact rectangles. A later cut inside an already removed cell may leave that mode's collider shape unchanged.
+
+On an edit, the scene retires the old routes, updates physical support, then queries both profiles. It validates each candidate against the current swept footprint and holds both routes back until native raycasts agree at the changed location and on a surviving floor section. If an endpoint loses support, the scene reports it separately. If a candidate route is unsafe, the scene rejects it.
+
+```sh
+pnpm test test/random-bridge.test.ts
+pnpm compare:random-bridge
+pnpm compare:random-bridge --seed=849769
+```
+
+The Node command generates twelve hits and one repair for each seed. It writes the generated coordinates, revisions, routes, outcome counts and measurements to `.comparison/random-bridge.json`. Pass a seed from the live menu to reproduce its geometry in Node. The runner compares safe reachability for dirty and full builds within the same raster backend. Timing includes updating navigation and checking both routes. Scene geometry, collider updates and physics rays are outside the Node timing.
+
+Measured on Node 24.22.1, Windows x64 and Intel Core Ultra 9 275HX. Eight seeds × thirteen edits × six methods produced 1,248 checked route requests. Dirty and full builds agreed on safe reachability for every request. No unsafe candidate was found in this run.
+
+| Method | Edit to checked routes p95 ms | Safe routes | Endpoints lost support |
+| --- | ---: | ---: | ---: |
+| Authored cell graph | 5.34 | 78 | 126 |
+| Vector visibility | 3.12 | 116 | 92 |
+| navcat dirty | 77.07 | 116 | 92 |
+| Detour dirty | 20.07 | 116 | 92 |
+| navcat full | 379.83 | 116 | 92 |
+| Detour full | 111.68 | 116 | 92 |
+
+The authored grid also reported four unreachable requests with both endpoints supported. The other rows report outcomes on the exact same rectangular footprints. Scene logs include the seed and patch bounds.
+
+Local Desktop Explorer with SDK7 7.30.1 applied two live cuts and one repair with each of the six methods. The replay reproduced the first hole from seed 2563908742. A new seed, 363028664, generated different bounds. All twenty edit diagnostics confirmed the expected presence or absence of support at the changed location and a solid control section.
+
 ## Native route replays
 
 Open **Traversal tests → Polyanya and landmass replays**. **Replay · Polyanya** overlays A* + funnel in cyan, the checked navcat shortcut in pink and Polyanya in gold. All three take the same planar triangles and endpoints. The control checks the centerline against the walkable triangles and compares geometric lengths. The fixtures describe already authored polygons. The radius metadata does not erode them. **Replay · landmass** shows the cyan open route and the gold route after closing the marked transition. A native test instantiates three independently transformed room islands and an unlinked shelf. It removes the lower gate link, removes the middle room and restores it. The recorded slabs and endpoints are kept with both sets of routes.

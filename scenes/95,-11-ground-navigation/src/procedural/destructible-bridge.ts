@@ -20,18 +20,19 @@ export const BRIDGE_METHODS = [
   { id: string; label: string; geometry: BridgeGeometry; backend?: Backend; strategy?: 'dirty' | 'full' }
 )[]
 export type BridgeMethod = typeof BRIDGE_METHODS[number]
+type BridgeSurfaceState = Pick<BridgePhase, 'holes'>
 type UpdateStats = { rebuiltTiles?: number; totalTiles?: number; changedCells?: number; changedHoles?: number }
 type BridgeDriver = {
-  update(next: BridgePhase): UpdateStats
+  update(next: BridgeSurfaceState): UpdateStats
   route(profile: BridgeProfile, from: Point, to: Point): Route
   dispose(): void
 }
 
-export function geometryHoles(phase: BridgePhase, kind: BridgeGeometry) {
+export function geometryHoles(phase: BridgeSurfaceState, kind: BridgeGeometry) {
   return kind === 'cells' ? bridgeCellMask(phase.holes).cells : phase.holes
 }
 
-export async function openBridge(method: BridgeMethod, phase: BridgePhase): Promise<BridgeDriver> {
+export async function openBridge(method: BridgeMethod, phase: BridgeSurfaceState): Promise<BridgeDriver> {
   if (method.id === 'graph') {
     const graph = openDestructibleGraph(BRIDGE_BOUNDS)
     graph.update(bridgeCellMask(phase.holes).ids)
@@ -50,8 +51,8 @@ export async function openBridge(method: BridgeMethod, phase: BridgePhase): Prom
       dispose: () => { vector.dispose?.() }
     }
   }
-  let previous = phase
-  const surfaces = bridgeSurfaces(phase.holes)
+  let previousHoles = phase.holes
+  const surfaces = bridgeSurfaces(previousHoles)
   const maps = new Map<BridgeProfile, Awaited<ReturnType<typeof openDestructibleRaster>>>()
   function dispose() {
     for (const nav of maps.values()) nav.dispose()
@@ -67,8 +68,9 @@ export async function openBridge(method: BridgeMethod, phase: BridgePhase): Prom
   }
   return {
     update(next) {
-      const surfaces = bridgeSurfaces(next.holes)
-      const dirty = dirtyBridgeRects(previous.holes, next.holes)
+      const holes = next.holes
+      const surfaces = bridgeSurfaces(holes)
+      const dirty = dirtyBridgeRects(previousHoles, holes)
       let rebuiltTiles = 0, totalTiles = 0
       // A failed profile must never leave mixed revisions available to queries.
       try {
@@ -81,7 +83,7 @@ export async function openBridge(method: BridgeMethod, phase: BridgePhase): Prom
         dispose()
         throw error
       }
-      previous = next
+      previousHoles = holes
       return { rebuiltTiles, totalTiles }
     },
     route(profile, from, to) {
