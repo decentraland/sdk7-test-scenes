@@ -18,7 +18,7 @@ function measure(map: Awaited<ReturnType<typeof openDeliveryMap>>, variant: Deli
     }
     verifyDeliveryRun(run, variant)
     return {
-      metrics: run.metrics, outcome: run.outcome, delivered: run.delivered,
+      metrics: run.metrics, outcome: run.outcome, delivered: run.delivered, profile: run.profile,
       trace: run.trace, peakTickMs: Math.max(0, ...steps)
     }
   } finally {
@@ -36,13 +36,14 @@ for (const backend of ['navcat', 'detour'] as const) {
       measure(map, variant)
       const samples = Array.from({ length: trials }, () => measure(map, variant))
       const summary = {
-        backend, variant: variant.id, mapPreparationMs, outcome: samples[0].outcome,
+        backend, variant: variant.id, profile: samples[0].profile, mapPreparationMs, outcome: samples[0].outcome,
         seconds: samples[0].metrics.seconds, resumeSeconds: samples[0].metrics.resumeSeconds,
         planP95Ms: p95(samples.map(({ metrics }) => metrics.planMs)),
         queryP95Ms: p95(samples.map(({ metrics }) => metrics.queryMs)),
         peakTickP95Ms: p95(samples.map(({ peakTickMs }) => peakTickMs)),
         claims: samples[0].metrics.claims, releases: samples[0].metrics.releases,
-        staleRejected: samples[0].metrics.staleRejected, wrongFloorRejected: samples[0].metrics.wrongFloorRejected
+        staleRejected: samples[0].metrics.staleRejected, wrongFloorRejected: samples[0].metrics.wrongFloorRejected,
+        partialRejected: samples[0].metrics.partialRejected
       }
       rows.push({ ...summary, samples })
       console.log(JSON.stringify(summary))

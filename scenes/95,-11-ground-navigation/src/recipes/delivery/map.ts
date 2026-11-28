@@ -24,17 +24,20 @@ export const LOWER_SUPPORT: readonly Slab[] = [
 ]
 export const UPPER_SUPPORT: Slab = { x0: 1.5, x1: 14.5, z0: 10.5, z1: 14.2, y0: 3, y1: 3 }
 
-function crossing(x: number, lowZ: number, highZ: number, halfWidth: number) {
+function crossing(x: number, lowZ: number, highZ: number, halfWidth: number, opening = halfWidth * 2) {
   const from: Place = { floor: 0, point: [x, 0, lowZ] }
   const to: Place = { floor: 1, point: [x, 3, highZ] }
   const support: Slab = { x0: x - halfWidth, x1: x + halfWidth, z0: 6.5, z1: 10.5, y0: 0, y1: 3 }
   const waypoints: Point[] = [from.point, [x, 0, 6.5], [x, 3, 10.5], to.point]
-  return { from, to, support, waypoints }
+  return { from, to, support, waypoints, opening }
 }
-export const DOOR = crossing(9.5, 5.8, 11.2, .85)
+export const DOOR = crossing(9.5, 5.8, 11.2, .85, .60)
 export const RAMP = crossing(3.25, 5.8, 11.2, 1.05)
-export const DELIVERY_RADIUS = .24
+export const DELIVERY_PROFILES = { compact: .24, bulky: .34 } as const
+export type DeliveryProfile = keyof typeof DELIVERY_PROFILES
+export const fitsCrossing = (profile: DeliveryProfile, pass: typeof DOOR) => DELIVERY_PROFILES[profile] * 2 <= pass.opening
 
+// Both profiles share the deck bakes, eroded for the wider carrier.
 const settings = { ...NAVIGATION_BAKE, radius: .36, cellSize: .1, cellHeight: .05,
   maxSimplificationError: .18, minRegionSize: 1, mergeRegionSize: 2 }
 
@@ -51,6 +54,7 @@ function bakeNavigation(backend: Backend, surfaces: readonly Surface[]): Navigat
 
 export type GroundRoute =
   | { status: 'unreachable'; reason: 'floor-mismatch' | 'no-complete-route' | 'endpoint-mismatch'; points: []; metres: null }
+  | { status: 'partial'; reason: 'goal-not-reached'; points: Point[]; metres: number }
   | { status: 'complete'; points: Point[]; metres: number }
 
 export function routeEndsAt(points: readonly Point[], place: Place) {

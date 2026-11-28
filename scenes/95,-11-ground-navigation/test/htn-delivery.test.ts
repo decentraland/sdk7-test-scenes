@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { createDeliveryPlanner } from '../src/recipes/delivery/planning'
-import { DOOR, LOWER_DROP, openDeliveryMap, START, UPPER_DROP, type Place } from '../src/recipes/delivery/map'
+import { DOOR, fitsCrossing, LOWER_DROP, openDeliveryMap, RAMP, START, UPPER_DROP, type Place } from '../src/recipes/delivery/map'
 import { createDeliveryRun, DELIVERY_CASES } from '../src/recipes/delivery/run'
 
 describe('helper door delivery', () => {
@@ -73,6 +73,27 @@ describe('helper door delivery', () => {
             expect(methods).toEqual(['lower-drop'])
             expect(run.delivered).toEqual(LOWER_DROP)
             expect(events).not.toContain('crossing-committed')
+          } else if (variant.id === 'bulky') {
+            expect(run.profile).toBe('bulky')
+            expect(run.helperAvailable).toBe(true)
+            expect(fitsCrossing('compact', DOOR)).toBe(true)
+            expect(fitsCrossing(run.profile, DOOR)).toBe(false)
+            expect(fitsCrossing(run.profile, RAMP)).toBe(true)
+            expect(methods).toEqual(['ramp-bypass'])
+            expect(trace[0]).toMatchObject({ reason: 'carrier-too-wide-for-door', deliveryGoal: UPPER_DROP })
+            expect(trace).toContainEqual(expect.objectContaining({ event: 'crossing-complete', reason: 'ramp-exit' }))
+            expect(run.metrics.claims).toBe(0)
+            expect(run.delivered).toEqual(UPPER_DROP)
+          } else if (variant.id === 'partial-route') {
+            expect(run.outcome).toBe('waiting')
+            expect(run.carrier).toEqual(START)
+            expect(run.delivered).toBeUndefined()
+            expect(run.metrics).toMatchObject({ partialRejected: 1, movedMetres: 0, claims: 1, releases: 1, staleRejected: 0 })
+            const rejection = trace.find(({ route }) => route === 'partial')!
+            expect(rejection).toMatchObject({ event: 'route-rejected', reason: 'goal-not-reached',
+              deliveryGoal: UPPER_DROP, ticket: { goal: DOOR.from, revision: 0, generation: 1 } })
+            expect(rejection.partialMetres).toBeGreaterThan(0)
+            expect(events).not.toContain('route-accepted')
           } else {
             expect(methods).toEqual(['wait'])
             expect(run.outcome).toBe('waiting')

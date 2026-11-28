@@ -2,8 +2,8 @@ import type { Point } from '../../navmesh/types'
 import { rectDistance } from '../../procedural/clearance'
 import { createRouteFollower, distance } from '../../procedural/routes'
 import {
-  BLOCKER, DELIVERY_RADIUS, DOOR, HELPER_START, LOWER_DROP, RAMP, START, SWITCH, UPPER_DROP,
-  pathLength, routeEndsAt, type DeliveryMap, type Floor, type GroundRoute, type Place
+  BLOCKER, DELIVERY_PROFILES, DOOR, HELPER_START, LOWER_DROP, RAMP, START, SWITCH, UPPER_DROP,
+  fitsCrossing, pathLength, routeEndsAt, type DeliveryMap, type DeliveryProfile, type Floor, type GroundRoute, type Place
 } from './map'
 import { createDeliveryPlanner, type Action, type Method } from './planning'
 
@@ -13,9 +13,12 @@ export const DELIVERY_CASES = [
   { id: 'cancel-before', label: 'Cancel before crossing' },
   { id: 'cancel-crossing', label: 'Cancel during crossing' },
   { id: 'lower-drop', label: 'Use lower drop-off' },
-  { id: 'wait', label: 'No route · safe wait' }
+  { id: 'wait', label: 'No route · safe wait' },
+  { id: 'bulky', label: 'Wide crate · take ramp' },
+  { id: 'partial-route', label: 'Partial route · safe wait' }
 ] as const
 export type DeliveryCase = typeof DELIVERY_CASES[number]
+export const deliveryProfileFor = (variant: DeliveryCase): DeliveryProfile => variant.id === 'bulky' ? 'bulky' : 'compact'
 type WalkAction = '!approach' | '!walk-to-drop'
 type Crossing = typeof DOOR
 type Outcome = 'delivered' | 'cancelled' | 'waiting'
@@ -26,8 +29,8 @@ type Reply = { ticket: Ticket; result: GroundRoute; due: number }
 const sameTicket = (a: Ticket, b: Ticket) =>
   a.actor === b.actor && a.serial === b.serial && a.generation === b.generation && a.revision === b.revision &&
   a.action === b.action && a.goal.floor === b.goal.floor && distance(a.goal.point, b.goal.point) <= 1e-6
-const crossesBlocker = (points: readonly Point[]) =>
-  points.slice(1).some((point, i) => rectDistance(points[i], point, BLOCKER) < DELIVERY_RADIUS)
+const crossesBlocker = (points: readonly Point[], radius: number) =>
+  points.slice(1).some((point, i) => rectDistance(points[i], point, BLOCKER) < radius)
 type State =
   | { tag: 'decide' }
   | { tag: 'movement'; state: 'await-route'; ticket: Ticket }
@@ -40,7 +43,7 @@ type State =
 export type DeliveryTrace = {
   tick: number; seconds: number; event: string; reason: string; htn: Method; action: string;
   hfsm: string; revision: number; generation: number; floor: Floor; at: Point; deliveryGoal: Place;
-  ticket?: Pick<Ticket, 'serial' | 'revision' | 'generation' | 'goal'>; route?: GroundRoute['status']
+  ticket?: Pick<Ticket, 'serial' | 'revision' | 'generation' | 'goal'>; route?: GroundRoute['status']; partialMetres?: number
 }
 
 function follow(from: Point, points: Point[]) {
@@ -48,8 +51,25 @@ function follow(from: Point, points: Point[]) {
   return createRouteFollower(from, { legs: [{ points, distance: metres }], distance: metres, portals: [] })
 }
 
+function partialPrefix(result: Extract<GroundRoute, { status: 'complete' }>): GroundRoute {
+  const start = result.points[0]
+  const next = result.points.find((point) => distance(start, point) > 1e-6)
+  const length = next && distance(start, next)
+  if (!next || !length) throw new Error('The partial-route control needs a nonempty walkable prefix.')
+  const metres = Math.min(.5, length / 2)
+  const fraction = metres / length
+  const end: Point = [
+    start[0] + fraction * (next[0] - start[0]),
+    start[1] + fraction * (next[1] - start[1]),
+    start[2] + fraction * (next[2] - start[2])
+  ]
+  return { status: 'partial', reason: 'goal-not-reached', points: [start, end], metres }
+}
+
 export function createDeliveryRun(map: DeliveryMap, variant: DeliveryCase, now = () => Date.now()) {
   const planner = createDeliveryPlanner()
+  const profile = deliveryProfileFor(variant)
+  const radius = DELIVERY_PROFILES[profile]
   let carrier = START, helper = HELPER_START
   let helperAvailable = variant.id !== 'wait' && variant.id !== 'lower-drop'
   const rampAvailable = helperAvailable
@@ -65,15 +85,15 @@ export function createDeliveryRun(map: DeliveryMap, variant: DeliveryCase, now =
   let blockedAt: number | undefined, resumedAt: number | undefined
   const pending: Reply[] = []
   const trace: DeliveryTrace[] = []
-  const metrics = { claims: 0, releases: 0, staleRejected: 0, wrongFloorRejected: 0,
+  const metrics = { claims: 0, releases: 0, staleRejected: 0, wrongFloorRejected: 0, partialRejected: 0,
     routeRepairs: 0, methodChanges: 0, plans: 0, planMs: 0, queryMs: 0, queries: 0, movedMetres: 0 }
 
   const hfsm = () => state.tag === 'decide' ? state.tag : state.tag + '.' + state.state
-  function log(event: string, reason: string, ticket?: Ticket, route?: GroundRoute['status']) {
+  function log(event: string, reason: string, ticket?: Ticket, route?: GroundRoute['status'], partialMetres?: number) {
     trace.push({ tick: stepNumber, seconds, event, reason, htn: method, action: planner.current() ?? '',
       hfsm: hfsm(), revision, generation, floor: carrier.floor, at: carrier.point, deliveryGoal: destination(),
       ticket: ticket && { serial: ticket.serial, revision: ticket.revision, generation: ticket.generation, goal: ticket.goal },
-      route })
+      route, partialMetres })
   }
   const portal = () => method === 'helper-door' ? DOOR : RAMP
   const destination = () => method === 'lower-drop' ? LOWER_DROP : UPPER_DROP
@@ -87,7 +107,7 @@ export function createDeliveryRun(map: DeliveryMap, variant: DeliveryCase, now =
   }
 
   function claim() {
-    if (claimed || !helperAvailable) throw new Error('The helper cannot be reserved by this action.')
+    if (claimed || !helperAvailable || !fitsCrossing(profile, DOOR)) throw new Error('The helper cannot be reserved by this action.')
     const route = query(helper, SWITCH)
     if (route.status !== 'complete') throw new Error('The helper cannot reach the switch.')
     claimed = true
@@ -115,8 +135,10 @@ export function createDeliveryRun(map: DeliveryMap, variant: DeliveryCase, now =
   function newPlan(reason: string) {
     const upper = carrier.floor === 1 && query(carrier, UPPER_DROP).status === 'complete'
     const canDropBelow = lowerAllowed && carrier.floor === 0 && query(carrier, LOWER_DROP).status === 'complete'
-    const doorCost = carrier.floor === 0 && helperAvailable ? costThrough(DOOR, true) : undefined
-    const rampCost = carrier.floor === 0 && rampAvailable ? costThrough(RAMP, false) : undefined
+    const onLowerDeck = carrier.floor === 0
+    const doorUnavailableForProfile = onLowerDeck && helperAvailable && !fitsCrossing(profile, DOOR)
+    const doorCost = onLowerDeck && helperAvailable && !doorUnavailableForProfile ? costThrough(DOOR, true) : undefined
+    const rampCost = onLowerDeck && rampAvailable && fitsCrossing(profile, RAMP) ? costThrough(RAMP, false) : undefined
     const before = now()
     const next = planner.plan({ upper, canDropBelow, doorCost, rampCost })
     metrics.planMs += now() - before
@@ -125,7 +147,7 @@ export function createDeliveryRun(map: DeliveryMap, variant: DeliveryCase, now =
     generation++
     method = next
     state = { tag: 'decide' }
-    log('plan', reason)
+    log('plan', doorUnavailableForProfile ? 'carrier-too-wide-for-door' : reason)
     advancePlan()
   }
 
@@ -143,7 +165,11 @@ export function createDeliveryRun(map: DeliveryMap, variant: DeliveryCase, now =
 
   function queueRoute(action: WalkAction, goal: Place, delay: number) {
     const ticket: Ticket = { actor: 'carrier', serial: ++serial, generation, revision, action, goal }
-    const result = query(carrier, goal)
+    const route = query(carrier, goal)
+    // Feed the normal inbox a valid, nonzero prefix from the actual engine.
+    const result = variant.id === 'partial-route' && action === '!approach' && route.status === 'complete'
+      ? partialPrefix(route)
+      : route
     pending.push({ ticket, result, due: seconds + delay })
     return ticket
   }
@@ -171,6 +197,12 @@ export function createDeliveryRun(map: DeliveryMap, variant: DeliveryCase, now =
       stop('waiting', 'no-complete-route')
       return
     }
+    if (result.status === 'partial') {
+      metrics.partialRejected++
+      log('route-rejected', result.reason, ticket, result.status, result.metres)
+      stop('waiting', 'partial-route')
+      return
+    }
     if (carrier.floor !== ticket.goal.floor || !routeEndsAt(result.points, ticket.goal) ||
         !routeEndsAt(result.points.slice(0, 1), carrier) ||
         result.points.some((point) => Math.abs(point[1] - carrier.floor * 3) > .2)) {
@@ -178,7 +210,7 @@ export function createDeliveryRun(map: DeliveryMap, variant: DeliveryCase, now =
       log('route-rejected', 'wrong-endpoint-or-floor', ticket, result.status)
       return
     }
-    if (!carrier.floor && blocked && crossesBlocker(result.points)) {
+    if (!carrier.floor && blocked && crossesBlocker(result.points, radius)) {
       throw new Error('The published route intersects the lower obstacle.')
     }
     state = { tag: 'movement', state: 'follow-route', motor: follow(carrier.point, result.points), ticket }
@@ -187,6 +219,7 @@ export function createDeliveryRun(map: DeliveryMap, variant: DeliveryCase, now =
 
   function startCrossing(pass: Crossing) {
     if (!routeEndsAt([carrier.point], pass.from) || carrier.floor !== pass.from.floor) throw new Error('The transition starts on the wrong deck.')
+    if (!fitsCrossing(profile, pass)) throw new Error('The carrier does not fit through this transition.')
     state = { tag: 'transfer', state: 'cross', portal: pass, motor: follow(carrier.point, pass.waypoints) }
     log('crossing-committed', pass === DOOR ? 'helper-holds-door' : 'ramp-entry')
   }
@@ -236,7 +269,7 @@ export function createDeliveryRun(map: DeliveryMap, variant: DeliveryCase, now =
     const { action, goal } = current.ticket
     const obsolete = queueRoute(action, goal, .85)
     const queued = pending[pending.length - 1].result
-    if (queued.status !== 'complete' || !crossesBlocker(queued.points)) {
+    if (queued.status !== 'complete' || !crossesBlocker(queued.points, radius)) {
       throw new Error('The corridor edit must obstruct the previously viable route.')
     }
     log('route-queued', 'deliberately-delayed-old-snapshot', obsolete)
@@ -337,6 +370,7 @@ export function createDeliveryRun(map: DeliveryMap, variant: DeliveryCase, now =
   return {
     step,
     trace,
+    profile,
     get carrier() { return carrier },
     get helper() { return helper },
     get method() { return method },
@@ -369,7 +403,9 @@ export function verifyDeliveryRun(run: ReturnType<typeof createDeliveryRun>, var
     'cancel-before': ['cancelled', 'helper-door', 0, 1, 0],
     'cancel-crossing': ['cancelled', 'helper-door', 1, 0, 0],
     'lower-drop': ['delivered', 'lower-drop', 0, 0, 0],
-    wait: ['waiting', 'wait', 0, 0, 0]
+    wait: ['waiting', 'wait', 0, 0, 0],
+    bulky: ['delivered', 'ramp-bypass', 1, 0, 0],
+    'partial-route': ['waiting', 'helper-door', 0, 0, 0]
   } as const
   const [outcome, method, floor, stale, wrongFloor] = expected[variant.id]
   if (run.outcome !== outcome || run.method !== method || run.carrier.floor !== floor ||
@@ -378,5 +414,14 @@ export function verifyDeliveryRun(run: ReturnType<typeof createDeliveryRun>, var
   }
   if (variant.id === 'helper-lost' && (run.metrics.routeRepairs !== 1 || run.metrics.methodChanges !== 1 || run.metrics.resumeSeconds === null)) {
     throw new Error('The corridor and helper edits did not cause distinct reactions.')
+  }
+  if (variant.id === 'bulky' && (run.metrics.claims !== 0 ||
+      !run.trace.some(({ event, reason }) => event === 'plan' && reason === 'carrier-too-wide-for-door'))) {
+    throw new Error('The wide carrier must choose the ramp without claiming the door.')
+  }
+  if (variant.id === 'partial-route' && (run.metrics.partialRejected !== 1 || run.metrics.movedMetres !== 0 ||
+      run.metrics.claims !== 1 || run.delivered ||
+      !run.trace.some(({ route, partialMetres }) => route === 'partial' && (partialMetres ?? 0) > 0))) {
+    throw new Error('A nonempty partial reply must be refused before movement, with the helper released.')
   }
 }
