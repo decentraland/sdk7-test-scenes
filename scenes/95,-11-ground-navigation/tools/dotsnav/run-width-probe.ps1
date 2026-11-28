@@ -2,7 +2,9 @@ param(
     [Parameter(Mandatory)][string] $Unity,
     [Parameter(Mandatory)][string] $Upstream,
     [Parameter(Mandatory)][string] $Fixture,
-    [Parameter(Mandatory)][string] $Result
+    [Parameter(Mandatory)][string] $Result,
+    [string] $ProbeSource = (Join-Path $PSScriptRoot 'WidthProbe.cs'),
+    [string] $EntryMethod = 'GroundNavigation.WidthProbe.Run'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -44,13 +46,13 @@ foreach ($source in $sources) {
     }
     Set-Content -Encoding utf8NoBOM (Join-Path $assets (Split-Path -Leaf $source)) $contents
 }
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'WidthProbe.cs') -Destination $assets
+Copy-Item -LiteralPath $ProbeSource -Destination $assets
 $log = Join-Path $root 'unity.log'
 $rawResult = Join-Path $root 'result.json'
 Write-Host "Unity probe log $log"
 $process = Start-Process -FilePath $Unity -ArgumentList @(
     '-batchmode', '-nographics', '-quit', '-projectPath', ('"' + $root + '"'),
-    '-logFile', ('"' + $log + '"'), '-executeMethod', 'GroundNavigation.WidthProbe.Run',
+    '-logFile', ('"' + $log + '"'), '-executeMethod', $EntryMethod,
     '-widthInput', ('"' + $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Fixture) + '"'),
     '-widthOutput', ('"' + $rawResult + '"')
 ) -WindowStyle Hidden -Wait -PassThru

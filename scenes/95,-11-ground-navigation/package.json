@@ -19,6 +19,7 @@
     "compare:coupled-floors": "tsx scripts/compare-coupled-floors.ts",
     "compare:coupled-workers": "tsx scripts/compare-coupled-workers.ts",
     "compare:lift-transfer": "tsx scripts/compare-lift-transfer.ts",
+    "compare:destructible-bridge": "tsx scripts/compare-destructible-bridge.ts",
     "compare": "tsx scripts/compare.ts",
     "compare:crowd-load": "tsx scripts/compare-crowd-load.ts",
     "compare:traversal": "tsx scripts/compare-traversal.ts",

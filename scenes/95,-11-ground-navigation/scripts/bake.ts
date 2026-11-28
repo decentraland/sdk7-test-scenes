@@ -4,6 +4,7 @@ import { getSurfaces } from '../src/arena'
 import { bakeNavcatMesh } from '../src/navigation'
 import { bakeDetourMesh } from '../test/detour'
 import { bakeRoom } from '../tools/navmesh/bake-procedural-room'
+import { writeBridgeModels } from './bake-bridge-models'
 
 function detourBytes(doorOpen: boolean) {
   const mesh = bakeDetourMesh(getSurfaces(doorOpen))
@@ -31,6 +32,7 @@ async function main() {
   await init()
   const detour = { open: detourBytes(true), closed: detourBytes(false) }
   await writeFile(new URL('detour-meshes.ts', output), 'export default ' + JSON.stringify(detour) + '\n')
+  await writeBridgeModels()
 }
 
 void main().catch((error: unknown) => {

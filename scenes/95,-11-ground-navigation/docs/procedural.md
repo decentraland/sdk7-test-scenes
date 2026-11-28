@@ -148,6 +148,82 @@ Both backends send the first rider to the goal at 18.25 s after 5.25 s waiting o
 
 Local Unity-based Desktop Explorer with SDK7 7.30.1 passed all six menu checks and reproduced the same journey times. In one run per variant, the longest whole-scene callback was 12, 1 and 1 ms for navcat in table order and 1 ms in all three Detour variants. These are individual samples from the coarse scene clock. The fixture controls NPC positions and moves the cabin colliders. The support verdict uses the fixture's geometry checks.
 
+## Wide destructible bridge
+
+Open **Traversal tests → Destructible bridge**. Choose **Authored cell graph**, **Vector visibility**, or one of the four navcat and Detour modes. Advance the damage with the second button. Cyan is the 0.25 m scout route. Orange is the 0.55 m heavy route. At the first collapse, the gold pawn drops and the pink pawn approaches the break and stops before the edge.
+
+| Phase | What changes | Expected ground routes |
+| --- | --- | --- |
+| Intact | The entire 14 × 12 m deck is supported. | Both can cross. |
+| Central hole | A 4 × 4 m piece disappears. Two sides remain open. | Both go around the hole. |
+| Overlapping damage | An angled fracture overlaps the first hole. | Both still go around the damaged region. |
+| Scout-only passage | Damage leaves a 1 m passage through the central band. | The scout fits. The heavy NPC stays on its side. |
+| Cross-cut collapse | The last metre of support disappears across the cut. | Both are unreachable. |
+| Restore · scattered fractures | Restore the cut and apply 16 angled fractures. The query crosses their row. | Both find a new route around the fractures. |
+
+The floor geometry drives the SDK collider assets and the route validator. Navigation does its own representation work. The authored mode deletes 1 m support cells when a fracture intersects them. Its persistent graph masks affected edges in queries. An authored chunk system can feed the graph its destroyed IDs directly. Fractures that miss an authored seam therefore have a conservative stair-step shape in this mode. The other modes use the polygon outlines. The recipe builds collider GLBs for its six fixture states. To adapt it to a live destruction system, send the same piece IDs or hole contours from that system to both the collider controller and the navigation driver.
+
+Publish the support change before letting movers use the next route. At the central collapse, the falling pawn's support is gone and a step along the pink pawn's old route intersects the hole. The controller checks the swept disc immediately and withholds that step. A following tick publishes the new routes. The demo animates the fall and logs a separate SDK raycast diagnostic for the intact and central-hole colliders.
+
+### Choosing an update method
+
+| Method | Keeps | Work after an edit |
+| --- | --- | --- |
+| Authored cell graph | One persistent graph for both radii. | Update the support mask and check the body radius on graph edges and shortcuts. |
+| Vector visibility | Exact hole polygons and a cache of visible edge tests. | Invalidate nearby edge tests. On the next detour query, regenerate outline candidates for the requested radius and search. |
+| navcat / Detour dirty | A tiled mesh per radius. | Bin current triangles, rasterize tiles touched by old or new hole bounds plus bake padding, then replace the batch. Unchanged native tiles stay in place. |
+| navcat / Detour full | The same bake settings and tile grid. | Rebuild all 42 tiles per radius. This gives the dirty path a fresh comparison at the same resolution. |
+| Native DotsNav/LCT | One dynamically updated triangulation for both radii. | Update polygon constraints and query clearance. The harness runs in a separate Unity batch project. |
+
+The SDK vector mode uses a visibility graph. Its sampled boundary candidates can reject feasible routes in tighter geometry. The swept-disc test guards accepted segments. The DotsNav reference uses Local Clearance Triangulation, including its local constraint updates. A creator-side DotsNav port would need an SDK-independent geometry kernel, mesh ownership and allocation outside Unity Collections, and parity on overlapping and removed constraints. [Vector source](../src/procedural/destructible-vector.ts) · [DotsNav source and license](https://github.com/dotsnav/dotsnav) · [Dynamic LCT paper](https://mkallmann.github.io/papers/14-tog-lct.pdf)
+
+### Measuring bridge destruction
+
+```sh
+pnpm test test/destructible-bridge.test.ts
+pnpm compare:destructible-bridge
+```
+
+The Node report `.comparison/destructible-bridge.json` records preparation, edit application, both first route queries, route length, minimum clearance and tile counts for each step. The scene and runners follow the same ordered damage sequence. Edit-to-route is the edit plus the first query for each radius. It excludes drawing, SDK asset load, the guard and the independent route checks. Raster edits include preparing surviving triangles and binning them. The vector edit can defer work to the first query. Tile counts sum the two independent agent profiles.
+
+Node 24.22.1, Windows x64, Intel Core Ultra 9 275HX. One warmup and 12 measured trials per method. All 864 route checks matched the expected result. Times are in milliseconds, p95.
+
+| Method | Initial preparation | Intact query | Central hole | Overlap | Scout-only | Cross-cut | Scattered |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Authored cell graph | 0.95 | <0.01 | 1.68 | 2.13 | 2.42 | 1.61 | 1.25 |
+| Vector visibility | 0.06 | 0.01 | 0.53 | 0.78 | 2.32 | 2.57 | 48.63 |
+| navcat dirty | 236.86 | 0.11 | 52.19 | 72.85 | 64.57 | 21.73 | 270.50 |
+| Detour dirty | 62.79 | 0.08 | 15.26 | 21.86 | 26.07 | 7.15 | 82.76 |
+| navcat full | 215.53 | 0.24 | 201.29 | 203.37 | 193.20 | 187.03 | 279.90 |
+| Detour full | 57.68 | 0.10 | 53.00 | 56.50 | 49.51 | 48.30 | 84.18 |
+
+The dirty methods rebuilt 24 of 84 tiles for the central hole, 32 for the overlap, 36 for the narrow passage, 12 for the cut and 72 for scattered fractures. When the scattered repair touches 86% of both tile grids, dirty and full rebuild times converge. In the vector mode that edit itself took 0.33 ms p95. The heavier work appeared when the detour used the revised visibility graph. The authored graph trades boundary detail for simpler updates.
+
+Local Unity-based Desktop Explorer with SDK7 7.30.1 passed all 36 menu states, plus two native collider diagnostics per method. The rays confirmed support at the bank before and after the central collapse and confirmed that the centre lost its collider. The route guard and the falling pawn were checked by the scene controller. These Explorer checks use a single run per mode and a coarse scene clock.
+
+#### Native DotsNav/LCT reference
+
+The native runner updates one LCT for both radii. It records each polygon insertion and removal, the raw timing samples and tangent segments. The validator checks the expanded tangent paths against the same hole and support oracle used for the SDK methods. A full run uses one warmup and 20 trials in Unity batch. All twelve phase and radius combinations passed. The batch exit reported 1,890 outstanding persistent allocations across 21 meshes, so treat the results as an algorithm reference.
+
+| Phase | Shared update p95 ms | Scout query p95 ms | Heavy query p95 ms |
+| --- | ---: | ---: | ---: |
+| Intact | 0.51 | 0.41 | 0.38 |
+| Central hole | 0.39 | 0.49 | 0.56 |
+| Overlap | 0.57 | 0.56 | 0.40 |
+| Scout-only | 0.99 | 1.68 | 0.27 |
+| Cross-cut | 0.35 | 0.39 | 0.39 |
+| Scattered fractures | 4.69 | 1.01 | 0.96 |
+
+For the last transition, the native runner removed five old obstacles and added sixteen new ones in one update of the existing triangulation. The two paths cleared the fractures by 0.2501 m and 0.5501 m. The native and SDK code use different engines and timing scopes, so use these figures as separate measurements. [Native runner](../tools/dotsnav/run-width-probe.ps1) · [Bridge input and validator](../tools/dotsnav/destructible-fixture.ts)
+
+```powershell
+pnpm exec tsx tools/dotsnav/destructible-fixture.ts | Set-Content -Encoding utf8NoBOM .comparison/destructible-dotsnav-input.json
+./tools/dotsnav/run-width-probe.ps1 -Unity $unityExecutable -Upstream .comparison/dotsnav-src -Fixture .comparison/destructible-dotsnav-input.json -Result .comparison/destructible-dotsnav-native.json -ProbeSource ./tools/dotsnav/DestructibleProbe.cs -EntryMethod GroundNavigation.DestructibleProbe.Run
+pnpm exec tsx tools/dotsnav/destructible-fixture.ts .comparison/destructible-dotsnav-native.json | Set-Content -Encoding utf8NoBOM .comparison/destructible-dotsnav-verified.json
+```
+
+Use the same pinned DotsNav checkout and Unity setup as the [passage-width reference](planar-width.md).
+
 ## Native route replays
 
 Open **Traversal tests → Polyanya and landmass replays**. **Replay · Polyanya** overlays A* + funnel in cyan, the checked navcat shortcut in pink and Polyanya in gold. All three take the same planar triangles and endpoints. The control checks the centerline against the walkable triangles and compares geometric lengths. The fixtures describe already authored polygons. The radius metadata does not erode them. **Replay · landmass** shows the cyan open route and the gold route after closing the marked transition. A native test instantiates three independently transformed room islands and an unlinked shelf. It removes the lower gate link, removes the middle room and restores it. The recorded slabs and endpoints are kept with both sets of routes.
