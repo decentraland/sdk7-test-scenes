@@ -72,6 +72,8 @@ In **Traversal tests → Procedural floors**, pick a three-floor layout, NPC pro
 
 **Random bridge damage** generates holes and rebuilds their SDK colliders during play. [Runtime recipe and seed replay](docs/procedural.md#random-bridge-damage)
 
+**Helper door delivery** combines HTN decisions, HFSM execution and navmesh routes in one delivery job. [Walkthrough, adapter and trace](docs/htn-delivery.md)
+
 | What changes in your game | Live scene recipe |
 | --- | --- |
 | The next round rearranges known rooms | Use prepared navcat meshes and a graph of stairs, ladders and other transitions. The direct-polygon mode works with authored convex room shapes. |

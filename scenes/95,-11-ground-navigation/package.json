@@ -21,6 +21,7 @@
     "compare:lift-transfer": "tsx scripts/compare-lift-transfer.ts",
     "compare:destructible-bridge": "tsx scripts/compare-destructible-bridge.ts",
     "compare:random-bridge": "tsx scripts/compare-random-bridge.ts",
+    "compare:htn-delivery": "tsx scripts/compare-htn-delivery.ts",
     "compare": "tsx scripts/compare.ts",
     "compare:crowd-load": "tsx scripts/compare-crowd-load.ts",
     "compare:traversal": "tsx scripts/compare-traversal.ts",
