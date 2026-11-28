@@ -106,6 +106,48 @@ Node 24.22.1, Windows x64, Intel Core Ultra 9 275HX. One warmup and 20 measured 
 
 The SDK menu runs the same publication and movement checks with scene-thread bakes. The worker harness runs in Node tooling. Bevy Web removes `Worker` and `SharedWorker` from the scene sandbox. [Worker fixture](../tools/catalog/coupled-floor-workers.ts) · [Shared publication](../src/procedural/coupled-publication.ts) · [Bevy Web sandbox](https://github.com/decentraland/bevy-explorer/blob/main/deploy/web/engine/sandbox_worker.js#L103-L115)
 
+## Timed transfer between two lifts
+
+Open **Traversal tests → Two timed lifts**. Select **navcat** or **detour**, choose a variant, and click **Run lifts**. The violet and blue platforms are lifts A and B. The amber platform is the transfer landing. Yellow and cyan mark the two riders. In the blocked variants, an orange NPC occupies the landing.
+
+| Variant | What to watch |
+| --- | --- |
+| Transfer and queue | The first rider takes lift A and waits on the landing for lift B. The second stays in the lower lobby and skips a usable departure because it would arrive at the occupied landing. Both reach the top. |
+| Blocked · ramp | Both lifts run scheduled trips, and the occupied landing prevents every connection. The rider walks up the green ramp. |
+| Blocked · safe stop | The same landing reservation applies on a map without the ramp. The rider stays on the lower lobby. |
+
+The navmesh covers the static lobby, landing and upper lobby. The ramp is included when available. Use a timed planner for the trips between those surfaces. A trip opens at a known tick, requires time to board before departure and holds at the destination during exit. The surface route determines how many ticks the rider needs to reach the next door. Previewing the complete itinerary before boarding keeps riders out of a cabin that would leave them with nowhere safe to transfer.
+
+The schedule and its reservations use 250 ms ticks. A reservation begins at the first possible entry into a shared resource and ends when the doorway crossing finishes. Each cabin and the landing has one slot. Riders choose the earliest available arrival in fixed request order. The authored schedule gives cabins enough time to unload and return before the next opening. A production scheduler can add cancellation and replanning when a new reservation or trip update invalidates a plan. Keep the cabin motion, reservation clock and ride controller on the same timeline.
+
+The ramp keeps route waypoints at both grade changes. The follower uses the support slope for foot height. Per-frame checks verify sampled body support, distinct actor positions, and cabin and landing capacity. The Node reference expands time tick by tick and allows waiting on fixed support. It checks the selected lift arrival or the absence of a connection. [Schedule planner](../src/procedural/lift-transfer-schedule.ts) · [Fixture and movement](../src/procedural/lift-transfer.ts) · [Reference](../tools/catalog/lift-transfer-oracle.ts)
+
+For background on waiting in time-dependent search, see Phillips and Likhachev. The Dark Mod shows how game AI ties path availability to elevator stop positions. [Safe Interval Path Planning paper](https://publications.ri.cmu.edu/sipp-safe-interval-path-planning-for-dynamic-environments) · [The Dark Mod elevator setup](https://wiki.thedarkmod.com/index.php/Elevators,_multi-floor)
+
+### Measuring timed transfers
+
+```sh
+pnpm test test/lift-transfer.test.ts
+pnpm compare:lift-transfer
+```
+
+The runner writes `.comparison/lift-transfer.json` with the full schedule, reservations, outcomes and measurements. Bake time covers static navigation creation. Plan time includes ground queries, the schedule search, construction of the movement paths and navigation disposal. The frame column reports the p95 across runs of each run's frame p95 for support and capacity checks in Node. The elapsed journey is simulated time. In Explorer, the live recipe logs `[ground-recipe]` for `two-lift-transfer`, including coarse callback time with drawing.
+
+Node 24.22.1, Windows x64, Intel Core Ultra 9 275HX. One warmup and 20 measured trials per row. All 120 measured trials matched the reference.
+
+| Engine | Variant | Bake p95 ms | Plan p95 ms | Reference p95 ms | Frame p95 ms |
+| --- | --- | ---: | ---: | ---: | ---: |
+| navcat | Transfer and queue | 14.90 | 0.905 | 0.295 | 0.0148 |
+| navcat | Blocked · ramp | 17.53 | 0.787 | 0.087 | 0.0127 |
+| navcat | Blocked · safe stop | 4.84 | 0.162 | 0.080 | 0.0066 |
+| Detour | Transfer and queue | 2.78 | 0.847 | 0.250 | 0.0121 |
+| Detour | Blocked · ramp | 4.18 | 0.697 | 0.077 | 0.0064 |
+| Detour | Blocked · safe stop | 1.62 | 0.186 | 0.056 | 0.0059 |
+
+Both backends send the first rider to the goal at 18.25 s after 5.25 s waiting on the landing. The second rider arrives at 25.75 s. The ramp takes 9.50 s. The safe-stop run plays both first lift trips while the rider stays in the lower lobby.
+
+Local Unity-based Desktop Explorer with SDK7 7.30.1 passed all six menu checks and reproduced the same journey times. In one run per variant, the longest whole-scene callback was 12, 1 and 1 ms for navcat in table order and 1 ms in all three Detour variants. These are individual samples from the coarse scene clock. The fixture controls NPC positions and moves the cabin colliders. The support verdict uses the fixture's geometry checks.
+
 ## Native route replays
 
 Open **Traversal tests → Polyanya and landmass replays**. **Replay · Polyanya** overlays A* + funnel in cyan, the checked navcat shortcut in pink and Polyanya in gold. All three take the same planar triangles and endpoints. The control checks the centerline against the walkable triangles and compares geometric lengths. The fixtures describe already authored polygons. The radius metadata does not erode them. **Replay · landmass** shows the cyan open route and the gold route after closing the marked transition. A native test instantiates three independently transformed room islands and an unlinked shelf. It removes the lower gate link, removes the middle room and restores it. The recorded slabs and endpoints are kept with both sets of routes.

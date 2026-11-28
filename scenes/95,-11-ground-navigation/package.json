@@ -18,6 +18,7 @@
     "compare:planar-width": "tsx scripts/compare-planar-width.ts",
     "compare:coupled-floors": "tsx scripts/compare-coupled-floors.ts",
     "compare:coupled-workers": "tsx scripts/compare-coupled-workers.ts",
+    "compare:lift-transfer": "tsx scripts/compare-lift-transfer.ts",
     "compare": "tsx scripts/compare.ts",
     "compare:crowd-load": "tsx scripts/compare-crowd-load.ts",
     "compare:traversal": "tsx scripts/compare-traversal.ts",
