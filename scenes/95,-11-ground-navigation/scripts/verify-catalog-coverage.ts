@@ -1,4 +1,7 @@
+import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
+import benchmarkInputs from '../tools/catalog/benchmark-inputs.json'
+import { readExplorerEvidence } from '../tools/catalog/explorer-evidence'
 import manifest from '../tools/catalog/manifest.json'
 import type { CatalogResult } from '../tools/catalog/types'
 
@@ -10,46 +13,70 @@ type CatalogueRow = {
   detour: CatalogResult
 }
 
-type ExplorerEvent = {
-  stage: string
-  id?: string
-  title?: string
-  verdict?: string
+const digest = (bytes: Buffer | string) => createHash('sha256').update(bytes).digest('hex')
+const [catalogueFile, explorerFile] = process.argv.slice(2)
+if (!catalogueFile || !explorerFile || process.argv.length !== 4) {
+  throw new Error('Usage: pnpm verify:coverage <full-node-catalogue.json> <explorer-evidence.json>. See docs/reproduce-catalogue.md.')
 }
 
-const [catalogueFile = '.comparison/catalog-comparison.json', explorerFile = '.comparison/sdk-integration-acceptance.json'] =
-  process.argv.slice(2)
-const catalogue: CatalogueRow[] = JSON.parse(await readFile(catalogueFile, 'utf8'))
-const explorer: ExplorerEvent[] = JSON.parse(await readFile(explorerFile, 'utf8'))
-const sdkCases = new Set(['SDK-T01', 'SDK-T02', 'SDK-T03', 'SDK-T04'])
-const byId = new Map(catalogue.map((row) => [row.id, row]))
-if (catalogue.length !== manifest.length || byId.size !== manifest.length ||
-    !explorer.some((event) => event.stage === 'done')) {
-  throw new Error('The Node catalogue or Explorer log is incomplete.')
+async function readReport(file: string, role: string) {
+  try {
+    return await readFile(file)
+  } catch (error) {
+    throw new Error('Cannot read ' + role + ' report ' + file + '. See docs/reproduce-catalogue.md. ' + String(error))
+  }
 }
 
+const [nodeFile, liveFile] = await Promise.all([
+  readReport(catalogueFile, 'full Node catalogue'), readReport(explorerFile, 'Explorer coverage'),
+])
+const node = JSON.parse(nodeFile.toString('utf8'))
+let rows: CatalogueRow[]
+if (Array.isArray(node)) {
+  if (digest(nodeFile) !== benchmarkInputs.recordedNodeSha256) {
+    throw new Error('This legacy Node report is not the pinned measured archive. Re-run the catalogue with --full-evidence.')
+  }
+  rows = node
+  console.log('Node evidence: recorded full measurement, 2026-11-25.')
+} else {
+  if (node?.format !== 1 || node.mode !== 'full' || !Array.isArray(node.results) ||
+      !Array.isArray(node.skipped) || node.skipped.length !== 0 ||
+      node.environment?.detourWasmSha256 !== benchmarkInputs.detourWasmSha256 ||
+      node.movingAiSha256 !== digest(JSON.stringify(benchmarkInputs.movingAi)) ||
+      (node.measuredTrials !== 0 && node.measuredTrials !== 5) ||
+      !/^[0-9a-f]{40}$/.test(node.revision?.commit) || typeof node.revision?.sceneDirty !== 'boolean') {
+    throw new Error('Use the full Node catalogue with original Moving AI inputs and the pinned patched Detour. Run --full-evidence.')
+  }
+  if (node.manifestSha256 !== digest(JSON.stringify(manifest))) {
+    throw new Error('The Node report was generated for a different catalogue manifest. Re-run --full-evidence.')
+  }
+  rows = node.results
+  console.log('Node evidence (' + (node.measuredTrials ? 'measured' : 'correctness') + '): ' +
+    node.capturedAt + ' with Node ' + node.environment.node + '.')
+  if (node.revision.sceneDirty) console.log('The Node report was captured with local scene changes.')
+}
+const explorer = readExplorerEvidence(JSON.parse(liveFile.toString('utf8')))
+const liveCases = new Set([...explorer.local, ...explorer.multiplayer].flatMap((event) =>
+  'id' in event ? [event.id] : []))
+if (rows.some((row) => typeof row?.id !== 'string' || typeof row.title !== 'string')) {
+  throw new Error('Each Node catalogue result needs the current case ID and title.')
+}
+const byId = new Map(rows.map((row) => [row.id, row]))
+if (rows.length !== manifest.length || byId.size !== manifest.length) {
+  throw new Error('Node catalogue has ' + byId.size + ' unique results for ' + manifest.length + ' current cases.')
+}
 const uncovered: string[] = []
 for (const { id, title } of manifest) {
   const node = byId.get(id)
-  if (!node || node.title !== title) {
-    uncovered.push(id + ' ' + title + ' — missing catalogue result')
-    continue
-  }
-  const verdicts = [node.navcat?.status, node.detour?.status]
-  if (verdicts.some((status) => !status || status === 'missing' || status === 'error') ||
-      verdicts.every((status) => status === 'unsupported' || status === 'not-applicable')) {
-    uncovered.push(id + ' ' + title + ' — missing test result or runner error')
-    continue
-  }
-  if (sdkCases.has(id)) {
-    const results = explorer.filter((event) => event.stage === 'result' && event.id === id && event.title === title)
-    if (results.length !== 1 || results[0].verdict !== 'pass') {
-      uncovered.push(id + ' ' + title + ' — missing successful live SDK7 check')
-    }
-  } else if (node.coverage !== 'specified') {
-    uncovered.push(id + ' ' + title + ' — partial fixture')
-  }
+  const verdicts = [node?.navcat?.status, node?.detour?.status]
+  const pass = verdicts[0] === 'pass' && (verdicts[1] === 'pass' || (id === 'E15' && verdicts[1] === 'not-applicable'))
+  if (!node || node.title !== title) uncovered.push(id + ' ' + title + ' — current Node result missing')
+  else if (!pass) uncovered.push(id + ' ' + title + ' — Node verdicts ' + verdicts.join(' / '))
+  else if (node.coverage !== 'specified' && !liveCases.has(id)) uncovered.push(id + ' ' + title + ' — partial fixture without live evidence')
 }
+
+console.log('Explorer local evidence: ' + explorer.provenance.local.capturedOn + ' ' + explorer.provenance.local.client + '.')
+console.log('Explorer multiplayer evidence: ' + explorer.provenance.multiplayer.capturedOn + ' ' + explorer.provenance.multiplayer.client + '.')
 for (const item of uncovered) console.log(item)
 console.log(manifest.length - uncovered.length + '/' + manifest.length + ' catalogue cases covered.')
 if (uncovered.length) process.exitCode = 1

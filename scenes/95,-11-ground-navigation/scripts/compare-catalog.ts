@@ -1,9 +1,13 @@
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { cpus, release } from 'node:os'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { init } from 'recast-navigation'
+import packageInfo from '../package.json'
 import { TRAVERSAL_CASE_REQUIREMENTS } from '../src/traversal/catalog-coverage'
+import benchmarkInputs from '../tools/catalog/benchmark-inputs.json'
 import recipes from '../tools/catalog/creator-recipes.json'
 import manifest from '../tools/catalog/manifest.json'
 import { advancedActionCases } from '../tools/catalog/advanced-actions'
@@ -28,18 +32,44 @@ import { TRAVERSAL_RUNS, runTraversalComparison } from '../tools/sdk-detour-prob
 const comparisons = ['navcat', 'detour'] as const
 type Backend = typeof comparisons[number]
 const args = process.argv.slice(2)
-const verifyOnly = args.includes('--verify-only')
+const stockSmoke = args.includes('--stock-smoke')
+const fullEvidence = args.includes('--full-evidence')
+const verifyOnly = stockSmoke || args.includes('--verify-only')
 const measuredTrials = verifyOnly ? 0 : 5
 const selectedId = args.find((arg) => arg.startsWith('--case='))?.slice('--case='.length)
 const detourWasm = args.find((arg) => arg.startsWith('--detour-wasm='))?.slice('--detour-wasm='.length)
 const updateReport = args.includes('--update-report') || args.includes('--update-readme')
-const selectedEntries = selectedId === undefined ? manifest : manifest.filter((entry) => entry.id === selectedId)
+if (stockSmoke && (fullEvidence || detourWasm !== undefined || selectedId !== undefined)) {
+  throw new Error('--stock-smoke runs the entire built-in Node subset on stock Detour.')
+}
+if (fullEvidence && (!detourWasm || selectedId !== undefined)) {
+  throw new Error('--full-evidence needs --detour-wasm=<recast-navigation.wasm-compat.js> and the complete catalogue.')
+}
+const skipped = stockSmoke ? manifest.filter(({ id }) => benchmarkInputs.movingAiCases.includes(id)) : []
+const selectedEntries = manifest.filter((entry) => !skipped.includes(entry) && (selectedId === undefined || entry.id === selectedId))
 if (!selectedEntries.length) throw new Error('Unknown catalogue case: ' + selectedId)
 if (selectedId !== undefined && updateReport) throw new Error('Updating the performance document requires the complete catalogue.')
 if (verifyOnly && updateReport) throw new Error('Updating the performance document requires measured trials.')
-const outputName = verifyOnly ? 'catalog-verification' + (selectedId ? '-' + selectedId : '')
-  : selectedId === undefined ? 'catalog-comparison' : 'catalog-' + selectedId
+const outputName = stockSmoke ? 'catalog-stock-smoke' : fullEvidence ? 'catalog-full' + (verifyOnly ? '-verification' : '')
+  : verifyOnly ? 'catalog-verification' + (selectedId ? '-' + selectedId : '')
+    : selectedId === undefined ? 'catalog-comparison' : 'catalog-' + selectedId
+const sha256 = (bytes: Buffer | string) => createHash('sha256').update(bytes).digest('hex')
 process.env.DCL_MAPF_DATA ??= resolve('.comparison/movingai')
+const revision = stockSmoke || fullEvidence ? {
+  commit: execFileSync('git', ['-C', process.cwd(), 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
+  sceneDirty: execFileSync('git', ['-C', process.cwd(), 'status', '--porcelain', '--', '.'], { encoding: 'utf8' }).trim() !== '',
+} : undefined
+if (fullEvidence) {
+  for (const [file, { sha256: expected }] of Object.entries(benchmarkInputs.movingAi)) {
+    let bytes: Buffer
+    try {
+      bytes = await readFile(resolve(process.env.DCL_MAPF_DATA, file))
+    } catch (error) {
+      throw new Error('Cannot read Moving AI input ' + file + '. Run pnpm compare:fetch-inputs. ' + String(error))
+    }
+    if (sha256(bytes) !== expected) throw new Error('Moving AI checksum mismatch for ' + file + '. See docs/reproduce-catalogue.md.')
+  }
+}
 const catalogCases: CatalogCase[] = [
   ...groundCases, ...topologyCases, ...gridCases, ...revisionCases, ...nativeRegressionCases,
   ...advancedActionCases, ...executionCases, ...timeCrowdCases,
@@ -66,7 +96,10 @@ let detourWasmHash: string | undefined
 if (detourWasm !== undefined) {
   if (!detourWasm) throw new Error('--detour-wasm= requires a path to a WASM module factory.')
   const path = resolve(detourWasm)
-  detourWasmHash = createHash('sha256').update(await readFile(path)).digest('hex')
+  detourWasmHash = sha256(await readFile(path))
+  if (fullEvidence && detourWasmHash !== benchmarkInputs.detourWasmSha256) {
+    throw new Error('Expected patched Detour SHA-256 ' + benchmarkInputs.detourWasmSha256 + ', got ' + detourWasmHash)
+  }
   const { default: factory } = await import(pathToFileURL(path).href)
   if (typeof factory !== 'function') throw new Error('The Detour WASM module must export a default factory.')
   await init(factory)
@@ -173,19 +206,43 @@ for (const entry of selectedEntries) {
 }
 
 await mkdir('.comparison', { recursive: true })
-await writeFile('.comparison/' + outputName + '.json', JSON.stringify(report, null, 2) + '\n')
+const evidence = stockSmoke || fullEvidence ? {
+  format: 1,
+  mode: stockSmoke ? 'stock-smoke' : 'full',
+  manifestSha256: sha256(JSON.stringify(manifest)),
+  ...(fullEvidence && { movingAiSha256: sha256(JSON.stringify(benchmarkInputs.movingAi)) }),
+  capturedAt: new Date().toISOString(),
+  revision,
+  environment: { node: process.version, platform: process.platform, arch: process.arch, os: release(), cpu: cpus()[0]?.model,
+    navcat: packageInfo.dependencies.navcat, detour: packageInfo.dependencies['recast-navigation'],
+    detourWasmSha256: detourWasmHash ?? null },
+  measuredTrials,
+  skipped,
+  results: report,
+} : report
+await writeFile('.comparison/' + outputName + '.json', JSON.stringify(evidence, null, 2) + '\n')
 if (!verifyOnly) {
   const performanceReport = renderPerformanceReport(report, measuredTrials, detourWasmHash)
-  await writeFile('.comparison/' + (selectedId === undefined ? 'catalog-performance' : outputName) + '.md', performanceReport + '\n')
+  await writeFile('.comparison/' + (fullEvidence ? 'catalog-full-performance' : selectedId === undefined ? 'catalog-performance' : outputName) + '.md', performanceReport + '\n')
   if (updateReport) {
     const document = await readFile(PERFORMANCE_DOCUMENT, 'utf8')
     await writeFile(PERFORMANCE_DOCUMENT, replacePerformanceReport(document, performanceReport))
   }
 }
+if (stockSmoke) console.log('Stock Node smoke: ' + report.length + '/' + manifest.length + ' cases run; ' +
+  skipped.length + ' require original Moving AI inputs. Live SDK7 evidence is separate.')
 for (const backend of comparisons) {
   const counts = Object.fromEntries(['pass', 'fail', 'unsupported', 'not-applicable', 'missing', 'error'].map((status) => [
     status, report.filter((row) => row[backend].status === status).length
   ]))
   console.log(backend, counts)
 }
-if (report.some((row) => comparisons.some((backend) => ['fail', 'missing', 'error'].includes(row[backend].status)))) process.exitCode = 1
+const expectedStockUnsupported = new Set(['E14', 'RECIPE-PORTAL-WALL'])
+const invalid = stockSmoke || fullEvidence ? report.filter(({ id, navcat, detour }) =>
+  navcat.status !== 'pass' || !(detour.status === 'pass' || (id === 'E15' && detour.status === 'not-applicable') ||
+    (stockSmoke && expectedStockUnsupported.has(id) && detour.status === 'unsupported')))
+  : report.filter((row) => comparisons.some((backend) => ['fail', 'missing', 'error'].includes(row[backend].status)))
+if (invalid.length) {
+  console.error('Unexpected catalogue results: ' + invalid.map(({ id, title }) => id + ' ' + title).join(', '))
+  process.exitCode = 1
+}

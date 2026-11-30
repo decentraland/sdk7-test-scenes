@@ -19,7 +19,7 @@ Run each comparison from the scene root. Keep the raw JSON and the revision and 
 
 | Evidence | Command or procedure | Raw report |
 | --- | --- | --- |
-| Per-case ground catalogue and recipe phases | `pnpm compare:catalog` or a single case with `--case=<case-id>`. Record stock versus custom Detour WASM. | `.comparison/catalog-comparison.json` or `.comparison/catalog-<case-id>.json` |
+| Per-case ground catalogue and recipe phases | Follow the [catalogue reproduction guide](reproduce-catalogue.md). Use `--stock-smoke` for built-in correctness checks or `--full-evidence` for measured coverage with the patched WASM. | `.comparison/catalog-stock-smoke.json`, `.comparison/catalog-full.json` and `.comparison/catalog-full-performance.md` |
 | Four-backend arena | `pnpm compare` with native adapters. See [fixture and toolchain setup](lab.md#reproduce-the-comparison). | `.comparison/results.json` |
 | Traversal controller and link variants | `pnpm compare:traversal`. The [live SDK preview](lab.md#compare-traversal-planners) records its own verdicts. | `.comparison/traversal-node.json` and the structured SDK verdicts |
 | Crowd load | `pnpm compare:crowd-load` and the [Explorer crowd probe](#crowd-load-comparison). | `.comparison/crowd-load-node.json` and the structured Explorer crowd result |
@@ -34,7 +34,7 @@ Run each comparison from the scene root. Keep the raw JSON and the revision and 
 | Passage width and DotsNav/LCT | `pnpm compare:planar-width` for the SDK backends. Generate native paths with the [Unity batch harness](planar-width.md#reproduce) and pass its JSON to the comparison. | The comparison JSON written to standard output, native probe JSON and structured Explorer results |
 | Clean creator-kit and live SDK acceptance | Use the [copy-kit](lab.md#rebuild-the-copy-kits) and [SDK integration](lab.md#check-live-sdk7-collisions-and-transforms) procedures. | `[navmesh-two-floors]` and `[sdk-navigation-integration]` event JSON |
 
-For catalogue coverage across runtimes, pass both preserved inputs to `pnpm verify:coverage <catalogue-json> <combined-explorer-json>`. The combined Explorer input includes the live remote-avatar result. Capture the exact commit, SDK and client version, backend build, seed, agent dimensions and whether the observed time is startup, query, update or movement. [Coverage and client boundaries](coverage-audit.md#what-the-lab-proves)
+For catalogue coverage across runtimes, pass the full Node report and an Explorer evidence report to `pnpm verify:coverage <full-node-catalogue.json> <explorer-evidence.json>`. The Explorer report preserves separate local and two-guest stages. Capture the exact commit, SDK and client version, backend build, seed, agent dimensions and whether the observed time is startup, query, update or movement. [Saved evidence and commands](reproduce-catalogue.md#verify-with-saved-evidence) · [Coverage and client boundaries](coverage-audit.md#what-the-lab-proves)
 
 The Node runner measures repeatable CPU work. Check target Explorer frame and queue costs with [SDK7 performance tools](https://docs.decentraland.org/creator/scenes-sdk7/optimizing/performance-optimization). Batch small queries when only `Date.now` is available and check the timer resolution. The optional `measure.mjs` from either offline ZIP records initial open and timed route batches for your own input data. Its archive README gives the command and sample inputs.
 
@@ -60,9 +60,9 @@ One Windows Node 24.22.1 run per engine on November 30, 2026. Each engine opened
 
 ## Per-case performance
 
-Use `pnpm compare:catalog --update-report` from the lab checkout to refresh this section. The existing `--update-readme` flag refreshes the same table. The runner writes raw results to `.comparison/catalog-comparison.json` and the generated block to `.comparison/catalog-performance.md`. To reproduce the patched Detour coverage in the snapshot, pass `--detour-wasm=<path-to-wasm-compat.js>` as described in [Optional Detour wall-segment binding](lab.md#optional-detour-wall-segment-binding).
+Use `pnpm compare:catalog --full-evidence --update-report --detour-wasm=<path-to-wasm-compat.js>` from the lab checkout to refresh this section. The runner writes `.comparison/catalog-full.json` and `.comparison/catalog-full-performance.md`. Prepare the original inputs and pinned module first. [Full reproduction](reproduce-catalogue.md#full-node-catalogue-and-timings)
 
-To check coverage across runtimes, run `pnpm verify:coverage <catalogue-json> <explorer-acceptance-json>`. The Explorer input needs the four live SDK7 verdicts, including the two-guest result from [Remote landing pads](lab.md#remote-landing-pads). The saved complete report combines the hosted two-guest test with the other live checks.
+The saved full coverage check pairs the Node measurements with recorded local and hosted Explorer verdicts. [Verify saved evidence](reproduce-catalogue.md#verify-with-saved-evidence)
 
 <!-- catalog-performance:begin -->
 Run on 2026-11-25 UTC with Node 24.22.1, win32 10.0.26300 x64, Intel(R) Core(TM) Ultra 9 275HX. navcat 0.4.1, recast-navigation-js 0.44.0 with custom WASM (SHA-256 732e42f54be51d9f48110e8dd15ea4391fb639f2b357494ef824bdf9c2cb73da). Measured 164/164 cases, 327 case/backend pairs.

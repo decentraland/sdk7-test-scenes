@@ -122,6 +122,8 @@ The [full cookbook](docs/recipes.md) covers 29 recipes, including 28 Explorer me
 
 In one two-floor Desktop Explorer run, navcat opened the prepared mesh in **6 ms** and ran 64 queries in **6 ms**. Detour took **32 ms** to open, including stock WASM startup, and **4 ms** for the same query batch. The scene uses a millisecond clock. [Run conditions](docs/performance.md#two-floor-menu-example)
 
+Run the stock Node smoke from a clean checkout, or reproduce all 164 catalogue cases with the original maps, pinned Detour and saved or fresh Explorer verdicts. [Reproduction guide](docs/reproduce-catalogue.md)
+
 Match your case and engine variant in the [164-case Node comparison and 29 recipe phase timings](docs/performance.md#per-case-performance). The Node table measures fixture setup, work and assertions. Use the [Explorer query measurements](docs/performance.md#live-detour-probe) and [crowd load results](docs/performance.md#crowd-load-comparison) to design checks for startup, query batches and update budgets on your target client.
 
 The [lab reference](docs/lab.md) covers local setup, advanced traversal fixtures, reproducing the four-backend comparison and SDK7 integration. See [Rebuild the copy kits](docs/lab.md#rebuild-the-copy-kits) for packaging and independent build checks.
