@@ -1,0 +1,70 @@
+$ErrorActionPreference = 'Stop'
+$root = (Resolve-Path '.comparison').Path
+$folder = (Resolve-Path '.comparison/wall-segments-sdk').Path
+$cli = (Resolve-Path 'node_modules/@dcl/sdk-commands/dist/index.js').Path
+$node = (Get-Command node.exe).Source
+$clientDir = '<user profile>/AppData/Local/DecentralandLauncherLight/latest'
+$clientExe = Join-Path $clientDir 'Decentraland.exe'
+$port = 8000
+$mcp = 8001
+$realm = "http://127.0.0.1:$port"
+if (Get-Process -Name Decentraland -ErrorAction SilentlyContinue) { throw 'Explorer is already open.' }
+if (Get-NetTCPConnection -LocalPort $port,$mcp -State Listen -ErrorAction SilentlyContinue) { throw 'Preview ports already in use.' }
+$tag = 'detour-expanded-live'
+$stdout = Join-Path $root "$tag-preview.stdout.log"
+$stderr = Join-Path $root "$tag-preview.stderr.log"
+$previewArgs = '"{0}" start --skip-build --no-watch --no-client --port {1} --dir "{2}"' -f $cli,$port,$folder
+$server = Start-Process -FilePath $node -ArgumentList $previewArgs -WindowStyle Hidden -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+try {
+  $ready = $false
+  for ($i=0; $i -lt 16; $i++) {
+    if ($server.HasExited) { throw "Preview exited with $($server.ExitCode)." }
+    try { $null = Invoke-RestMethod -Uri "$realm/about" -TimeoutSec 2; $ready=$true; break } catch { Start-Sleep -Seconds 1 }
+  }
+  if (!$ready) { throw 'Local preview did not answer.' }
+  $body = @{jsonrpc='2.0';id=1;method='tools/call';params=@{name='get_scene_logs';arguments=@{limit=500}}} | ConvertTo-Json -Depth 7 -Compress
+  $headers = @{Accept='application/json, text/event-stream'}
+  $pattern = '\[(?:detour-wall-segments|detour-sliced-search)\] (\{[^\r\n]+\})'
+  foreach ($mode in @('windowed')) {
+    $log = Join-Path $root "$tag-$mode-player.log"
+    $flags = switch ($mode) { 'headless' { '-batchmode -nographics' }; 'batch-gpu' { '-batchmode' }; 'windowed' { '--windowed-mode --resolution 960x540' } }
+    $clientArgs = '-logFile "{0}" {1} --realm {2} --local-scene true --position 95,-11 --skip-auth-screen --skip-version-check true --skip-minimum-specs-screen --multi-instance --mcp-port {3}' -f $log,$flags,$realm,$mcp
+    $style = if ($mode -eq 'windowed') { 'Normal' } else { 'Hidden' }
+    $client = Start-Process -FilePath $clientExe -WorkingDirectory $clientDir -ArgumentList $clientArgs -WindowStyle $style -PassThru
+    Write-Output "Started $mode Explorer (PID $($client.Id))."
+    $events = @()
+    try {
+      $deadline = [datetime]::UtcNow.AddSeconds(48)
+      while ([datetime]::UtcNow -lt $deadline -and !$client.HasExited) {
+        if ((Test-Path $log) -and (Select-String -Path $log -SimpleMatch 'SkyboxToCubemapRendererFeature.Create' -Quiet)) { break }
+        try {
+          $reply = Invoke-RestMethod -Uri "http://127.0.0.1:$mcp/unity-explorer-mcp" -Method Post -ContentType 'application/json' -Headers $headers -Body $body -TimeoutSec 2
+          $events = @(foreach ($chunk in $reply.result.content) {
+            foreach ($match in [regex]::Matches($chunk.text, $pattern)) { $match.Groups[1].Value | ConvertFrom-Json }
+          })
+          if ($events.Count -ge 5 -or $events.verdict -contains 'error') { break }
+        } catch {}
+        Start-Sleep -Seconds 1
+      }
+      if (!$events.Count -and (Test-Path $log)) {
+        $events = @(foreach ($match in [regex]::Matches((Get-Content $log -Raw), $pattern)) { $match.Groups[1].Value | ConvertFrom-Json })
+      }
+      if ($events.Count) {
+        [IO.File]::WriteAllText((Join-Path $root "$tag-$mode.json"), (ConvertTo-Json -InputObject $events -Depth 15), [Text.UTF8Encoding]::new($false))
+        $events | Select-Object backend,variant,case,verdict | Format-Table -Wrap
+      }
+      if ($events.Count -eq 5 -and @($events | Where-Object verdict -ne 'pass').Count -eq 0) { Write-Output "PASS in $mode Explorer."; exit 0 }
+      if (Test-Path $log) {
+        Select-String -Path $log -Pattern 'GfxDevice|NullGfx|SkyboxToCubemapRendererFeature|Current loading stage:|Wasm|WebAssembly|[Ee]xception:|[Ee]rror loading scene|SDK7 wall-segments probe' | Select-Object -Last 14 | ForEach-Object Line
+      } else { Write-Output 'No Player log was produced.' }
+      if ($client.HasExited) { Write-Output "Explorer exited with code $($client.ExitCode)." }
+      if ($events.verdict -contains 'error') { exit 1 }
+    } finally {
+      if (!$client.HasExited -and $client.CloseMainWindow()) { $null = $client.WaitForExit(2200) }
+      if (!$client.HasExited) { Stop-Process -InputObject $client; $null = $client.WaitForExit(2500) }
+    }
+  }
+  exit 1
+} finally {
+  if (!$server.HasExited) { Stop-Process -InputObject $server; $null = $server.WaitForExit(2500) }
+}

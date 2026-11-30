@@ -1,0 +1,368 @@
+[
+  {
+    "stage": "start",
+    "count": 28
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-L-PARCELS",
+    "label": "L-shaped parcel bounds",
+    "variant": "union"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-L-PARCELS",
+    "label": "L-shaped parcel bounds",
+    "verdict": "pass",
+    "detail": "Logical 4 m display parcels. Union erosion keeps both seams and protects the cutout. The AABB cuts across the hole. Per-parcel erosion breaks the seams."
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-GLB-MASKS",
+    "label": "GLB collision masks"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-GLB-MASKS",
+    "label": "GLB collision masks",
+    "verdict": "fail",
+    "detail": "Error: The pointer-only panel and physics barrier must respond only in their distinct positions and collision layers. [{\"z\":3,\"meshes\":[]},{\"z\":3,\"meshes\":[]},{\"expectedX\":4.3,\"z\":4.8,\"meshes\":[]},{\"z\":4.8,\"meshes\":[]},{\"z\":10,\"meshes\":[]},{\"expectedX\":3.85,\"z\":10,\"meshes\":[{\"meshName\":\"barrier_collider\",\"position\":{\"x\":3.8499755859375,\"y\":0.8500000834465027,\"z\":10}}]},{\"expectedX\":4.3,\"z\":11.8,\"meshes\":[]},{\"z\":11.8,\"meshes\":[]}]"
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-CLICK-FLOOR",
+    "label": "Click destination on stacked floors"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-CLICK-FLOOR",
+    "label": "Click destination on stacked floors",
+    "verdict": "pass",
+    "detail": "Four actual Explorer rays: valid lower and upper floor, pointer decoration, and no destination. Dropping Y was caught even though the route still completed. {\"lowerPick\":{\"floor\":\"lower\",\"point\":[8,0,11]},\"upperPick\":{\"floor\":\"upper\",\"point\":[8,3,11]},\"flatEnd\":[8,0.1,11]}"
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-MIRRORED-GLB",
+    "label": "Mirrored GLB ramp"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-MIRRORED-GLB",
+    "label": "Mirrored GLB ramp",
+    "verdict": "pass",
+    "detail": "One and two negative axes need different winding. Correct routes pass three independent height sections per ramp. [{\"winding\":\"correct\",\"facing\":[true,true],\"reached\":[true,true]},{\"winding\":\"ignore-reflection\",\"facing\":[false,true],\"reached\":[false,true]},{\"winding\":\"always-reflect\",\"facing\":[true,false],\"reached\":[true,false]}] Explorer collider sections hit 6/6"
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-NAMED-MARKERS",
+    "label": "Named patrol markers"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-NAMED-MARKERS",
+    "label": "Named patrol markers",
+    "verdict": "pass",
+    "detail": "SDK7 resolves the authored marker names after recreation in reverse order. Renaming patrol-b prevents the patrol."
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-ANIMATOR",
+    "label": "Locomotion drives in-place animation"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-ANIMATOR",
+    "label": "Locomotion drives in-place animation",
+    "verdict": "pass",
+    "detail": "Walk and idle commands followed measured speed. Both logic roots matched. The marked red control plays a root-motion clip for visual comparison."
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-EXPLORER-REPLAY",
+    "label": "Record an Explorer navigation replay"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-EXPLORER-REPLAY",
+    "label": "Record an Explorer navigation replay",
+    "verdict": "pass",
+    "detail": "Recorded two real Explorer ray hits under stable floor keys. The latest bridge result wins. Save the tagged log line and replay it in CLI."
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-RAYCAST",
+    "label": "Navmesh ray on two floors",
+    "variant": "upper"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-RAYCAST",
+    "label": "Navmesh ray on two floors",
+    "verdict": "pass",
+    "detail": "The horizontal ray reaches both XZ targets. The polygon check accepts only the same-floor shortcut."
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-SWING-DOOR",
+    "label": "Door sweeps the waiting point",
+    "variant": "pocket"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-SWING-DOOR",
+    "label": "Door sweeps the waiting point",
+    "verdict": "pass",
+    "detail": "The pocket stays clear for the entire swing, then the short route opens."
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-CROUCH",
+    "label": "Stand, crouch, stand",
+    "variant": "crouch"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-CROUCH",
+    "label": "Stand, crouch, stand",
+    "verdict": "pass",
+    "detail": "Stand, crouch, stand. The early-rise reference intersects the ceiling footprint."
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-LONG-FRAME",
+    "label": "Two turns in one long frame",
+    "variant": "substeps"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-LONG-FRAME",
+    "label": "Two turns in one long frame",
+    "verdict": "pass",
+    "detail": "One 300 ms step visits both corners in order and matches nine short steps within 2 cm."
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-INTERCEPT",
+    "label": "Intercept a patrol upstairs",
+    "variant": "predictive"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-INTERCEPT",
+    "label": "Intercept a patrol upstairs",
+    "verdict": "pass",
+    "detail": "The forecast chooses the near ramp. The pursuer waits on the upper gallery for the other patrol."
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-CONCEALED",
+    "label": "Find a route with cover",
+    "variant": "hidden"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-CONCEALED",
+    "label": "Find a route with cover",
+    "verdict": "pass",
+    "detail": "Both endpoints are out of view. The short route crosses the sight cone. Selected covered detour."
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-CONVEYOR",
+    "label": "Reversible conveyor",
+    "variant": "forward"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-CONVEYOR",
+    "label": "Reversible conveyor",
+    "verdict": "pass",
+    "detail": "The 5 m belt runs at 3 m/s. Eastbound: belt. Westbound: bypass. The displayed route exercises bypass."
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-ROBOT-TURN",
+    "label": "Turn a long robot at a station",
+    "variant": "wide"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-ROBOT-TURN",
+    "label": "Turn a long robot at a station",
+    "verdict": "pass",
+    "detail": "Station selected: wide. End poses fit a 1.50 m bay. The centered turn needs 1.551 m."
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-PATROL",
+    "label": "Patrol on one floor",
+    "variant": "checked"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-PATROL",
+    "label": "Patrol on one floor",
+    "verdict": "pass",
+    "detail": "A bounded seeded sample keeps only positions with the intended Y, XZ radius and a complete corridor."
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-AREA-WAYPOINTS",
+    "label": "Area and portal crossings",
+    "variant": "areas"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-AREA-WAYPOINTS",
+    "label": "Area and portal crossings",
+    "verdict": "pass",
+    "detail": "The same corridor yields distinct portal and area events. A clipped waypoint list must not complete the route. {\"plain\":[[2,0.2500000029802322,3],[8,0.2500000029802322,3]],\"areas\":[[2,0.2500000029802322,3],[5,0.2500000029802322,3],[7,0.2500000029802322,3],[8,0.2500000029802322,3]],\"all\":[[2,0.2500000029802322,3],[3,0.2500000029802322,3],[5,0.2500000029802322,3],[7,0.2500000029802322,3],[8,0.2500000029802322,3]],\"truncated\":{\"points\":[[2,0.2500000029802322,3],[3,0.2500000029802322,3],[5,0.2500000029802322,3]],\"success\":true,\"end\":false,\"limited\":true}}"
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-SPILL",
+    "label": "Spill on the lower floor",
+    "variant": "lower"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-SPILL",
+    "label": "Spill on the lower floor",
+    "verdict": "pass",
+    "detail": "Exact polygon containment and floor scope prevent a lower spill from altering the upper route. {\"low\":[8,24,28,44,60,76,72],\"high\":[10,26,42,58,74],\"tagged\":[40,56],\"narrow\":[40,56],\"baselineLower\":[8,24,40,56,72],\"baselineUpper\":[10,26,42,58,74],\"truncatedProbe\":false}"
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-LINK-DISPATCH",
+    "label": "Coincident off-mesh actions",
+    "variant": "normal"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-LINK-DISPATCH",
+    "label": "Coincident off-mesh actions",
+    "verdict": "pass",
+    "detail": "Coincident geometry cannot identify the action. The corridor’s chosen link key alone tells the executor whether to climb or vault. {\"staff\":13,\"public\":17,\"coordinateOnly\":13,\"staleRejectedAfterReuse\":true,\"denied\":true,\"sameGeometry\":true}"
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-BAKE-LANDING",
+    "label": "Keep the intermediate landing",
+    "variant": "kept"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-BAKE-LANDING",
+    "label": "Keep the intermediate landing",
+    "verdict": "pass",
+    "detail": "The same authored landing is navigable only when the minimum region area preserves it. Links independently control connectivity. {\"landingPresent\":true,\"largeIslandsPresent\":true,\"linkIds\":[3,5],\"minArea\":4}"
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-PORTAL-WALL",
+    "label": "Portal or wall by NPC",
+    "variant": "allowed"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-PORTAL-WALL",
+    "label": "Portal or wall by NPC",
+    "verdict": "pass",
+    "detail": "The identical line is a portal with the staff filter and a wall with the visitor filter. An unfiltered overlay misleads visitor diagnostics. {\"enabled\":[{\"ref\":null,\"a\":[1.3,0.2500000029802322,2.3],\"b\":[3,0.2500000029802322,2.3]},{\"ref\":2,\"a\":[3,0.2500000029802322,2.3],\"b\":[3,0.2500000029802322,3.7]},{\"ref\":null,\"a\":[3,0.2500000029802322,3.7],\"b\":[1.3,0.2500000029802322,3.7]},{\"ref\":null,\"a\":[1.3,0.2500000029802322,3.7],\"b\":[1.3,0.2500000029802322,2.3]}],\"disabled\":[{\"ref\":null,\"a\":[1.3,0.2500000029802322,2.3],\"b\":[3,0.2500000029802322,2.3]},{\"ref\":null,\"a\":[3,0.2500000029802322,2.3],\"b\":[3,0.2500000029802322,3.7]},{\"ref\":null,\"a\":[3,0.2500000029802322,3.7],\"b\":[1.3,0.2500000029802322,3.7]},{\"ref\":null,\"a\":[1.3,0.2500000029802322,3.7],\"b\":[1.3,0.2500000029802322,2.3]}],\"wallOnly\":[{\"ref\":null,\"a\":[1.3,0.2500000029802322,2.3],\"b\":[3,0.2500000029802322,2.3]},{\"ref\":null,\"a\":[3,0.2500000029802322,2.3],\"b\":[3,0.2500000029802322,3.7]},{\"ref\":null,\"a\":[3,0.2500000029802322,3.7],\"b\":[1.3,0.2500000029802322,3.7]},{\"ref\":null,\"a\":[1.3,0.2500000029802322,3.7],\"b\":[1.3,0.2500000029802322,2.3]}]}"
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-PRUNE-ISLANDS",
+    "label": "Prune islands from two spawns",
+    "variant": "two-spawns"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-PRUNE-ISLANDS",
+    "label": "Prune islands from two spawns",
+    "verdict": "pass",
+    "detail": "Directed flood fill keeps legal spawn regions and the outward landing. Reverse-only decoration is rejected. {\"towardSpawn\":true,\"awayFromSpawn\":false,\"retained\":[true,true,true,false,false]}"
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-CROWD-OVERRIDE",
+    "label": "Crowd velocity override",
+    "variant": "normal"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-CROWD-OVERRIDE",
+    "label": "Crowd velocity override",
+    "verdict": "pass",
+    "detail": "The same crowd processes the authored requests without writing an agent position. {\"accepted\":true,\"goalMovedFirst\":true,\"pocket\":[3.4365255736421343,0.2500000029802322,4.012363315246762],\"afterReset\":[3.4365255736421343,0.2500000029802322,4.23014109302454],\"stopDrift\":0,\"maxZ\":5.7,\"last\":[5.992057239865514,0.2500000029802322,4.504154959667421],\"neverArrivedA\":true}"
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-CROWD-POLICY",
+    "label": "Crowd access policies",
+    "variant": "individual"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-CROWD-POLICY",
+    "label": "Crowd access policies",
+    "verdict": "pass",
+    "detail": "Two agents in one crowd take distinct lanes. Swapping the filters swaps lanes on the way back. {\"first\":{\"acknowledged\":true,\"lanes\":[-1,1],\"arrived\":2},\"returnLanes\":[1,-1],\"secondArrived\":2}"
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-IMPORT-ROLLBACK",
+    "label": "Recover from a failed import",
+    "variant": "atomic"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-IMPORT-ROLLBACK",
+    "label": "Recover from a failed import",
+    "verdict": "pass",
+    "detail": "Two tiles staged, then the schema check failed. Revision A survived intact. A full retry published B and invalidated the cached route."
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-STREAMING-MEMORY",
+    "label": "Bound tile streaming",
+    "variant": "window"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-STREAMING-MEMORY",
+    "label": "Bound tile streaming",
+    "verdict": "pass",
+    "detail": "A sliding window stays within three live tiles. Evicted refs become invalid, transient agents are removed and only the latest route survives."
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-URGENT-REPLAN",
+    "label": "Schedule urgent replans",
+    "variant": "priority"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-URGENT-REPLAN",
+    "label": "Schedule urgent replans",
+    "verdict": "pass",
+    "detail": "The leader gets a new bypass on the closing tick. A background quota makes progress through the burst and the old result is discarded."
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-SCENE-RESUME",
+    "label": "Resume after fullscreen UI"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-SCENE-RESUME",
+    "label": "Resume after fullscreen UI",
+    "verdict": "fail",
+    "detail": "Error: Open the Explorer map or backpack to deliver a fullscreen visibility transition."
+  },
+  {
+    "stage": "done",
+    "passed": 26,
+    "count": 28
+  }
+]

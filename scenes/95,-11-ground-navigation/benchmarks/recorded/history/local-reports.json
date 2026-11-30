@@ -1,0 +1,201 @@
+{
+  "records": [
+    {
+      "group": "coupled-floors",
+      "source": "coupled-floors.json",
+      "path": "experiments/coupled-floors/coupled-floors.json",
+      "byteLength": 50018,
+      "sha256": "1ed787179bc1145e2425b6d4beff8980d7e8bcdcbd07b31cf6438918bf0523dc"
+    },
+    {
+      "group": "coupled-floors",
+      "source": "coupled-floors-explorer-results.json",
+      "path": "experiments/coupled-floors/coupled-floors-explorer-results.json",
+      "byteLength": 847,
+      "sha256": "f3994b70ac7a709fe4cdfe246a6e4751cb65ec0ed98f6b5b43848fec86d7d878"
+    },
+    {
+      "group": "coupled-floors",
+      "source": "coupled-workers.json",
+      "path": "experiments/coupled-floors/coupled-workers.json",
+      "byteLength": 219076,
+      "sha256": "5e9e17765fe815ad16a6be68b1e405f7b457349b9536b08f295d0a53b4f2b063"
+    },
+    {
+      "group": "lift-transfer",
+      "source": "lift-transfer.json",
+      "path": "experiments/lift-transfer/lift-transfer.json",
+      "byteLength": 210532,
+      "sha256": "84abc50672233fc1e5a41f976210a144f38b4b683513972d38a5935aa8145327"
+    },
+    {
+      "group": "lift-transfer",
+      "source": "lift-transfer-explorer-results.json",
+      "path": "experiments/lift-transfer/lift-transfer-explorer-results.json",
+      "byteLength": 2350,
+      "sha256": "b90ffaec621dd79c35e9a0531246819d513f9399a19154eab544be0960fecd77"
+    },
+    {
+      "group": "bridge",
+      "source": "destructible-bridge.json",
+      "path": "experiments/bridge/destructible-bridge.json",
+      "byteLength": 2314259,
+      "sha256": "2852cf4d2c38ffc40feff4295b1e8584b9a781c716cfafa79f03dd8788da796f"
+    },
+    {
+      "group": "bridge",
+      "source": "destructible-bridge-explorer-results.json",
+      "path": "experiments/bridge/destructible-bridge-explorer-results.json",
+      "byteLength": 16306,
+      "sha256": "3a4bf60ba114fc0a20fe5d1788c66f2f16576d6f2457922a7dec50b0d89f655f"
+    },
+    {
+      "group": "bridge",
+      "source": "destructible-dotsnav-input.json",
+      "path": "experiments/bridge/destructible-dotsnav-input.json",
+      "byteLength": 9879,
+      "sha256": "4f5784591f619735e01a2e6190ab0002ca3b6e3a220321d3207b3e4a7a61562c"
+    },
+    {
+      "group": "bridge",
+      "source": "destructible-dotsnav-native.json",
+      "path": "experiments/bridge/destructible-dotsnav-native.json",
+      "byteLength": 28065,
+      "sha256": "5dc073a0a515bbb3f6b2c41897daa714c8364797862ec4e4e0cc0c34765e614a"
+    },
+    {
+      "group": "bridge",
+      "source": "destructible-dotsnav-verified.json",
+      "path": "experiments/bridge/destructible-dotsnav-verified.json",
+      "byteLength": 35982,
+      "sha256": "0cd84de50e03530dbc5e939a449363256922b57646660c2a304216d2dec78aeb"
+    },
+    {
+      "group": "bridge",
+      "source": "destructible-dotsnav-first-native.json",
+      "path": "experiments/bridge/destructible-dotsnav-first-native.json",
+      "byteLength": 24334,
+      "sha256": "32e994177fb8f050642ad8c9fd9fd4b66d9ee9b08b6e76a754ca4bc8bfda8cf6"
+    },
+    {
+      "group": "bridge",
+      "source": "destructible-dotsnav-first-verified.json",
+      "path": "experiments/bridge/destructible-dotsnav-first-verified.json",
+      "byteLength": 28955,
+      "sha256": "ae370535e9feafb224733efe41fd95b4a656d4ecc444d8b2c54d71d35b992c25"
+    },
+    {
+      "group": "bridge",
+      "source": "random-bridge.json",
+      "path": "experiments/bridge/random-bridge.json",
+      "byteLength": 2077527,
+      "sha256": "03579f89124164643f01d8a1c06d158220abf303f836a61999842fe887ed2177"
+    },
+    {
+      "group": "bridge",
+      "source": "random-bridge-explorer-results.json",
+      "path": "experiments/bridge/random-bridge-explorer-results.json",
+      "byteLength": 14333,
+      "sha256": "4e238aadd47b951ffa020eeba572aa844fb0e5a6ad2237003b86b97d901bf23b"
+    },
+    {
+      "group": "delivery",
+      "source": "htn-delivery.json",
+      "path": "experiments/delivery/htn-delivery.json",
+      "byteLength": 3086007,
+      "sha256": "f1da436494a7464e82cab9c7142e3c2d2a2a4afef79b316829550eb35e6eee50"
+    },
+    {
+      "group": "delivery",
+      "source": "htn-delivery-explorer-results.json",
+      "path": "experiments/delivery/htn-delivery-explorer-results.json",
+      "byteLength": 83480,
+      "sha256": "d1af56b0586bb7b3b3fcb676cbee7461ab3a23fe9f1c0aa3c52fd8d57ebb0f2f"
+    },
+    {
+      "group": "delivery",
+      "source": "htn-delivery-profile-explorer-results.json",
+      "path": "experiments/delivery/htn-delivery-profile-explorer-results.json",
+      "byteLength": 105225,
+      "sha256": "49c197408d9dcddc1d5eb2aae8447e740f8af52b038a753da1188423e540c23e"
+    },
+    {
+      "group": "copy-kits",
+      "source": "glb-kit-measurements.json",
+      "path": "experiments/copy-kits/glb-kit-measurements.json",
+      "byteLength": 1406,
+      "sha256": "f2d2ee03e5dc6805fd7dd2bffbf16c53545130aef7dc1ab372cef3e1eb8b3796"
+    },
+    {
+      "group": "copy-kits",
+      "source": "glb-kit-headless.json",
+      "path": "experiments/copy-kits/glb-kit-headless.json",
+      "byteLength": 980,
+      "sha256": "40e865c48cc9688ed7f26640702fe3b2d4c57266901efd7c12062e4bdf0f37a2"
+    },
+    {
+      "group": "copy-kits",
+      "source": "patched-folders-headless.json",
+      "path": "experiments/copy-kits/patched-folders-headless.json",
+      "byteLength": 980,
+      "sha256": "a71c90f4094499dad951de95b888151255b468f39ed491a0cac26787461f0029"
+    },
+    {
+      "group": "copy-kits",
+      "source": "patched-folders-headless-final.json",
+      "path": "experiments/copy-kits/patched-folders-headless-final.json",
+      "byteLength": 980,
+      "sha256": "22f45b4570d915c69cb1b234c5a96a6a1ff2fca51d713cb6c0eebb166d78b362"
+    },
+    {
+      "group": "detour-ab",
+      "source": "detour-runtime-ab-mesh.json",
+      "path": "experiments/detour-ab/detour-runtime-ab-mesh.json",
+      "byteLength": 16380,
+      "sha256": "eaf5c4398664ee822e22bdcff2e3837538fddfbd97425b08cdcd9b07e3d22bb6"
+    },
+    {
+      "group": "detour-ab",
+      "source": "detour-runtime-ab.json",
+      "path": "experiments/detour-ab/detour-runtime-ab.json",
+      "byteLength": 16591,
+      "sha256": "c257a26a74df5f92787b1333f1237ca7f27c17f89467272681a06a4eb5a31e20"
+    },
+    {
+      "group": "traversal",
+      "source": "traversal-compare-explorer-retry.json",
+      "path": "experiments/traversal/traversal-compare-explorer-retry.json",
+      "byteLength": 46328,
+      "sha256": "6fd8b236785d096930da62b3b2ce4d15bbcc406a0e8e5426d49dcc10a0261359"
+    },
+    {
+      "group": "traversal",
+      "source": "traversal-compare-windowed.json",
+      "path": "experiments/traversal/traversal-compare-windowed.json",
+      "byteLength": 71,
+      "sha256": "c73d2d2d52f5f61e3a6cde22a56a1251e651bd6f95abc21eb98b2c47450c3567"
+    },
+    {
+      "group": "traversal",
+      "source": "traversal-compare-with-elevator.json",
+      "path": "experiments/traversal/traversal-compare-with-elevator.json",
+      "byteLength": 55968,
+      "sha256": "3409cfe228a634061b24f1fbf19e85da9b519634829276bfd8db393dc533d2d0"
+    },
+    {
+      "group": "traversal",
+      "source": "traversal-explorer.json",
+      "path": "experiments/traversal/traversal-explorer.json",
+      "byteLength": 50282,
+      "sha256": "b83a32297add0fcdce1d4bb9225bb99922ab7b41f88db1d19de74c309a86e89f"
+    },
+    {
+      "group": "clearance",
+      "source": "landmass-legacy-procedural-check.json",
+      "path": "experiments/clearance/landmass-legacy-procedural-check.json",
+      "byteLength": 2399,
+      "sha256": "95294ed160c1424069cdfeb62441511a4e846007fdc2beb1619b3e9ceb945ac6"
+    }
+  ],
+  "omitted": []
+}

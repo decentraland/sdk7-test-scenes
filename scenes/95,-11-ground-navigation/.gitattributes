@@ -1,3 +1,11 @@
 creator/detour/src/navmesh/detour-wasm.mjs binary
 benchmarks/moving-ai/*.map -text -diff
 benchmarks/moving-ai/**/*.scen -text -diff
+benchmarks/recorded/history/initial/**/*.json -text -diff
+benchmarks/recorded/history/supplemental/**/*.json -text -diff
+benchmarks/recorded/history/experiments/**/*.json -text -diff
+benchmarks/recorded/history/*.json text eol=lf
+docs/research/** text eol=lf
+scripts/compare-detour-runtime-ab.ts text eol=lf
+scripts/navigation-diagnostics/*.mts text eol=lf
+tools/catalog/upstream-patches/*.patch -text whitespace=-blank-at-eol

@@ -10,4 +10,5 @@ test
 tools
 creator
 benchmarks
+docs/research
 tsconfig.json

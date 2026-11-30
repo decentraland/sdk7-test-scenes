@@ -1,0 +1,27 @@
+[
+  {
+    "stage": "start",
+    "count": 1
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-SCENE-RESUME",
+    "label": "Resume after fullscreen UI"
+  },
+  {
+    "stage": "map-visible",
+    "id": "RECIPE-SCENE-RESUME"
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-SCENE-RESUME",
+    "label": "Resume after fullscreen UI",
+    "verdict": "fail",
+    "detail": "Timed out in Explorer."
+  },
+  {
+    "stage": "done",
+    "passed": 0,
+    "count": 1
+  }
+]

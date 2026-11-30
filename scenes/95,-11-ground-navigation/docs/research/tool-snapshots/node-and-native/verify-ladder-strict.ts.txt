@@ -1,0 +1,16 @@
+import { init } from 'recast-navigation'
+import { contestedLadder } from '../src/traversal/fixtures/ladder'
+import { createTraversalSimulation } from '../src/traversal/simulation'
+import { createTraversalRouter } from '../tools/sdk-detour-probe/traversal-routing'
+await init()
+for (const backend of ['reference', 'navcat','detour'] as const) {
+  for (const variant of contestedLadder.variants) {
+    const router = backend === 'reference' ? undefined : createTraversalRouter(backend, () => 0)
+    const simulation = createTraversalSimulation(contestedLadder.create(variant.id, router?.route))
+    let frame = simulation.frame()
+    while (frame.verdict === 'running') frame = simulation.tick()
+    console.log(backend, variant.id, simulation.ticks(), frame.verdict, frame.detail)
+    if (frame.verdict !== 'pass') process.exitCode=1
+    router?.dispose()
+  }
+}

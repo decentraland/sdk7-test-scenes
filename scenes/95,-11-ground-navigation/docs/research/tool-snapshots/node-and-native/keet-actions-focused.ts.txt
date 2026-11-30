@@ -1,0 +1,15 @@
+import { init } from 'recast-navigation'
+import { advancedActionCases } from '../tools/catalog/advanced-actions'
+import { executionCases } from '../tools/catalog/execution'
+import { topologyCases } from '../tools/catalog/topology'
+
+await init()
+const requested = new Set(process.argv.slice(2))
+for (const fixture of [...executionCases, ...advancedActionCases, ...topologyCases]) {
+  if (requested.size && !requested.has(fixture.id)) continue
+  for (const backend of ['navcat', 'detour'] as const) {
+    const result = await fixture.run(backend)
+    console.log(fixture.id, backend, result.status, result.detail)
+    if (result.status !== 'pass') process.exitCode = 1
+  }
+}

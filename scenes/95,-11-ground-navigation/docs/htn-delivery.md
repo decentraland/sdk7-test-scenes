@@ -33,7 +33,7 @@ The delivery executor requires a complete route to start moving. The compact car
 
 ## Adapt the recipe
 
-Start with the [navmesh creator kits](../README.md#choose-and-copy-a-navigation-kit) and the [HTN copy instructions](../../96,-11-htn-planner/src/htn-planner/README.md). Copy the `src/recipes/delivery` folder and mount `helperDeliveryTest` in your own menu, or copy `planning.ts` and `run.ts` and supply your own map and visual adapter. In a standalone project, point the imports in `planning.ts` at your local `src/htn-planner/htn` directory. Keep the planner's license notices with the bundled scene. The lab bundles the pure planner directly from the sibling source in the repository.
+Start with the [navmesh creator kits](../README.md#choose-and-copy-a-navigation-kit) and the [HTN copy instructions](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/96,-11-htn-planner/src/htn-planner/README.md). Copy the `src/recipes/delivery` folder and mount `helperDeliveryTest` in your own menu, or copy `planning.ts` and `run.ts` and supply your own map and visual adapter. In a standalone project, point the imports in `planning.ts` at your local `src/htn-planner/htn` directory. Keep the planner's license notices with the bundled scene. The lab bundles the pure planner directly from the sibling source in the repository.
 
 To keep the example map and visuals, retain the imported support files. The example uses `src/recipes/types.ts`, `src/navigation.ts`, the navmesh runtime, the Detour baker in `tools/navmesh/bake-detour.ts`, and the slab, clearance and follower helpers in `src/procedural`. To use a map you already have, supply the same floor-local `route` contract and replace the fixture's portal data.
 

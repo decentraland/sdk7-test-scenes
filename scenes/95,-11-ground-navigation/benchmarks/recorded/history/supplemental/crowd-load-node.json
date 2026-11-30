@@ -1,0 +1,446 @@
+[
+  {
+    "backend": "navcat",
+    "count": 32,
+    "door": "open",
+    "repeat": 1,
+    "steps": 1350,
+    "arrived": 26,
+    "lastArrivalSeconds": 27.466666666666665,
+    "minDistance": 0.5374759898182362,
+    "overlapSteps": 31,
+    "passages": [
+      16,
+      16
+    ],
+    "meanUpdateAndSnapshotMs": 0.7847301515151518
+  },
+  {
+    "backend": "detour",
+    "count": 32,
+    "door": "open",
+    "repeat": 1,
+    "steps": 1350,
+    "arrived": 29,
+    "lastArrivalSeconds": 22.2,
+    "minDistance": 0.49575881012880296,
+    "overlapSteps": 62,
+    "passages": [
+      19,
+      19
+    ],
+    "meanUpdateAndSnapshotMs": 0.22074401515151293
+  },
+  {
+    "backend": "navcat",
+    "count": 32,
+    "door": "closes",
+    "repeat": 1,
+    "steps": 1350,
+    "arrived": 29,
+    "lastArrivalSeconds": 30.8,
+    "minDistance": 0.5539321165462101,
+    "overlapSteps": 14,
+    "passages": [
+      16,
+      16
+    ],
+    "meanUpdateAndSnapshotMs": 0.5775659090909117,
+    "gateCrossings": 0,
+    "maxSnap": 0,
+    "reissueMs": 1.8496000000000095,
+    "replanQueriesMs": 8.273199999999633,
+    "detourRoutes": 32
+  },
+  {
+    "backend": "detour",
+    "count": 32,
+    "door": "closes",
+    "repeat": 1,
+    "steps": 1350,
+    "arrived": 31,
+    "lastArrivalSeconds": 39.86666666666667,
+    "minDistance": 0.4835023451716801,
+    "overlapSteps": 105,
+    "passages": [
+      18,
+      18
+    ],
+    "meanUpdateAndSnapshotMs": 0.25274363636363323,
+    "gateCrossings": 0,
+    "maxSnap": 0,
+    "reissueMs": 0.6977999999999156,
+    "replanQueriesMs": 4.0362999999997555,
+    "detourRoutes": 32
+  },
+  {
+    "backend": "navcat",
+    "count": 64,
+    "door": "open",
+    "repeat": 1,
+    "steps": 1350,
+    "arrived": 25,
+    "lastArrivalSeconds": 44.833333333333336,
+    "minDistance": 0.4689691196420035,
+    "overlapSteps": 297,
+    "passages": [
+      41,
+      25
+    ],
+    "meanUpdateAndSnapshotMs": 2.53748651515151
+  },
+  {
+    "backend": "detour",
+    "count": 64,
+    "door": "open",
+    "repeat": 1,
+    "steps": 1350,
+    "arrived": 54,
+    "lastArrivalSeconds": 37.9,
+    "minDistance": 0.00000762939453125,
+    "overlapSteps": 243,
+    "passages": [
+      45,
+      45
+    ],
+    "meanUpdateAndSnapshotMs": 0.5996778030303032
+  },
+  {
+    "backend": "navcat",
+    "count": 64,
+    "door": "closes",
+    "repeat": 1,
+    "steps": 1350,
+    "arrived": 39,
+    "lastArrivalSeconds": 43.7,
+    "minDistance": 0.47013936498399755,
+    "overlapSteps": 166,
+    "passages": [
+      33,
+      36
+    ],
+    "meanUpdateAndSnapshotMs": 2.1026781818181752,
+    "gateCrossings": 0,
+    "maxSnap": 0,
+    "reissueMs": 1.353399999999965,
+    "replanQueriesMs": 2.4112999999997555,
+    "detourRoutes": 64
+  },
+  {
+    "backend": "detour",
+    "count": 64,
+    "door": "closes",
+    "repeat": 1,
+    "steps": 1350,
+    "arrived": 48,
+    "lastArrivalSeconds": 44.8,
+    "minDistance": 0.0007228851318359375,
+    "overlapSteps": 414,
+    "passages": [
+      39,
+      39
+    ],
+    "meanUpdateAndSnapshotMs": 0.7092878030303037,
+    "gateCrossings": 0,
+    "maxSnap": 0,
+    "reissueMs": 1.3032000000002881,
+    "replanQueriesMs": 3.1107000000010885,
+    "detourRoutes": 64
+  },
+  {
+    "backend": "navcat",
+    "count": 32,
+    "door": "open",
+    "repeat": 2,
+    "steps": 1350,
+    "arrived": 26,
+    "lastArrivalSeconds": 27.466666666666665,
+    "minDistance": 0.5374759898182362,
+    "overlapSteps": 31,
+    "passages": [
+      16,
+      16
+    ],
+    "meanUpdateAndSnapshotMs": 0.6718459848484778
+  },
+  {
+    "backend": "detour",
+    "count": 32,
+    "door": "open",
+    "repeat": 2,
+    "steps": 1350,
+    "arrived": 29,
+    "lastArrivalSeconds": 22.2,
+    "minDistance": 0.49575881012880296,
+    "overlapSteps": 62,
+    "passages": [
+      19,
+      19
+    ],
+    "meanUpdateAndSnapshotMs": 0.21061484848485248
+  },
+  {
+    "backend": "navcat",
+    "count": 32,
+    "door": "closes",
+    "repeat": 2,
+    "steps": 1350,
+    "arrived": 29,
+    "lastArrivalSeconds": 30.8,
+    "minDistance": 0.5539321165462101,
+    "overlapSteps": 14,
+    "passages": [
+      16,
+      16
+    ],
+    "meanUpdateAndSnapshotMs": 0.5548795454545432,
+    "gateCrossings": 0,
+    "maxSnap": 0,
+    "reissueMs": 0.8243000000002212,
+    "replanQueriesMs": 1.3760999999994965,
+    "detourRoutes": 32
+  },
+  {
+    "backend": "detour",
+    "count": 32,
+    "door": "closes",
+    "repeat": 2,
+    "steps": 1350,
+    "arrived": 31,
+    "lastArrivalSeconds": 39.86666666666667,
+    "minDistance": 0.4835023451716801,
+    "overlapSteps": 105,
+    "passages": [
+      18,
+      18
+    ],
+    "meanUpdateAndSnapshotMs": 0.24041757575758063,
+    "gateCrossings": 0,
+    "maxSnap": 0,
+    "reissueMs": 0.6383000000005268,
+    "replanQueriesMs": 1.6748000000006869,
+    "detourRoutes": 32
+  },
+  {
+    "backend": "navcat",
+    "count": 64,
+    "door": "open",
+    "repeat": 2,
+    "steps": 1350,
+    "arrived": 25,
+    "lastArrivalSeconds": 44.833333333333336,
+    "minDistance": 0.4689691196420035,
+    "overlapSteps": 297,
+    "passages": [
+      41,
+      25
+    ],
+    "meanUpdateAndSnapshotMs": 2.5436437121212006
+  },
+  {
+    "backend": "detour",
+    "count": 64,
+    "door": "open",
+    "repeat": 2,
+    "steps": 1350,
+    "arrived": 54,
+    "lastArrivalSeconds": 37.9,
+    "minDistance": 0.00000762939453125,
+    "overlapSteps": 243,
+    "passages": [
+      45,
+      45
+    ],
+    "meanUpdateAndSnapshotMs": 0.6029106818181762
+  },
+  {
+    "backend": "navcat",
+    "count": 64,
+    "door": "closes",
+    "repeat": 2,
+    "steps": 1350,
+    "arrived": 39,
+    "lastArrivalSeconds": 43.7,
+    "minDistance": 0.47013936498399755,
+    "overlapSteps": 166,
+    "passages": [
+      33,
+      36
+    ],
+    "meanUpdateAndSnapshotMs": 2.1768949242424243,
+    "gateCrossings": 0,
+    "maxSnap": 0,
+    "reissueMs": 0.889100000000326,
+    "replanQueriesMs": 2.2176999999974214,
+    "detourRoutes": 64
+  },
+  {
+    "backend": "detour",
+    "count": 64,
+    "door": "closes",
+    "repeat": 2,
+    "steps": 1350,
+    "arrived": 48,
+    "lastArrivalSeconds": 44.8,
+    "minDistance": 0.0007228851318359375,
+    "overlapSteps": 414,
+    "passages": [
+      39,
+      39
+    ],
+    "meanUpdateAndSnapshotMs": 0.7243059090908955,
+    "gateCrossings": 0,
+    "maxSnap": 0,
+    "reissueMs": 0.5535999999992782,
+    "replanQueriesMs": 2.2595000000001164,
+    "detourRoutes": 64
+  },
+  {
+    "backend": "navcat",
+    "count": 32,
+    "door": "open",
+    "repeat": 3,
+    "steps": 1350,
+    "arrived": 26,
+    "lastArrivalSeconds": 27.466666666666665,
+    "minDistance": 0.5374759898182362,
+    "overlapSteps": 31,
+    "passages": [
+      16,
+      16
+    ],
+    "meanUpdateAndSnapshotMs": 0.611578863636345
+  },
+  {
+    "backend": "detour",
+    "count": 32,
+    "door": "open",
+    "repeat": 3,
+    "steps": 1350,
+    "arrived": 29,
+    "lastArrivalSeconds": 22.2,
+    "minDistance": 0.49575881012880296,
+    "overlapSteps": 62,
+    "passages": [
+      19,
+      19
+    ],
+    "meanUpdateAndSnapshotMs": 0.16960242424240388
+  },
+  {
+    "backend": "navcat",
+    "count": 32,
+    "door": "closes",
+    "repeat": 3,
+    "steps": 1350,
+    "arrived": 29,
+    "lastArrivalSeconds": 30.8,
+    "minDistance": 0.5539321165462101,
+    "overlapSteps": 14,
+    "passages": [
+      16,
+      16
+    ],
+    "meanUpdateAndSnapshotMs": 0.4599850757575895,
+    "gateCrossings": 0,
+    "maxSnap": 0,
+    "reissueMs": 0.5102000000006228,
+    "replanQueriesMs": 1.3811000000023341,
+    "detourRoutes": 32
+  },
+  {
+    "backend": "detour",
+    "count": 32,
+    "door": "closes",
+    "repeat": 3,
+    "steps": 1350,
+    "arrived": 31,
+    "lastArrivalSeconds": 39.86666666666667,
+    "minDistance": 0.4835023451716801,
+    "overlapSteps": 105,
+    "passages": [
+      18,
+      18
+    ],
+    "meanUpdateAndSnapshotMs": 0.18736575757576993,
+    "gateCrossings": 0,
+    "maxSnap": 0,
+    "reissueMs": 0.49680000000080327,
+    "replanQueriesMs": 1.537400000001071,
+    "detourRoutes": 32
+  },
+  {
+    "backend": "navcat",
+    "count": 64,
+    "door": "open",
+    "repeat": 3,
+    "steps": 1350,
+    "arrived": 25,
+    "lastArrivalSeconds": 44.833333333333336,
+    "minDistance": 0.4689691196420035,
+    "overlapSteps": 297,
+    "passages": [
+      41,
+      25
+    ],
+    "meanUpdateAndSnapshotMs": 2.800851363636359
+  },
+  {
+    "backend": "detour",
+    "count": 64,
+    "door": "open",
+    "repeat": 3,
+    "steps": 1350,
+    "arrived": 54,
+    "lastArrivalSeconds": 37.9,
+    "minDistance": 0.00000762939453125,
+    "overlapSteps": 243,
+    "passages": [
+      45,
+      45
+    ],
+    "meanUpdateAndSnapshotMs": 0.6329193181818151
+  },
+  {
+    "backend": "navcat",
+    "count": 64,
+    "door": "closes",
+    "repeat": 3,
+    "steps": 1350,
+    "arrived": 39,
+    "lastArrivalSeconds": 43.7,
+    "minDistance": 0.47013936498399755,
+    "overlapSteps": 166,
+    "passages": [
+      33,
+      36
+    ],
+    "meanUpdateAndSnapshotMs": 1.8313987878787885,
+    "gateCrossings": 0,
+    "maxSnap": 0,
+    "reissueMs": 1.2043000000012398,
+    "replanQueriesMs": 2.199800000002142,
+    "detourRoutes": 64
+  },
+  {
+    "backend": "detour",
+    "count": 64,
+    "door": "closes",
+    "repeat": 3,
+    "steps": 1350,
+    "arrived": 48,
+    "lastArrivalSeconds": 44.8,
+    "minDistance": 0.0007228851318359375,
+    "overlapSteps": 414,
+    "passages": [
+      39,
+      39
+    ],
+    "meanUpdateAndSnapshotMs": 0.5954528030302919,
+    "gateCrossings": 0,
+    "maxSnap": 0,
+    "reissueMs": 0.8358000000007451,
+    "replanQueriesMs": 2.165899999999965,
+    "detourRoutes": 64
+  }
+]

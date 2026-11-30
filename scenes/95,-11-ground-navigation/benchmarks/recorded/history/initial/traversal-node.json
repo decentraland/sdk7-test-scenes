@@ -1,0 +1,3190 @@
+{
+  "runs": [
+    {
+      "backend": "reference",
+      "scenario": "elevator-boarding",
+      "variant": "ready",
+      "ticks": 111,
+      "caseIds": [
+        "GAME-17"
+      ],
+      "verdict": "pass",
+      "phase": "exiting",
+      "detail": "board → ride → exit in 3.70 s; stairs baseline 7.74 s.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "elevator-boarding",
+      "variant": "ready",
+      "ticks": 111,
+      "caseIds": [
+        "GAME-17"
+      ],
+      "verdict": "pass",
+      "phase": "exiting",
+      "detail": "board → ride → exit in 3.70 s; stairs baseline 7.74 s.",
+      "probes": []
+    },
+    {
+      "backend": "detour",
+      "scenario": "elevator-boarding",
+      "variant": "ready",
+      "ticks": 111,
+      "caseIds": [
+        "GAME-17"
+      ],
+      "verdict": "pass",
+      "phase": "exiting",
+      "detail": "board → ride → exit in 3.70 s; stairs baseline 7.74 s.",
+      "probes": []
+    },
+    {
+      "backend": "reference",
+      "scenario": "elevator-boarding",
+      "variant": "missed",
+      "ticks": 233,
+      "caseIds": [
+        "GAME-17"
+      ],
+      "verdict": "pass",
+      "phase": "stairs",
+      "detail": "stairs in 7.77 s; stairs baseline 7.74 s.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "elevator-boarding",
+      "variant": "missed",
+      "ticks": 225,
+      "caseIds": [
+        "GAME-17"
+      ],
+      "verdict": "pass",
+      "phase": "stairs",
+      "detail": "stairs in 7.50 s; stairs baseline 7.74 s.",
+      "probes": [
+        {
+          "phase": "Stair approach",
+          "reachable": true,
+          "corners": 3,
+          "queryMs": 5.069099999999935,
+          "bakeMs": 108.03549999999996
+        },
+        {
+          "phase": "Upper gallery",
+          "reachable": true,
+          "corners": 20,
+          "queryMs": 2.010300000000143,
+          "bakeMs": 99.60299999999984
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "elevator-boarding",
+      "variant": "missed",
+      "ticks": 225,
+      "caseIds": [
+        "GAME-17"
+      ],
+      "verdict": "pass",
+      "phase": "stairs",
+      "detail": "stairs in 7.50 s; stairs baseline 7.74 s.",
+      "probes": [
+        {
+          "phase": "Stair approach",
+          "reachable": true,
+          "corners": 3,
+          "queryMs": 8.30029999999988,
+          "bakeMs": 47.255499999999984
+        },
+        {
+          "phase": "Upper gallery",
+          "reachable": true,
+          "corners": 21,
+          "queryMs": 0.28270000000020445,
+          "bakeMs": 8.869199999999864
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "elevator-boarding",
+      "variant": "disabled",
+      "ticks": 249,
+      "caseIds": [
+        "GAME-17"
+      ],
+      "verdict": "pass",
+      "phase": "stairs",
+      "detail": "wait → stairs in 8.30 s; stairs baseline 7.74 s.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "elevator-boarding",
+      "variant": "disabled",
+      "ticks": 241,
+      "caseIds": [
+        "GAME-17"
+      ],
+      "verdict": "pass",
+      "phase": "stairs",
+      "detail": "wait → stairs in 8.03 s; stairs baseline 7.74 s.",
+      "probes": [
+        {
+          "phase": "Stair approach",
+          "reachable": true,
+          "corners": 3,
+          "queryMs": 0.27320000000008804,
+          "bakeMs": 30.214999999999918
+        },
+        {
+          "phase": "Upper gallery",
+          "reachable": true,
+          "corners": 20,
+          "queryMs": 0.9236000000000786,
+          "bakeMs": 44.49270000000001
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "elevator-boarding",
+      "variant": "disabled",
+      "ticks": 241,
+      "caseIds": [
+        "GAME-17"
+      ],
+      "verdict": "pass",
+      "phase": "stairs",
+      "detail": "wait → stairs in 8.03 s; stairs baseline 7.74 s.",
+      "probes": [
+        {
+          "phase": "Stair approach",
+          "reachable": true,
+          "corners": 3,
+          "queryMs": 0.3366000000000895,
+          "bakeMs": 4.0108000000000175
+        },
+        {
+          "phase": "Upper gallery",
+          "reachable": true,
+          "corners": 21,
+          "queryMs": 0.43790000000012697,
+          "bakeMs": 8.1875
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "elevator-boarding",
+      "variant": "wait",
+      "ticks": 162,
+      "caseIds": [
+        "GAME-17"
+      ],
+      "verdict": "pass",
+      "phase": "exiting",
+      "detail": "wait → board → ride → exit in 5.40 s; stairs baseline 7.74 s.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "elevator-boarding",
+      "variant": "wait",
+      "ticks": 162,
+      "caseIds": [
+        "GAME-17"
+      ],
+      "verdict": "pass",
+      "phase": "exiting",
+      "detail": "wait → board → ride → exit in 5.40 s; stairs baseline 7.74 s.",
+      "probes": []
+    },
+    {
+      "backend": "detour",
+      "scenario": "elevator-boarding",
+      "variant": "wait",
+      "ticks": 162,
+      "caseIds": [
+        "GAME-17"
+      ],
+      "verdict": "pass",
+      "phase": "exiting",
+      "detail": "wait → board → ride → exit in 5.40 s; stairs baseline 7.74 s.",
+      "probes": []
+    },
+    {
+      "backend": "reference",
+      "scenario": "run-up-jump",
+      "variant": "ready",
+      "ticks": 25,
+      "caseIds": [
+        "GAME-T01",
+        "TALK-T01"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with landing-deck",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "run-up-jump",
+      "variant": "ready",
+      "ticks": 25,
+      "caseIds": [
+        "GAME-T01",
+        "TALK-T01"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with landing-deck",
+      "probes": [
+        {
+          "phase": "Launch alignment",
+          "reachable": true,
+          "corners": 1,
+          "queryMs": 0.1898999999998523,
+          "bakeMs": 18.44920000000002
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "run-up-jump",
+      "variant": "ready",
+      "ticks": 25,
+      "caseIds": [
+        "GAME-T01",
+        "TALK-T01"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with landing-deck",
+      "probes": [
+        {
+          "phase": "Launch alignment",
+          "reachable": true,
+          "corners": 1,
+          "queryMs": 0.25890000000003965,
+          "bakeMs": 3.582400000000007
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "run-up-jump",
+      "variant": "too-slow",
+      "ticks": 1,
+      "caseIds": [
+        "TALK-T01"
+      ],
+      "verdict": "pass",
+      "phase": "Stopped",
+      "detail": "1.00 m/s does not reach the landing window.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "run-up-jump",
+      "variant": "too-slow",
+      "ticks": 1,
+      "caseIds": [
+        "TALK-T01"
+      ],
+      "verdict": "pass",
+      "phase": "Stopped",
+      "detail": "1.00 m/s does not reach the landing window.",
+      "probes": [
+        {
+          "phase": "Launch alignment",
+          "reachable": true,
+          "corners": 1,
+          "queryMs": 0.12310000000002219,
+          "bakeMs": 14.110200000000077
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "run-up-jump",
+      "variant": "too-slow",
+      "ticks": 1,
+      "caseIds": [
+        "TALK-T01"
+      ],
+      "verdict": "pass",
+      "phase": "Stopped",
+      "detail": "1.00 m/s does not reach the landing window.",
+      "probes": [
+        {
+          "phase": "Launch alignment",
+          "reachable": true,
+          "corners": 1,
+          "queryMs": 0.15089999999986503,
+          "bakeMs": 3.582400000000007
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "run-up-jump",
+      "variant": "build-speed",
+      "ticks": 48,
+      "caseIds": [
+        "TALK-T01"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with landing-deck",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "run-up-jump",
+      "variant": "build-speed",
+      "ticks": 48,
+      "caseIds": [
+        "TALK-T01"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with landing-deck",
+      "probes": [
+        {
+          "phase": "Launch alignment",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.1732999999999265,
+          "bakeMs": 12.065099999999802
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "run-up-jump",
+      "variant": "build-speed",
+      "ticks": 48,
+      "caseIds": [
+        "TALK-T01"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with landing-deck",
+      "probes": [
+        {
+          "phase": "Launch alignment",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.19990000000007058,
+          "bakeMs": 4.731399999999894
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "run-up-jump",
+      "variant": "side-on",
+      "ticks": 72,
+      "caseIds": [
+        "GAME-T01"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with landing-deck after one 2.00 m run-up recovery.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "run-up-jump",
+      "variant": "side-on",
+      "ticks": 72,
+      "caseIds": [
+        "GAME-T01"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with landing-deck after one 2.00 m run-up recovery.",
+      "probes": [
+        {
+          "phase": "Run-up recovery",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.14200000000005275,
+          "bakeMs": 11.294900000000098
+        },
+        {
+          "phase": "Launch alignment",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.11380000000008295,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "run-up-jump",
+      "variant": "side-on",
+      "ticks": 72,
+      "caseIds": [
+        "GAME-T01"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with landing-deck after one 2.00 m run-up recovery.",
+      "probes": [
+        {
+          "phase": "Run-up recovery",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.12570000000005166,
+          "bakeMs": 3.266200000000026
+        },
+        {
+          "phase": "Launch alignment",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.1407000000001517,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "run-up-jump",
+      "variant": "side-on-minus",
+      "ticks": 71,
+      "caseIds": [
+        "GAME-T01"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with landing-deck after one 1.91 m run-up recovery.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "run-up-jump",
+      "variant": "side-on-minus",
+      "ticks": 71,
+      "caseIds": [
+        "GAME-T01"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with landing-deck after one 1.91 m run-up recovery.",
+      "probes": [
+        {
+          "phase": "Run-up recovery",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.11499999999978172,
+          "bakeMs": 11.659000000000106
+        },
+        {
+          "phase": "Launch alignment",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.08410000000003492,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "run-up-jump",
+      "variant": "side-on-minus",
+      "ticks": 71,
+      "caseIds": [
+        "GAME-T01"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with landing-deck after one 1.91 m run-up recovery.",
+      "probes": [
+        {
+          "phase": "Run-up recovery",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.16200000000003456,
+          "bakeMs": 3.458799999999883
+        },
+        {
+          "phase": "Launch alignment",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.09100000000012187,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "run-up-jump",
+      "variant": "side-on-plus",
+      "ticks": 73,
+      "caseIds": [
+        "GAME-T01"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with landing-deck after one 2.09 m run-up recovery.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "run-up-jump",
+      "variant": "side-on-plus",
+      "ticks": 73,
+      "caseIds": [
+        "GAME-T01"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with landing-deck after one 2.09 m run-up recovery.",
+      "probes": [
+        {
+          "phase": "Run-up recovery",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.08690000000001419,
+          "bakeMs": 9.976200000000063
+        },
+        {
+          "phase": "Launch alignment",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.06880000000001019,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "run-up-jump",
+      "variant": "side-on-plus",
+      "ticks": 73,
+      "caseIds": [
+        "GAME-T01"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with landing-deck after one 2.09 m run-up recovery.",
+      "probes": [
+        {
+          "phase": "Run-up recovery",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.1630999999999858,
+          "bakeMs": 4.3595000000000255
+        },
+        {
+          "phase": "Launch alignment",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.055700000000115324,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "run-up-jump",
+      "variant": "wall",
+      "ticks": 78,
+      "caseIds": [
+        "GAME-T01"
+      ],
+      "verdict": "pass",
+      "phase": "Bypass complete",
+      "detail": "Blocked run-up: reached the far deck on the ground bypass.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "run-up-jump",
+      "variant": "wall",
+      "ticks": 61,
+      "caseIds": [
+        "GAME-T01"
+      ],
+      "verdict": "pass",
+      "phase": "Bypass complete",
+      "detail": "Blocked run-up: reached the far deck on the ground bypass.",
+      "probes": [
+        {
+          "phase": "Blocked run-up bypass",
+          "reachable": true,
+          "corners": 16,
+          "queryMs": 0.5356999999999061,
+          "bakeMs": 18.544799999999896
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "run-up-jump",
+      "variant": "wall",
+      "ticks": 61,
+      "caseIds": [
+        "GAME-T01"
+      ],
+      "verdict": "pass",
+      "phase": "Bypass complete",
+      "detail": "Blocked run-up: reached the far deck on the ground bypass.",
+      "probes": [
+        {
+          "phase": "Blocked run-up bypass",
+          "reachable": true,
+          "corners": 15,
+          "queryMs": 0.17980000000011387,
+          "bakeMs": 5.563399999999774
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "run-up-jump",
+      "variant": "clear-beam",
+      "ticks": 48,
+      "caseIds": [
+        "GAME-T03"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with landing-deck",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "run-up-jump",
+      "variant": "clear-beam",
+      "ticks": 48,
+      "caseIds": [
+        "GAME-T03"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with landing-deck",
+      "probes": [
+        {
+          "phase": "Launch alignment",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.06619999999998072,
+          "bakeMs": 8.78729999999996
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "run-up-jump",
+      "variant": "clear-beam",
+      "ticks": 48,
+      "caseIds": [
+        "GAME-T03"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with landing-deck",
+      "probes": [
+        {
+          "phase": "Launch alignment",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.1436999999998534,
+          "bakeMs": 3.0878000000000156
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "run-up-jump",
+      "variant": "moving-beam",
+      "ticks": 24,
+      "caseIds": [
+        "GAME-T03"
+      ],
+      "verdict": "pass",
+      "phase": "Stopped",
+      "detail": "No standing clearance at the lip. Bot stays on the launch deck.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "run-up-jump",
+      "variant": "moving-beam",
+      "ticks": 24,
+      "caseIds": [
+        "GAME-T03"
+      ],
+      "verdict": "pass",
+      "phase": "Stopped",
+      "detail": "No standing clearance at the lip. Bot stays on the launch deck.",
+      "probes": [
+        {
+          "phase": "Launch alignment",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.09400000000005093,
+          "bakeMs": 7.433500000000095
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "run-up-jump",
+      "variant": "moving-beam",
+      "ticks": 24,
+      "caseIds": [
+        "GAME-T03"
+      ],
+      "verdict": "pass",
+      "phase": "Stopped",
+      "detail": "No standing clearance at the lip. Bot stays on the launch deck.",
+      "probes": [
+        {
+          "phase": "Launch alignment",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.10469999999986612,
+          "bakeMs": 2.9119000000000597
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "chained-jumps",
+      "variant": "room-to-brake",
+      "ticks": 77,
+      "caseIds": [
+        "TALK-T04",
+        "EXEC-T16"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with final-deck · 30 Hz · action ticks 1/25/53/77",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "chained-jumps",
+      "variant": "room-to-brake",
+      "ticks": 77,
+      "caseIds": [
+        "TALK-T04",
+        "EXEC-T16"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with final-deck · 30 Hz · action ticks 1/25/53/77",
+      "probes": [
+        {
+          "phase": "Braking lane",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.1936000000000604,
+          "bakeMs": 12.11869999999999
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "chained-jumps",
+      "variant": "room-to-brake",
+      "ticks": 77,
+      "caseIds": [
+        "TALK-T04",
+        "EXEC-T16"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with final-deck · 30 Hz · action ticks 1/25/53/77",
+      "probes": [
+        {
+          "phase": "Braking lane",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.1046000000001186,
+          "bakeMs": 3.9203999999999724
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "chained-jumps",
+      "variant": "short-landing",
+      "ticks": 1,
+      "caseIds": [
+        "TALK-T04"
+      ],
+      "verdict": "pass",
+      "phase": "Stopped",
+      "detail": "Need 1.53 m to brake. Deck gives 0.50 m.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "chained-jumps",
+      "variant": "short-landing",
+      "ticks": 1,
+      "caseIds": [
+        "TALK-T04"
+      ],
+      "verdict": "pass",
+      "phase": "Stopped",
+      "detail": "Need 1.53 m to brake. Deck gives 0.50 m.",
+      "probes": []
+    },
+    {
+      "backend": "detour",
+      "scenario": "chained-jumps",
+      "variant": "short-landing",
+      "ticks": 1,
+      "caseIds": [
+        "TALK-T04"
+      ],
+      "verdict": "pass",
+      "phase": "Stopped",
+      "detail": "Need 1.53 m to brake. Deck gives 0.50 m.",
+      "probes": []
+    },
+    {
+      "backend": "reference",
+      "scenario": "chained-jumps",
+      "variant": "close-waypoints",
+      "ticks": 59,
+      "caseIds": [
+        "EXEC-T16"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with final-deck · 30 Hz · action ticks 1/25/35/59 · waypoint was in range before intermediate contact.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "chained-jumps",
+      "variant": "close-waypoints",
+      "ticks": 59,
+      "caseIds": [
+        "EXEC-T16"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with final-deck · 30 Hz · action ticks 1/25/35/59 · waypoint was in range before intermediate contact.",
+      "probes": [
+        {
+          "phase": "Braking lane",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.10079999999993561,
+          "bakeMs": 12.433099999999968
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "chained-jumps",
+      "variant": "close-waypoints",
+      "ticks": 59,
+      "caseIds": [
+        "EXEC-T16"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with final-deck · 30 Hz · action ticks 1/25/35/59 · waypoint was in range before intermediate contact.",
+      "probes": [
+        {
+          "phase": "Braking lane",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.10300000000006548,
+          "bakeMs": 4.330500000000029
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "chained-jumps",
+      "variant": "close-waypoints-60hz",
+      "ticks": 58,
+      "caseIds": [
+        "EXEC-T16"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with final-deck · 60 Hz · action ticks 1/49/68/116 · waypoint was in range before intermediate contact.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "chained-jumps",
+      "variant": "close-waypoints-60hz",
+      "ticks": 58,
+      "caseIds": [
+        "EXEC-T16"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with final-deck · 60 Hz · action ticks 1/49/68/116 · waypoint was in range before intermediate contact.",
+      "probes": [
+        {
+          "phase": "Braking lane",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.12380000000007385,
+          "bakeMs": 12.645199999999932
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "chained-jumps",
+      "variant": "close-waypoints-60hz",
+      "ticks": 58,
+      "caseIds": [
+        "EXEC-T16"
+      ],
+      "verdict": "pass",
+      "phase": "Touchdown",
+      "detail": "Contact with final-deck · 60 Hz · action ticks 1/49/68/116 · waypoint was in range before intermediate contact.",
+      "probes": [
+        {
+          "phase": "Braking lane",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.10549999999989268,
+          "bakeMs": 4.450599999999895
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "mantle-clearance",
+      "variant": "clear",
+      "ticks": 89,
+      "caseIds": [
+        "GAME-T08",
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Reached the named upper ledge with full support.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "mantle-clearance",
+      "variant": "clear",
+      "ticks": 89,
+      "caseIds": [
+        "GAME-T08",
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Reached the named upper ledge with full support.",
+      "probes": [
+        {
+          "phase": "Vault approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.1507000000001426,
+          "bakeMs": 4.306699999999864
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "mantle-clearance",
+      "variant": "clear",
+      "ticks": 89,
+      "caseIds": [
+        "GAME-T08",
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Reached the named upper ledge with full support.",
+      "probes": [
+        {
+          "phase": "Vault approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.10130000000003747,
+          "bakeMs": 1.9135999999998603
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "mantle-clearance",
+      "variant": "wrong-ledge",
+      "ticks": 67,
+      "caseIds": [
+        "GAME-T08"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: capsule blocked.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "mantle-clearance",
+      "variant": "wrong-ledge",
+      "ticks": 69,
+      "caseIds": [
+        "GAME-T08"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: capsule blocked.",
+      "probes": [
+        {
+          "phase": "Vault approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.12339999999994689,
+          "bakeMs": 9.049099999999953
+        },
+        {
+          "phase": "Use side bypass",
+          "reachable": true,
+          "corners": 6,
+          "queryMs": 0.3037000000001626,
+          "bakeMs": 11.044100000000071
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "mantle-clearance",
+      "variant": "wrong-ledge",
+      "ticks": 70,
+      "caseIds": [
+        "GAME-T08"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: capsule blocked.",
+      "probes": [
+        {
+          "phase": "Vault approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.10860000000002401,
+          "bakeMs": 3.169200000000046
+        },
+        {
+          "phase": "Use side bypass",
+          "reachable": true,
+          "corners": 6,
+          "queryMs": 0.11859999999978754,
+          "bakeMs": 3.2243000000000848
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "mantle-clearance",
+      "variant": "missing-grip",
+      "ticks": 63,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: handhold missing.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "mantle-clearance",
+      "variant": "missing-grip",
+      "ticks": 63,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: handhold missing.",
+      "probes": [
+        {
+          "phase": "Vault approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.08130000000005566,
+          "bakeMs": 5.059499999999844
+        },
+        {
+          "phase": "Vault retreat",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.06340000000000146,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "mantle-clearance",
+      "variant": "missing-grip",
+      "ticks": 63,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: handhold missing.",
+      "probes": [
+        {
+          "phase": "Vault approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.10369999999988977,
+          "bakeMs": 2.3082999999999174
+        },
+        {
+          "phase": "Vault retreat",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.09239999999999782,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "mantle-clearance",
+      "variant": "low-opening",
+      "ticks": 63,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: capsule blocked.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "mantle-clearance",
+      "variant": "low-opening",
+      "ticks": 63,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: capsule blocked.",
+      "probes": [
+        {
+          "phase": "Vault approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.10559999999986758,
+          "bakeMs": 6.3482000000001335
+        },
+        {
+          "phase": "Vault retreat",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.07459999999991851,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "mantle-clearance",
+      "variant": "low-opening",
+      "ticks": 63,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: capsule blocked.",
+      "probes": [
+        {
+          "phase": "Vault approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.15069999999991524,
+          "bakeMs": 1.91800000000012
+        },
+        {
+          "phase": "Vault retreat",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.08400000000006003,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "mantle-clearance",
+      "variant": "narrow-landing",
+      "ticks": 63,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: landing too narrow.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "mantle-clearance",
+      "variant": "narrow-landing",
+      "ticks": 63,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: landing too narrow.",
+      "probes": [
+        {
+          "phase": "Vault approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.1554999999998472,
+          "bakeMs": 4.971900000000005
+        },
+        {
+          "phase": "Vault retreat",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.06660000000010768,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "mantle-clearance",
+      "variant": "narrow-landing",
+      "ticks": 63,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: landing too narrow.",
+      "probes": [
+        {
+          "phase": "Vault approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.10300000000006548,
+          "bakeMs": 1.2493999999999232
+        },
+        {
+          "phase": "Vault retreat",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.06799999999998363,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "mantle-clearance",
+      "variant": "no-grip-low",
+      "ticks": 63,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: handhold missing, capsule blocked.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "mantle-clearance",
+      "variant": "no-grip-low",
+      "ticks": 63,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: handhold missing, capsule blocked.",
+      "probes": [
+        {
+          "phase": "Vault approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.10039999999980864,
+          "bakeMs": 5.253699999999981
+        },
+        {
+          "phase": "Vault retreat",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.09510000000000218,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "mantle-clearance",
+      "variant": "no-grip-low",
+      "ticks": 63,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: handhold missing, capsule blocked.",
+      "probes": [
+        {
+          "phase": "Vault approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.17370000000005348,
+          "bakeMs": 2.327199999999948
+        },
+        {
+          "phase": "Vault retreat",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.10020000000008622,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "mantle-clearance",
+      "variant": "no-grip-narrow",
+      "ticks": 63,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: handhold missing, landing too narrow.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "mantle-clearance",
+      "variant": "no-grip-narrow",
+      "ticks": 63,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: handhold missing, landing too narrow.",
+      "probes": [
+        {
+          "phase": "Vault approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.09280000000012478,
+          "bakeMs": 5.775299999999788
+        },
+        {
+          "phase": "Vault retreat",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.05349999999998545,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "mantle-clearance",
+      "variant": "no-grip-narrow",
+      "ticks": 63,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: handhold missing, landing too narrow.",
+      "probes": [
+        {
+          "phase": "Vault approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.08999999999991815,
+          "bakeMs": 2.1950999999999112
+        },
+        {
+          "phase": "Vault retreat",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.050700000000006185,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "mantle-clearance",
+      "variant": "low-narrow",
+      "ticks": 63,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: capsule blocked, landing too narrow.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "mantle-clearance",
+      "variant": "low-narrow",
+      "ticks": 63,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: capsule blocked, landing too narrow.",
+      "probes": [
+        {
+          "phase": "Vault approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.08330000000000837,
+          "bakeMs": 5.85530000000017
+        },
+        {
+          "phase": "Vault retreat",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.0785000000000764,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "mantle-clearance",
+      "variant": "low-narrow",
+      "ticks": 63,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: capsule blocked, landing too narrow.",
+      "probes": [
+        {
+          "phase": "Vault approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.08370000000013533,
+          "bakeMs": 0.8403000000000702
+        },
+        {
+          "phase": "Vault retreat",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.088799999999992,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "mantle-clearance",
+      "variant": "all-blocked",
+      "ticks": 63,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: handhold missing, capsule blocked, landing too narrow.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "mantle-clearance",
+      "variant": "all-blocked",
+      "ticks": 63,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: handhold missing, capsule blocked, landing too narrow.",
+      "probes": [
+        {
+          "phase": "Vault approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.0968000000000302,
+          "bakeMs": 5.357300000000123
+        },
+        {
+          "phase": "Vault retreat",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.16399999999998727,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "mantle-clearance",
+      "variant": "all-blocked",
+      "ticks": 63,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Probe sees target-ledge. Vault rejected: handhold missing, capsule blocked, landing too narrow.",
+      "probes": [
+        {
+          "phase": "Vault approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.08480000000008658,
+          "bakeMs": 1.7446999999999662
+        },
+        {
+          "phase": "Vault retreat",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.045200000000022555,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "mantle-clearance",
+      "variant": "remove-handhold",
+      "ticks": 91,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Only the vault was invalidated. The independent free jump reached its own landing.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "mantle-clearance",
+      "variant": "remove-handhold",
+      "ticks": 96,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Only the vault was invalidated. The independent free jump reached its own landing.",
+      "probes": [
+        {
+          "phase": "Vault approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.10290000000009059,
+          "bakeMs": 10.526599999999917
+        },
+        {
+          "phase": "Reach independent jump",
+          "reachable": true,
+          "corners": 8,
+          "queryMs": 0.10069999999996071,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "mantle-clearance",
+      "variant": "remove-handhold",
+      "ticks": 92,
+      "caseIds": [
+        "TALK-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Only the vault was invalidated. The independent free jump reached its own landing.",
+      "probes": [
+        {
+          "phase": "Vault approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.11190000000010514,
+          "bakeMs": 3.3881999999998698
+        },
+        {
+          "phase": "Reach independent jump",
+          "reachable": true,
+          "corners": 3,
+          "queryMs": 0.16229999999995925,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "mantle-clearance",
+      "variant": "window-low",
+      "ticks": 1,
+      "caseIds": [
+        "TALK-T10"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "The ray reaches the target behind the 1.2 m window. The capsule stays at the start.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "mantle-clearance",
+      "variant": "window-low",
+      "ticks": 1,
+      "caseIds": [
+        "TALK-T10"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "The ray reaches the target behind the 1.2 m window. The capsule stays at the start.",
+      "probes": []
+    },
+    {
+      "backend": "detour",
+      "scenario": "mantle-clearance",
+      "variant": "window-low",
+      "ticks": 1,
+      "caseIds": [
+        "TALK-T10"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "The ray reaches the target behind the 1.2 m window. The capsule stays at the start.",
+      "probes": []
+    },
+    {
+      "backend": "reference",
+      "scenario": "mantle-clearance",
+      "variant": "window-high",
+      "ticks": 45,
+      "caseIds": [
+        "TALK-T10"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "The same ray sees the target. The capsule walks through the 2 m window.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "mantle-clearance",
+      "variant": "window-high",
+      "ticks": 50,
+      "caseIds": [
+        "TALK-T10"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "The same ray sees the target. The capsule walks through the 2 m window.",
+      "probes": [
+        {
+          "phase": "Traverse the 2 m opening",
+          "reachable": true,
+          "corners": 13,
+          "queryMs": 0.2238999999999578,
+          "bakeMs": 11.944500000000062
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "mantle-clearance",
+      "variant": "window-high",
+      "ticks": 50,
+      "caseIds": [
+        "TALK-T10"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "The same ray sees the target. The capsule walks through the 2 m window.",
+      "probes": [
+        {
+          "phase": "Traverse the 2 m opening",
+          "reachable": true,
+          "corners": 13,
+          "queryMs": 0.0966000000000804,
+          "bakeMs": 3.744000000000142
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "contested-ladder",
+      "variant": "clear",
+      "ticks": 498,
+      "caseIds": [
+        "EXEC-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Complete",
+      "detail": "a → b → c → d crossed · 0 cancelled · 16.60 s.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "contested-ladder",
+      "variant": "clear",
+      "ticks": 457,
+      "caseIds": [
+        "EXEC-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Complete",
+      "detail": "a → b → c → d crossed · 0 cancelled · 15.23 s.",
+      "probes": [
+        {
+          "phase": "Ladder approach a",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.18109999999978754,
+          "bakeMs": 34.496900000000096
+        },
+        {
+          "phase": "Ladder approach b",
+          "reachable": true,
+          "corners": 18,
+          "queryMs": 0.9484999999999673,
+          "bakeMs": 37.85710000000017
+        },
+        {
+          "phase": "Ladder approach c",
+          "reachable": true,
+          "corners": 11,
+          "queryMs": 0.3971000000001368,
+          "bakeMs": 12.969300000000203
+        },
+        {
+          "phase": "Ladder approach d",
+          "reachable": true,
+          "corners": 10,
+          "queryMs": 0.3829999999998108,
+          "bakeMs": 8.349299999999857
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "contested-ladder",
+      "variant": "clear",
+      "ticks": 457,
+      "caseIds": [
+        "EXEC-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Complete",
+      "detail": "a → b → c → d crossed · 0 cancelled · 15.23 s.",
+      "probes": [
+        {
+          "phase": "Ladder approach a",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.12789999999995416,
+          "bakeMs": 11.46770000000015
+        },
+        {
+          "phase": "Ladder approach b",
+          "reachable": true,
+          "corners": 18,
+          "queryMs": 0.21709999999984575,
+          "bakeMs": 8.784999999999854
+        },
+        {
+          "phase": "Ladder approach c",
+          "reachable": true,
+          "corners": 11,
+          "queryMs": 0.21569999999974243,
+          "bakeMs": 4.228700000000117
+        },
+        {
+          "phase": "Ladder approach d",
+          "reachable": true,
+          "corners": 10,
+          "queryMs": 0.1170999999999367,
+          "bakeMs": 3.2019000000000233
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "contested-ladder",
+      "variant": "clear-reversed",
+      "ticks": 498,
+      "caseIds": [
+        "EXEC-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Complete",
+      "detail": "a → b → c → d crossed · 0 cancelled · 16.60 s.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "contested-ladder",
+      "variant": "clear-reversed",
+      "ticks": 457,
+      "caseIds": [
+        "EXEC-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Complete",
+      "detail": "a → b → c → d crossed · 0 cancelled · 15.23 s.",
+      "probes": [
+        {
+          "phase": "Ladder approach a",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.1799999999998363,
+          "bakeMs": 43.16980000000012
+        },
+        {
+          "phase": "Ladder approach b",
+          "reachable": true,
+          "corners": 18,
+          "queryMs": 0.37190000000009604,
+          "bakeMs": 46.715400000000045
+        },
+        {
+          "phase": "Ladder approach c",
+          "reachable": true,
+          "corners": 11,
+          "queryMs": 0.3141000000000531,
+          "bakeMs": 11.360599999999977
+        },
+        {
+          "phase": "Ladder approach d",
+          "reachable": true,
+          "corners": 10,
+          "queryMs": 0.17099999999982174,
+          "bakeMs": 6.664899999999761
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "contested-ladder",
+      "variant": "clear-reversed",
+      "ticks": 457,
+      "caseIds": [
+        "EXEC-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Complete",
+      "detail": "a → b → c → d crossed · 0 cancelled · 15.23 s.",
+      "probes": [
+        {
+          "phase": "Ladder approach a",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.309099999999944,
+          "bakeMs": 12.328899999999976
+        },
+        {
+          "phase": "Ladder approach b",
+          "reachable": true,
+          "corners": 18,
+          "queryMs": 0.16840000000001965,
+          "bakeMs": 10.967699999999695
+        },
+        {
+          "phase": "Ladder approach c",
+          "reachable": true,
+          "corners": 11,
+          "queryMs": 0.11989999999968859,
+          "bakeMs": 4.801899999999932
+        },
+        {
+          "phase": "Ladder approach d",
+          "reachable": true,
+          "corners": 10,
+          "queryMs": 0.08650000000034197,
+          "bakeMs": 2.4845000000000255
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "contested-ladder",
+      "variant": "solo",
+      "ticks": 95,
+      "caseIds": [
+        "EXEC-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Complete",
+      "detail": "a crossed · 0 cancelled · 3.17 s.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "contested-ladder",
+      "variant": "solo",
+      "ticks": 95,
+      "caseIds": [
+        "EXEC-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Complete",
+      "detail": "a crossed · 0 cancelled · 3.17 s.",
+      "probes": [
+        {
+          "phase": "Ladder approach a",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.11959999999999127,
+          "bakeMs": 39.67610000000013
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "contested-ladder",
+      "variant": "solo",
+      "ticks": 95,
+      "caseIds": [
+        "EXEC-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Complete",
+      "detail": "a crossed · 0 cancelled · 3.17 s.",
+      "probes": [
+        {
+          "phase": "Ladder approach a",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.0945000000001528,
+          "bakeMs": 9.257900000000063
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "contested-ladder",
+      "variant": "cancel-reservation",
+      "ticks": 405,
+      "caseIds": [
+        "EXEC-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Complete",
+      "detail": "b → c → d crossed · 1 cancelled · 13.50 s.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "contested-ladder",
+      "variant": "cancel-reservation",
+      "ticks": 368,
+      "caseIds": [
+        "EXEC-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Complete",
+      "detail": "b → c → d crossed · 1 cancelled · 12.27 s.",
+      "probes": [
+        {
+          "phase": "Ladder approach a",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.19270000000005894,
+          "bakeMs": 40.57899999999972
+        },
+        {
+          "phase": "Ladder approach b",
+          "reachable": true,
+          "corners": 19,
+          "queryMs": 0.4897999999998319,
+          "bakeMs": 38.58699999999999
+        },
+        {
+          "phase": "Ladder approach c",
+          "reachable": true,
+          "corners": 8,
+          "queryMs": 0.21979999999985012,
+          "bakeMs": 7.3966999999997824
+        },
+        {
+          "phase": "Ladder approach d",
+          "reachable": true,
+          "corners": 10,
+          "queryMs": 0.13520000000016807,
+          "bakeMs": 5.599099999999908
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "contested-ladder",
+      "variant": "cancel-reservation",
+      "ticks": 368,
+      "caseIds": [
+        "EXEC-T07"
+      ],
+      "verdict": "pass",
+      "phase": "Complete",
+      "detail": "b → c → d crossed · 1 cancelled · 12.27 s.",
+      "probes": [
+        {
+          "phase": "Ladder approach a",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.13170000000036453,
+          "bakeMs": 9.95699999999988
+        },
+        {
+          "phase": "Ladder approach b",
+          "reachable": true,
+          "corners": 19,
+          "queryMs": 0.12640000000010332,
+          "bakeMs": 10.194100000000162
+        },
+        {
+          "phase": "Ladder approach c",
+          "reachable": true,
+          "corners": 8,
+          "queryMs": 0.09000000000014552,
+          "bakeMs": 2.9812000000001717
+        },
+        {
+          "phase": "Ladder approach d",
+          "reachable": true,
+          "corners": 10,
+          "queryMs": 0.07960000000002765,
+          "bakeMs": 2.060899999999947
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "contested-ladder",
+      "variant": "blocked-exit",
+      "ticks": 102,
+      "caseIds": [
+        "EXEC-T08"
+      ],
+      "verdict": "pass",
+      "phase": "Released",
+      "detail": "Held rung for 0.80 s, then detached and grounded on the lower side landing.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "contested-ladder",
+      "variant": "blocked-exit",
+      "ticks": 102,
+      "caseIds": [
+        "EXEC-T08"
+      ],
+      "verdict": "pass",
+      "phase": "Released",
+      "detail": "Held rung for 0.80 s, then detached and grounded on the lower side landing.",
+      "probes": [
+        {
+          "phase": "Timed ladder approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.08500000000003638,
+          "bakeMs": 28.98129999999992
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "contested-ladder",
+      "variant": "blocked-exit",
+      "ticks": 102,
+      "caseIds": [
+        "EXEC-T08"
+      ],
+      "verdict": "pass",
+      "phase": "Released",
+      "detail": "Held rung for 0.80 s, then detached and grounded on the lower side landing.",
+      "probes": [
+        {
+          "phase": "Timed ladder approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.09519999999974971,
+          "bakeMs": 8.29989999999998
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "contested-ladder",
+      "variant": "exit-timeout",
+      "ticks": 165,
+      "caseIds": [
+        "EXEC-T08"
+      ],
+      "verdict": "pass",
+      "phase": "Released",
+      "detail": "Held rung for 1.40 s, then retreated safely to floor.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "contested-ladder",
+      "variant": "exit-timeout",
+      "ticks": 165,
+      "caseIds": [
+        "EXEC-T08"
+      ],
+      "verdict": "pass",
+      "phase": "Released",
+      "detail": "Held rung for 1.40 s, then retreated safely to floor.",
+      "probes": [
+        {
+          "phase": "Timed ladder approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.10759999999982028,
+          "bakeMs": 37.99299999999994
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "contested-ladder",
+      "variant": "exit-timeout",
+      "ticks": 165,
+      "caseIds": [
+        "EXEC-T08"
+      ],
+      "verdict": "pass",
+      "phase": "Released",
+      "detail": "Held rung for 1.40 s, then retreated safely to floor.",
+      "probes": [
+        {
+          "phase": "Timed ladder approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.08870000000024447,
+          "bakeMs": 8.294199999999819
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "contested-ladder",
+      "variant": "beam-exit-open",
+      "ticks": 108,
+      "caseIds": [
+        "GAME-T15"
+      ],
+      "verdict": "pass",
+      "phase": "Released",
+      "detail": "Held rung for 1.00 s, then detached and grounded on the lower side landing.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "contested-ladder",
+      "variant": "beam-exit-open",
+      "ticks": 108,
+      "caseIds": [
+        "GAME-T15"
+      ],
+      "verdict": "pass",
+      "phase": "Released",
+      "detail": "Held rung for 1.00 s, then detached and grounded on the lower side landing.",
+      "probes": [
+        {
+          "phase": "Timed ladder approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.11079999999992651,
+          "bakeMs": 31.873399999999947
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "contested-ladder",
+      "variant": "beam-exit-open",
+      "ticks": 108,
+      "caseIds": [
+        "GAME-T15"
+      ],
+      "verdict": "pass",
+      "phase": "Released",
+      "detail": "Held rung for 1.00 s, then detached and grounded on the lower side landing.",
+      "probes": [
+        {
+          "phase": "Timed ladder approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.06629999999995562,
+          "bakeMs": 9.708399999999983
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "contested-ladder",
+      "variant": "beam-exit-blocked",
+      "ticks": 165,
+      "caseIds": [
+        "GAME-T15"
+      ],
+      "verdict": "pass",
+      "phase": "Released",
+      "detail": "Held rung for 1.40 s, then retreated safely to floor.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "contested-ladder",
+      "variant": "beam-exit-blocked",
+      "ticks": 165,
+      "caseIds": [
+        "GAME-T15"
+      ],
+      "verdict": "pass",
+      "phase": "Released",
+      "detail": "Held rung for 1.40 s, then retreated safely to floor.",
+      "probes": [
+        {
+          "phase": "Timed ladder approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.10339999999996508,
+          "bakeMs": 35.86949999999979
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "contested-ladder",
+      "variant": "beam-exit-blocked",
+      "ticks": 165,
+      "caseIds": [
+        "GAME-T15"
+      ],
+      "verdict": "pass",
+      "phase": "Released",
+      "detail": "Held rung for 1.40 s, then retreated safely to floor.",
+      "probes": [
+        {
+          "phase": "Timed ladder approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.23489999999992506,
+          "bakeMs": 10.574299999999766
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "contested-ladder",
+      "variant": "front-approach",
+      "ticks": 34,
+      "caseIds": [
+        "GAME-T13"
+      ],
+      "verdict": "pass",
+      "phase": "Attached",
+      "detail": "Front-only attachment is supported and oriented.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "contested-ladder",
+      "variant": "front-approach",
+      "ticks": 34,
+      "caseIds": [
+        "GAME-T13"
+      ],
+      "verdict": "pass",
+      "phase": "Attached",
+      "detail": "Front-only attachment is supported and oriented.",
+      "probes": [
+        {
+          "phase": "Find approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.09860000000026048,
+          "bakeMs": 31.596000000000004
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "contested-ladder",
+      "variant": "front-approach",
+      "ticks": 34,
+      "caseIds": [
+        "GAME-T13"
+      ],
+      "verdict": "pass",
+      "phase": "Attached",
+      "detail": "Front-only attachment is supported and oriented.",
+      "probes": [
+        {
+          "phase": "Find approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.09589999999980137,
+          "bakeMs": 8.314499999999953
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "contested-ladder",
+      "variant": "side-approach",
+      "ticks": 43,
+      "caseIds": [
+        "GAME-T13"
+      ],
+      "verdict": "pass",
+      "phase": "Attached",
+      "detail": "Front-only attachment is supported and oriented.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "contested-ladder",
+      "variant": "side-approach",
+      "ticks": 45,
+      "caseIds": [
+        "GAME-T13"
+      ],
+      "verdict": "pass",
+      "phase": "Attached",
+      "detail": "Front-only attachment is supported and oriented.",
+      "probes": [
+        {
+          "phase": "Find approach",
+          "reachable": true,
+          "corners": 4,
+          "queryMs": 0.15819999999985157,
+          "bakeMs": 38.449299999999766
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "contested-ladder",
+      "variant": "side-approach",
+      "ticks": 44,
+      "caseIds": [
+        "GAME-T13"
+      ],
+      "verdict": "pass",
+      "phase": "Attached",
+      "detail": "Front-only attachment is supported and oriented.",
+      "probes": [
+        {
+          "phase": "Find approach",
+          "reachable": true,
+          "corners": 4,
+          "queryMs": 0.10249999999996362,
+          "bakeMs": 9.404100000000199
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "contested-ladder",
+      "variant": "behind-approach",
+      "ticks": 113,
+      "caseIds": [
+        "GAME-T13"
+      ],
+      "verdict": "pass",
+      "phase": "Attached",
+      "detail": "Front-only attachment is supported and oriented after routing around the end curb.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "contested-ladder",
+      "variant": "behind-approach",
+      "ticks": 99,
+      "caseIds": [
+        "GAME-T13"
+      ],
+      "verdict": "pass",
+      "phase": "Attached",
+      "detail": "Front-only attachment is supported and oriented after routing around the end curb.",
+      "probes": [
+        {
+          "phase": "Find approach",
+          "reachable": true,
+          "corners": 23,
+          "queryMs": 0.3170999999997548,
+          "bakeMs": 30.514799999999923
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "contested-ladder",
+      "variant": "behind-approach",
+      "ticks": 100,
+      "caseIds": [
+        "GAME-T13"
+      ],
+      "verdict": "pass",
+      "phase": "Attached",
+      "detail": "Front-only attachment is supported and oriented after routing around the end curb.",
+      "probes": [
+        {
+          "phase": "Find approach",
+          "reachable": true,
+          "corners": 23,
+          "queryMs": 0.15230000000019572,
+          "bakeMs": 11.247400000000198
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "interrupted-jump",
+      "variant": "clear",
+      "ticks": 46,
+      "caseIds": [
+        "EXEC-T01",
+        "EXEC-T14"
+      ],
+      "verdict": "pass",
+      "phase": "settled",
+      "detail": "Contact: landing · 0 replans · 0 stale replies ignored.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "interrupted-jump",
+      "variant": "clear",
+      "ticks": 46,
+      "caseIds": [
+        "EXEC-T01",
+        "EXEC-T14"
+      ],
+      "verdict": "pass",
+      "phase": "settled",
+      "detail": "Contact: landing · 0 replans · 0 stale replies ignored.",
+      "probes": [
+        {
+          "phase": "Jump approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.08919999999989159,
+          "bakeMs": 7.78670000000011
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "interrupted-jump",
+      "variant": "clear",
+      "ticks": 46,
+      "caseIds": [
+        "EXEC-T01",
+        "EXEC-T14"
+      ],
+      "verdict": "pass",
+      "phase": "settled",
+      "detail": "Contact: landing · 0 replans · 0 stale replies ignored.",
+      "probes": [
+        {
+          "phase": "Jump approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.11499999999978172,
+          "bakeMs": 2.5050999999998567
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "interrupted-jump",
+      "variant": "cancel-before",
+      "ticks": 41,
+      "caseIds": [
+        "EXEC-T01"
+      ],
+      "verdict": "pass",
+      "phase": "settled",
+      "detail": "Takeoff suppressed · 1 replans · 0 stale replies ignored. A supported upper-deck bypass was available.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "interrupted-jump",
+      "variant": "cancel-before",
+      "ticks": 41,
+      "caseIds": [
+        "EXEC-T01"
+      ],
+      "verdict": "pass",
+      "phase": "settled",
+      "detail": "Takeoff suppressed · 1 replans · 0 stale replies ignored. A supported upper-deck bypass was available.",
+      "probes": [
+        {
+          "phase": "Validate the ground bypass",
+          "reachable": true,
+          "corners": 17,
+          "queryMs": 0.234599999999773,
+          "bakeMs": 12.414700000000266
+        },
+        {
+          "phase": "Jump approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.07050000000026557,
+          "bakeMs": 0
+        },
+        {
+          "phase": "Recovery from start-deck",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.023500000000240107,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "interrupted-jump",
+      "variant": "cancel-before",
+      "ticks": 41,
+      "caseIds": [
+        "EXEC-T01"
+      ],
+      "verdict": "pass",
+      "phase": "settled",
+      "detail": "Takeoff suppressed · 1 replans · 0 stale replies ignored. A supported upper-deck bypass was available.",
+      "probes": [
+        {
+          "phase": "Validate the ground bypass",
+          "reachable": true,
+          "corners": 17,
+          "queryMs": 0.11779999999998836,
+          "bakeMs": 4.142100000000028
+        },
+        {
+          "phase": "Jump approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.06640000000015789,
+          "bakeMs": 0
+        },
+        {
+          "phase": "Recovery from start-deck",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.03360000000020591,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "interrupted-jump",
+      "variant": "cancel-airborne",
+      "ticks": 69,
+      "caseIds": [
+        "EXEC-T01"
+      ],
+      "verdict": "pass",
+      "phase": "settled",
+      "detail": "Contact: landing · 1 replans · 0 stale replies ignored. A supported upper-deck bypass was available.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "interrupted-jump",
+      "variant": "cancel-airborne",
+      "ticks": 69,
+      "caseIds": [
+        "EXEC-T01"
+      ],
+      "verdict": "pass",
+      "phase": "settled",
+      "detail": "Contact: landing · 1 replans · 0 stale replies ignored. A supported upper-deck bypass was available.",
+      "probes": [
+        {
+          "phase": "Validate the ground bypass",
+          "reachable": true,
+          "corners": 17,
+          "queryMs": 0.14350000000013097,
+          "bakeMs": 11.354499999999916
+        },
+        {
+          "phase": "Jump approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.0409999999997126,
+          "bakeMs": 0
+        },
+        {
+          "phase": "Recovery from landing",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.026299999999991996,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "interrupted-jump",
+      "variant": "cancel-airborne",
+      "ticks": 69,
+      "caseIds": [
+        "EXEC-T01"
+      ],
+      "verdict": "pass",
+      "phase": "settled",
+      "detail": "Contact: landing · 1 replans · 0 stale replies ignored. A supported upper-deck bypass was available.",
+      "probes": [
+        {
+          "phase": "Validate the ground bypass",
+          "reachable": true,
+          "corners": 17,
+          "queryMs": 0.7265999999999622,
+          "bakeMs": 3.5065000000004147
+        },
+        {
+          "phase": "Jump approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.0886000000000422,
+          "bakeMs": 0
+        },
+        {
+          "phase": "Recovery from landing",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.04970000000002983,
+          "bakeMs": 0
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "interrupted-jump",
+      "variant": "remove-landing",
+      "ticks": 69,
+      "caseIds": [
+        "EXEC-T14"
+      ],
+      "verdict": "pass",
+      "phase": "settled",
+      "detail": "Contact: lower-floor · 1 replans · 0 stale replies ignored. Stale off-mesh claim released after contacting the lower floor.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "interrupted-jump",
+      "variant": "remove-landing",
+      "ticks": 69,
+      "caseIds": [
+        "EXEC-T14"
+      ],
+      "verdict": "pass",
+      "phase": "settled",
+      "detail": "Contact: lower-floor · 1 replans · 0 stale replies ignored. Stale off-mesh claim released after contacting the lower floor.",
+      "probes": [
+        {
+          "phase": "Jump approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.07099999999991269,
+          "bakeMs": 6.472099999999955
+        },
+        {
+          "phase": "Recovery from lower-floor",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.0694999999996071,
+          "bakeMs": 33.13760000000002
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "interrupted-jump",
+      "variant": "remove-landing",
+      "ticks": 69,
+      "caseIds": [
+        "EXEC-T14"
+      ],
+      "verdict": "pass",
+      "phase": "settled",
+      "detail": "Contact: lower-floor · 1 replans · 0 stale replies ignored. Stale off-mesh claim released after contacting the lower floor.",
+      "probes": [
+        {
+          "phase": "Jump approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.0864000000001397,
+          "bakeMs": 2.2628999999997177
+        },
+        {
+          "phase": "Recovery from lower-floor",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.19250000000010914,
+          "bakeMs": 9.538499999999658
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "interrupted-jump",
+      "variant": "stale-probe",
+      "ticks": 46,
+      "caseIds": [
+        "SDK-T01"
+      ],
+      "verdict": "pass",
+      "phase": "settled",
+      "detail": "Contact: landing · 0 replans · 2 stale replies ignored.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "interrupted-jump",
+      "variant": "stale-probe",
+      "ticks": 46,
+      "caseIds": [
+        "SDK-T01"
+      ],
+      "verdict": "pass",
+      "phase": "settled",
+      "detail": "Contact: landing · 0 replans · 2 stale replies ignored.",
+      "probes": [
+        {
+          "phase": "Jump approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.07240000000001601,
+          "bakeMs": 7.442900000000009
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "interrupted-jump",
+      "variant": "stale-probe",
+      "ticks": 46,
+      "caseIds": [
+        "SDK-T01"
+      ],
+      "verdict": "pass",
+      "phase": "settled",
+      "detail": "Contact: landing · 0 replans · 2 stale replies ignored.",
+      "probes": [
+        {
+          "phase": "Jump approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.04120000000011714,
+          "bakeMs": 2.0511999999998807
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "ledge-transfer",
+      "variant": "clear",
+      "ticks": 120,
+      "caseIds": [
+        "TALK-T11"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Both grips reached without touching the lower floor. Exit contact confirmed.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "ledge-transfer",
+      "variant": "clear",
+      "ticks": 120,
+      "caseIds": [
+        "TALK-T11"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Both grips reached without touching the lower floor. Exit contact confirmed.",
+      "probes": [
+        {
+          "phase": "Grip approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.05819999999994252,
+          "bakeMs": 3.5253999999999905
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "ledge-transfer",
+      "variant": "clear",
+      "ticks": 120,
+      "caseIds": [
+        "TALK-T11"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Both grips reached without touching the lower floor. Exit contact confirmed.",
+      "probes": [
+        {
+          "phase": "Grip approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.07500000000027285,
+          "bakeMs": 1.8665000000000873
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "ledge-transfer",
+      "variant": "missing-transfer",
+      "ticks": 22,
+      "caseIds": [
+        "TALK-T11"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Both grips exist, but the transfer between them is disabled. The bot stayed on the start floor.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "ledge-transfer",
+      "variant": "missing-transfer",
+      "ticks": 22,
+      "caseIds": [
+        "TALK-T11"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Both grips exist, but the transfer between them is disabled. The bot stayed on the start floor.",
+      "probes": [
+        {
+          "phase": "Grip approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.08349999999973079,
+          "bakeMs": 5.1129000000000815
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "ledge-transfer",
+      "variant": "missing-transfer",
+      "ticks": 22,
+      "caseIds": [
+        "TALK-T11"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Both grips exist, but the transfer between them is disabled. The bot stayed on the start floor.",
+      "probes": [
+        {
+          "phase": "Grip approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.12370000000009895,
+          "bakeMs": 2.0661999999997533
+        }
+      ]
+    },
+    {
+      "backend": "reference",
+      "scenario": "ledge-transfer",
+      "variant": "rotating-grip",
+      "ticks": 156,
+      "caseIds": [
+        "SDK-T04"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Both grips reached and release preserved world pose before landing on the exit floor.",
+      "probes": []
+    },
+    {
+      "backend": "navcat",
+      "scenario": "ledge-transfer",
+      "variant": "rotating-grip",
+      "ticks": 156,
+      "caseIds": [
+        "SDK-T04"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Both grips reached and release preserved world pose before landing on the exit floor.",
+      "probes": [
+        {
+          "phase": "Grip approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.06559999999990396,
+          "bakeMs": 4.984999999999673
+        }
+      ]
+    },
+    {
+      "backend": "detour",
+      "scenario": "ledge-transfer",
+      "variant": "rotating-grip",
+      "ticks": 156,
+      "caseIds": [
+        "SDK-T04"
+      ],
+      "verdict": "pass",
+      "phase": "Finished",
+      "detail": "Both grips reached and release preserved world pose before landing on the exit floor.",
+      "probes": [
+        {
+          "phase": "Grip approach",
+          "reachable": true,
+          "corners": 2,
+          "queryMs": 0.1251999999999498,
+          "bakeMs": 1.9416000000001077
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "backend": "navcat",
+      "scenario": "run-up-jump",
+      "rawAnchors": {
+        "forward": true,
+        "reverse": false
+      },
+      "enabled": {
+        "forward": true,
+        "reverse": false
+      },
+      "disabled": {
+        "forward": false,
+        "reverse": false
+      },
+      "verdict": "pass"
+    },
+    {
+      "backend": "detour",
+      "scenario": "run-up-jump",
+      "rawAnchors": {
+        "forward": true,
+        "reverse": false
+      },
+      "enabled": {
+        "forward": true,
+        "reverse": false
+      },
+      "disabled": {
+        "forward": false,
+        "reverse": false
+      },
+      "verdict": "pass"
+    },
+    {
+      "backend": "navcat",
+      "scenario": "chained-jumps",
+      "rawAnchors": {
+        "forward": true,
+        "reverse": false
+      },
+      "enabled": {
+        "forward": true,
+        "reverse": false
+      },
+      "disabled": {
+        "forward": false,
+        "reverse": false
+      },
+      "verdict": "pass"
+    },
+    {
+      "backend": "detour",
+      "scenario": "chained-jumps",
+      "rawAnchors": {
+        "forward": true,
+        "reverse": false
+      },
+      "enabled": {
+        "forward": true,
+        "reverse": false
+      },
+      "disabled": {
+        "forward": false,
+        "reverse": false
+      },
+      "verdict": "pass"
+    },
+    {
+      "backend": "navcat",
+      "scenario": "mantle-clearance",
+      "rawAnchors": {
+        "forward": true,
+        "reverse": false
+      },
+      "enabled": {
+        "forward": true,
+        "reverse": false
+      },
+      "disabled": {
+        "forward": false,
+        "reverse": false
+      },
+      "verdict": "pass"
+    },
+    {
+      "backend": "detour",
+      "scenario": "mantle-clearance",
+      "rawAnchors": {
+        "forward": false,
+        "reverse": false
+      },
+      "enabled": {
+        "forward": true,
+        "reverse": false
+      },
+      "disabled": {
+        "forward": false,
+        "reverse": false
+      },
+      "verdict": "pass"
+    },
+    {
+      "backend": "navcat",
+      "scenario": "contested-ladder",
+      "rawAnchors": {
+        "forward": true,
+        "reverse": true
+      },
+      "enabled": {
+        "forward": true,
+        "reverse": true
+      },
+      "disabled": {
+        "forward": false,
+        "reverse": false
+      },
+      "verdict": "pass"
+    },
+    {
+      "backend": "detour",
+      "scenario": "contested-ladder",
+      "rawAnchors": {
+        "forward": false,
+        "reverse": false
+      },
+      "enabled": {
+        "forward": true,
+        "reverse": true
+      },
+      "disabled": {
+        "forward": false,
+        "reverse": false
+      },
+      "verdict": "pass"
+    },
+    {
+      "backend": "navcat",
+      "scenario": "interrupted-jump",
+      "rawAnchors": {
+        "forward": true,
+        "reverse": false
+      },
+      "enabled": {
+        "forward": true,
+        "reverse": false
+      },
+      "disabled": {
+        "forward": false,
+        "reverse": false
+      },
+      "verdict": "pass"
+    },
+    {
+      "backend": "detour",
+      "scenario": "interrupted-jump",
+      "rawAnchors": {
+        "forward": true,
+        "reverse": false
+      },
+      "enabled": {
+        "forward": true,
+        "reverse": false
+      },
+      "disabled": {
+        "forward": false,
+        "reverse": false
+      },
+      "verdict": "pass"
+    },
+    {
+      "backend": "navcat",
+      "scenario": "ledge-transfer",
+      "rawAnchors": {
+        "forward": true,
+        "reverse": false
+      },
+      "enabled": {
+        "forward": true,
+        "reverse": false
+      },
+      "disabled": {
+        "forward": false,
+        "reverse": false
+      },
+      "verdict": "pass"
+    },
+    {
+      "backend": "detour",
+      "scenario": "ledge-transfer",
+      "rawAnchors": {
+        "forward": true,
+        "reverse": false
+      },
+      "enabled": {
+        "forward": true,
+        "reverse": false
+      },
+      "disabled": {
+        "forward": false,
+        "reverse": false
+      },
+      "verdict": "pass"
+    }
+  ]
+}

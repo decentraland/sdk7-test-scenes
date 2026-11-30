@@ -1,0 +1,108 @@
+
+$ErrorActionPreference='Stop'
+$port=18645
+$mcp=$port+1
+$realm="http://127.0.0.1:$port"
+$uri="http://127.0.0.1:$mcp/unity-explorer-mcp"
+$headers=@{Accept='application/json, text/event-stream'}
+$node=(Get-Command node.exe).Source
+$cli=(Resolve-Path 'node_modules/@dcl/sdk-commands/dist/index.js').Path
+$clientDir='<user profile>/AppData/Local/DecentralandLauncherLight/latest'
+$clientExe=Join-Path $clientDir 'Decentraland.exe'
+$out=(Resolve-Path .comparison).Path
+$pref=Join-Path $out 'planar-width-explorer'
+$server=$null
+$client=$null
+$rows=[Collections.Generic.List[object]]::new()
+function Call-Explorer([string]$tool,[hashtable]$argsMap) {
+  $body=@{jsonrpc='2.0';id=1;method='tools/call';params=@{name=$tool;arguments=$argsMap}}|ConvertTo-Json -Compress -Depth 10
+  $response=Invoke-RestMethod $uri -Method Post -ContentType 'application/json' -Headers $headers -Body $body -TimeoutSec 4
+  if($response.error -or $response.result.isError){throw "MCP $tool returned an error: $($response.result.content.text -join ' ')"}
+  $response.result.content | ForEach-Object {$_.text}
+}
+function Get-Buttons {
+  $list=Call-Explorer 'ui_list' @{stack='sdk'} | ConvertFrom-Json
+  $list.elements | Where-Object {$_.kind -eq 'pointerTarget'} | Sort-Object {$_.screenRect.y}
+}
+function Click([int]$index) {
+  $buttons=@(Get-Buttons)
+  if($buttons.Count -le $index){throw "Procedural control $index has not rendered."}
+  $null=Call-Explorer 'ui_click' @{stack='sdk';crdtId=$buttons[$index].crdtId}
+  Start-Sleep -Milliseconds 350
+}
+function Wait-Result([string]$mode,[int]$seed,[string]$editKind) {
+  $deadline=[datetime]::UtcNow.AddSeconds(42)
+  do {
+    $chunks=Call-Explorer 'get_scene_logs' @{limit=180}
+    foreach($chunk in $chunks) {
+      foreach($match in [regex]::Matches($chunk,'\[ground-procedural\] (\{[^\r\n]+\})')) {
+        $row=$match.Groups[1].Value | ConvertFrom-Json
+        if($row.mode -eq $mode -and $row.seed -eq $seed -and $row.edit -eq $editKind){return $row}
+      }
+    }
+    Start-Sleep -Milliseconds 700
+  } while([datetime]::UtcNow -lt $deadline)
+  throw "No result for $mode / $seed / $editKind"
+}
+try {
+  if(Get-Process Decentraland -ErrorAction SilentlyContinue){throw 'Explorer already running; keep the user instance untouched.'}
+  if(Get-NetTCPConnection -LocalPort $port,$mcp -State Listen -ErrorAction SilentlyContinue){throw 'Local preview port is in use.'}
+  $server=Start-Process $node -ArgumentList ('"{0}" start --skip-build --no-watch --no-client --port {1}' -f $cli,$port) -WindowStyle Hidden -PassThru -RedirectStandardOutput "$pref-preview.stdout.log" -RedirectStandardError "$pref-preview.stderr.log"
+  $ready=$false
+  for($i=0;$i -lt 20;$i++){
+    if($server.HasExited){throw "Preview exited with $($server.ExitCode)."}
+    try { $null=Invoke-RestMethod "$realm/about" -TimeoutSec 2; $ready=$true; break } catch {Start-Sleep -Milliseconds 700}
+  }
+  if(!$ready){throw 'Local scene server failed to answer.'}
+  $log="$pref-player.log"
+  $launch=('-logFile "{0}" --realm {1} --local-scene true --position 95,-11 --skip-auth-screen --skip-version-check true --skip-minimum-specs-screen --multi-instance --mcp-port {2} --windowed-mode --resolution 960x540 -screen-fullscreen 0 -screen-width 960 -screen-height 540' -f $log,$realm,$mcp)
+  $client=Start-Process $clientExe -ArgumentList $launch -WorkingDirectory $clientDir -WindowStyle Hidden -PassThru
+  $ready=$false
+  for($i=0;$i -lt 46;$i++){
+    if($client.HasExited){throw "Explorer exited with $($client.ExitCode)."}
+    try {
+      $state=Call-Explorer 'get_scene_state' @{} | ConvertFrom-Json
+      if($state.scene.isReady -and $state.currentParcel.x -eq 95 -and $state.currentParcel.y -eq -11 -and @(Get-Buttons).Count -eq 1){$ready=$true;break}
+    } catch {}
+    Start-Sleep -Milliseconds 750
+  }
+  if(!$ready){throw 'Explorer did not load the local navigation scene.'}
+  'Explorer loaded local Ground Navigation Lab.'
+
+
+function Wait-Width([string]$label,[int]$step) {
+  $deadline=[DateTime]::UtcNow.AddSeconds(35)
+  do {
+    foreach($chunk in (Call-Explorer 'get_scene_logs' @{limit=180})) {
+      foreach($m in [regex]::Matches($chunk,'\[ground-recipe\] (\{[^\r\n]+\})')) {
+        $row=$m.Groups[1].Value | ConvertFrom-Json
+        if($row.id -eq 'planar-passage-width' -and $row.detail.StartsWith($label) -and $row.metrics.step -eq $step) {
+          $rows.Add($row)
+          $row | ConvertTo-Json -Depth 6 -Compress
+          if($row.status -ne 'pass' -or ($step -eq 1 -and $row.metrics.arrived -ne 2)){throw "Width check failed on $label step $step."}
+          return
+        }
+      }
+    }
+    Start-Sleep -Milliseconds 450
+  } while ([DateTime]::UtcNow -lt $deadline)
+  throw "No scene result from $label at step $step."
+}
+  Click 0
+  Click 7
+  $labels=@('Authored portal','navcat full bake','Detour full bake','Detour TileCache','DotsNav / LCT replay')
+  for($i=0;$i -lt $labels.Count;$i++) {
+    if($i -gt 0) { Click 1 }
+    Wait-Width $labels[$i] 0
+    for($step=1;$step -le 3;$step++) {
+      Click 2
+      Wait-Width $labels[$i] $step
+    }
+  }
+
+} finally {
+  if($rows.Count){$rows.ToArray() | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath "$pref-results.json" -Encoding utf8NoBOM}
+  foreach($owned in @($client,$server)){
+    if($owned -and !$owned.HasExited){Stop-Process -Id $owned.Id -ErrorAction SilentlyContinue}
+  }
+}

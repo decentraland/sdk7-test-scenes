@@ -1,0 +1,9 @@
+import { init } from 'recast-navigation'
+import { nativeRegressionCases } from '../tools/catalog/native-regressions'
+await init()
+const target = nativeRegressionCases.find(({ id }) => id === 'GAME-21')!
+for (const backend of ['navcat', 'detour'] as const) {
+  const result = await target.run(backend)
+  console.log(backend, result)
+  if (result.status !== 'pass') process.exitCode = 1
+}

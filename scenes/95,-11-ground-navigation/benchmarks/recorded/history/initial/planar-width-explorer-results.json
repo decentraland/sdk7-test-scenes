@@ -1,0 +1,242 @@
+[
+  {
+    "id": "planar-passage-width",
+    "status": "pass",
+    "metrics": {
+      "step": 0,
+      "width": 1.5,
+      "arrived": 0
+    },
+    "detail": "Authored portal · 1.50 m\nscout · short · 12.14 m · clearance 0.750 m\nheavy · short · 12.14 m · clearance 0.750 m",
+    "elapsedWallMs": 11,
+    "clock": "Date.now"
+  },
+  {
+    "id": "planar-passage-width",
+    "status": "pass",
+    "metrics": {
+      "step": 1,
+      "width": 0.9,
+      "arrived": 2
+    },
+    "detail": "Authored portal · 0.90 m\nscout · short · 10.39 m · clearance 0.450 m\nheavy · detour · 21.19 m · clearance 0.700 m\nBoth NPCs arrived.",
+    "elapsedWallMs": 6865,
+    "clock": "Date.now"
+  },
+  {
+    "id": "planar-passage-width",
+    "status": "pass",
+    "metrics": {
+      "step": 2,
+      "width": 0.5,
+      "arrived": 0
+    },
+    "detail": "Authored portal · 0.50 m\nscout · detour · 21.19 m · clearance 0.700 m\nheavy · detour · 21.19 m · clearance 0.700 m",
+    "elapsedWallMs": 7145,
+    "clock": "Date.now"
+  },
+  {
+    "id": "planar-passage-width",
+    "status": "pass",
+    "metrics": {
+      "step": 3,
+      "width": 1.5,
+      "arrived": 0
+    },
+    "detail": "Authored portal · 1.50 m\nscout · short · 10.21 m · clearance 0.750 m\nheavy · short · 10.21 m · clearance 0.750 m",
+    "elapsedWallMs": 7634,
+    "clock": "Date.now"
+  },
+  {
+    "id": "planar-passage-width",
+    "status": "pass",
+    "metrics": {
+      "step": 0,
+      "width": 1.5,
+      "arrived": 0
+    },
+    "detail": "navcat full bake · 1.50 m\nscout · short · 12.02 m · clearance 0.350 m\nheavy · short · 12.07 m · clearance 0.600 m",
+    "elapsedWallMs": 8688,
+    "clock": "Date.now"
+  },
+  {
+    "id": "planar-passage-width",
+    "status": "pass",
+    "metrics": {
+      "step": 1,
+      "width": 0.9,
+      "arrived": 2
+    },
+    "detail": "navcat full bake · 0.90 m\nscout · short · 10.24 m · clearance 0.348 m\nheavy · detour · 20.30 m · clearance 0.559 m\nBoth NPCs arrived.",
+    "elapsedWallMs": 15603,
+    "clock": "Date.now"
+  },
+  {
+    "id": "planar-passage-width",
+    "status": "pass",
+    "metrics": {
+      "step": 2,
+      "width": 0.5,
+      "arrived": 0
+    },
+    "detail": "navcat full bake · 0.50 m\nscout · detour · 19.66 m · clearance 0.318 m\nheavy · detour · 20.30 m · clearance 0.559 m",
+    "elapsedWallMs": 16063,
+    "clock": "Date.now"
+  },
+  {
+    "id": "planar-passage-width",
+    "status": "pass",
+    "metrics": {
+      "step": 3,
+      "width": 1.5,
+      "arrived": 0
+    },
+    "detail": "navcat full bake · 1.50 m\nscout · short · 10.03 m · clearance 0.350 m\nheavy · short · 10.10 m · clearance 0.598 m",
+    "elapsedWallMs": 16836,
+    "clock": "Date.now"
+  },
+  {
+    "id": "planar-passage-width",
+    "status": "pass",
+    "metrics": {
+      "step": 0,
+      "width": 1.5,
+      "arrived": 0
+    },
+    "detail": "Detour full bake · 1.50 m\nscout · short · 12.02 m · clearance 0.350 m\nheavy · short · 12.07 m · clearance 0.600 m",
+    "elapsedWallMs": 17590,
+    "clock": "Date.now"
+  },
+  {
+    "id": "planar-passage-width",
+    "status": "pass",
+    "metrics": {
+      "step": 1,
+      "width": 0.9,
+      "arrived": 2
+    },
+    "detail": "Detour full bake · 0.90 m\nscout · short · 10.24 m · clearance 0.348 m\nheavy · detour · 20.30 m · clearance 0.559 m\nBoth NPCs arrived.",
+    "elapsedWallMs": 24159,
+    "clock": "Date.now"
+  },
+  {
+    "id": "planar-passage-width",
+    "status": "pass",
+    "metrics": {
+      "step": 2,
+      "width": 0.5,
+      "arrived": 0
+    },
+    "detail": "Detour full bake · 0.50 m\nscout · detour · 19.66 m · clearance 0.318 m\nheavy · detour · 20.30 m · clearance 0.559 m",
+    "elapsedWallMs": 24721,
+    "clock": "Date.now"
+  },
+  {
+    "id": "planar-passage-width",
+    "status": "pass",
+    "metrics": {
+      "step": 3,
+      "width": 1.5,
+      "arrived": 0
+    },
+    "detail": "Detour full bake · 1.50 m\nscout · short · 10.03 m · clearance 0.350 m\nheavy · short · 10.10 m · clearance 0.598 m",
+    "elapsedWallMs": 25280,
+    "clock": "Date.now"
+  },
+  {
+    "id": "planar-passage-width",
+    "status": "pass",
+    "metrics": {
+      "step": 0,
+      "width": 1.5,
+      "arrived": 0
+    },
+    "detail": "Detour TileCache · 1.50 m\nscout · short · 12.03 m · clearance 0.400 m\nheavy · short · 12.10 m · clearance 0.650 m",
+    "elapsedWallMs": 25892,
+    "clock": "Date.now"
+  },
+  {
+    "id": "planar-passage-width",
+    "status": "pass",
+    "metrics": {
+      "step": 1,
+      "width": 0.9,
+      "arrived": 2
+    },
+    "detail": "Detour TileCache · 0.90 m\nscout · short · 10.29 m · clearance 0.400 m\nheavy · detour · 20.51 m · clearance 0.601 m\nBoth NPCs arrived.",
+    "elapsedWallMs": 32525,
+    "clock": "Date.now"
+  },
+  {
+    "id": "planar-passage-width",
+    "status": "pass",
+    "metrics": {
+      "step": 2,
+      "width": 0.5,
+      "arrived": 0
+    },
+    "detail": "Detour TileCache · 0.50 m\nscout · detour · 19.89 m · clearance 0.380 m\nheavy · detour · 20.51 m · clearance 0.601 m",
+    "elapsedWallMs": 32959,
+    "clock": "Date.now"
+  },
+  {
+    "id": "planar-passage-width",
+    "status": "pass",
+    "metrics": {
+      "step": 3,
+      "width": 1.5,
+      "arrived": 0
+    },
+    "detail": "Detour TileCache · 1.50 m\nscout · short · 10.05 m · clearance 0.400 m\nheavy · short · 10.14 m · clearance 0.650 m",
+    "elapsedWallMs": 33504,
+    "clock": "Date.now"
+  },
+  {
+    "id": "planar-passage-width",
+    "status": "pass",
+    "metrics": {
+      "step": 0,
+      "width": 1.5,
+      "arrived": 0
+    },
+    "detail": "DotsNav / LCT replay · 1.50 m\nscout · short · 12.02 m · clearance 0.300 m\nheavy · short · 12.06 m · clearance 0.550 m",
+    "elapsedWallMs": 34093,
+    "clock": "Date.now"
+  },
+  {
+    "id": "planar-passage-width",
+    "status": "pass",
+    "metrics": {
+      "step": 1,
+      "width": 0.9,
+      "arrived": 2
+    },
+    "detail": "DotsNav / LCT replay · 0.90 m\nscout · short · 10.21 m · clearance 0.300 m\nheavy · detour · 20.22 m · clearance 0.550 m\nBoth NPCs arrived.",
+    "elapsedWallMs": 40681,
+    "clock": "Date.now"
+  },
+  {
+    "id": "planar-passage-width",
+    "status": "pass",
+    "metrics": {
+      "step": 2,
+      "width": 0.5,
+      "arrived": 0
+    },
+    "detail": "DotsNav / LCT replay · 0.50 m\nscout · detour · 19.56 m · clearance 0.300 m\nheavy · detour · 20.22 m · clearance 0.550 m",
+    "elapsedWallMs": 41166,
+    "clock": "Date.now"
+  },
+  {
+    "id": "planar-passage-width",
+    "status": "pass",
+    "metrics": {
+      "step": 3,
+      "width": 1.5,
+      "arrived": 0
+    },
+    "detail": "DotsNav / LCT replay · 1.50 m\nscout · short · 10.02 m · clearance 0.300 m\nheavy · short · 10.08 m · clearance 0.550 m",
+    "elapsedWallMs": 41672,
+    "clock": "Date.now"
+  }
+]

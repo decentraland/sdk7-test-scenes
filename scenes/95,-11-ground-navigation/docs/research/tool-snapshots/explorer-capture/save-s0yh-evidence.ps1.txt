@@ -1,0 +1,80 @@
+$ErrorActionPreference='Stop'
+$kata='<user profile>/.kata/bin/kata.exe'
+$project='JS Game Systems porting'
+$root=(Resolve-Path -LiteralPath '.comparison').Path
+$target=(Get-Content -LiteralPath (Join-Path $root 's0yh-clean-path.txt') -Raw).Trim()
+$clean=Join-Path $target '.comparison'
+$out=Join-Path $root 's0yh-final-evidence.zip'
+$zipStream=[IO.File]::Open($out,[IO.FileMode]::Create)
+$zip=[IO.Compression.ZipArchive]::new($zipStream,[IO.Compression.ZipArchiveMode]::Create)
+$files=[ordered]@{
+  'catalog-stock-smoke.json'=Join-Path $clean 'catalog-stock-smoke.json'
+  'catalog-full.json'=Join-Path $clean 'catalog-full.json'
+  'catalog-full-performance.md'=Join-Path $clean 'catalog-full-performance.md'
+  'explorer-recorded.json'=Join-Path $target 'docs/evidence/recorded-explorer.json'
+  'verification.json'=Join-Path $root 's0yh-final-verification.json'
+}
+$index=@()
+try {
+  foreach($item in $files.GetEnumerator()){
+    $bytes=[IO.File]::ReadAllBytes($item.Value)
+    $data=[Text.Encoding]::UTF8.GetString($bytes)
+    if($data -match '(?i)[A-Z]:[/\\]Users[/\\]|0x[0-9a-f]{40}\b'){throw "Unexpected private identifier in $($item.Key)."}
+    $entry=$zip.CreateEntry($item.Key,[IO.Compression.CompressionLevel]::Optimal)
+    $entry.LastWriteTime=[DateTimeOffset]::Parse('2000-01-01T00:00:00Z')
+    $stream=$entry.Open()
+    try {$stream.Write($bytes,0,$bytes.Length)} finally {$stream.Dispose()}
+    $fileHash=[Convert]::ToHexString([security.cryptography.sha256]::HashData($bytes)).ToLower()
+    $index+=('- {0} · {1} bytes · SHA-256 {2}' -f $item.Key,$bytes.Length,$fileHash)
+  }
+} finally {$zip.Dispose();$zipStream.Dispose()}
+$raw=[IO.File]::ReadAllBytes($out)
+$archiveHash=[Convert]::ToHexString([security.cryptography.sha256]::HashData($raw)).ToLower()
+$encoded=[Convert]::ToBase64String($raw)
+$chunkSize=14500
+$total=[int][Math]::Ceiling($encoded.Length / $chunkSize)
+$fence=[string]([char]96)*3
+$nl=[Environment]::NewLine
+$prefix='## SDK7 reproducibility evidence ZIP'
+$note=@(
+  '## Воспроизведение каталога Ground Navigation Lab',
+  '',
+  'Коммит cef41fc feat: make SDK7 catalogue coverage reproducible.',
+  '',
+  'Чистый отдельный Windows checkout, Node 24.22.1, pnpm 10.33.0. Stock прошёл 157 встроенных кейсов без карт и без custom WASM. Скачаны и проверены SHA-256 всех 26 оригинальных файлов Moving AI.',
+  '',
+  'Две Windows сборки в разных каталогах с Emscripten 4.0.10, CMake 3.31.6 и Ninja 1.13.0 дали одинаковый SHA-256 JS-фабрики 6220ab732e1984fcbf728d72384157d6a51512ba9bad3a7d41a5ab2e794610f2. Причина различий исторического хеша заключалась в абсолютных путях __FILE__ в C++ assertions. CMake-патч теперь подставляет фиксированный префикс. Исторические замеры остаются привязаны к исходному хешу в документации.',
+  '',
+  'Новый полный Node-прогон содержит одну разминку и пять замеров на каждую применимую пару кейс/движок. Фазы и варианты в JSON и таблице. Node и сохранённые раздельные живые источники дали 164/164. Локальные SDK-вердикты получены 23 ноября, два гостя на .zone проверены 25 ноября 2026. Live-прогон в этом тикете не повторялся.',
+  '',
+  'Отчёт 25 ноября отдельно восстановлен из оригинального архива Kata hetk EPIC: Сравнить подходы к навигации на процедурных и меняющихся SDK7-картах и прошёл ту же сверку. Локальный отчёт без события мультиплеера и stock-файл отклоняются.',
+  '',
+  '## Восстановление этого архива',
+  '',
+  "ZIP SHA-256 $archiveHash. Частей: $total. Соединить содержимое блоков Base64 в порядке номеров под заголовком SDK7 reproducibility evidence ZIP, декодировать и сверить SHA-256 перед распаковкой.",
+  ''
+)+$index+@('','Источники: официальные наборы Moving AI https://movingai.com/benchmarks/mapf.html и https://movingai.com/benchmarks/dao/index.html. Команды сборки и проверки в docs/reproduce-catalogue.md.')
+$partFile=Join-Path $root 's0yh-evidence-comment.md'
+[IO.File]::WriteAllText($partFile,($note -join $nl))
+& $kata --project $project comment s0yh --body-file $partFile --idempotency-key cef41fc-s0yh-evidence-index-v1 --agent
+if($LASTEXITCODE){exit $LASTEXITCODE}
+for($i=0;$i -lt $total;$i++){
+  $n=$i+1
+  $payload=$encoded.Substring($i*$chunkSize,[Math]::Min($chunkSize,$encoded.Length-$i*$chunkSize))
+  $body=@("$prefix $n/$total",'',"ZIP SHA-256 $archiveHash",'',($fence+'base64'),$payload,$fence) -join $nl
+  [IO.File]::WriteAllText($partFile,$body)
+  & $kata --project $project comment s0yh --body-file $partFile --idempotency-key "cef41fc-s0yh-evidence-v1-$n" --agent
+  if($LASTEXITCODE){exit $LASTEXITCODE}
+}
+$reply=& $kata --project $project show s0yh --json | ConvertFrom-Json -Depth 100
+if($LASTEXITCODE){exit $LASTEXITCODE}
+$restored=@(foreach($comment in $reply.comments) {
+  $match=[regex]::Match($comment.body,'(?s)^## SDK7 reproducibility evidence ZIP (\d+)/'+$total+'.+?'+$archiveHash+'.+?base64\r?\n([A-Za-z0-9+/=]+)')
+  if ($match.Success) {[pscustomobject]@{number=[int]$match.Groups[1].Value;payload=$match.Groups[2].Value}}
+})
+$restored=@($restored | Sort-Object number)
+if($restored.Count -ne $total -or (($restored.number -join ',') -ne ((1..$total) -join ','))){throw 'Incomplete Kata archive readback.'}
+$readback=[Convert]::FromBase64String(($restored.payload -join ''))
+$verified=[Convert]::ToHexString([security.cryptography.sha256]::HashData($readback)).ToLower()
+if($verified -ne $archiveHash){throw 'Kata archive readback hash changed.'}
+"Verified $total Kata comments; archive SHA-256 $archiveHash."

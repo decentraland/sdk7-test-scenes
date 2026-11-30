@@ -1,0 +1,152 @@
+param(
+  [Parameter(Mandatory)][string]$Scene,
+  [Parameter(Mandatory)][string]$LogTag,
+  [Parameter(Mandatory)][int]$Port,
+  [string]$Suffix = 'verification',
+  [int]$TimeoutSec = 130,
+  [switch]$LocalGuests,
+  [switch]$LiveKitGuests,
+  [switch]$ExplorerGuests
+)
+$ErrorActionPreference = 'Stop'
+$root = (Resolve-Path '.comparison').Path
+$cli = (Resolve-Path 'node_modules/@dcl/sdk-commands/dist/index.js').Path
+$node = (Get-Command node.exe).Source
+$clientDir = '<user profile>/AppData/Local/DecentralandLauncherLight/latest'
+$clientExe = Join-Path $clientDir 'Decentraland.exe'
+$mcp = $Port + 1
+$realm = "http://127.0.0.1:$Port"
+$prefix = Join-Path $root "$Scene-$Suffix"
+$folder = (Resolve-Path ".comparison/$Scene-sdk").Path
+$server = $null
+$client = $null
+$guests = $null
+$livekit = $null
+$gatekeeper = $null
+$guestWindows = @()
+$release = "$prefix-release-left.flag"
+$events = @()
+try {
+  if (Get-Process -Name Decentraland -ErrorAction SilentlyContinue) { throw 'Another Explorer instance is open.' }
+  if (Get-NetTCPConnection -LocalPort $Port,$mcp -State Listen -ErrorAction SilentlyContinue) { throw "Port in use ($Port or $mcp)." }
+  $server = Start-Process -FilePath $node -ArgumentList "`"$cli`" start --skip-build --no-watch --no-client --port $Port --dir `"$folder`"" -WindowStyle Hidden -PassThru -RedirectStandardOutput "$prefix-preview.stdout.log" -RedirectStandardError "$prefix-preview.stderr.log"
+  $ready = $false
+  for ($i=0; $i -lt 18; $i++) {
+    if ($server.HasExited) { throw "Preview exited with $($server.ExitCode)." }
+    try { $null = Invoke-RestMethod -Uri "$realm/about" -TimeoutSec 2; $ready=$true; break } catch { Start-Sleep -Seconds 1 }
+  }
+  if (!$ready) { throw "Preview did not start at $realm." }
+  $log = "$prefix-player.log"
+  $launch = "-logFile `"$log`" --realm $realm --local-scene true --position 95,-11 --skip-auth-screen --skip-version-check true --skip-minimum-specs-screen --multi-instance --mcp-port $mcp --windowed-mode --resolution 1280x720"
+  if ($LiveKitGuests) {
+    if ($Port -ne 8000) { throw 'Explorer local scene metadata uses port 8000.' }
+    if (Get-NetTCPConnection -LocalPort 17880,17881,17890 -State Listen -ErrorAction SilentlyContinue) { throw 'LiveKit test ports in use.' }
+    $kit = Resolve-Path '.comparison/livekit-local'
+    $env:KEET_LK_KEY = 'keetfixture'
+    $env:KEET_LK_SECRET = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
+    $config = Join-Path $kit 'server-local.yml'
+    @"
+port: 17880
+bind_addresses: ['127.0.0.1']
+rtc:
+  tcp_port: 17881
+  udp_port: 17882
+  node_ip: '127.0.0.1'
+  use_external_ip: false
+keys:
+  $($env:KEET_LK_KEY): '$($env:KEET_LK_SECRET)'
+"@ | Set-Content -LiteralPath $config -Encoding utf8
+    $livekit = Start-Process -FilePath (Join-Path $kit 'livekit-server.exe') -ArgumentList "--config `"$config`"" -WindowStyle Hidden -PassThru -RedirectStandardOutput "$prefix-kit.stdout.log" -RedirectStandardError "$prefix-kit.stderr.log"
+    $guestExe = Join-Path $kit 'guest-server-next.exe'
+    $gatekeeper = Start-Process -FilePath $guestExe -ArgumentList 'gatekeeper' -WindowStyle Hidden -PassThru -RedirectStandardOutput "$prefix-gate.stdout.log" -RedirectStandardError "$prefix-gate.stderr.log"
+    $liveReady = $false
+    for ($i=0; $i -lt 20; $i++) {
+      if ($livekit.HasExited -or $gatekeeper.HasExited) { throw 'A local LiveKit fixture service exited.' }
+      try {
+        $null = Invoke-RestMethod -Uri 'http://127.0.0.1:17880' -TimeoutSec 2
+        $null = Invoke-RestMethod -Uri 'http://127.0.0.1:17890/healthz' -TimeoutSec 2
+        $liveReady=$true
+        break
+      } catch { Start-Sleep -Seconds 1 }
+    }
+    if (!$liveReady) { throw 'LiveKit fixture did not start.' }
+    $launch += ' --gatekeeper-url http://127.0.0.1:17890'
+  }
+  $client = Start-Process -FilePath $clientExe -WorkingDirectory $clientDir -ArgumentList $launch -WindowStyle Normal -PassThru
+  Write-Output "$Scene opened in Explorer."
+  if ($ExplorerGuests) {
+    if (!$LiveKitGuests) { throw 'Explorer guests require the local LiveKit fixture.' }
+    foreach ($guest in @(@{role='left';mcp=8011;x=1525},@{role='right';mcp=8012;x=1531})) {
+      $guestLog="$prefix-guest-$($guest.role)-player.log"
+      $guestArgs="-logFile `"$guestLog`" --realm $realm --local-scene true --position 95,-11 --skip-auth-screen --skip-version-check true --skip-minimum-specs-screen --multi-instance --mcp-port $($guest.mcp) --windowed-mode --resolution 960x540 --gatekeeper-url http://127.0.0.1:17890/$($guest.role)"
+      $guestWindow=Start-Process -FilePath $clientExe -WorkingDirectory $clientDir -ArgumentList $guestArgs -WindowStyle Normal -PassThru
+      $guestWindows += @{ window=$guestWindow; role=$guest.role; mcp=$guest.mcp; x=$guest.x; log=$guestLog; moved=$false }
+      Write-Output "Opened the $($guest.role) guest Explorer instance."
+      Start-Sleep -Seconds 2
+    }
+  }
+  $body = @{jsonrpc='2.0';id=1;method='tools/call';params=@{name='get_scene_logs';arguments=@{limit=500}}} | ConvertTo-Json -Depth 7 -Compress
+  $headers = @{Accept='application/json, text/event-stream'}
+  $pattern = '\[' + [regex]::Escape($LogTag) + '\] (\{[^\r\n]+\})'
+  $deadline = [datetime]::UtcNow.AddSeconds($TimeoutSec)
+  while ([datetime]::UtcNow -lt $deadline) {
+    if ($client.HasExited) { throw "Explorer exited with $($client.ExitCode)." }
+    if ((Test-Path $log) -and (Select-String -Path $log -SimpleMatch 'SkyboxToCubemapRendererFeature.Create' -Quiet)) {
+      throw 'Explorer skybox initialization failed before the scene loaded.'
+    }
+    try { $reply = Invoke-RestMethod -Uri "http://127.0.0.1:$mcp/unity-explorer-mcp" -Method Post -ContentType 'application/json' -Headers $headers -Body $body -TimeoutSec 3 }
+    catch { Start-Sleep -Seconds 2; continue }
+    $events = @(foreach ($chunk in $reply.result.content) {
+      foreach ($match in [regex]::Matches($chunk.text, $pattern)) { $match.Groups[1].Value | ConvertFrom-Json }
+    })
+    if ($LocalGuests -and !$guests -and $events.phase -contains 'occupy-both') {
+      $testGuests = (Resolve-Path '.comparison/local-avatar-guests.mjs').Path
+      $socket = "ws://127.0.0.1:$Port/mini-comms/room-1"
+      $guestArgs = "`"$testGuests`" $socket `"$release`""
+      $guests = Start-Process -FilePath $node -ArgumentList $guestArgs -WindowStyle Hidden -PassThru -RedirectStandardOutput "$prefix-guests.stdout.log" -RedirectStandardError "$prefix-guests.stderr.log"
+    }
+    if ($LiveKitGuests -and !$ExplorerGuests -and !$guests -and $events.phase -contains 'occupy-both') {
+      $guests = Start-Process -FilePath $guestExe -ArgumentList "guests `"$release`"" -WindowStyle Hidden -PassThru -RedirectStandardOutput "$prefix-guests.stdout.log" -RedirectStandardError "$prefix-guests.stderr.log"
+    }
+    if (($LocalGuests -or $LiveKitGuests) -and $events.phase -contains 'release-left' -and !(Test-Path $release)) {
+      if (!$ExplorerGuests) { New-Item -ItemType File -Path $release | Out-Null }
+    }
+    if ($ExplorerGuests -and $events.phase -contains 'occupy-both') {
+      foreach ($guest in $guestWindows) {
+        $leave = $events.phase -contains 'release-left' -and $guest.role -eq 'left'
+        if ($guest.moved -and (!$leave -or (Test-Path $release))) { continue }
+        if ($guest.window.HasExited) { throw "Guest Explorer $($guest.role) exited before the test." }
+        if (!(Test-Path $guest.log) -or !(Select-String -Path $guest.log -SimpleMatch 'Current loading stage: Completed' -Quiet)) { continue }
+        $z = if ($leave) { -165 } else { -168 }
+        $move = @{ jsonrpc='2.0'; id=2; method='tools/call'; params=@{ name='move_to'; arguments=@{ x=$guest.x; y=0.26; z=$z } } } | ConvertTo-Json -Depth 7 -Compress
+        try {
+          $moved=Invoke-RestMethod -Uri "http://127.0.0.1:$($guest.mcp)/unity-explorer-mcp" -Method Post -ContentType 'application/json' -Headers $headers -Body $move -TimeoutSec 9
+          if ($moved.error -or $moved.result.isError) { continue }
+          $guest.moved=$true
+          if ($leave) { New-Item -ItemType File -Path $release | Out-Null }
+          Write-Output "Moved $($guest.role) Explorer guest."
+        } catch { continue }
+      }
+    }
+    if ($events.stage -contains 'done' -or $events.stage -contains 'failed') { break }
+    Start-Sleep -Seconds 2
+  }
+  $events | Where-Object { $_.stage -in @('start','done','failed') -or $_.verdict -eq 'fail' -or $Scene -eq 'sdk-integration' } | ConvertTo-Json -Depth 12
+  if ($events.stage -notcontains 'done' -or $events.verdict -contains 'fail' -or $events.verdict -contains 'missing') { throw 'Explorer did not complete all probes successfully.' }
+  "Explorer logged $(@($events | Where-Object { $_.stage -in @('run','link','result') }).Count) result records."
+} finally {
+  if ($events.Count) { [IO.File]::WriteAllText("$prefix.json", (ConvertTo-Json -Depth 20 -InputObject $events), [Text.UTF8Encoding]::new($false)) }
+  if ($guests -and !$guests.HasExited) { Stop-Process -InputObject $guests }
+  foreach ($guest in $guestWindows) {
+    if ($guest.window.HasExited) { continue }
+    if ($guest.window.CloseMainWindow()) { $null=$guest.window.WaitForExit(3500) }
+    if (!$guest.window.HasExited) { Stop-Process -InputObject $guest.window }
+  }
+  if ($gatekeeper -and !$gatekeeper.HasExited) { Stop-Process -InputObject $gatekeeper }
+  if ($livekit -and !$livekit.HasExited) { Stop-Process -InputObject $livekit }
+  if ($client -and !$client.HasExited) {
+    if ($client.CloseMainWindow()) { $null = $client.WaitForExit(5000) }
+    if (!$client.HasExited) { Stop-Process -InputObject $client; $null = $client.WaitForExit(5000) }
+  }
+  if ($server -and !$server.HasExited) { Stop-Process -InputObject $server; $null = $server.WaitForExit(5000) }
+}

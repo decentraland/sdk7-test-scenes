@@ -1,0 +1,38 @@
+[
+  {
+    "rendererState": "FINISHED",
+    "backend": "navcat",
+    "status": "pass",
+    "detail": "Reached upper floor. Isolated platform rejected.\nOpen 0 ms · 64 queries in 30 ms",
+    "metrics": {
+      "openMs": 0,
+      "queryBatchMs": 30,
+      "queries": 64,
+      "finalY": 3.1
+    }
+  },
+  {
+    "rendererState": "NOT_FOUND",
+    "backend": "navcat",
+    "status": "fail",
+    "detail": "Could not load GLB: models/navmesh-example/two-floors.glb"
+  },
+  {
+    "rendererState": "FINISHED",
+    "backend": "detour",
+    "status": "pass",
+    "detail": "Reached upper floor. Isolated platform rejected.\nOpen 30 ms · 64 queries in 3 ms",
+    "metrics": {
+      "openMs": 30,
+      "queryBatchMs": 3,
+      "queries": 64,
+      "finalY": 3.1000001430511475
+    }
+  },
+  {
+    "rendererState": "NOT_FOUND",
+    "backend": "detour",
+    "status": "fail",
+    "detail": "Could not load GLB: models/navmesh-example/two-floors.glb"
+  }
+]

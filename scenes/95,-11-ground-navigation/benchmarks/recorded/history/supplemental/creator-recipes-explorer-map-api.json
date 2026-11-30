@@ -1,0 +1,42 @@
+[
+  {
+    "stage": "start",
+    "count": 1
+  },
+  {
+    "stage": "selected",
+    "id": "RECIPE-SCENE-RESUME",
+    "label": "Resume after fullscreen UI"
+  },
+  {
+    "stage": "map-ready",
+    "requestId": 0
+  },
+  {
+    "stage": "map-open-result",
+    "requestId": 1,
+    "openResult": 1
+  },
+  {
+    "stage": "map-opened",
+    "requestId": 1,
+    "timestamp": 865
+  },
+  {
+    "stage": "map-closed",
+    "requestId": 1,
+    "timestamp": 2831
+  },
+  {
+    "stage": "result",
+    "id": "RECIPE-SCENE-RESUME",
+    "label": "Resume after fullscreen UI",
+    "verdict": "pass",
+    "detail": "Observed matching Explorer map open and close events. Held the NPC, then replanned and capped its first step."
+  },
+  {
+    "stage": "done",
+    "passed": 1,
+    "count": 1
+  }
+]

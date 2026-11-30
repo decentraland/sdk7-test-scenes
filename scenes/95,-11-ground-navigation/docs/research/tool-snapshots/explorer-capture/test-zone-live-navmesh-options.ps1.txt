@@ -1,0 +1,50 @@
+$ErrorActionPreference='Stop'
+$head=@{Accept='application/json, text/event-stream'}
+$uri='http://127.0.0.1:8011/unity-explorer-mcp'
+function Call-Explorer([string]$tool,[hashtable]$arguments) {
+  $body=@{jsonrpc='2.0';id=1;method='tools/call';params=@{name=$tool;arguments=$arguments}}|ConvertTo-Json -Compress -Depth 10
+  $answer=Invoke-RestMethod $uri -Method Post -ContentType 'application/json' -Headers $head -Body $body -TimeoutSec 4
+  if($answer.error -or $answer.result.isError){throw "MCP $tool failed: $($answer.result.content.text -join ' ')"}
+  $answer.result.content | ForEach-Object {$_.text}
+}
+function Get-Buttons {
+  $list=Call-Explorer 'ui_list' @{stack='sdk'}|ConvertFrom-Json
+  @($list.elements | Where-Object {$_.kind -eq 'pointerTarget'} | Sort-Object {$_.screenRect.y})
+}
+function Click-Button([int]$index) {
+  $controls=@(Get-Buttons)
+  if($controls.Count -le $index){throw "Button not visible at index $index."}
+  $null=Call-Explorer 'ui_click' @{stack='sdk';crdtId=$controls[$index].crdtId}
+  Start-Sleep -Milliseconds 500
+}
+$sceneReady=$false
+for($i=0;$i -lt 40;$i++) {
+  try {
+    $state=Call-Explorer 'get_scene_state' @{} | ConvertFrom-Json
+    if($state.scene.isReady -and $state.currentParcel.x -eq 95 -and $state.currentParcel.y -eq -11 -and @(Get-Buttons).Count -eq 1){$sceneReady=$true;break}
+  } catch {}
+  Start-Sleep -Milliseconds 750
+}
+if(!$sceneReady){throw 'Published navigation lab did not load.'}
+Click-Button 0
+$rows=[Collections.Generic.List[object]]::new()
+foreach($item in @(@{backend='navcat';index=3},@{backend='detour';index=4})){
+  Click-Button $item.index
+  $deadline=[datetime]::UtcNow.AddSeconds(25)
+  $row=$null
+  do {
+    $blocks=Call-Explorer 'get_scene_logs' @{limit=150}
+    foreach($block in $blocks){
+      foreach($match in [regex]::Matches($block,'\[navmesh-two-floors\] (\{[^\r\n]+\})')){
+        $event=$match.Groups[1].Value|ConvertFrom-Json
+        if($event.backend -eq $item.backend){$row=$event;break}
+      }
+    }
+    if(!$row){Start-Sleep -Milliseconds 600}
+  } while(!$row -and [datetime]::UtcNow -lt $deadline)
+  if(!$row -or $row.status -ne 'pass' -or $row.metrics.queries -ne 64){throw "$($item.backend) live lab result did not pass."}
+  $rows.Add($row)
+  $row|ConvertTo-Json -Depth 7 -Compress
+  if($item.backend -eq 'navcat'){Click-Button 2}
+}
+[IO.File]::WriteAllText((Join-Path (Get-Location) '.comparison/navmesh-zone-options.json'),(ConvertTo-Json -InputObject $rows.ToArray() -Depth 9))

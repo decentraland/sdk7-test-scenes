@@ -1,0 +1,3836 @@
+[
+  {
+    "backend": "navcat",
+    "variant": "routine",
+    "trace": [
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "plan",
+        "reason": "new-delivery",
+        "htn": "helper-door",
+        "action": "!claim",
+        "hfsm": "decide",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "helper-claimed",
+        "reason": "helper-route-ready",
+        "htn": "helper-door",
+        "action": "!claim",
+        "hfsm": "decide",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "route-requested",
+        "reason": "move-to-entry",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.await-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 1,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        }
+      },
+      {
+        "tick": 12,
+        "seconds": 0.14052619943395256,
+        "event": "route-accepted",
+        "reason": "complete-on-current-floor",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 1,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 191,
+        "seconds": 1.3257369000464678,
+        "event": "crossing-wait",
+        "reason": "helper-not-at-switch",
+        "htn": "helper-door",
+        "action": "!cross",
+        "hfsm": "transfer.wait-for-helper",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          9.5,
+          0,
+          5.8
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 202,
+        "seconds": 1.393092399649322,
+        "event": "helper-holding",
+        "reason": "switch-reached",
+        "htn": "helper-door",
+        "action": "!cross",
+        "hfsm": "transfer.wait-for-helper",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          9.5,
+          0,
+          5.8
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 202,
+        "seconds": 1.393092399649322,
+        "event": "crossing-committed",
+        "reason": "helper-holds-door",
+        "htn": "helper-door",
+        "action": "!cross",
+        "hfsm": "transfer.cross",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          9.5,
+          0,
+          5.8
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 509,
+        "seconds": 3.2238711968064306,
+        "event": "crossing-complete",
+        "reason": "door-exit",
+        "htn": "helper-door",
+        "action": "!cross",
+        "hfsm": "transfer.cross",
+        "revision": 0,
+        "generation": 1,
+        "floor": 1,
+        "at": [
+          9.5,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 509,
+        "seconds": 3.2238711968064306,
+        "event": "helper-released",
+        "reason": "carrier-clear-of-door",
+        "htn": "helper-door",
+        "action": "!release",
+        "hfsm": "transfer.cross",
+        "revision": 0,
+        "generation": 1,
+        "floor": 1,
+        "at": [
+          9.5,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 509,
+        "seconds": 3.2238711968064306,
+        "event": "route-requested",
+        "reason": "move-to-drop-off",
+        "htn": "helper-door",
+        "action": "!walk-to-drop",
+        "hfsm": "movement.await-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 1,
+        "at": [
+          9.5,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 2,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 1,
+            "point": [
+              12.4,
+              3,
+              12
+            ]
+          }
+        }
+      },
+      {
+        "tick": 516,
+        "seconds": 3.2651976963505147,
+        "event": "route-rejected",
+        "reason": "wrong-endpoint-or-floor",
+        "htn": "helper-door",
+        "action": "!walk-to-drop",
+        "hfsm": "movement.await-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 1,
+        "at": [
+          9.5,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 2,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 1,
+            "point": [
+              12.4,
+              3,
+              12
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 533,
+        "seconds": 3.367507696803659,
+        "event": "route-accepted",
+        "reason": "complete-on-current-floor",
+        "htn": "helper-door",
+        "action": "!walk-to-drop",
+        "hfsm": "movement.follow-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 1,
+        "at": [
+          9.5,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 2,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 1,
+            "point": [
+              12.4,
+              3,
+              12
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 673,
+        "seconds": 4.2228554000146685,
+        "event": "stop",
+        "reason": "current-goal-reached",
+        "htn": "helper-door",
+        "action": "!deliver",
+        "hfsm": "stop.delivered",
+        "revision": 0,
+        "generation": 1,
+        "floor": 1,
+        "at": [
+          12.4,
+          3,
+          12
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      }
+    ],
+    "outcome": "delivered",
+    "delivered": {
+      "floor": 1,
+      "point": [
+        12.4,
+        3,
+        12
+      ]
+    },
+    "metrics": {
+      "claims": 1,
+      "releases": 1,
+      "staleRejected": 0,
+      "wrongFloorRejected": 1,
+      "routeRepairs": 0,
+      "methodChanges": 0,
+      "plans": 1,
+      "planMs": 1,
+      "queryMs": 2,
+      "queries": 8,
+      "movedMetres": 13.58146189096381,
+      "seconds": 4.2228554000146685,
+      "resumeSeconds": null,
+      "prepMs": 118,
+      "peakFrameMs": 1
+    }
+  },
+  {
+    "backend": "navcat",
+    "variant": "helper-lost",
+    "trace": [
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "plan",
+        "reason": "new-delivery",
+        "htn": "helper-door",
+        "action": "!claim",
+        "hfsm": "decide",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "helper-claimed",
+        "reason": "helper-route-ready",
+        "htn": "helper-door",
+        "action": "!claim",
+        "hfsm": "decide",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "route-requested",
+        "reason": "move-to-entry",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.await-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 1,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        }
+      },
+      {
+        "tick": 16,
+        "seconds": 0.14108460117131472,
+        "event": "route-accepted",
+        "reason": "complete-on-current-floor",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 1,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 31,
+        "seconds": 0.230480900965631,
+        "event": "route-queued",
+        "reason": "deliberately-delayed-old-snapshot",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.277462673364371,
+          0.05,
+          2.651405453932858
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 2,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        }
+      },
+      {
+        "tick": 31,
+        "seconds": 0.230480900965631,
+        "event": "world-edit",
+        "reason": "corridor-blocked-same-goal",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 1,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.277462673364371,
+          0.05,
+          2.651405453932858
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 31,
+        "seconds": 0.230480900965631,
+        "event": "route-requested",
+        "reason": "repair-route-keep-htn-method",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.await-route",
+        "revision": 1,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.277462673364371,
+          0.05,
+          2.651405453932858
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 3,
+          "revision": 1,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        }
+      },
+      {
+        "tick": 53,
+        "seconds": 0.37428400199860334,
+        "event": "route-accepted",
+        "reason": "complete-on-current-floor",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 1,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.277462673364371,
+          0.05,
+          2.651405453932858
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 3,
+          "revision": 1,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 53,
+        "seconds": 0.37428400199860334,
+        "event": "motion-resumed",
+        "reason": "same-method-and-goal",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 1,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.306069075595844,
+          0.05,
+          2.658446561564694
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 3,
+          "revision": 1,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        }
+      },
+      {
+        "tick": 86,
+        "seconds": 0.5767842028290033,
+        "event": "helper-released",
+        "reason": "helper-unavailable",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 2,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.97470309342866,
+          0.05,
+          2.8230224508279735
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 86,
+        "seconds": 0.5767842028290033,
+        "event": "plan",
+        "reason": "helper-unavailable",
+        "htn": "ramp-bypass",
+        "action": "!approach",
+        "hfsm": "decide",
+        "revision": 2,
+        "generation": 2,
+        "floor": 0,
+        "at": [
+          7.97470309342866,
+          0.05,
+          2.8230224508279735
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 86,
+        "seconds": 0.5767842028290033,
+        "event": "route-requested",
+        "reason": "move-to-entry",
+        "htn": "ramp-bypass",
+        "action": "!approach",
+        "hfsm": "movement.await-route",
+        "revision": 2,
+        "generation": 2,
+        "floor": 0,
+        "at": [
+          7.97470309342866,
+          0.05,
+          2.8230224508279735
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 4,
+          "revision": 2,
+          "generation": 2,
+          "goal": {
+            "floor": 0,
+            "point": [
+              3.25,
+              0,
+              5.8
+            ]
+          }
+        }
+      },
+      {
+        "tick": 109,
+        "seconds": 0.7187037048861384,
+        "event": "route-accepted",
+        "reason": "complete-on-current-floor",
+        "htn": "ramp-bypass",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 2,
+        "generation": 2,
+        "floor": 0,
+        "at": [
+          7.97470309342866,
+          0.05,
+          2.8230224508279735
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 4,
+          "revision": 2,
+          "generation": 2,
+          "goal": {
+            "floor": 0,
+            "point": [
+              3.25,
+              0,
+              5.8
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 172,
+        "seconds": 1.0851146043278277,
+        "event": "route-rejected",
+        "reason": "obsolete-request",
+        "htn": "ramp-bypass",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 2,
+        "generation": 2,
+        "floor": 0,
+        "at": [
+          6.887843239984032,
+          0.05,
+          3.507839532202087
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 2,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 363,
+        "seconds": 2.314501505345106,
+        "event": "crossing-committed",
+        "reason": "ramp-entry",
+        "htn": "ramp-bypass",
+        "action": "!cross",
+        "hfsm": "transfer.cross",
+        "revision": 2,
+        "generation": 2,
+        "floor": 0,
+        "at": [
+          3.25,
+          0,
+          5.8
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 635,
+        "seconds": 4.147548308596015,
+        "event": "crossing-complete",
+        "reason": "ramp-exit",
+        "htn": "ramp-bypass",
+        "action": "!cross",
+        "hfsm": "transfer.cross",
+        "revision": 2,
+        "generation": 2,
+        "floor": 1,
+        "at": [
+          3.25,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 635,
+        "seconds": 4.147548308596015,
+        "event": "route-requested",
+        "reason": "move-to-drop-off",
+        "htn": "ramp-bypass",
+        "action": "!walk-to-drop",
+        "hfsm": "movement.await-route",
+        "revision": 2,
+        "generation": 2,
+        "floor": 1,
+        "at": [
+          3.25,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 5,
+          "revision": 2,
+          "generation": 2,
+          "goal": {
+            "floor": 1,
+            "point": [
+              12.4,
+              3,
+              12
+            ]
+          }
+        }
+      },
+      {
+        "tick": 655,
+        "seconds": 4.292276308871806,
+        "event": "route-accepted",
+        "reason": "complete-on-current-floor",
+        "htn": "ramp-bypass",
+        "action": "!walk-to-drop",
+        "hfsm": "movement.follow-route",
+        "revision": 2,
+        "generation": 2,
+        "floor": 1,
+        "at": [
+          3.25,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 5,
+          "revision": 2,
+          "generation": 2,
+          "goal": {
+            "floor": 1,
+            "point": [
+              12.4,
+              3,
+              12
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 1051,
+        "seconds": 6.9171401099301875,
+        "event": "stop",
+        "reason": "current-goal-reached",
+        "htn": "ramp-bypass",
+        "action": "!deliver",
+        "hfsm": "stop.delivered",
+        "revision": 2,
+        "generation": 2,
+        "floor": 1,
+        "at": [
+          12.4,
+          3,
+          12
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      }
+    ],
+    "outcome": "delivered",
+    "delivered": {
+      "floor": 1,
+      "point": [
+        12.4,
+        3,
+        12
+      ]
+    },
+    "metrics": {
+      "claims": 1,
+      "releases": 1,
+      "staleRejected": 1,
+      "wrongFloorRejected": 0,
+      "routeRepairs": 1,
+      "methodChanges": 1,
+      "plans": 2,
+      "planMs": 2,
+      "queryMs": 2,
+      "queries": 13,
+      "movedMetres": 22.228526498882967,
+      "seconds": 6.9171401099301875,
+      "resumeSeconds": 0.14380310103297234,
+      "prepMs": 44,
+      "peakFrameMs": 2
+    }
+  },
+  {
+    "backend": "navcat",
+    "variant": "cancel-before",
+    "trace": [
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "plan",
+        "reason": "new-delivery",
+        "htn": "helper-door",
+        "action": "!claim",
+        "hfsm": "decide",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "helper-claimed",
+        "reason": "helper-route-ready",
+        "htn": "helper-door",
+        "action": "!claim",
+        "hfsm": "decide",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "route-requested",
+        "reason": "move-to-entry",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.await-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 1,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        }
+      },
+      {
+        "tick": 17,
+        "seconds": 0.14239239785820246,
+        "event": "route-accepted",
+        "reason": "complete-on-current-floor",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 1,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 30,
+        "seconds": 0.23113989736884832,
+        "event": "route-queued",
+        "reason": "before-cancellation",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.2730347254777685,
+          0.05,
+          2.6451325277601714
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 2,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        }
+      },
+      {
+        "tick": 30,
+        "seconds": 0.23113989736884832,
+        "event": "helper-released",
+        "reason": "before-entry",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "stop.cancelled",
+        "revision": 0,
+        "generation": 2,
+        "floor": 0,
+        "at": [
+          7.2730347254777685,
+          0.05,
+          2.6451325277601714
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 30,
+        "seconds": 0.23113989736884832,
+        "event": "stop",
+        "reason": "before-entry",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "stop.cancelled",
+        "revision": 0,
+        "generation": 2,
+        "floor": 0,
+        "at": [
+          7.2730347254777685,
+          0.05,
+          2.6451325277601714
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 78,
+        "seconds": 0.5829002968966961,
+        "event": "route-rejected",
+        "reason": "obsolete-request",
+        "htn": "helper-door",
+        "action": "",
+        "hfsm": "stop.cancelled",
+        "revision": 0,
+        "generation": 2,
+        "floor": 0,
+        "at": [
+          7.2730347254777685,
+          0.05,
+          2.6451325277601714
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 2,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        },
+        "route": "complete"
+      }
+    ],
+    "outcome": "cancelled",
+    "metrics": {
+      "claims": 1,
+      "releases": 1,
+      "staleRejected": 1,
+      "wrongFloorRejected": 0,
+      "routeRepairs": 0,
+      "methodChanges": 0,
+      "plans": 1,
+      "planMs": 2,
+      "queryMs": 0,
+      "queries": 8,
+      "movedMetres": 0.30696648215755007,
+      "seconds": 0.5829002968966961,
+      "resumeSeconds": null,
+      "prepMs": 28,
+      "peakFrameMs": 1
+    }
+  },
+  {
+    "backend": "navcat",
+    "variant": "cancel-crossing",
+    "trace": [
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "plan",
+        "reason": "new-delivery",
+        "htn": "helper-door",
+        "action": "!claim",
+        "hfsm": "decide",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "helper-claimed",
+        "reason": "helper-route-ready",
+        "htn": "helper-door",
+        "action": "!claim",
+        "hfsm": "decide",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "route-requested",
+        "reason": "move-to-entry",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.await-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 1,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        }
+      },
+      {
+        "tick": 18,
+        "seconds": 0.1426212998921983,
+        "event": "route-accepted",
+        "reason": "complete-on-current-floor",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 1,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 188,
+        "seconds": 1.3334617025102489,
+        "event": "crossing-wait",
+        "reason": "helper-not-at-switch",
+        "htn": "helper-door",
+        "action": "!cross",
+        "hfsm": "transfer.wait-for-helper",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          9.5,
+          0,
+          5.8
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 196,
+        "seconds": 1.3928712021443062,
+        "event": "helper-holding",
+        "reason": "switch-reached",
+        "htn": "helper-door",
+        "action": "!cross",
+        "hfsm": "transfer.wait-for-helper",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          9.5,
+          0,
+          5.8
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 196,
+        "seconds": 1.3928712021443062,
+        "event": "crossing-committed",
+        "reason": "helper-holds-door",
+        "htn": "helper-door",
+        "action": "!cross",
+        "hfsm": "transfer.cross",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          9.5,
+          0,
+          5.8
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 243,
+        "seconds": 1.724034202459734,
+        "event": "cancel",
+        "reason": "commitment-retained-until-egress",
+        "htn": "helper-door",
+        "action": "",
+        "hfsm": "recovery.finish-crossing",
+        "revision": 0,
+        "generation": 2,
+        "floor": 0,
+        "at": [
+          9.5,
+          0.26017278076149514,
+          6.846897041015327
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 458,
+        "seconds": 3.229437002155464,
+        "event": "crossing-complete",
+        "reason": "door-exit",
+        "htn": "helper-door",
+        "action": "",
+        "hfsm": "recovery.finish-crossing",
+        "revision": 0,
+        "generation": 2,
+        "floor": 1,
+        "at": [
+          9.5,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 458,
+        "seconds": 3.229437002155464,
+        "event": "helper-released",
+        "reason": "safe-egress-complete",
+        "htn": "helper-door",
+        "action": "",
+        "hfsm": "stop.cancelled",
+        "revision": 0,
+        "generation": 2,
+        "floor": 1,
+        "at": [
+          9.5,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 458,
+        "seconds": 3.229437002155464,
+        "event": "stop",
+        "reason": "safe-egress-complete",
+        "htn": "helper-door",
+        "action": "",
+        "hfsm": "stop.cancelled",
+        "revision": 0,
+        "generation": 2,
+        "floor": 1,
+        "at": [
+          9.5,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      }
+    ],
+    "outcome": "cancelled",
+    "metrics": {
+      "claims": 1,
+      "releases": 1,
+      "staleRejected": 0,
+      "wrongFloorRejected": 0,
+      "routeRepairs": 0,
+      "methodChanges": 0,
+      "plans": 1,
+      "planMs": 1,
+      "queryMs": 0,
+      "queries": 7,
+      "movedMetres": 10.569714104748181,
+      "seconds": 3.229437002155464,
+      "resumeSeconds": null,
+      "prepMs": 30,
+      "peakFrameMs": 1
+    }
+  },
+  {
+    "backend": "navcat",
+    "variant": "lower-drop",
+    "trace": [
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "plan",
+        "reason": "new-delivery",
+        "htn": "lower-drop",
+        "action": "!walk-to-drop",
+        "hfsm": "decide",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 0,
+          "point": [
+            12.4,
+            0,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "route-requested",
+        "reason": "move-to-drop-off",
+        "htn": "lower-drop",
+        "action": "!walk-to-drop",
+        "hfsm": "movement.await-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 0,
+          "point": [
+            12.4,
+            0,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 1,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              12.4,
+              0,
+              12
+            ]
+          }
+        }
+      },
+      {
+        "tick": 17,
+        "seconds": 0.14708089898340404,
+        "event": "route-accepted",
+        "reason": "complete-on-current-floor",
+        "htn": "lower-drop",
+        "action": "!walk-to-drop",
+        "hfsm": "movement.follow-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 0,
+          "point": [
+            12.4,
+            0,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 1,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              12.4,
+              0,
+              12
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 527,
+        "seconds": 3.4832722975406796,
+        "event": "stop",
+        "reason": "current-goal-reached",
+        "htn": "lower-drop",
+        "action": "!deliver",
+        "hfsm": "stop.delivered",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          12.4,
+          0,
+          12
+        ],
+        "deliveryGoal": {
+          "floor": 0,
+          "point": [
+            12.4,
+            0,
+            12
+          ]
+        }
+      }
+    ],
+    "outcome": "delivered",
+    "delivered": {
+      "floor": 0,
+      "point": [
+        12.4,
+        0,
+        12
+      ]
+    },
+    "metrics": {
+      "claims": 0,
+      "releases": 0,
+      "staleRejected": 0,
+      "wrongFloorRejected": 0,
+      "routeRepairs": 0,
+      "methodChanges": 0,
+      "plans": 1,
+      "planMs": 0,
+      "queryMs": 1,
+      "queries": 2,
+      "movedMetres": 11.687883457183355,
+      "seconds": 3.4832722975406796,
+      "resumeSeconds": null,
+      "prepMs": 32,
+      "peakFrameMs": 1
+    }
+  },
+  {
+    "backend": "navcat",
+    "variant": "wait",
+    "trace": [
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "plan",
+        "reason": "new-delivery",
+        "htn": "wait",
+        "action": "!wait",
+        "hfsm": "decide",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "stop",
+        "reason": "no-available-delivery-method",
+        "htn": "wait",
+        "action": "!wait",
+        "hfsm": "stop.waiting",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      }
+    ],
+    "outcome": "waiting",
+    "metrics": {
+      "claims": 0,
+      "releases": 0,
+      "staleRejected": 0,
+      "wrongFloorRejected": 0,
+      "routeRepairs": 0,
+      "methodChanges": 0,
+      "plans": 1,
+      "planMs": 1,
+      "queryMs": 0,
+      "queries": 0,
+      "movedMetres": 0,
+      "seconds": 0.028299899771809578,
+      "resumeSeconds": null,
+      "prepMs": 25,
+      "peakFrameMs": 0
+    }
+  },
+  {
+    "backend": "detour",
+    "variant": "routine",
+    "trace": [
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "plan",
+        "reason": "new-delivery",
+        "htn": "helper-door",
+        "action": "!claim",
+        "hfsm": "decide",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "helper-claimed",
+        "reason": "helper-route-ready",
+        "htn": "helper-door",
+        "action": "!claim",
+        "hfsm": "decide",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "route-requested",
+        "reason": "move-to-entry",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.await-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 1,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        }
+      },
+      {
+        "tick": 18,
+        "seconds": 0.14383669872768223,
+        "event": "route-accepted",
+        "reason": "complete-on-current-floor",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 1,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 213,
+        "seconds": 1.335679697105661,
+        "event": "crossing-wait",
+        "reason": "helper-not-at-switch",
+        "htn": "helper-door",
+        "action": "!cross",
+        "hfsm": "transfer.wait-for-helper",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          9.5,
+          0,
+          5.8
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 220,
+        "seconds": 1.3884908964391798,
+        "event": "helper-holding",
+        "reason": "switch-reached",
+        "htn": "helper-door",
+        "action": "!cross",
+        "hfsm": "transfer.wait-for-helper",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          9.5,
+          0,
+          5.8
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 220,
+        "seconds": 1.3884908964391798,
+        "event": "crossing-committed",
+        "reason": "helper-holds-door",
+        "htn": "helper-door",
+        "action": "!cross",
+        "hfsm": "transfer.cross",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          9.5,
+          0,
+          5.8
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 505,
+        "seconds": 3.221979494439438,
+        "event": "crossing-complete",
+        "reason": "door-exit",
+        "htn": "helper-door",
+        "action": "!cross",
+        "hfsm": "transfer.cross",
+        "revision": 0,
+        "generation": 1,
+        "floor": 1,
+        "at": [
+          9.5,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 505,
+        "seconds": 3.221979494439438,
+        "event": "helper-released",
+        "reason": "carrier-clear-of-door",
+        "htn": "helper-door",
+        "action": "!release",
+        "hfsm": "transfer.cross",
+        "revision": 0,
+        "generation": 1,
+        "floor": 1,
+        "at": [
+          9.5,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 505,
+        "seconds": 3.221979494439438,
+        "event": "route-requested",
+        "reason": "move-to-drop-off",
+        "htn": "helper-door",
+        "action": "!walk-to-drop",
+        "hfsm": "movement.await-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 1,
+        "at": [
+          9.5,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 2,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 1,
+            "point": [
+              12.4,
+              3,
+              12
+            ]
+          }
+        }
+      },
+      {
+        "tick": 512,
+        "seconds": 3.2627343942876905,
+        "event": "route-rejected",
+        "reason": "wrong-endpoint-or-floor",
+        "htn": "helper-door",
+        "action": "!walk-to-drop",
+        "hfsm": "movement.await-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 1,
+        "at": [
+          9.5,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 2,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 1,
+            "point": [
+              12.4,
+              3,
+              12
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 529,
+        "seconds": 3.3663882941473275,
+        "event": "route-accepted",
+        "reason": "complete-on-current-floor",
+        "htn": "helper-door",
+        "action": "!walk-to-drop",
+        "hfsm": "movement.follow-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 1,
+        "at": [
+          9.5,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 2,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 1,
+            "point": [
+              12.4,
+              3,
+              12
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 669,
+        "seconds": 4.228436494013295,
+        "event": "stop",
+        "reason": "current-goal-reached",
+        "htn": "helper-door",
+        "action": "!deliver",
+        "hfsm": "stop.delivered",
+        "revision": 0,
+        "generation": 1,
+        "floor": 1,
+        "at": [
+          12.4,
+          3,
+          12
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      }
+    ],
+    "outcome": "delivered",
+    "delivered": {
+      "floor": 1,
+      "point": [
+        12.4,
+        3,
+        12
+      ]
+    },
+    "metrics": {
+      "claims": 1,
+      "releases": 1,
+      "staleRejected": 0,
+      "wrongFloorRejected": 1,
+      "routeRepairs": 0,
+      "methodChanges": 0,
+      "plans": 1,
+      "planMs": 1,
+      "queryMs": 4,
+      "queries": 8,
+      "movedMetres": 13.584875986438217,
+      "seconds": 4.228436494013295,
+      "resumeSeconds": null,
+      "prepMs": 59,
+      "peakFrameMs": 1
+    }
+  },
+  {
+    "backend": "detour",
+    "variant": "helper-lost",
+    "trace": [
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "plan",
+        "reason": "new-delivery",
+        "htn": "helper-door",
+        "action": "!claim",
+        "hfsm": "decide",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "helper-claimed",
+        "reason": "helper-route-ready",
+        "htn": "helper-door",
+        "action": "!claim",
+        "hfsm": "decide",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "route-requested",
+        "reason": "move-to-entry",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.await-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 1,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        }
+      },
+      {
+        "tick": 20,
+        "seconds": 0.14479959942400455,
+        "event": "route-accepted",
+        "reason": "complete-on-current-floor",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 1,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 34,
+        "seconds": 0.23373369919136167,
+        "event": "route-queued",
+        "reason": "deliberately-delayed-old-snapshot",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.2750695121429985,
+          0.05000000074505806,
+          2.648015512636972
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 2,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        }
+      },
+      {
+        "tick": 34,
+        "seconds": 0.23373369919136167,
+        "event": "world-edit",
+        "reason": "corridor-blocked-same-goal",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 1,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.2750695121429985,
+          0.05000000074505806,
+          2.648015512636972
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 34,
+        "seconds": 0.23373369919136167,
+        "event": "route-requested",
+        "reason": "repair-route-keep-htn-method",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.await-route",
+        "revision": 1,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.2750695121429985,
+          0.05000000074505806,
+          2.648015512636972
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 3,
+          "revision": 1,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        }
+      },
+      {
+        "tick": 57,
+        "seconds": 0.37885149801149964,
+        "event": "route-accepted",
+        "reason": "complete-on-current-floor",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 1,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.2750695121429985,
+          0.05000000074505806,
+          2.648015512636972
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 3,
+          "revision": 1,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 57,
+        "seconds": 0.37885149801149964,
+        "event": "motion-resumed",
+        "reason": "same-method-and-goal",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 1,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.299579723578671,
+          0.05000000074505806,
+          2.6540859268874715
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 3,
+          "revision": 1,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        }
+      },
+      {
+        "tick": 88,
+        "seconds": 0.5803710981272161,
+        "event": "helper-released",
+        "reason": "helper-unavailable",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 2,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.963404826870192,
+          0.05000000074505806,
+          2.8184970825393583
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 88,
+        "seconds": 0.5803710981272161,
+        "event": "plan",
+        "reason": "helper-unavailable",
+        "htn": "ramp-bypass",
+        "action": "!approach",
+        "hfsm": "decide",
+        "revision": 2,
+        "generation": 2,
+        "floor": 0,
+        "at": [
+          7.963404826870192,
+          0.05000000074505806,
+          2.8184970825393583
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 88,
+        "seconds": 0.5803710981272161,
+        "event": "route-requested",
+        "reason": "move-to-entry",
+        "htn": "ramp-bypass",
+        "action": "!approach",
+        "hfsm": "movement.await-route",
+        "revision": 2,
+        "generation": 2,
+        "floor": 0,
+        "at": [
+          7.963404826870192,
+          0.05000000074505806,
+          2.8184970825393583
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 4,
+          "revision": 2,
+          "generation": 2,
+          "goal": {
+            "floor": 0,
+            "point": [
+              3.25,
+              0,
+              5.8
+            ]
+          }
+        }
+      },
+      {
+        "tick": 110,
+        "seconds": 0.7244905983097851,
+        "event": "route-accepted",
+        "reason": "complete-on-current-floor",
+        "htn": "ramp-bypass",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 2,
+        "generation": 2,
+        "floor": 0,
+        "at": [
+          7.963404826870192,
+          0.05000000074505806,
+          2.8184970825393583
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 4,
+          "revision": 2,
+          "generation": 2,
+          "goal": {
+            "floor": 0,
+            "point": [
+              3.25,
+              0,
+              5.8
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 162,
+        "seconds": 1.086579795461148,
+        "event": "route-rejected",
+        "reason": "obsolete-request",
+        "htn": "ramp-bypass",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 2,
+        "generation": 2,
+        "floor": 0,
+        "at": [
+          6.8966268930093735,
+          0.05000000074505806,
+          3.49329625065792
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 2,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 326,
+        "seconds": 2.3116590990684927,
+        "event": "crossing-committed",
+        "reason": "ramp-entry",
+        "htn": "ramp-bypass",
+        "action": "!cross",
+        "hfsm": "transfer.cross",
+        "revision": 2,
+        "generation": 2,
+        "floor": 0,
+        "at": [
+          3.25,
+          0,
+          5.8
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 573,
+        "seconds": 4.145965193863958,
+        "event": "crossing-complete",
+        "reason": "ramp-exit",
+        "htn": "ramp-bypass",
+        "action": "!cross",
+        "hfsm": "transfer.cross",
+        "revision": 2,
+        "generation": 2,
+        "floor": 1,
+        "at": [
+          3.25,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 573,
+        "seconds": 4.145965193863958,
+        "event": "route-requested",
+        "reason": "move-to-drop-off",
+        "htn": "ramp-bypass",
+        "action": "!walk-to-drop",
+        "hfsm": "movement.await-route",
+        "revision": 2,
+        "generation": 2,
+        "floor": 1,
+        "at": [
+          3.25,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 5,
+          "revision": 2,
+          "generation": 2,
+          "goal": {
+            "floor": 1,
+            "point": [
+              12.4,
+              3,
+              12
+            ]
+          }
+        }
+      },
+      {
+        "tick": 590,
+        "seconds": 4.291005493141711,
+        "event": "route-accepted",
+        "reason": "complete-on-current-floor",
+        "htn": "ramp-bypass",
+        "action": "!walk-to-drop",
+        "hfsm": "movement.follow-route",
+        "revision": 2,
+        "generation": 2,
+        "floor": 1,
+        "at": [
+          3.25,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 5,
+          "revision": 2,
+          "generation": 2,
+          "goal": {
+            "floor": 1,
+            "point": [
+              12.4,
+              3,
+              12
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 949,
+        "seconds": 6.924013196025044,
+        "event": "stop",
+        "reason": "current-goal-reached",
+        "htn": "ramp-bypass",
+        "action": "!deliver",
+        "hfsm": "stop.delivered",
+        "revision": 2,
+        "generation": 2,
+        "floor": 1,
+        "at": [
+          12.4,
+          3,
+          12
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      }
+    ],
+    "outcome": "delivered",
+    "delivered": {
+      "floor": 1,
+      "point": [
+        12.4,
+        3,
+        12
+      ]
+    },
+    "metrics": {
+      "claims": 1,
+      "releases": 1,
+      "staleRejected": 1,
+      "wrongFloorRejected": 0,
+      "routeRepairs": 1,
+      "methodChanges": 1,
+      "plans": 2,
+      "planMs": 2,
+      "queryMs": 2,
+      "queries": 13,
+      "movedMetres": 22.207369684509494,
+      "seconds": 6.924013196025044,
+      "resumeSeconds": 0.14511779882013798,
+      "prepMs": 14,
+      "peakFrameMs": 1
+    }
+  },
+  {
+    "backend": "detour",
+    "variant": "cancel-before",
+    "trace": [
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "plan",
+        "reason": "new-delivery",
+        "htn": "helper-door",
+        "action": "!claim",
+        "hfsm": "decide",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "helper-claimed",
+        "reason": "helper-route-ready",
+        "htn": "helper-door",
+        "action": "!claim",
+        "hfsm": "decide",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "route-requested",
+        "reason": "move-to-entry",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.await-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 1,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        }
+      },
+      {
+        "tick": 18,
+        "seconds": 0.1428090005647391,
+        "event": "route-accepted",
+        "reason": "complete-on-current-floor",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 1,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 30,
+        "seconds": 0.23023680015467107,
+        "event": "route-queued",
+        "reason": "before-cancellation",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.272494245938202,
+          0.05000000074505806,
+          2.644367219498048
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 2,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        }
+      },
+      {
+        "tick": 30,
+        "seconds": 0.23023680015467107,
+        "event": "helper-released",
+        "reason": "before-entry",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "stop.cancelled",
+        "revision": 0,
+        "generation": 2,
+        "floor": 0,
+        "at": [
+          7.272494245938202,
+          0.05000000074505806,
+          2.644367219498048
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 30,
+        "seconds": 0.23023680015467107,
+        "event": "stop",
+        "reason": "before-entry",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "stop.cancelled",
+        "revision": 0,
+        "generation": 2,
+        "floor": 0,
+        "at": [
+          7.272494245938202,
+          0.05000000074505806,
+          2.644367219498048
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 77,
+        "seconds": 0.5869248013477772,
+        "event": "route-rejected",
+        "reason": "obsolete-request",
+        "htn": "helper-door",
+        "action": "",
+        "hfsm": "stop.cancelled",
+        "revision": 0,
+        "generation": 2,
+        "floor": 0,
+        "at": [
+          7.272494245938202,
+          0.05000000074505806,
+          2.644367219498048
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 2,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        },
+        "route": "complete"
+      }
+    ],
+    "outcome": "cancelled",
+    "metrics": {
+      "claims": 1,
+      "releases": 1,
+      "staleRejected": 1,
+      "wrongFloorRejected": 0,
+      "routeRepairs": 0,
+      "methodChanges": 0,
+      "plans": 1,
+      "planMs": 1,
+      "queryMs": 1,
+      "queries": 8,
+      "movedMetres": 0.3060788851600101,
+      "seconds": 0.5869248013477772,
+      "resumeSeconds": null,
+      "prepMs": 16,
+      "peakFrameMs": 1
+    }
+  },
+  {
+    "backend": "detour",
+    "variant": "cancel-crossing",
+    "trace": [
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "plan",
+        "reason": "new-delivery",
+        "htn": "helper-door",
+        "action": "!claim",
+        "hfsm": "decide",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "helper-claimed",
+        "reason": "helper-route-ready",
+        "htn": "helper-door",
+        "action": "!claim",
+        "hfsm": "decide",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "route-requested",
+        "reason": "move-to-entry",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.await-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 1,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        }
+      },
+      {
+        "tick": 17,
+        "seconds": 0.14306340040639043,
+        "event": "route-accepted",
+        "reason": "complete-on-current-floor",
+        "htn": "helper-door",
+        "action": "!approach",
+        "hfsm": "movement.follow-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 1,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              9.5,
+              0,
+              5.8
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 177,
+        "seconds": 1.328941605053842,
+        "event": "crossing-wait",
+        "reason": "helper-not-at-switch",
+        "htn": "helper-door",
+        "action": "!cross",
+        "hfsm": "transfer.wait-for-helper",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          9.5,
+          0,
+          5.8
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 185,
+        "seconds": 1.3914041053503752,
+        "event": "helper-holding",
+        "reason": "switch-reached",
+        "htn": "helper-door",
+        "action": "!cross",
+        "hfsm": "transfer.wait-for-helper",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          9.5,
+          0,
+          5.8
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 185,
+        "seconds": 1.3914041053503752,
+        "event": "crossing-committed",
+        "reason": "helper-holds-door",
+        "htn": "helper-door",
+        "action": "!cross",
+        "hfsm": "transfer.cross",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          9.5,
+          0,
+          5.8
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 232,
+        "seconds": 1.7200690056197345,
+        "event": "cancel",
+        "reason": "commitment-retained-until-egress",
+        "htn": "helper-door",
+        "action": "",
+        "hfsm": "recovery.finish-crossing",
+        "revision": 0,
+        "generation": 2,
+        "floor": 0,
+        "at": [
+          9.5,
+          0.2573184605408459,
+          6.843091280721127
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 449,
+        "seconds": 3.2302254047244787,
+        "event": "crossing-complete",
+        "reason": "door-exit",
+        "htn": "helper-door",
+        "action": "",
+        "hfsm": "recovery.finish-crossing",
+        "revision": 0,
+        "generation": 2,
+        "floor": 1,
+        "at": [
+          9.5,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 449,
+        "seconds": 3.2302254047244787,
+        "event": "helper-released",
+        "reason": "safe-egress-complete",
+        "htn": "helper-door",
+        "action": "",
+        "hfsm": "stop.cancelled",
+        "revision": 0,
+        "generation": 2,
+        "floor": 1,
+        "at": [
+          9.5,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 449,
+        "seconds": 3.2302254047244787,
+        "event": "stop",
+        "reason": "safe-egress-complete",
+        "htn": "helper-door",
+        "action": "",
+        "hfsm": "stop.cancelled",
+        "revision": 0,
+        "generation": 2,
+        "floor": 1,
+        "at": [
+          9.5,
+          3,
+          11.2
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      }
+    ],
+    "outcome": "cancelled",
+    "metrics": {
+      "claims": 1,
+      "releases": 1,
+      "staleRejected": 0,
+      "wrongFloorRejected": 0,
+      "routeRepairs": 0,
+      "methodChanges": 0,
+      "plans": 1,
+      "planMs": 1,
+      "queryMs": 0,
+      "queries": 7,
+      "movedMetres": 10.574227011121291,
+      "seconds": 3.2302254047244787,
+      "resumeSeconds": null,
+      "prepMs": 15,
+      "peakFrameMs": 1
+    }
+  },
+  {
+    "backend": "detour",
+    "variant": "lower-drop",
+    "trace": [
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "plan",
+        "reason": "new-delivery",
+        "htn": "lower-drop",
+        "action": "!walk-to-drop",
+        "hfsm": "decide",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 0,
+          "point": [
+            12.4,
+            0,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "route-requested",
+        "reason": "move-to-drop-off",
+        "htn": "lower-drop",
+        "action": "!walk-to-drop",
+        "hfsm": "movement.await-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 0,
+          "point": [
+            12.4,
+            0,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 1,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              12.4,
+              0,
+              12
+            ]
+          }
+        }
+      },
+      {
+        "tick": 20,
+        "seconds": 0.14197850041091442,
+        "event": "route-accepted",
+        "reason": "complete-on-current-floor",
+        "htn": "lower-drop",
+        "action": "!walk-to-drop",
+        "hfsm": "movement.follow-route",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 0,
+          "point": [
+            12.4,
+            0,
+            12
+          ]
+        },
+        "ticket": {
+          "serial": 1,
+          "revision": 0,
+          "generation": 1,
+          "goal": {
+            "floor": 0,
+            "point": [
+              12.4,
+              0,
+              12
+            ]
+          }
+        },
+        "route": "complete"
+      },
+      {
+        "tick": 530,
+        "seconds": 3.496537503786385,
+        "event": "stop",
+        "reason": "current-goal-reached",
+        "htn": "lower-drop",
+        "action": "!deliver",
+        "hfsm": "stop.delivered",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          12.4,
+          0,
+          12
+        ],
+        "deliveryGoal": {
+          "floor": 0,
+          "point": [
+            12.4,
+            0,
+            12
+          ]
+        }
+      }
+    ],
+    "outcome": "delivered",
+    "delivered": {
+      "floor": 0,
+      "point": [
+        12.4,
+        0,
+        12
+      ]
+    },
+    "metrics": {
+      "claims": 0,
+      "releases": 0,
+      "staleRejected": 0,
+      "wrongFloorRejected": 0,
+      "routeRepairs": 0,
+      "methodChanges": 0,
+      "plans": 1,
+      "planMs": 1,
+      "queryMs": 0,
+      "queries": 2,
+      "movedMetres": 11.751053314827509,
+      "seconds": 3.496537503786385,
+      "resumeSeconds": null,
+      "prepMs": 17,
+      "peakFrameMs": 1
+    }
+  },
+  {
+    "backend": "detour",
+    "variant": "wait",
+    "trace": [
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "plan",
+        "reason": "new-delivery",
+        "htn": "wait",
+        "action": "!wait",
+        "hfsm": "decide",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      },
+      {
+        "tick": 0,
+        "seconds": 0,
+        "event": "stop",
+        "reason": "no-available-delivery-method",
+        "htn": "wait",
+        "action": "!wait",
+        "hfsm": "stop.waiting",
+        "revision": 0,
+        "generation": 1,
+        "floor": 0,
+        "at": [
+          7.1,
+          0,
+          2.4
+        ],
+        "deliveryGoal": {
+          "floor": 1,
+          "point": [
+            12.4,
+            3,
+            12
+          ]
+        }
+      }
+    ],
+    "outcome": "waiting",
+    "metrics": {
+      "claims": 0,
+      "releases": 0,
+      "staleRejected": 0,
+      "wrongFloorRejected": 0,
+      "routeRepairs": 0,
+      "methodChanges": 0,
+      "plans": 1,
+      "planMs": 1,
+      "queryMs": 0,
+      "queries": 0,
+      "movedMetres": 0,
+      "seconds": 0.016725899651646614,
+      "resumeSeconds": null,
+      "prepMs": 14,
+      "peakFrameMs": 0
+    }
+  }
+]

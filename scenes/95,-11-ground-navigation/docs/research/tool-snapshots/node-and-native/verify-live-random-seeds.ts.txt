@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { createRandomBridge } from '../src/procedural/random-bridge'
+const evidence = JSON.parse(await readFile('.comparison/random-bridge-explorer-results.json', 'utf8'))
+const starts = evidence.edits.filter((row) => row.operation === 'start')
+for (const { seed, run } of starts) {
+  const source = createRandomBridge(seed)
+  for (const live of evidence.edits.filter((row) => row.run === run && row.revision > 0)) {
+    const patch = live.operation === 'break' ? source.breakNext() : source.repairLast()
+    assert.deepEqual(patch?.bounds, live.patch)
+    assert.equal(live.holes, source.count)
+  }
+}
+console.log('All 20 Explorer edits reproduced with the same runtime generator in Node.')

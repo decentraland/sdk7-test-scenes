@@ -1,0 +1,630 @@
+{
+  "rays": [
+    {
+      "method": "graph",
+      "phase": 0,
+      "pass": true
+    },
+    {
+      "method": "graph",
+      "phase": 1,
+      "pass": true
+    },
+    {
+      "method": "vector",
+      "phase": 0,
+      "pass": true
+    },
+    {
+      "method": "vector",
+      "phase": 1,
+      "pass": true
+    },
+    {
+      "method": "navcat-dirty",
+      "phase": 0,
+      "pass": true
+    },
+    {
+      "method": "navcat-dirty",
+      "phase": 1,
+      "pass": true
+    },
+    {
+      "method": "detour-dirty",
+      "phase": 0,
+      "pass": true
+    },
+    {
+      "method": "detour-dirty",
+      "phase": 1,
+      "pass": true
+    },
+    {
+      "method": "navcat-full",
+      "phase": 0,
+      "pass": true
+    },
+    {
+      "method": "navcat-full",
+      "phase": 1,
+      "pass": true
+    },
+    {
+      "method": "detour-full",
+      "phase": 0,
+      "pass": true
+    },
+    {
+      "method": "detour-full",
+      "phase": 1,
+      "pass": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "graph · Intact floor\nscout · complete / heavy · complete",
+      "metrics": {
+        "phase": 0,
+        "navMs": 0,
+        "queryMs": 0,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 75,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "graph · Central hole\nscout · complete / heavy · complete\nOne fell. One stopped before the edge.",
+      "metrics": {
+        "changedCells": 16,
+        "phase": 1,
+        "navMs": 1,
+        "queryMs": 5,
+        "staleStopped": 1,
+        "fell": 1
+      },
+      "elapsedWallMs": 1257,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "graph · Overlapping damage\nscout · complete / heavy · complete",
+      "metrics": {
+        "changedCells": 13,
+        "phase": 2,
+        "navMs": 1,
+        "queryMs": 2,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 1712,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "graph · Scout-only passage\nscout · complete / heavy · unreachable",
+      "metrics": {
+        "changedCells": 8,
+        "phase": 3,
+        "navMs": 1,
+        "queryMs": 1,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 2132,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "graph · Cross-cut collapse\nscout · unreachable / heavy · unreachable",
+      "metrics": {
+        "changedCells": 2,
+        "phase": 4,
+        "navMs": 0,
+        "queryMs": 2,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 2548,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "graph · Restore · scattered fractures\nscout · complete / heavy · complete",
+      "metrics": {
+        "changedCells": 65,
+        "phase": 5,
+        "navMs": 0,
+        "queryMs": 0,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 2973,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "vector · Intact floor\nscout · complete / heavy · complete",
+      "metrics": {
+        "phase": 0,
+        "navMs": 0,
+        "queryMs": 1,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 3390,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "vector · Central hole\nscout · complete / heavy · complete\nOne fell. One stopped before the edge.",
+      "metrics": {
+        "changedHoles": 1,
+        "invalidatedEdges": 0,
+        "retainedEdges": 0,
+        "phase": 1,
+        "navMs": 0,
+        "queryMs": 2,
+        "staleStopped": 1,
+        "fell": 1
+      },
+      "elapsedWallMs": 4510,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "vector · Overlapping damage\nscout · complete / heavy · complete",
+      "metrics": {
+        "changedHoles": 1,
+        "invalidatedEdges": 45,
+        "retainedEdges": 31,
+        "phase": 2,
+        "navMs": 0,
+        "queryMs": 2,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 4922,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "vector · Scout-only passage\nscout · complete / heavy · unreachable",
+      "metrics": {
+        "changedHoles": 2,
+        "invalidatedEdges": 94,
+        "retainedEdges": 39,
+        "phase": 3,
+        "navMs": 0,
+        "queryMs": 3,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 5375,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "vector · Cross-cut collapse\nscout · unreachable / heavy · unreachable",
+      "metrics": {
+        "changedHoles": 1,
+        "invalidatedEdges": 316,
+        "retainedEdges": 149,
+        "phase": 4,
+        "navMs": 0,
+        "queryMs": 4,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 5807,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "vector · Restore · scattered fractures\nscout · complete / heavy · complete",
+      "metrics": {
+        "changedHoles": 21,
+        "invalidatedEdges": 718,
+        "retainedEdges": 0,
+        "phase": 5,
+        "navMs": 0,
+        "queryMs": 34,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 6261,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "navcat-dirty · Intact floor\nscout · complete / heavy · complete",
+      "metrics": {
+        "phase": 0,
+        "navMs": 0,
+        "queryMs": 1,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 6857,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "navcat-dirty · Central hole\nscout · complete / heavy · complete\nOne fell. One stopped before the edge.",
+      "metrics": {
+        "rebuiltTiles": 24,
+        "totalTiles": 84,
+        "phase": 1,
+        "navMs": 54,
+        "queryMs": 1,
+        "staleStopped": 1,
+        "fell": 1
+      },
+      "elapsedWallMs": 8052,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "navcat-dirty · Overlapping damage\nscout · complete / heavy · complete",
+      "metrics": {
+        "rebuiltTiles": 32,
+        "totalTiles": 84,
+        "phase": 2,
+        "navMs": 61,
+        "queryMs": 1,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 8409,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "navcat-dirty · Scout-only passage\nscout · complete / heavy · unreachable",
+      "metrics": {
+        "rebuiltTiles": 36,
+        "totalTiles": 84,
+        "phase": 3,
+        "navMs": 48,
+        "queryMs": 1,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 8892,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "navcat-dirty · Cross-cut collapse\nscout · unreachable / heavy · unreachable",
+      "metrics": {
+        "rebuiltTiles": 12,
+        "totalTiles": 84,
+        "phase": 4,
+        "navMs": 19,
+        "queryMs": 1,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 9358,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "navcat-dirty · Restore · scattered fractures\nscout · complete / heavy · complete",
+      "metrics": {
+        "rebuiltTiles": 72,
+        "totalTiles": 84,
+        "phase": 5,
+        "navMs": 190,
+        "queryMs": 1,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 10000,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "detour-dirty · Intact floor\nscout · complete / heavy · complete",
+      "metrics": {
+        "phase": 0,
+        "navMs": 0,
+        "queryMs": 3,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 10542,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "detour-dirty · Central hole\nscout · complete / heavy · complete\nOne fell. One stopped before the edge.",
+      "metrics": {
+        "rebuiltTiles": 24,
+        "totalTiles": 84,
+        "phase": 1,
+        "navMs": 14,
+        "queryMs": 0,
+        "staleStopped": 1,
+        "fell": 1
+      },
+      "elapsedWallMs": 11609,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "detour-dirty · Overlapping damage\nscout · complete / heavy · complete",
+      "metrics": {
+        "rebuiltTiles": 32,
+        "totalTiles": 84,
+        "phase": 2,
+        "navMs": 17,
+        "queryMs": 0,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 11960,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "detour-dirty · Scout-only passage\nscout · complete / heavy · unreachable",
+      "metrics": {
+        "rebuiltTiles": 36,
+        "totalTiles": 84,
+        "phase": 3,
+        "navMs": 15,
+        "queryMs": 0,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 12403,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "detour-dirty · Cross-cut collapse\nscout · unreachable / heavy · unreachable",
+      "metrics": {
+        "rebuiltTiles": 12,
+        "totalTiles": 84,
+        "phase": 4,
+        "navMs": 6,
+        "queryMs": 0,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 12826,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "detour-dirty · Restore · scattered fractures\nscout · complete / heavy · complete",
+      "metrics": {
+        "rebuiltTiles": 72,
+        "totalTiles": 84,
+        "phase": 5,
+        "navMs": 61,
+        "queryMs": 0,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 13311,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "navcat-full · Intact floor\nscout · complete / heavy · complete",
+      "metrics": {
+        "phase": 0,
+        "navMs": 0,
+        "queryMs": 0,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 13908,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "navcat-full · Central hole\nscout · complete / heavy · complete\nOne fell. One stopped before the edge.",
+      "metrics": {
+        "rebuiltTiles": 84,
+        "totalTiles": 84,
+        "phase": 1,
+        "navMs": 157,
+        "queryMs": 0,
+        "staleStopped": 1,
+        "fell": 1
+      },
+      "elapsedWallMs": 15200,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "navcat-full · Overlapping damage\nscout · complete / heavy · complete",
+      "metrics": {
+        "rebuiltTiles": 84,
+        "totalTiles": 84,
+        "phase": 2,
+        "navMs": 159,
+        "queryMs": 0,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 15567,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "navcat-full · Scout-only passage\nscout · complete / heavy · unreachable",
+      "metrics": {
+        "rebuiltTiles": 84,
+        "totalTiles": 84,
+        "phase": 3,
+        "navMs": 167,
+        "queryMs": 0,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 16178,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "navcat-full · Cross-cut collapse\nscout · unreachable / heavy · unreachable",
+      "metrics": {
+        "rebuiltTiles": 84,
+        "totalTiles": 84,
+        "phase": 4,
+        "navMs": 162,
+        "queryMs": 0,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 16782,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "navcat-full · Restore · scattered fractures\nscout · complete / heavy · complete",
+      "metrics": {
+        "rebuiltTiles": 84,
+        "totalTiles": 84,
+        "phase": 5,
+        "navMs": 200,
+        "queryMs": 1,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 17434,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "detour-full · Intact floor\nscout · complete / heavy · complete",
+      "metrics": {
+        "phase": 0,
+        "navMs": 0,
+        "queryMs": 0,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 17903,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "detour-full · Central hole\nscout · complete / heavy · complete\nOne fell. One stopped before the edge.",
+      "metrics": {
+        "rebuiltTiles": 84,
+        "totalTiles": 84,
+        "phase": 1,
+        "navMs": 45,
+        "queryMs": 1,
+        "staleStopped": 1,
+        "fell": 1
+      },
+      "elapsedWallMs": 19089,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "detour-full · Overlapping damage\nscout · complete / heavy · complete",
+      "metrics": {
+        "rebuiltTiles": 84,
+        "totalTiles": 84,
+        "phase": 2,
+        "navMs": 48,
+        "queryMs": 0,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 19452,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "detour-full · Scout-only passage\nscout · complete / heavy · unreachable",
+      "metrics": {
+        "rebuiltTiles": 84,
+        "totalTiles": 84,
+        "phase": 3,
+        "navMs": 40,
+        "queryMs": 1,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 19948,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "detour-full · Cross-cut collapse\nscout · unreachable / heavy · unreachable",
+      "metrics": {
+        "rebuiltTiles": 84,
+        "totalTiles": 84,
+        "phase": 4,
+        "navMs": 44,
+        "queryMs": 0,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 20442,
+      "clock": "Date.now"
+    },
+    {
+      "id": "destructible-bridge",
+      "status": "pass",
+      "detail": "detour-full · Restore · scattered fractures\nscout · complete / heavy · complete",
+      "metrics": {
+        "rebuiltTiles": 84,
+        "totalTiles": 84,
+        "phase": 5,
+        "navMs": 87,
+        "queryMs": 1,
+        "staleStopped": 0,
+        "fell": 0
+      },
+      "elapsedWallMs": 20988,
+      "clock": "Date.now"
+    }
+  ]
+}

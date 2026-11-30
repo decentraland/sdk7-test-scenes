@@ -1,0 +1,168 @@
+diff --git a/packages/recast-navigation-core/src/nav-mesh-query.ts b/packages/recast-navigation-core/src/nav-mesh-query.ts
+index 36807d6..57ce8f9 100644
+--- a/packages/recast-navigation-core/src/nav-mesh-query.ts
++++ b/packages/recast-navigation-core/src/nav-mesh-query.ts
+@@ -302,6 +302,74 @@ export class NavMeshQuery {
+     };
+   }
+ 
++  /**
++   * Gets the wall segments of a polygon under the supplied filter.
++   * With includePortals, passable segments include their neighbour reference.
++   * A wall (including a portal blocked by the filter) has neighbourRef 0.
++   * Inspect status for DT_BUFFER_TOO_SMALL before using a partial segment list.
++   */
++  getPolyWallSegments(
++    polyRef: number,
++    options?: {
++      filter?: QueryFilter;
++      includePortals?: boolean;
++      maxSegments?: number;
++    },
++  ) {
++    const filter = options?.filter ?? this.defaultFilter;
++    const includePortals = options?.includePortals ?? false;
++    const maxSegments = options?.maxSegments ?? 64;
++    if (
++      !Number.isInteger(maxSegments) ||
++      maxSegments < 1 ||
++      maxSegments > 0x7fffffff / 6
++    ) {
++      throw new RangeError(
++        'maxSegments must be a positive integer within the segment buffer limit',
++      );
++    }
++
++    const vertices = new FloatArray();
++    const neighbours = new UnsignedIntArray();
++    const count = new Raw.IntRef();
++    try {
++      vertices.resize(maxSegments * 6);
++      if (includePortals) neighbours.resize(maxSegments);
++      const status = this.raw.getPolyWallSegments(
++        polyRef,
++        filter.raw,
++        vertices.raw,
++        neighbours.raw,
++        count,
++        maxSegments,
++        includePortals,
++      );
++      const coordinates = vertices.getHeapView();
++      const refs = includePortals ? neighbours.getHeapView() : undefined;
++      const point = (offset: number): Vector3 => ({
++        x: coordinates[offset],
++        y: coordinates[offset + 1],
++        z: coordinates[offset + 2],
++      });
++      return {
++        success: statusSucceed(status),
++        status,
++        segments: array((i) => {
++          const offset = i * 6;
++          return {
++            start: point(offset),
++            end: point(offset + 3),
++            neighbourRef: refs?.[i] ?? 0,
++          };
++        }, count.value),
++      };
++    } finally {
++      Raw.destroy(count);
++      neighbours.destroy();
++      vertices.destroy();
++    }
++  }
++
+   /**
+    * Returns the closest point on the given polygon to the given position.
+    *
+diff --git a/packages/recast-navigation-wasm/recast-navigation.idl b/packages/recast-navigation-wasm/recast-navigation.idl
+index 37960e3..6a40399 100644
+--- a/packages/recast-navigation-wasm/recast-navigation.idl
++++ b/packages/recast-navigation-wasm/recast-navigation.idl
+@@ -470,6 +470,8 @@ interface NavMeshQuery {
+ 
+     unsigned long queryPolygons([Const] float[] center, [Const] float[] halfExtents, [Const] dtQueryFilter filter, UnsignedIntArray polys, IntRef polyCount, [Const] long maxPolys);
+ 
++    unsigned long getPolyWallSegments(unsigned long ref, [Const] dtQueryFilter filter, FloatArray segmentVerts, UnsignedIntArray segmentRefs, IntRef segmentCount, long maxSegments, boolean includePortals);
++
+     unsigned long raycast(unsigned long startRef, [Const] float[] startPos, [Const] float[] endPos, [Const] dtQueryFilter filter, [Const] unsigned long options, dtRaycastHit hit, unsigned long prevRef);
+ 
+     unsigned long findRandomPointAroundCircle(unsigned long startRef, [Const] float[] centerPos, float radius, [Const] dtQueryFilter filter, UnsignedIntRef resultRandomRef, Vec3 resultRandomPoint);
+diff --git a/packages/recast-navigation-wasm/src/NavMeshQuery.cpp b/packages/recast-navigation-wasm/src/NavMeshQuery.cpp
+index b4492f5..d07cdd0 100644
+--- a/packages/recast-navigation-wasm/src/NavMeshQuery.cpp
++++ b/packages/recast-navigation-wasm/src/NavMeshQuery.cpp
+@@ -63,6 +63,20 @@ dtStatus NavMeshQuery::queryPolygons(const float *center, const float *halfExten
+     return m_navQuery->queryPolygons(center, halfExtents, filter, polys->data, &polyCount->value, maxPolys);
+ }
+ 
++dtStatus NavMeshQuery::getPolyWallSegments(dtPolyRef ref, const dtQueryFilter *filter, FloatArray *segmentVerts, UnsignedIntArray *segmentRefs, IntRef *segmentCount, const int maxSegments, const bool includePortals)
++{
++    if (!segmentCount)
++        return DT_FAILURE | DT_INVALID_PARAM;
++    segmentCount->value = 0;
++
++    if (!filter || !segmentVerts || maxSegments <= 0 || maxSegments > segmentVerts->size / 6 ||
++        (includePortals && (!segmentRefs || maxSegments > segmentRefs->size)))
++        return DT_FAILURE | DT_INVALID_PARAM;
++
++    return m_navQuery->getPolyWallSegments(ref, filter, segmentVerts->data,
++        includePortals ? segmentRefs->data : nullptr, &segmentCount->value, maxSegments);
++}
++
+ dtStatus NavMeshQuery::raycast(dtPolyRef startRef, const float *startPos, const float *endPos, const dtQueryFilter *filter, const unsigned int options, dtRaycastHit *hit, dtPolyRef prevRef)
+ {
+     return m_navQuery->raycast(startRef, startPos, endPos, filter, options, hit, prevRef);
+diff --git a/packages/recast-navigation-wasm/src/NavMeshQuery.h b/packages/recast-navigation-wasm/src/NavMeshQuery.h
+index d561e06..681307b 100644
+--- a/packages/recast-navigation-wasm/src/NavMeshQuery.h
++++ b/packages/recast-navigation-wasm/src/NavMeshQuery.h
+@@ -70,6 +70,8 @@ public:
+ 
+     dtStatus queryPolygons(const float *center, const float *halfExtents, const dtQueryFilter *filter, UnsignedIntArray *polys, IntRef *polyCount, const int maxPolys);
+ 
++    dtStatus getPolyWallSegments(dtPolyRef ref, const dtQueryFilter *filter, FloatArray *segmentVerts, UnsignedIntArray *segmentRefs, IntRef *segmentCount, const int maxSegments, const bool includePortals);
++
+     dtStatus raycast(dtPolyRef startRef, const float *startPos, const float *endPos, const dtQueryFilter *filter, const unsigned int options, dtRaycastHit *hit, dtPolyRef prevRef);
+ 
+     dtStatus findRandomPointAroundCircle(dtPolyRef startRef, const float *centerPos, const float radius, const dtQueryFilter *filter, UnsignedIntRef *resultRandomRef, Vec3 *resultRandomPoint);
+diff --git a/packages/recast-navigation/tst/nav-mesh-query.spec.ts b/packages/recast-navigation/tst/nav-mesh-query.spec.ts
+index 69b8a65..ea6a440 100644
+--- a/packages/recast-navigation/tst/nav-mesh-query.spec.ts
++++ b/packages/recast-navigation/tst/nav-mesh-query.spec.ts
+@@ -1,4 +1,4 @@
+-import { NavMesh, NavMeshQuery, init } from 'recast-navigation';
++import { Detour, NavMesh, NavMeshQuery, init, statusDetail } from 'recast-navigation';
+ import { generateSoloNavMesh } from 'recast-navigation/generators';
+ import { BoxGeometry, BufferAttribute, Mesh } from 'three';
+ import { beforeEach, describe, test, expect } from 'vitest';
+@@ -60,4 +60,27 @@ describe('NavMeshQuery', () => {
+ 
+     expectVectorToBeCloseTo(path[path.length - 1], end, 0.01);
+   });
++
++  test('getPolyWallSegments reports walls and partial output', () => {
++    const source = navMeshQuery.findNearestPoly({ x: 0, y: 0, z: 0 });
++    expect(source.success && source.nearestRef !== 0).toBe(true);
++
++    const walls = navMeshQuery.getPolyWallSegments(source.nearestRef);
++    expect(walls.success).toBe(true);
++    expect(walls.segments.length).toBeGreaterThan(1);
++    expect(walls.segments.every(({ neighbourRef }) => neighbourRef === 0)).toBe(true);
++
++    const limited = navMeshQuery.getPolyWallSegments(source.nearestRef, {
++      includePortals: true,
++      maxSegments: 1,
++    });
++    expect(limited.success).toBe(true);
++    expect(limited.segments).toHaveLength(1);
++    expect(statusDetail(limited.status, Detour.DT_BUFFER_TOO_SMALL)).toBe(true);
++
++    const invalid = navMeshQuery.getPolyWallSegments(0);
++    expect(invalid.success).toBe(false);
++    expect(invalid.segments).toHaveLength(0);
++    expect(statusDetail(invalid.status, Detour.DT_INVALID_PARAM)).toBe(true);
++  });
+ });

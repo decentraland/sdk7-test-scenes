@@ -1,0 +1,4 @@
+import { init } from 'recast-navigation'
+import { displacedCorridor } from '../tools/catalog/ground-corridor'
+await init()
+for (const backend of ['navcat', 'detour'] as const) console.log(backend, await displacedCorridor(backend))

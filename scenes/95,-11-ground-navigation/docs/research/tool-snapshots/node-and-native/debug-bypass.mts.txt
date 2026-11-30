@@ -1,0 +1,12 @@
+import { interruptedJump } from '../src/traversal/fixtures/recovery'
+import { coversFootprint, interpolate } from '../src/traversal/fixtures/mantles-support'
+import type { Point } from '../src/arena'
+const frame=interruptedJump.create('cancel-before').frame()
+let from=frame.bots[0].feet
+for(const point of [[4.85,2,7.15],[4.85,2,7.9],[8.95,2,7.9],[9.15,2,7.15],[9.6,2,6.25]] satisfies Point[]){
+ const steps=Math.max(1,Math.ceil(Math.hypot(point[0]-from[0],point[2]-from[2])/0.06))
+ const mismatches=[]
+ for(let i=0;i<=steps;i++){ const sample=interpolate(from,point,i/steps); if(!coversFootprint(frame.shapes,sample,.24)) mismatches.push(sample) }
+ console.log({from,point,fail:mismatches.slice(0,3),count:mismatches.length})
+ from=point
+}

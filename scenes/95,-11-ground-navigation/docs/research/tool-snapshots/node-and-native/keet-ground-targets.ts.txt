@@ -1,0 +1,13 @@
+import { init } from 'recast-navigation'
+import { groundCases } from '../tools/catalog/ground'
+import { topologyCases } from '../tools/catalog/topology'
+import { nativeRegressionCases } from '../tools/catalog/native-regressions'
+import { revisionCases } from '../tools/catalog/revisions'
+await init()
+for (const id of process.argv.slice(2)) {
+  const test = [...groundCases, ...topologyCases, ...nativeRegressionCases, ...revisionCases].find((test) => test.id === id)
+  if (!test) throw new Error(id)
+  for (const backend of ['navcat', 'detour'] as const) {
+    try { console.log(id, backend, await test.run(backend)) } catch (e) { console.error(id, backend, e); process.exitCode = 1 }
+  }
+}

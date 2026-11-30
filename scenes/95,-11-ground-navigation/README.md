@@ -125,3 +125,5 @@ Run all 164 catalogue cases using the original maps and patched Detour included 
 Match your case and engine variant in the [164-case Node comparison and 29 recipe phase timings](docs/performance.md#per-case-performance). The Node table measures fixture setup, work and assertions. Use the [Explorer query measurements](docs/performance.md#live-detour-probe) and [crowd load results](docs/performance.md#crowd-load-comparison) to design checks for startup, query batches and update budgets on your target client.
 
 The [lab reference](docs/lab.md) covers local setup, advanced traversal fixtures, reproducing the four-backend comparison and SDK7 integration. See [Rebuild the copy kits](docs/lab.md#rebuild-the-copy-kits) for packaging and independent build checks.
+
+For extending or porting the lab, use the [research and maintenance archive](docs/research/). It connects the original case designs, donor evaluations, failed approaches and upstream patches to the current cookbook. The [historical evidence](benchmarks/recorded/history/) contains individual original inputs and reports.

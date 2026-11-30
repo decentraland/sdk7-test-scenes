@@ -1,0 +1,56 @@
+param([Parameter(Mandatory)][string]$KitRoot)
+$ErrorActionPreference='Stop'
+$root=(Resolve-Path '.comparison').Path
+$cli=(Resolve-Path 'node_modules/@dcl/sdk-commands/dist/index.js').Path
+$node=(Get-Command node.exe).Source
+$clientDir='<user profile>/AppData/Local/DecentralandLauncherLight/latest'
+$clientExe=Join-Path $clientDir 'Decentraland.exe'
+$port=8510
+$mcpPort=8511
+$realm="http://127.0.0.1:$port"
+$uri="http://127.0.0.1:$mcpPort/unity-explorer-mcp"
+if (Get-Process -Name Decentraland -ErrorAction SilentlyContinue) { throw 'Explorer is already open.' }
+if (Get-NetTCPConnection -LocalPort $port,$mcpPort -State Listen -ErrorAction SilentlyContinue) { throw 'Preview ports are already in use.' }
+$request=@{jsonrpc='2.0';id=1;method='tools/call';params=@{name='get_scene_logs';arguments=@{limit=120}}} | ConvertTo-Json -Depth 8 -Compress
+$headers=@{Accept='application/json, text/event-stream'}
+$rows=[Collections.Generic.List[object]]::new()
+foreach($backend in 'detour','navcat') {
+  $folder=(Resolve-Path (Join-Path $KitRoot $backend)).Path
+  $prefix=Join-Path $root "glb-d3d12-$backend-explorer"
+  $serverArgs='"{0}" start --skip-build --no-watch --no-client --port {1} --dir "{2}"' -f $cli,$port,$folder
+  $server=Start-Process -FilePath $node -ArgumentList $serverArgs -WindowStyle Hidden -PassThru -RedirectStandardOutput "$prefix-preview.stdout.log" -RedirectStandardError "$prefix-preview.stderr.log"
+  $client=$null
+  try {
+    $ready=$false
+    for($i=0;$i -lt 20;$i++){
+      if($server.HasExited){throw "Preview exited ($($server.ExitCode))."}
+      try{$null=Invoke-RestMethod -Uri "$realm/about" -TimeoutSec 2;$ready=$true;break}catch{Start-Sleep -Milliseconds 800}
+    }
+    if(!$ready){throw "$backend preview did not answer."}
+    $launch='-force-d3d12 -logFile "{0}-player.log" --dclenv zone --realm {1} --local-scene true --position 95,-11 --skip-auth-screen true --skip-minimum-specs-screen --multi-instance --mcp-port {2} --windowed-mode --resolution 960x720' -f $prefix,$realm,$mcpPort
+    $client=Start-Process -FilePath $clientExe -WorkingDirectory $clientDir -ArgumentList $launch -WindowStyle Hidden -PassThru
+    "Testing $backend in Explorer (PID $($client.Id))."
+    $deadline=[datetime]::UtcNow.AddSeconds(48)
+    $result=$null
+    while([datetime]::UtcNow -lt $deadline -and !$result){
+      if($client.HasExited){throw "Explorer exited ($($client.ExitCode))."}
+      try{$reply=Invoke-RestMethod -Uri $uri -Method Post -ContentType 'application/json' -Headers $headers -Body $request -TimeoutSec 3}
+      catch{Start-Sleep -Milliseconds 750;continue}
+      foreach($block in $reply.result.content){
+        $event=[regex]::Match($block.text,'\[navmesh-two-floors\] (\{[^\r\n]+\})')
+        if($event.Success){$result=$event.Groups[1].Value | ConvertFrom-Json;break}
+      }
+      if(!$result){Start-Sleep -Milliseconds 800}
+    }
+    if(!$result){throw "$backend did not log a verdict."}
+    $rows.Add($result)
+    $result | ConvertTo-Json -Depth 10 -Compress
+    if($result.backend -ne $backend -or $result.status -ne 'pass'){throw "$backend failed the copied-kit example."}
+  } finally {
+    if($client -and !$client.HasExited -and $client.CloseMainWindow()){$null=$client.WaitForExit(2600)}
+    if($client -and !$client.HasExited){Stop-Process -InputObject $client}
+    if($server -and !$server.HasExited){Stop-Process -InputObject $server}
+    Start-Sleep -Milliseconds 1500
+  }
+}
+[IO.File]::WriteAllText((Join-Path $root 'glb-creator-kits-explorer.json'), (ConvertTo-Json -InputObject $rows.ToArray() -Depth 10))

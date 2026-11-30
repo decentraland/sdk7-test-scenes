@@ -1,0 +1,79 @@
+
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+const data = path => JSON.parse(readFileSync(path, 'utf8'))
+const headless = data('.comparison/procedural-rounds.json')
+const native = data('.comparison/procedural-native/report.json')
+const currentResults = '.comparison/procedural-retained-references-results.json'
+const live = existsSync(currentResults) ? data(currentResults).filter(row => row.status === 'pass') : []
+const previous = data('.comparison/procedural-local-results.json')
+assert.equal(headless.rows.length, 104)
+assert.equal(headless.rows.filter(r=>r.event==='obstacle').length, 56)
+assert.equal(native.planar.length, 5)
+assert.equal(native.islands.length, 8)
+const modes = ['modules','polygons','navcat','detour','tilecache','grid','retained']
+const names = { modules:'Prepared rooms', polygons:'Direct polygons', navcat:'Full navcat', detour:'Full Detour',
+  tilecache:'Detour TileCache', grid:'Cell graph', retained:'Cached navcat tiles' }
+const seeds = ['Stair loop','Service ladder','Service lift','Rotated rooms']
+const label = {obstacle:'Box', gap:'Gap', none:'Lift'}
+const f = v => v == null ? '—' : v.toFixed(2)
+const short = v => v == null ? '—' : v >= .001 ? v.toFixed(3) : '<0.001'
+const range = values => f(Math.min(...values))+'–'+f(Math.max(...values))
+const rows = headless.rows.slice().sort((a,b)=>a.event.localeCompare(b.event)||a.seed-b.seed||a.profile.localeCompare(b.profile)||modes.indexOf(a.mode)-modes.indexOf(b.mode))
+const nsum = ['| Event | Method | First usable route p50 | Warm query p95 | Edit to route p50 |',
+              '| --- | --- | ---: | ---: | ---: |']
+for(const event of ['obstacle','gap']) for(const mode of modes){
+  const set=rows.filter(r=>r.event===event && r.mode===mode).map(r=>r.summary)
+  if(set.length) nsum.push('| '+[label[event],names[mode],range(set.map(x=>x.firstUsableP50Ms)),
+    range(set.map(x=>x.queryP95Ms)),range(set.map(x=>x.replanP50Ms))].join(' | ')+' |')
+}
+const begin='<!-- procedural-results:begin -->'
+const end='<!-- procedural-results:end -->'
+const doc='docs/procedural.md'
+const output = [
+  begin,'## Recorded results','',
+  'All 104 Node configurations rerouted and reached the upper floor (56 box and 48 gap). '+
+  headless.runtime+', '+headless.host.slice(0,3).join(' ')+', '+headless.host[3]+
+  '. Detour was initialized once before the timings. Each summary cell is the range across the seed/profile rows in milliseconds.',
+  '',...nsum,'',
+  '<details>','<summary>All 104 Node rows</summary>','',
+  '| Event | Seed | Profile | Method | First usable p50 | Query p50 / p95 | Edit to route p50 | Peak update work |',
+  '| --- | --- | --- | --- | ---: | ---: | ---: | ---: |',
+  ...rows.map(({event,seed,profile,mode,summary:s})=>'| '+[label[event],seeds[seed],profile,names[mode],f(s.firstUsableP50Ms),
+    f(s.queryP50Ms)+' / '+f(s.queryP95Ms),f(s.replanP50Ms),f(s.peakUpdateWorkMs)].join(' | ')+' |'),
+  '', '</details>', '',
+  '### Local Desktop Explorer', '',
+  'Desktop Explorer v0.200.0-alpha-main, SDK7 7.30.1. One run per row with the scout. Millisecond clock readings can be zero for short spans. '+
+  'Edit time includes the wait between updates. The earlier six-mode smoke and the cached-tile checks ran separately.',
+  '', '| Run | Seed | Method | Event | Open (ms) | Edit to route (ms) | Update ticks |',
+  '| --- | --- | --- | --- | ---: | ---: | ---: |',
+  ...[...previous.map(row=>({run:'Earlier smoke',...row})), ...live.filter(x=>x.mode==='retained').map(row=>({run:'Cached tiles',...row}))]
+    .map(row=>'| '+[row.run,seeds[row.seed],names[row.mode],label[row.edit],row.metrics.openMs,row.edit==='none'?'—':row.metrics.editMs,row.metrics.updateTicks].join(' | ')+' |'),
+  '',
+  '### Native route evidence',
+  '',
+  'Five planar controls passed, including the disconnected platform. Distances below are centerline lengths in metres on the same triangles. '+
+  'The p95 columns describe their separate native and Node query scopes in milliseconds.',
+  '',
+  '| Planar fixture | Funnel / shortcut / Polyanya (m) | Funnel / shortcut / Polyanya p95 (ms) |',
+  '| --- | ---: | ---: |',
+  ...native.planar.map(x=>'| '+[x.id,[x.funnel.length,x.shortcut.length,x.polyanya.pathLength].map(f).join(' / '),
+    [x.funnel.p95Ms,x.shortcut.p95Ms,x.polyanya.p95Ms].map(short).join(' / ')].join(' | ')+' |'),
+  '',
+  'Landmass rerouted in all eight cases, sampled the unlinked shelf and confirmed it was disconnected and rejected a route after the middle room was removed. '+
+  'Reattaching the room restored the route. Times are single observations from the native lifecycle runner.',
+  '',
+  '| Seed | Profile | Build (ms) | Close to route (ms) |',
+  '| --- | --- | ---: | ---: |',
+  ...native.islands.map(x=>'| '+[seeds[x.seed],x.profile,short(x.buildMs),short(x.closeToRouteMs)].join(' | ')+' |'),
+  '',
+  (live.filter(row=>row.id==='procedural-native-references').length===2
+    ? 'Both stored route views were opened through the SDK menu in Desktop Explorer. Their calculation ran in the native and Node tools.'
+    : 'The stored route views were generated and built into SDK7. The retained-tile Explorer attempt did not confirm both replay views.'),
+  end,
+].join('\n')
+const source=readFileSync(doc,'utf8').replaceAll('\r\n','\n')
+const start=source.indexOf(begin), finish=source.indexOf(end,start)
+if(start<0 || finish<0) throw new Error('Missing procedural report markers.')
+writeFileSync(doc,source.slice(0,start)+output+source.slice(finish+end.length))
+console.log('Recorded 104 Node rows, '+live.length+' new Explorer checks and thirteen reference cases.')

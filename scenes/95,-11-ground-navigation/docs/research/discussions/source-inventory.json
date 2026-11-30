@@ -1,0 +1,26 @@
+[
+  {
+    "path": "docs/research/discussions/follow-up-designs.md",
+    "source": "tht4 RESEARCH: Аудит покрытия Ground Navigation Lab и сложные случаи для следующего прохода",
+    "sections": 4,
+    "sha256": "f755d6ceaef9a906ad8371c723493e97a17dc4636a267818f6c3e5395580ac3e"
+  },
+  {
+    "path": "docs/research/discussions/early-catalogue-acceptance.md",
+    "source": "keet TASK: Создать широкое сценарное покрытие наземной навигации в SDK7",
+    "sections": 24,
+    "sha256": "8ee99ea41925f77db64f5335b7deeb2da4028145004436541b7224c8bdd71e0b"
+  },
+  {
+    "path": "docs/research/discussions/procedural-rounds-design-history.md",
+    "source": "hetk EPIC: Сравнить подходы к навигации на процедурных и меняющихся SDK7-картах",
+    "sections": 4,
+    "sha256": "710559c551b4dd13496b1b1eb0cd6690185118a95730cd126c35ac47d9f5bf6d"
+  },
+  {
+    "path": "docs/research/discussions/creator-recipe-timing-history.md",
+    "source": "3jt7 TASK: Собрать библиотеку рецептов наземной навигации SDK7 для креаторов",
+    "sections": 13,
+    "sha256": "3737ed4773241ba70e75824914eaeae4987d34e471b5dccc39c13c46fb2f275e"
+  }
+]
