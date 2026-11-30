@@ -1,9 +1,0 @@
-import { BRIDGE_METHODS, geometryHoles, inspectBridgeRoute, openBridge } from '../src/procedural/destructible-bridge'
-import { BRIDGE_PHASES, BRIDGE_RADIUS, supportedBridgeStep } from '../src/procedural/destructible-layout'
-const from=[2.1,0,6.1], to=[13.9,0,6.1]
-for (const method of BRIDGE_METHODS) {
- const p=BRIDGE_PHASES[5], nav=await openBridge(method,p), h=geometryHoles(p, method.geometry)
- const out=['scout','heavy'].map(k=>[!supportedBridgeStep(from,to,BRIDGE_RADIUS[k],h),inspectBridgeRoute(nav.route(k,from,to),from,to,BRIDGE_RADIUS[k],h).outcome])
- console.log(method.id, JSON.stringify(out))
- nav.dispose()
-}

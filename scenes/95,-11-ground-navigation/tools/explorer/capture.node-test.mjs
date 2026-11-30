@@ -8,7 +8,7 @@ import { archiveEvents, checkEvents, getPreset } from './presets.mjs'
 import { decodeResponse, parseSceneLogs } from './scene-logs.mjs'
 
 const quiet = () => undefined
-const here = new URL('../../benchmarks/recorded/history/', import.meta.url)
+const here = new URL('../../benchmarks/recorded/fixtures/explorer/', import.meta.url)
 const envelope = (text) => ({ jsonrpc: '2.0', id: 1, result: { content: [{ type: 'text', text }] } })
 const logWindow = [
   'latestSeq=13 returned=3',
@@ -111,19 +111,20 @@ test('optional parcel validation records observed scene provenance before reques
 
 test('archive presets retain all of the matching original scene events and controls', async () => {
   const fixtures = [
-    ['glb-kits', 'supplemental/navmesh-copied-kits-explorer.json', 2],
-    ['procedural', 'initial/procedural-local-results.json', 8],
-    ['procedural', 'initial/procedural-retained-references-results.json', 4],
-    ['coupled-floors', 'experiments/coupled-floors/coupled-floors-explorer-results.json', 2],
-    ['lift-transfer', 'experiments/lift-transfer/lift-transfer-explorer-results.json', 6],
-    ['planar-width', 'initial/planar-width-explorer-results.json', 20],
-    ['destructible-bridge', 'experiments/bridge/destructible-bridge-explorer-results.json', 48],
-    ['random-bridge', 'experiments/bridge/random-bridge-explorer-results.json', 48],
-    ['delivery', 'experiments/delivery/htn-delivery-profile-explorer-results.json', 16],
-    ['creator-recipes', 'supplemental/creator-recipes-explorer-rerun.json', 59, 2],
-    ['creator-recipes', 'supplemental/creator-recipes-explorer-replay.json', 1],
-    ['sdk-integration', 'supplemental/sdk-integration-acceptance-complete.json', 10],
-    ['detour-queries', 'supplemental/wall-segments-live-windowed.json', 4],
+    ['glb-kits', 'glb-kits.json', 2],
+    ['procedural', 'procedural-rounds.json', 8],
+    ['procedural', 'procedural-replays.json', 4],
+    ['coupled-floors', 'coupled-floors.json', 2],
+    ['lift-transfer', 'lift-transfer.json', 6],
+    ['planar-width', 'planar-width.json', 20],
+    ['destructible-bridge', 'destructible-bridge.json', 48],
+    ['random-bridge', 'random-bridge.json', 48],
+    ['delivery', 'htn-delivery.json', 16],
+    ['creator-recipes', 'creator-recipes-control.json', 59, 2],
+    ['creator-recipes', 'creator-replay.json', 1],
+    ['sdk-integration', 'sdk-integration-local.json', 9],
+    ['sdk-integration', 'sdk-integration-hosted.json', 4],
+    ['detour-queries', 'detour-wall-segments.json', 4],
   ]
   for (const [preset, file, count, issues = 0] of fixtures) {
     const events = archiveEvents(preset, JSON.parse(await readFile(new URL(file, here), 'utf8')))
@@ -146,7 +147,7 @@ test('failed probe stages and incomplete summaries are errors even without per-c
 test('SDK integration payload export retains source rows without changing their shape', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'nav-explorer-catalogue-'))
   const out = join(directory, 'events.json')
-  const archive = new URL('supplemental/sdk-integration-acceptance-complete.json', here)
+  const archive = new URL('sdk-integration-local.json', here)
   const expected = JSON.parse(await readFile(archive, 'utf8'))
   try {
     const input = join(directory, 'archive.json')

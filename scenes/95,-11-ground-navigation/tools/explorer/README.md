@@ -39,8 +39,8 @@ See the [lab scenarios](../../docs/lab.md), [procedural commands and recorded re
 Use `--archive` with a known structured report, or `--logs` with a saved UTF-8 console log that still contains the original bracketed markers. Archive replay records source kind and digest without assigning live capture metadata. Grouped historical bridge reports retain each original array's ordering when imported. They carry no asserted cross-array chronology.
 
 ```powershell
-pnpm exec node tools/explorer/capture.mjs --preset random-bridge --archive benchmarks/recorded/history/experiments/bridge/random-bridge-explorer-results.json --expect-count 48 --out .comparison/explorer-random-bridge-archive.json
+pnpm exec node tools/explorer/capture.mjs --preset random-bridge --archive benchmarks/recorded/fixtures/explorer/random-bridge.json --expect-count 48 --out .comparison/explorer-random-bridge-archive.json
 pnpm exec node --test tools/explorer/capture.node-test.mjs
 ```
 
-The independent test suite checks the Unity response formats, cursor gaps, private-field handling and original archives, including the early Creator Recipes rerun that contains a failed result. The [historical report catalogue](../../benchmarks/recorded/history/) links the underlying inputs and provenance.
+The test suite checks the Unity response formats, cursor gaps, private-field handling and the [reference captures](../../benchmarks/recorded/fixtures/), including a Creator Recipes negative control. For fresh evidence, record the client, SDK, renderer and deployment alongside the capture.

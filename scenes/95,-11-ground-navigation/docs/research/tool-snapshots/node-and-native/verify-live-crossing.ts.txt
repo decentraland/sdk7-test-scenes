@@ -1,8 +1,0 @@
-import { init } from 'recast-navigation'
-import { liveCrossingFlow } from '../tools/catalog/time-crowd-gate'
-import { lateDoor } from '../tools/catalog/ground-door'
-await init()
-for (const backend of ['navcat', 'detour'] as const) {
-  console.log(backend, 'door', await lateDoor(backend))
-  console.log(backend, 'crossing', await liveCrossingFlow(backend))
-}

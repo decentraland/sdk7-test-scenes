@@ -60,8 +60,6 @@ Copy `models/navmesh-example/` along with `src/navmesh/` from the engine folder.
 
 To adapt it, replace the GLB and edit `src/navmesh/examples/glb-layout.ts`. Run `glb-surfaces.mjs` from the matching tools folder to extract the physical meshes, then run `bake.mjs` to regenerate `glb-mesh.ts`. Update `glb-routes.json` and measure both engines on the same endpoints. [Full copy and bake walkthrough](creator/detour/tools/) · [Reading the measurements](docs/performance.md#glb-copy-kit)
 
-The recorded GLB baseline compares navcat and upstream Detour. The offline `measure.mjs` tool repeats the same route checks on the creator folders. [Method and ranges](docs/performance.md#glb-copy-kit)
-
 | Capability | Where to get it | Case to try |
 | --- | --- | --- |
 | Load a prepared mesh, route across floors and reject a disconnected goal | Both creator folders expose `openNavigation`, `route` and `dispose`. Their tools extract and bake GLB colliders. | **GLB two-floor starter**. The upper deck is reachable. The isolated platform is unreachable unless the decorative bridge is deliberately included in the bake. |
@@ -118,12 +116,8 @@ The [full cookbook](docs/recipes.md) covers 29 recipes, including 28 Explorer me
 
 ## Per-case performance
 
-In one two-floor Desktop Explorer run, navcat opened the prepared mesh in **6 ms** and ran 64 queries in **6 ms**. Detour took **32 ms** to open, including stock WASM startup, and **4 ms** for the same query batch. The scene uses a millisecond clock. [Run conditions](docs/performance.md#two-floor-menu-example)
-
-Run all 164 catalogue cases using the original maps and patched Detour included with the scene. Compare the results against the recorded Node measurements and SDK7 verdicts. [Recorded evidence](benchmarks/recorded/) · [Reproduction guide](docs/reproduce-catalogue.md)
-
-Match your case and engine variant in the [164-case Node comparison and 29 recipe phase timings](docs/performance.md#per-case-performance). The Node table measures fixture setup, work and assertions. Use the [Explorer query measurements](docs/performance.md#live-detour-probe) and [crowd load results](docs/performance.md#crowd-load-comparison) to design checks for startup, query batches and update budgets on your target client.
+Start with the [164-case Node comparison and 29 recipe phase timings](benchmarks/recorded/catalog-full-performance.md). It uses the shipped patched Detour and measures fixture setup, work and assertions. The [reproduction guide](docs/reproduce-catalogue.md) explains how to rerun it from this folder. Use the [Explorer query probe](docs/performance.md#live-detour-probe) and [crowd load comparison](docs/performance.md#crowd-load-comparison) to measure startup, query batches and update budgets on your own client.
 
 The [lab reference](docs/lab.md) covers local setup, advanced traversal fixtures, reproducing the four-backend comparison and SDK7 integration. See [Rebuild the copy kits](docs/lab.md#rebuild-the-copy-kits) for packaging and independent build checks.
 
-For extending or porting the lab, use the [research and maintenance archive](docs/research/). It connects the original case designs, donor evaluations, failed approaches and upstream patches to the current cookbook. The [historical evidence](benchmarks/recorded/history/) contains individual inputs, reports and provenance. Run `pnpm verify:handoff` from the scene folder to check the index, links and file digests.
+For extending or porting the lab, use the [porting index](docs/research/README.md) to find candidates and regression controls. Run `pnpm verify:handoff` from the scene folder to check the recipe index, saved report, links and reference fixtures.

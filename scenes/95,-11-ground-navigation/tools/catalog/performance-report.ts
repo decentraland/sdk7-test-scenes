@@ -5,9 +5,8 @@ import type { CatalogResult } from './types'
 const backends = ['navcat', 'detour'] as const
 type PerformanceRow = { id: string; title: string; catalog: string; layer: string; coverage: string } & Record<typeof backends[number], CatalogResult>
 
-export const PERFORMANCE_DOCUMENT = 'docs/performance.md'
-export const PERFORMANCE_BEGIN = '<!-- catalog-performance:begin -->'
-export const PERFORMANCE_END = '<!-- catalog-performance:end -->'
+const PERFORMANCE_BEGIN = '<!-- catalog-performance:begin -->'
+const PERFORMANCE_END = '<!-- catalog-performance:end -->'
 
 function format(ms: number) {
   return ms < 0.001 ? '<0.001' : ms.toFixed(ms < 1 ? 3 : 2)
@@ -43,13 +42,13 @@ function recipePhases(result: CatalogResult) {
   return phase('.bakeMs', 'recipeBakeMs') + ' / ' + phase('.queryMs', 'recipeQueryMs')
 }
 
-export function renderPerformanceReport(rows: readonly PerformanceRow[], measuredTrials: number, detourWasmHash?: string) {
+export function renderPerformanceReport(rows: readonly PerformanceRow[], measuredTrials: number, capturedAt: string, detourWasmHash?: string) {
   const measured = rows.filter((row) => backends.some((backend) => row[backend].performance)).length
   const pairCount = rows.reduce((count, row) => count + backends.filter((backend) => row[backend].performance).length, 0)
   const detourModule = detourWasmHash ? `custom WASM (SHA-256 ${detourWasmHash})` : 'bundled WASM'
   return [
     PERFORMANCE_BEGIN,
-    `Run on ${new Date().toISOString().slice(0, 10)} UTC with Node ${process.versions.node}, ${platform()} ${release()} ${arch()}, ${cpus()[0]?.model ?? 'CPU unreported'}. navcat ${packageInfo.dependencies.navcat}, recast-navigation-js ${packageInfo.dependencies['recast-navigation']} with ${detourModule}. Measured ${measured}/${rows.length} cases, ${pairCount} case/backend pairs.`,
+    `Run on ${capturedAt.slice(0, 10)} UTC with Node ${process.versions.node}, ${platform()} ${release()} ${arch()}, ${cpus()[0]?.model ?? 'CPU unreported'}. navcat ${packageInfo.dependencies.navcat}, recast-navigation-js ${packageInfo.dependencies['recast-navigation']} with ${detourModule}. Measured ${measured}/${rows.length} cases, ${pairCount} case/backend pairs.`,
     '',
     `Each cell shows median wall time in milliseconds (min–max), then the verdict. One warm-up and ${measuredTrials} measured runs per pair. Timing includes case fixture setup, work and verdict checks, and excludes one-time WASM initialization. Traversal rows sum the required variants within each trial. A published Explorer run, an isolated path query, and a complete test harness have different costs.`,
     '',
@@ -70,11 +69,4 @@ export function renderPerformanceReport(rows: readonly PerformanceRow[], measure
       `| ${row.id} ${escapeCell(row.title)} | ${recipePhases(row.navcat)} | ${recipePhases(row.detour)} |`),
     PERFORMANCE_END
   ].join('\n')
-}
-
-export function replacePerformanceReport(document: string, report: string) {
-  const start = document.indexOf(PERFORMANCE_BEGIN)
-  const end = document.indexOf(PERFORMANCE_END)
-  if (start < 0 || end < start) throw new Error(`Missing catalogue performance markers in ${PERFORMANCE_DOCUMENT}.`)
-  return document.slice(0, start) + report + document.slice(end + PERFORMANCE_END.length)
 }

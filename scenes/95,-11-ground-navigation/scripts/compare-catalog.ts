@@ -16,7 +16,7 @@ import { executionCases } from '../tools/catalog/execution'
 import { gridCases } from '../tools/catalog/grid'
 import { groundCases } from '../tools/catalog/ground'
 import { nativeRegressionCases } from '../tools/catalog/native-regressions'
-import { PERFORMANCE_DOCUMENT, renderPerformanceReport, replacePerformanceReport } from '../tools/catalog/performance-report'
+import { renderPerformanceReport } from '../tools/catalog/performance-report'
 import { authoringRecipeCases } from '../tools/catalog/recipe-authoring'
 import { creatorBehaviorCases } from '../tools/catalog/recipe-creator-behavior'
 import { creatorGeometryCases } from '../tools/catalog/recipe-creator-geometry'
@@ -40,7 +40,9 @@ const measuredTrials = verifyOnly ? 0 : 5
 const selectedId = args.find((arg) => arg.startsWith('--case='))?.slice('--case='.length)
 const detourWasm = args.find((arg) => arg.startsWith('--detour-wasm='))?.slice('--detour-wasm='.length)
 const bundledFactory = 'creator/detour/src/navmesh/detour-wasm.mjs'
-const updateReport = args.includes('--update-report') || args.includes('--update-readme')
+if (args.includes('--update-report') || args.includes('--update-readme')) {
+  throw new Error('Generate the report with --full-evidence, verify it, then update the saved JSON and Markdown together. See docs/reproduce-catalogue.md.')
+}
 if (stockSmoke && (fullEvidence || detourWasm !== undefined || selectedId !== undefined)) {
   throw new Error('--stock-smoke runs the entire built-in Node subset on stock Detour.')
 }
@@ -50,8 +52,6 @@ if (fullEvidence && selectedId !== undefined) {
 const skipped = stockSmoke ? manifest.filter(({ id }) => benchmarkInputs.movingAiCases.includes(id)) : []
 const selectedEntries = manifest.filter((entry) => !skipped.includes(entry) && (selectedId === undefined || entry.id === selectedId))
 if (!selectedEntries.length) throw new Error('Unknown catalogue case: ' + selectedId)
-if (selectedId !== undefined && updateReport) throw new Error('Updating the performance document requires the complete catalogue.')
-if (verifyOnly && updateReport) throw new Error('Updating the performance document requires measured trials.')
 const outputName = stockSmoke ? 'catalog-stock-smoke' : fullEvidence ? 'catalog-full' + (verifyOnly ? '-verification' : '')
   : verifyOnly ? 'catalog-verification' + (selectedId ? '-' + selectedId : '')
     : selectedId === undefined ? 'catalog-comparison' : 'catalog-' + selectedId
@@ -226,12 +226,13 @@ for (const entry of selectedEntries) {
 }
 
 await mkdir('.comparison', { recursive: true })
+const capturedAt = new Date().toISOString()
 const evidence = stockSmoke || fullEvidence ? {
   format: 1,
   mode: stockSmoke ? 'stock-smoke' : 'full',
   manifestSha256: sha256(JSON.stringify(manifest)),
   ...(fullEvidence && { movingAiSha256: sha256(JSON.stringify(benchmarkInputs.movingAi)) }),
-  capturedAt: new Date().toISOString(),
+  capturedAt,
   revision,
   environment: { node: process.version, platform: process.platform, arch: process.arch, os: release(), cpu: cpus()[0]?.model,
     navcat: packageInfo.dependencies.navcat, detour: packageInfo.dependencies['recast-navigation'],
@@ -242,12 +243,8 @@ const evidence = stockSmoke || fullEvidence ? {
 } : report
 await writeFile('.comparison/' + outputName + '.json', JSON.stringify(evidence, null, 2) + '\n')
 if (!verifyOnly) {
-  const performanceReport = renderPerformanceReport(report, measuredTrials, detourWasmHash)
+  const performanceReport = renderPerformanceReport(report, measuredTrials, capturedAt, detourWasmHash)
   await writeFile('.comparison/' + (fullEvidence ? 'catalog-full-performance' : selectedId === undefined ? 'catalog-performance' : outputName) + '.md', performanceReport + '\n')
-  if (updateReport) {
-    const document = await readFile(PERFORMANCE_DOCUMENT, 'utf8')
-    await writeFile(PERFORMANCE_DOCUMENT, replacePerformanceReport(document, performanceReport))
-  }
 }
 if (stockSmoke) console.log('Stock Node smoke: ' + report.length + '/' + manifest.length + ' cases run; ' +
   skipped.length + ' require original Moving AI inputs. Live SDK7 evidence is separate.')

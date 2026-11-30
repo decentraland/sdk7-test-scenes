@@ -8,7 +8,7 @@ import { init } from 'recast-navigation'
 import { openNavigation } from '../src/navmesh/detour-runtime'
 import { SCENARIOS } from '../src/navmesh/examples/layout'
 
-const [variant, factoryPath, input = 'benchmarks/recorded/history/experiments/detour-ab/detour-runtime-ab-mesh.json'] = process.argv.slice(2)
+const [variant, factoryPath, input = 'benchmarks/recorded/fixtures/detour-ab/mesh.json'] = process.argv.slice(2)
 assert(
   (variant === 'stock' || variant === 'patched') && factoryPath,
   'Usage: pnpm exec tsx scripts/compare-detour-runtime-ab.ts <stock|patched> <factory> [prepared mesh]'

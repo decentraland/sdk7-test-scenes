@@ -1,1 +1,0 @@
-{"id":"RECIPE-SCENE-RESUME","status":"pass","detail":"Observed matching Explorer map open and close events. Held the NPC, then replanned and capped its first step.","metrics":{"requestId":1,"hiddenTicks":1966,"resumeStepMs":100,"maxZ":7.25,"recipeBakeMs":186,"recipeQueryMs":3,"elapsedSceneTicks":2420},"elapsedWallMs":80845,"clock":"Date.now"}

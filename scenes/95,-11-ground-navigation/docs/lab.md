@@ -17,7 +17,7 @@ Use the check for the layer you changed. Preserve the manifest entry, an expecte
 | SDK-only physics, input or multiplayer | Use the [SDK integration probe](#check-live-sdk7-collisions-and-transforms) or [remote landing recipe](#remote-landing-pads). | Capture the local and two-guest runs separately. Keep the log prefix, revision and run identity with the verdict. See [choose live evidence](#choose-live-evidence). |
 | Published performance table | Start with the [existing measurement recipe](performance.md#reproduce-and-retain-measurements). | Keep raw timing alongside its fixture, variant, engine and client versions. Separate unsupported or inapplicable entries from measured passes. |
 
-For stock smoke and the complete navcat/Detour catalogue, use the [catalogue reproduction guide](reproduce-catalogue.md). For original runs, consult [historical evidence](../benchmarks/recorded/history/). Preserve structured, shareable test inputs and outputs with the corresponding report. Keep temporary client logs used for local diagnosis outside the report.
+For stock smoke and the complete navcat/Detour catalogue, use the [catalogue reproduction guide](reproduce-catalogue.md). Preserve structured, shareable test inputs and outputs with the corresponding report. Keep temporary client logs used for local diagnosis outside the report.
 
 ### Trace the clicked-floor recipe
 
@@ -33,14 +33,14 @@ pnpm compare:catalog --case=RECIPE-CLICK-FLOOR --verify-only
 pnpm verify:handoff
 ```
 
-The handoff check runs without an SDK build or Git metadata. It checks recipe registration in the index, cookbook and saved performance table, archive digests, local links and report provenance. If a fixture changes the expected result, retain the historical report and add fresh correctness and timing evidence for the changed behavior. To refresh the current benchmark, run `pnpm compare:catalog --full-evidence --update-report`. Review the updated performance guide, then copy `.comparison/catalog-full.json` and `.comparison/catalog-full-performance.md` to [benchmarks/recorded](../benchmarks/recorded/) together.
+The handoff check runs without an SDK build or Git metadata. It checks the recipe index, cookbook, saved measurement, fixture digests and local links. If a fixture changes the expected result, retain the previous measurement in Git and add fresh correctness and timing evidence for the changed behavior. [Refresh and verify the saved benchmark](reproduce-catalogue.md#refresh-the-saved-benchmark)
 
 ### Choose live evidence
 
 | What the test depends on | Where to run it | What to retain |
 | --- | --- | --- |
 | Real SDK raycasts, collision assets, traversal and controller events | Run the [local SDK probe](#check-live-sdk7-collisions-and-transforms) or local preview with the target Explorer. Use its actual runtime and renderer. | `[sdk-navigation-integration]`, `[ground-traversal]` or `[ground-recipe]` events as appropriate. Include the client, SDK, scenario, captured revision and verdict. |
-| More than one authenticated actor or content resolution on a published realm | Follow [remote landing pads](#remote-landing-pads) or run the recipe on the deployed realm. Check the deploy job for the exact revision. Verify that the world resolves the active scene at the expected parcel and that its entity or content digest matches the test target. | Save the Git revision, deploy job URL, realm, parcel, active entity or digest, client version and verdict. A PR comment containing a realm link is only a launcher. The [deployment verification record](research/snapshots/navmesh-zone-deployment-2026-11-25.md) shows both a successful deploy and an independent content check. |
+| More than one authenticated actor or content resolution on a published realm | Follow [remote landing pads](#remote-landing-pads) or run the recipe on the deployed realm. Check the deploy job for the exact revision. Verify that the world resolves the active scene at the expected parcel and that its entity or content digest matches the test target. | Save the Git revision, deploy job URL, realm, parcel, active entity or digest, client version and verdict. |
 
 The [Explorer evidence guide](reproduce-catalogue.md#explorer-evidence) shows the required event sequence and coverage command. The [Explorer capture tool](../tools/explorer/README.md) documents the capture profiles and offline verification. See [maintenance and preservation](research/maintenance.md#capture-explorer-evidence) for startup and authentication failure modes.
 

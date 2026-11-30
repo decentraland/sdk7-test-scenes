@@ -1,9 +1,0 @@
-import { init } from 'recast-navigation'
-import { gridCases } from '../tools/catalog/grid'
-await init()
-const target = gridCases.find(({ id }) => id === 'P06')!
-for (const backend of ['navcat', 'detour'] as const) {
-  const result = await target.run(backend)
-  console.log(backend, result)
-  if (result.status !== 'pass') process.exitCode = 1
-}

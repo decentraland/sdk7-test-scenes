@@ -69,6 +69,10 @@ The first command runs correctness checks once and writes `.comparison/catalog-f
 
 Each timed pair has one warm-up and five trials. The case clock includes fixture setup, work and verdict checks. Initial WASM startup is outside that clock. Traversal cases sum their required variants per trial. Per-phase counters, such as a tile rebuild or first query, have their own labels in the report. The saved Unity events are acceptance verdicts. They do not provide a second set of Node timing samples. [Reading measurements](performance.md#choose-what-to-measure)
 
+### Refresh the saved benchmark
+
+Run `pnpm compare:catalog --full-evidence` and verify the generated JSON against the Explorer evidence. Copy `.comparison/catalog-full.json` and `.comparison/catalog-full-performance.md` together into [benchmarks/recorded](../benchmarks/recorded/). Run `pnpm verify:handoff` to check that the saved run and table match the case manifest and shipped Detour factory.
+
 ## Explorer evidence
 
 Use the [local SDK integration probe](lab.md#check-live-sdk7-collisions-and-transforms) for the seven local results. Use [Remote landing pads](lab.md#remote-landing-pads) in a single shared realm with an observer and two guests for the eighth result.
@@ -109,7 +113,7 @@ The checked-in [Explorer evidence](evidence/recorded-explorer.json) uses separat
 pnpm verify:coverage .comparison/catalog-full-verification.json docs/evidence/recorded-explorer.json
 ```
 
-The scene includes the [full recorded Node measurement](../benchmarks/recorded/) and the [byte-for-byte November 25 report](../benchmarks/recorded/history/initial/catalog-comparison.json). The same verifier accepts either report with the saved Explorer evidence.
+Use the [saved Node measurement](../benchmarks/recorded/) with the recorded Explorer evidence. The [reference fixtures](../benchmarks/recorded/fixtures/README.md#regenerate-the-explorer-verdicts) include the source event arrays and metadata needed to regenerate those verdicts.
 
 ```sh
 pnpm verify:coverage benchmarks/recorded/catalog-full.json docs/evidence/recorded-explorer.json

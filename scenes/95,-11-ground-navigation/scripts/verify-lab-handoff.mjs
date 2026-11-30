@@ -4,8 +4,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const history = 'benchmarks/recorded/history'
-const documentation = 'docs/research'
+const fixtures = 'benchmarks/recorded/fixtures'
+const recorded = 'benchmarks/recorded'
 const failures = []
 
 function localFile(from, reference, context) {
@@ -32,14 +32,14 @@ function readJson(name) {
 }
 
 function verifyFiles(base, records) {
-  for (const { path: file, sha256, byteLength } of records) {
+  for (const { path: file, sha256, bytes: expectedBytes } of records) {
     const target = localFile(base, file, 'File inventory')
     if (!target) continue
     const bytes = readFileSync(target)
     if (createHash('sha256').update(bytes).digest('hex') !== sha256) {
       failures.push(`${file}: SHA-256 mismatch`)
     }
-    if (byteLength !== undefined && bytes.length !== byteLength) failures.push(`${file}: byte count mismatch`)
+    if (expectedBytes !== undefined && bytes.length !== expectedBytes) failures.push(`${file}: byte count mismatch`)
     if (path.extname(file) === '.json') JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, ''))
   }
 }
@@ -60,62 +60,48 @@ function verifyLinks(file) {
   }
 }
 
-const research = readJson(`${documentation}/source-inventory.json`).files
-const reconciled = readJson(`${documentation}/reconciled/source-inventory.json`)
-const discussions = readJson(`${documentation}/discussions/source-inventory.json`)
-const tools = readJson(`${documentation}/tool-snapshots/source-inventory.json`)
-verifyFiles('.', [...research, ...reconciled.files, ...discussions, ...tools.filter(record => record.sha256)])
-for (const record of reconciled.sources) {
-  for (const file of record.paths) localFile('.', file.split('#', 1)[0], record.source)
-}
-for (const record of tools) {
-  if (!record.sha256) localFile('.', record.path, record.source)
-}
-
-const reports = [
-  ...readJson(`${history}/source-archives.json`),
-  ...readJson(`${history}/local-reports.json`).records,
-]
-verifyFiles(history, reports)
-const reportPaths = new Set(reports.map(record => record.path))
-if (reports.length !== reportPaths.size) failures.push('Historical report manifests contain duplicate paths')
-for (const dir of ['initial', 'supplemental', 'experiments']) {
-  const files = readdirSync(path.join(root, history, dir), { recursive: true })
-  for (const file of files.filter(name => name.endsWith('.json'))) {
-    const report = `${dir}/${file.split(path.sep).join('/')}`
-    if (!reportPaths.has(report)) failures.push(`${report}: absent from historical report manifests`)
+const fixtureInventory = readJson(fixtures + '/manifest.json')
+verifyFiles(fixtures, fixtureInventory)
+const fixturePaths = new Set(fixtureInventory.map(record => record.path))
+if (fixturePaths.size !== fixtureInventory.length) failures.push('Fixture inventory contains duplicate paths')
+for (const file of readdirSync(path.join(root, fixtures), { recursive: true })) {
+  const relative = file.split(path.sep).join('/')
+  if (relative.endsWith('.json') && relative !== 'manifest.json' && !fixturePaths.has(relative)) {
+    failures.push(relative + ': absent from fixture inventory')
   }
 }
 
-const provenance = readJson(`${history}/provenance.json`)
-for (const file of reportPaths) {
-  const record = provenance.reports[file]
-  if (!record) {
-    failures.push(`${file}: missing historical provenance`)
-    continue
-  }
-  if (!Object.hasOwn(provenance.methods, record.method)) failures.push(`${file}: unknown method ${record.method}`)
-  for (const input of record.inputs) localFile(history, input.split('#', 1)[0], `${file} input`)
-  if (record.revision !== null && (!record.revision.commit || !record.revision.title)) {
-    failures.push(`${file}: source revision needs both commit and title, or null`)
-  }
-  if (!Object.hasOwn(record, 'versions') || !Object.hasOwn(record, 'capturedAt')) {
-    failures.push(`${file}: report versions and capture date must be recorded or explicitly unknown`)
-  }
+const cases = readJson('tools/catalog/manifest.json')
+const manifest = new Map(cases.map(record => [record.id, record]))
+const benchmarkInputs = readJson('tools/catalog/benchmark-inputs.json')
+const report = readJson(recorded + '/catalog-full.json')
+const performance = readFileSync(path.join(root, recorded, 'catalog-full-performance.md'), 'utf8')
+const rows = new Map(report.results.map(record => [record.id, record]))
+verifyFiles('.', [{ path: 'creator/detour/src/navmesh/detour-wasm.mjs', sha256: benchmarkInputs.detourWasmSha256 }])
+
+const sha256Json = value => createHash('sha256').update(JSON.stringify(value)).digest('hex')
+if (report.format !== 1 || report.mode !== 'full' || report.measuredTrials !== 5 || report.skipped.length ||
+    report.manifestSha256 !== sha256Json(cases) ||
+    report.movingAiSha256 !== sha256Json(benchmarkInputs.movingAi) ||
+    report.environment.detourWasmSha256 !== benchmarkInputs.detourWasmSha256) {
+  failures.push('The saved catalogue must be a measured run with the current cases, inputs and patched Detour')
 }
-for (const file of Object.keys(provenance.reports)) {
-  if (!reportPaths.has(file)) failures.push(`${file}: historical provenance has no report`)
+if (manifest.size !== cases.length || rows.size !== report.results.length || rows.size !== manifest.size) {
+  failures.push('Catalogue or report contains missing or duplicate cases')
 }
-for (const [name, method] of Object.entries(provenance.methods)) {
-  for (const reference of method.references) localFile(history, reference.split('#', 1)[0], `${name} method`)
+if (!performance.includes(report.capturedAt.slice(0, 10)) ||
+    !performance.includes(report.environment.detourWasmSha256)) {
+  failures.push('The performance table must match the saved catalogue date and Detour factory')
+}
+for (const { id, title } of manifest.values()) {
+  if (rows.get(id)?.title !== title || !performance.includes('| ' + id + ' ' + title.replace(/\|/g, '\\|') + ' |')) {
+    failures.push(id + ' ' + title + ': missing in the saved catalogue or its performance table')
+  }
 }
 
-const manifest = new Map(readJson('tools/catalog/manifest.json').map(record => [record.id, record]))
 const recipes = readJson('tools/catalog/creator-recipes.json')
 const recipeIds = new Set()
 const cookbook = readFileSync(path.join(root, 'docs/recipes.md'), 'utf8')
-const performance = readFileSync(path.join(root, 'docs/performance.md'), 'utf8')
-const measured = new Set(readJson('benchmarks/recorded/catalog-full.json').results.map(result => result.id))
 for (const recipe of recipes) {
   const id = recipe.caseId
   const record = manifest.get(id)
@@ -128,9 +114,6 @@ for (const recipe of recipes) {
   }
   for (const file of recipe.source ?? []) localFile('.', file, label)
   if (!cookbook.includes(`#### ${label}`)) failures.push(`${label}: missing cookbook heading`)
-  if (!performance.includes(`| ${label} |`) || !measured.has(id)) {
-    failures.push(`${label}: missing saved performance row or measured output`)
-  }
 }
 for (const record of manifest.values()) {
   if (record.catalog === 'recipe' && !recipeIds.has(record.id)) {
@@ -139,12 +122,11 @@ for (const record of manifest.values()) {
 }
 
 const handoffDocuments = [
-  'README.md', 'creator/README.md', 'docs/lab.md', 'docs/recipes.md', 'docs/performance.md',
-  'docs/coverage-audit.md', 'docs/htn-delivery.md', 'docs/reproduce-catalogue.md',
-  'benchmarks/recorded/README.md', `${history}/README.md`, 'tools/explorer/README.md',
-  ...readdirSync(path.join(root, documentation), { recursive: true })
+  'README.md', 'creator/README.md', 'creator/navcat/README.md', 'creator/detour/README.md',
+  recorded + '/README.md', fixtures + '/README.md', 'tools/explorer/README.md',
+  ...readdirSync(path.join(root, 'docs'), { recursive: true })
     .filter(file => file.endsWith('.md'))
-    .map(file => path.join(documentation, file)),
+    .map(file => path.join('docs', file)),
 ]
 for (const file of handoffDocuments) verifyLinks(file)
 
@@ -152,5 +134,5 @@ if (failures.length) {
   console.error(failures.join('\n'))
   process.exitCode = 1
 } else {
-  console.log(`Verified ${recipeIds.size} recipes, ${reportPaths.size} historical reports and ${handoffDocuments.length} handoff documents`)
+  console.log(`Verified ${manifest.size} measured catalogue cases, ${recipeIds.size} recipes, ${fixturePaths.size} reference fixtures and ${handoffDocuments.length} handoff documents`)
 }
