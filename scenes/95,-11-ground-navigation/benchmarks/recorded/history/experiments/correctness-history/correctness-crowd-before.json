@@ -1,0 +1,30 @@
+[
+  {
+    "id": "M05",
+    "title": "dense antipodal circle and precision",
+    "engine": "navcat",
+    "status": "fail",
+    "detail": "48 native sweeps; completed fraction 0.00–1.00; unsafe sweeps 10; min gap 0.4942 m; max stall 10.73 s; max p95 0.0602 ms/agent"
+  },
+  {
+    "id": "M05",
+    "title": "dense antipodal circle and precision",
+    "engine": "detour",
+    "status": "fail",
+    "detail": "48 native sweeps; completed fraction 0.00–1.00; unsafe sweeps 16; min gap 0.5051 m; max stall 5.67 s; max p95 0.0181 ms/agent"
+  },
+  {
+    "id": "M06",
+    "title": "crossing flows and gate event",
+    "engine": "navcat",
+    "status": "fail",
+    "detail": "One native crowd through staggered release, ten-second obstruction and incremental rebuild: {\"settled\":true,\"probeStates\":\"101\",\"motionRetained\":{\"drift\":0,\"velocityReset\":0},\"events\":[{\"closed\":true,\"requestedAt\":1.4333333333333333,\"rebuiltAfterSeconds\":0.36666666666666664,\"tiles\":12,\"replanned\":32,\"completedQueries\":32,\"movingAtRequest\":32},{\"closed\":false,\"requestedAt\":11.433333333333334,\"rebuiltAfterSeconds\":0.36666666666666664,\"tiles\":12,\"replanned\":32,\"completedQueries\":32,\"movingAtRequest\":25}],\"safety\":false,\"contactTicks\":294,\"gateTicks\":11,\"gateTicksWhileUpdating\":10,\"minDistance\":0.3119018565588312,\"progress\":false,\"completed\":[1,0,3,0],\"byOriginalLane\":[2,2],\"waitSecondsPerArm\":[40.93333333333357,42.36666666666682,26.033333333333786,37.800000000000416],\"maxBacklog\":32,\"longestStallSeconds\":0,\"longestNoArrivalSeconds\":16.933333333333334,\"recoverySeconds\":5.5,\"wrongComplete\":0,\"rejectedRequests\":0}"
+  },
+  {
+    "id": "M06",
+    "title": "crossing flows and gate event",
+    "engine": "detour",
+    "status": "fail",
+    "detail": "One native crowd through staggered release, ten-second obstruction and incremental rebuild: {\"settled\":true,\"probeStates\":\"101\",\"motionRetained\":{\"drift\":0,\"velocityReset\":0},\"events\":[{\"closed\":true,\"requestedAt\":1.4333333333333333,\"rebuiltAfterSeconds\":0.36666666666666664,\"tiles\":12,\"replanned\":32,\"completedQueries\":32,\"movingAtRequest\":32},{\"closed\":false,\"requestedAt\":11.433333333333334,\"rebuiltAfterSeconds\":0.36666666666666664,\"tiles\":12,\"replanned\":32,\"completedQueries\":32,\"movingAtRequest\":30}],\"safety\":false,\"contactTicks\":246,\"gateTicks\":9,\"gateTicksWhileUpdating\":9,\"minDistance\":0.3935192317558517,\"progress\":false,\"completed\":[4,3,4,3],\"byOriginalLane\":[9,5],\"waitSecondsPerArm\":[16.03333333333329,23.80000000000034,23.966666666667017,26.46666666666714],\"maxBacklog\":32,\"longestStallSeconds\":0,\"longestNoArrivalSeconds\":14.766666666666666,\"recoverySeconds\":3.3333333333333335,\"wrongComplete\":0,\"rejectedRequests\":0}"
+  }
+]

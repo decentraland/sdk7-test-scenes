@@ -1,0 +1,137 @@
+[
+  {
+    "id": "RECIPE-GLB-MASKS",
+    "title": "Pointer-only glass and a hidden physics wall",
+    "catalog": "recipe",
+    "layer": "integration",
+    "coverage": "specified",
+    "navcat": {
+      "status": "pass",
+      "detail": "The named physical mesh forces a continuously clear bypass. Without the bypass the goal is unreachable. Replacing the collider with the visible mesh leaves a route crossing the physical wall. A corner-cut path fails the sweep. {\"selected\":[\"barrier_collider\"],\"wrongSelection\":[\"glass\"],\"directZ\":3,\"aroundZ\":4.7,\"sweptClear\":true,\"sealed\":\"unreachable\",\"wrongZ\":3,\"cornerControl\":true}",
+      "metrics": {
+        "recipeBakeMs": 57.65879999999993,
+        "recipeBakeCount": 4,
+        "recipeQueryMs": 0.90300000000002,
+        "recipeQueryCount": 4,
+        "geometrySelectionMs": 0.3021000000001095,
+        "geometrySelections": 3
+      },
+      "performance": {
+        "scope": "full case",
+        "samplesMs": [
+          61.24369999999999,
+          44.13169999999991,
+          35.537199999999984,
+          31.601799999999912,
+          31.133399999999938
+        ],
+        "sampleMetrics": [
+          {
+            "recipeBakeMs": 57.65879999999993,
+            "recipeBakeCount": 4,
+            "recipeQueryMs": 0.90300000000002,
+            "recipeQueryCount": 4,
+            "geometrySelectionMs": 0.3021000000001095,
+            "geometrySelections": 3
+          },
+          {
+            "recipeBakeMs": 41.11169999999993,
+            "recipeBakeCount": 4,
+            "recipeQueryMs": 0.5678999999997814,
+            "recipeQueryCount": 4,
+            "geometrySelectionMs": 0.2119000000000142,
+            "geometrySelections": 3
+          },
+          {
+            "recipeBakeMs": 33.53699999999958,
+            "recipeBakeCount": 4,
+            "recipeQueryMs": 0.5251000000000658,
+            "recipeQueryCount": 4,
+            "geometrySelectionMs": 0.23569999999995161,
+            "geometrySelections": 3
+          },
+          {
+            "recipeBakeMs": 29.400499999999965,
+            "recipeBakeCount": 4,
+            "recipeQueryMs": 0.3911000000000513,
+            "recipeQueryCount": 4,
+            "geometrySelectionMs": 0.1954000000000633,
+            "geometrySelections": 3
+          },
+          {
+            "recipeBakeMs": 29.344800000000077,
+            "recipeBakeCount": 4,
+            "recipeQueryMs": 0.36869999999976244,
+            "recipeQueryCount": 4,
+            "geometrySelectionMs": 0.1733000000001539,
+            "geometrySelections": 3
+          }
+        ]
+      }
+    },
+    "detour": {
+      "status": "pass",
+      "detail": "The named physical mesh forces a continuously clear bypass. Without the bypass the goal is unreachable. Replacing the collider with the visible mesh leaves a route crossing the physical wall. A corner-cut path fails the sweep. {\"selected\":[\"barrier_collider\"],\"wrongSelection\":[\"glass\"],\"directZ\":3,\"aroundZ\":4.699999809265137,\"sweptClear\":true,\"sealed\":\"unreachable\",\"wrongZ\":3,\"cornerControl\":true}",
+      "metrics": {
+        "recipeBakeMs": 11.302000000000135,
+        "recipeBakeCount": 4,
+        "recipeQueryMs": 0.37979999999993197,
+        "recipeQueryCount": 4,
+        "geometrySelectionMs": 0.3047999999998865,
+        "geometrySelections": 3
+      },
+      "performance": {
+        "scope": "full case",
+        "samplesMs": [
+          13.600300000000061,
+          13.226699999999937,
+          11.20939999999996,
+          10.908400000000029,
+          11.595400000000154
+        ],
+        "sampleMetrics": [
+          {
+            "recipeBakeMs": 11.302000000000135,
+            "recipeBakeCount": 4,
+            "recipeQueryMs": 0.37979999999993197,
+            "recipeQueryCount": 4,
+            "geometrySelectionMs": 0.3047999999998865,
+            "geometrySelections": 3
+          },
+          {
+            "recipeBakeMs": 10.356100000000197,
+            "recipeBakeCount": 4,
+            "recipeQueryMs": 0.31340000000000146,
+            "recipeQueryCount": 4,
+            "geometrySelectionMs": 0.3387000000000171,
+            "geometrySelections": 3
+          },
+          {
+            "recipeBakeMs": 9.155999999999949,
+            "recipeBakeCount": 4,
+            "recipeQueryMs": 0.304300000000012,
+            "recipeQueryCount": 4,
+            "geometrySelectionMs": 0.30569999999988795,
+            "geometrySelections": 3
+          },
+          {
+            "recipeBakeMs": 9.139899999999898,
+            "recipeBakeCount": 4,
+            "recipeQueryMs": 0.21579999999971733,
+            "recipeQueryCount": 4,
+            "geometrySelectionMs": 0.2739000000001397,
+            "geometrySelections": 3
+          },
+          {
+            "recipeBakeMs": 8.880199999999832,
+            "recipeBakeCount": 4,
+            "recipeQueryMs": 0.19229999999993197,
+            "recipeQueryCount": 4,
+            "geometrySelectionMs": 0.2116000000000895,
+            "geometrySelections": 3
+          }
+        ]
+      }
+    }
+  }
+]

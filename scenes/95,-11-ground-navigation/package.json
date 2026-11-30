@@ -30,6 +30,7 @@
     "compare:fetch-inputs": "node scripts/fetch-catalog-inputs.mjs",
     "prepare:explorer-evidence": "tsx scripts/prepare-explorer-evidence.ts",
     "verify:coverage": "tsx scripts/verify-catalog-coverage.ts",
+    "verify:handoff": "node scripts/verify-lab-handoff.mjs",
     "probe:prepare": "tsx scripts/bake.ts && tsx scripts/prepare-detour-sdk-probe.ts",
     "test": "vitest run",
     "types": "tsx scripts/bake.ts && tsc --noEmit"

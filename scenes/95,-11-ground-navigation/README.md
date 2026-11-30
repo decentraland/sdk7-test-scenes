@@ -126,4 +126,4 @@ Match your case and engine variant in the [164-case Node comparison and 29 recip
 
 The [lab reference](docs/lab.md) covers local setup, advanced traversal fixtures, reproducing the four-backend comparison and SDK7 integration. See [Rebuild the copy kits](docs/lab.md#rebuild-the-copy-kits) for packaging and independent build checks.
 
-For extending or porting the lab, use the [research and maintenance archive](docs/research/). It connects the original case designs, donor evaluations, failed approaches and upstream patches to the current cookbook. The [historical evidence](benchmarks/recorded/history/) contains individual original inputs and reports.
+For extending or porting the lab, use the [research and maintenance archive](docs/research/). It connects the original case designs, donor evaluations, failed approaches and upstream patches to the current cookbook. The [historical evidence](benchmarks/recorded/history/) contains individual inputs, reports and provenance. Run `pnpm verify:handoff` from the scene folder to check the index, links and file digests.

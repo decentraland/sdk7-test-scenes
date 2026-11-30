@@ -1,0 +1,17 @@
+[
+  {
+    "id": "E15",
+    "title": "Полигон с внутренней ссылкой 0",
+    "catalog": "ground",
+    "layer": "planner",
+    "coverage": "specified",
+    "navcat": {
+      "status": "pass",
+      "detail": "Raycast, one-iteration sliced search and smooth path agree before and after re-inserting the node that originally had reference zero."
+    },
+    "detour": {
+      "status": "not-applicable",
+      "detail": "Reference 0 denotes no polygon in Detour. Invalid and stale references are checked in Недействительная ссылка после замены тайла."
+    }
+  }
+]

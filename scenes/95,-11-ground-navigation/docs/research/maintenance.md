@@ -16,7 +16,7 @@ The [regression catalogue](../recipes.md#find-more-cases-beyond-the-menu) provid
 
 ## Capture Explorer evidence
 
-Use the documented [local and hosted event capture](../reproduce-catalogue.md#explorer-evidence). Record the client flavor, version, SDK, factory digest, fixture, scenario variant, revision and run date with accepted and failed results. Capture structured scene events before rotating the log. Preserve actor and reservation relationships using stable labels. Store client logs and authentication state separately from shareable evidence.
+Use the [capture tool](../../tools/explorer/README.md) with the matching preset. For catalogue acceptance, follow the [local and hosted event requirements](../reproduce-catalogue.md#explorer-evidence). Record the client flavor, version, SDK, factory digest, fixture, scenario variant, revision and run date with accepted and failed results. Capture structured scene events before rotating the log. Preserve actor and reservation relationships using stable labels. Store client logs and authentication state separately from shareable evidence.
 
 The [Unity renderer triage](snapshots/navmesh-explorer-smoke-and-failure-triage-2026-11-24.md) documents successful windowed checks after headless tests missed startup or stopped in the renderer. Distinguish early renderer failures from failed navigation assertions. When comparing another client, collect a separate verdict on that client.
 
@@ -24,12 +24,8 @@ Use a hosted shared realm for independently authenticated guests. Multiple proce
 
 The unpublished Detour worktree diff matches the retained sliced-search patch by stable Git patch ID. See the [upstream handoff](README.md#detour-upstream-handoff) for its relationship to the shipping patch.
 
-## Remaining material
+## Maintain the archive
 
-The [research source inventory](source-inventory.json), [discussion inventory](discussions/source-inventory.json), [temporary tool inventory](tool-snapshots/source-inventory.json) and [historical report manifests](../../benchmarks/recorded/history/) state which sources have been transferred. Before retiring an external source, check its technical sections and attachments against files in a standalone export. Record an explicit disposition for duplicate and superseded material.
+Use the [source reconciliation](reconciliation.md), [research source inventory](source-inventory.json), [discussion inventory](discussions/source-inventory.json), [temporary tool inventory](tool-snapshots/source-inventory.json) and [historical report manifests](../../benchmarks/recorded/history/) to find what was retained and why. Run `pnpm verify:handoff` from a standalone export before retiring an external source. Distinguish an unavailable original from a fixture that can generate a new equivalent. Use supporting experiment notes for older reports and retain an explicit unknown if a field cannot be verified.
 
-The [Explorer capture snapshots](tool-snapshots/explorer-capture/) and [Node and native snapshots](tool-snapshots/node-and-native/) preserve earlier tool source in text form. Historical paths are placeholders. Use these records to recover variants, ports, scene-event selectors and expected sequences before parameterizing a runner. The live guest method above supersedes the old authentication helper.
-
-- Promote the useful historical captures to parameterized runners, especially the GLB kit renderer modes, bridge and delivery captures, and procedural replay retries. Pass executable paths and realms as inputs and record the deployed entity with the result.
-- Review tracker-only progress, source claims, follow-up acceptance and any referenced original inputs beyond the four retained discussion histories. Keep public source links where available. Distinguish an unavailable original from a fixture that can generate a new equivalent.
-- Recheck report provenance for every input and method. Some older outputs lack per-file revision or client metadata. Use supporting experiment notes to establish the provenance and label undocumented fields explicitly.
+The [Explorer capture snapshots](tool-snapshots/explorer-capture/) and [Node and native snapshots](tool-snapshots/node-and-native/) preserve earlier tool source in text form. Historical paths are placeholders. Use them to recover old variants and expected sequences. For fresh evidence, use the [capture tool](../../tools/explorer/README.md) with a started Explorer or replay structured evidence from a file. The live guest method above supersedes the old authentication helper.

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "E14",
+    "title": "Цена области при any-angle",
+    "engine": "navcat",
+    "status": "pass",
+    "detail": "Standard search at 20x: {\"directCost\":86,\"chosenCost\":10.32455532033676,\"reachesGoal\":true,\"outside\":true}. Complete ray corridor versus ordinary A* at equal and 20x cost: {\"directCost\":10,\"chosenCost\":10,\"reachesGoal\":true,\"outside\":false} / {\"directCost\":86,\"chosenCost\":10.32455532033676,\"reachesGoal\":true,\"outside\":true}."
+  },
+  {
+    "id": "E14",
+    "title": "Цена области при any-angle",
+    "engine": "detour",
+    "status": "unsupported",
+    "detail": "Pinned Detour JS bindings expose a cost-aware raycast but no sliced any-angle search."
+  },
+  {
+    "id": "P07",
+    "title": "clutter-speed curves",
+    "engine": "navcat",
+    "status": "pass",
+    "detail": "60 shared seeded maps. 30 Hz follower and swept circular capsule, arrival and independent grid time ratio: [{\"density\":0.1,\"reachable\":19,\"unreachable\":1,\"arrived\":19,\"collisions\":0,\"falselyReachable\":0,\"timeRatio\":0.9590622774872828},{\"density\":0.2,\"reachable\":20,\"unreachable\":0,\"arrived\":20,\"collisions\":0,\"falselyReachable\":0,\"timeRatio\":0.9459798763056735},{\"density\":0.3,\"reachable\":14,\"unreachable\":6,\"arrived\":14,\"collisions\":0,\"falselyReachable\":0,\"timeRatio\":0.910050008424036}]"
+  },
+  {
+    "id": "P07",
+    "title": "clutter-speed curves",
+    "engine": "detour",
+    "status": "pass",
+    "detail": "60 shared seeded maps. 30 Hz follower and swept circular capsule, arrival and independent grid time ratio: [{\"density\":0.1,\"reachable\":19,\"unreachable\":1,\"arrived\":19,\"collisions\":0,\"falselyReachable\":0,\"timeRatio\":0.9590622875865096},{\"density\":0.2,\"reachable\":20,\"unreachable\":0,\"arrived\":20,\"collisions\":0,\"falselyReachable\":0,\"timeRatio\":0.9459798858957331},{\"density\":0.3,\"reachable\":14,\"unreachable\":6,\"arrived\":14,\"collisions\":0,\"falselyReachable\":0,\"timeRatio\":0.9100499928921345}]"
+  },
+  {
+    "id": "T06",
+    "title": "recurring moving obstacle through clutter",
+    "engine": "navcat",
+    "status": "pass",
+    "detail": "Shared static layouts, 4 phases × 3 speeds, 30 Hz follower and swept circles. 143 waits prevented contact. 10% [{\"phase\":0,\"arrivals\":57,\"blocked\":3,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":1.5,\"arrivals\":57,\"blocked\":3,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":3,\"arrivals\":57,\"blocked\":3,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":4.5,\"arrivals\":57,\"blocked\":3,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0}]; 20% [{\"phase\":0,\"arrivals\":60,\"blocked\":0,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":1.5,\"arrivals\":60,\"blocked\":0,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":3,\"arrivals\":60,\"blocked\":0,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":4.5,\"arrivals\":60,\"blocked\":0,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0}]; 30% [{\"phase\":0,\"arrivals\":42,\"blocked\":18,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":1.5,\"arrivals\":42,\"blocked\":18,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":3,\"arrivals\":42,\"blocked\":18,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":4.5,\"arrivals\":42,\"blocked\":18,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0}]"
+  },
+  {
+    "id": "T06",
+    "title": "recurring moving obstacle through clutter",
+    "engine": "detour",
+    "status": "pass",
+    "detail": "Shared static layouts, 4 phases × 3 speeds, 30 Hz follower and swept circles. 143 waits prevented contact. 10% [{\"phase\":0,\"arrivals\":57,\"blocked\":3,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":1.5,\"arrivals\":57,\"blocked\":3,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":3,\"arrivals\":57,\"blocked\":3,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":4.5,\"arrivals\":57,\"blocked\":3,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0}]; 20% [{\"phase\":0,\"arrivals\":60,\"blocked\":0,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":1.5,\"arrivals\":60,\"blocked\":0,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":3,\"arrivals\":60,\"blocked\":0,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":4.5,\"arrivals\":60,\"blocked\":0,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0}]; 30% [{\"phase\":0,\"arrivals\":42,\"blocked\":18,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":1.5,\"arrivals\":42,\"blocked\":18,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":3,\"arrivals\":42,\"blocked\":18,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":4.5,\"arrivals\":42,\"blocked\":18,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0}]"
+  }
+]

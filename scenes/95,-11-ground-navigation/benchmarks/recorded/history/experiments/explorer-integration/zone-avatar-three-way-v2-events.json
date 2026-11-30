@@ -1,0 +1,41 @@
+[
+  {
+    "stage": "avatar-instruction",
+    "phase": "occupy-both"
+  },
+  {
+    "stage": "avatar-instruction",
+    "phase": "participants-ready",
+    "count": 2
+  },
+  {
+    "stage": "avatar-instruction",
+    "phase": "release-left"
+  },
+  {
+    "stage": "result",
+    "id": "SDK-T03",
+    "title": "Два игрока на посадке без уникальных ID луча",
+    "verdict": "pass",
+    "detail": {
+      "initialOccupancy": [
+        true,
+        true
+      ],
+      "finalOccupancy": [
+        false,
+        true
+      ],
+      "remoteEntityId": 0,
+      "initialWireIds": [
+        null,
+        null
+      ],
+      "finalWireIds": [
+        null,
+        null
+      ],
+      "chosenLanding": "left"
+    }
+  }
+]

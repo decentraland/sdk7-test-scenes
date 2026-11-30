@@ -1,0 +1,30 @@
+[
+  {
+    "id": "P07",
+    "title": "clutter-speed curves",
+    "engine": "navcat",
+    "status": "fail",
+    "detail": "60 shared seeded maps. 30 Hz follower and swept circular capsule, arrival and independent grid time ratio: [{\"density\":0.1,\"reachable\":19,\"unreachable\":1,\"arrived\":12,\"collisions\":5,\"falselyReachable\":1,\"timeRatio\":1.034420286342356},{\"density\":0.2,\"reachable\":20,\"unreachable\":0,\"arrived\":7,\"collisions\":0,\"falselyReachable\":0,\"timeRatio\":1.2004309583932116},{\"density\":0.3,\"reachable\":14,\"unreachable\":6,\"arrived\":0,\"collisions\":0,\"falselyReachable\":0,\"timeRatio\":null}]"
+  },
+  {
+    "id": "P07",
+    "title": "clutter-speed curves",
+    "engine": "detour",
+    "status": "fail",
+    "detail": "60 shared seeded maps. 30 Hz follower and swept circular capsule, arrival and independent grid time ratio: [{\"density\":0.1,\"reachable\":19,\"unreachable\":1,\"arrived\":12,\"collisions\":5,\"falselyReachable\":1,\"timeRatio\":1.0344202915133487},{\"density\":0.2,\"reachable\":20,\"unreachable\":0,\"arrived\":7,\"collisions\":0,\"falselyReachable\":0,\"timeRatio\":1.2004309794032897},{\"density\":0.3,\"reachable\":14,\"unreachable\":6,\"arrived\":0,\"collisions\":0,\"falselyReachable\":0,\"timeRatio\":null}]"
+  },
+  {
+    "id": "T06",
+    "title": "recurring moving obstacle through clutter",
+    "engine": "navcat",
+    "status": "fail",
+    "detail": "Shared static layouts, 4 phases × 3 speeds, 30 Hz follower and swept circles. 58 waits prevented contact. 10% [{\"phase\":0,\"arrivals\":51,\"blocked\":0,\"falseRoutes\":3,\"stalls\":6,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":1.5,\"arrivals\":51,\"blocked\":0,\"falseRoutes\":3,\"stalls\":6,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":3,\"arrivals\":51,\"blocked\":0,\"falseRoutes\":3,\"stalls\":6,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":4.5,\"arrivals\":51,\"blocked\":0,\"falseRoutes\":3,\"stalls\":6,\"walls\":0,\"timeouts\":0,\"contacts\":0}]; 20% [{\"phase\":0,\"arrivals\":21,\"blocked\":0,\"falseRoutes\":0,\"stalls\":39,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":1.5,\"arrivals\":21,\"blocked\":0,\"falseRoutes\":0,\"stalls\":39,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":3,\"arrivals\":20,\"blocked\":0,\"falseRoutes\":0,\"stalls\":39,\"walls\":0,\"timeouts\":1,\"contacts\":0},{\"phase\":4.5,\"arrivals\":20,\"blocked\":0,\"falseRoutes\":0,\"stalls\":39,\"walls\":0,\"timeouts\":1,\"contacts\":0}]; 30% [{\"phase\":0,\"arrivals\":0,\"blocked\":18,\"falseRoutes\":0,\"stalls\":42,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":1.5,\"arrivals\":0,\"blocked\":18,\"falseRoutes\":0,\"stalls\":42,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":3,\"arrivals\":0,\"blocked\":18,\"falseRoutes\":0,\"stalls\":42,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":4.5,\"arrivals\":0,\"blocked\":18,\"falseRoutes\":0,\"stalls\":42,\"walls\":0,\"timeouts\":0,\"contacts\":0}]"
+  },
+  {
+    "id": "T06",
+    "title": "recurring moving obstacle through clutter",
+    "engine": "detour",
+    "status": "fail",
+    "detail": "Shared static layouts, 4 phases × 3 speeds, 30 Hz follower and swept circles. 58 waits prevented contact. 10% [{\"phase\":0,\"arrivals\":51,\"blocked\":0,\"falseRoutes\":3,\"stalls\":6,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":1.5,\"arrivals\":51,\"blocked\":0,\"falseRoutes\":3,\"stalls\":6,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":3,\"arrivals\":51,\"blocked\":0,\"falseRoutes\":3,\"stalls\":6,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":4.5,\"arrivals\":51,\"blocked\":0,\"falseRoutes\":3,\"stalls\":6,\"walls\":0,\"timeouts\":0,\"contacts\":0}]; 20% [{\"phase\":0,\"arrivals\":21,\"blocked\":0,\"falseRoutes\":0,\"stalls\":39,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":1.5,\"arrivals\":21,\"blocked\":0,\"falseRoutes\":0,\"stalls\":39,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":3,\"arrivals\":20,\"blocked\":0,\"falseRoutes\":0,\"stalls\":39,\"walls\":0,\"timeouts\":1,\"contacts\":0},{\"phase\":4.5,\"arrivals\":20,\"blocked\":0,\"falseRoutes\":0,\"stalls\":39,\"walls\":0,\"timeouts\":1,\"contacts\":0}]; 30% [{\"phase\":0,\"arrivals\":0,\"blocked\":18,\"falseRoutes\":0,\"stalls\":42,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":1.5,\"arrivals\":0,\"blocked\":18,\"falseRoutes\":0,\"stalls\":42,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":3,\"arrivals\":0,\"blocked\":18,\"falseRoutes\":0,\"stalls\":42,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":4.5,\"arrivals\":0,\"blocked\":18,\"falseRoutes\":0,\"stalls\":42,\"walls\":0,\"timeouts\":0,\"contacts\":0}]"
+  }
+]

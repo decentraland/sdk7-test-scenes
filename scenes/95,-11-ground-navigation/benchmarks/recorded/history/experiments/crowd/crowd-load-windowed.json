@@ -1,0 +1,7 @@
+[
+  {
+    "stage": "start",
+    "timer": "Date.now",
+    "trials": 12
+  }
+]

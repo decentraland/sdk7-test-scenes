@@ -1,0 +1,17 @@
+[
+  {
+    "id": "GAME-14",
+    "title": "Batched debris edits across tile seams",
+    "catalog": "ground",
+    "layer": "integration",
+    "coverage": "specified",
+    "navcat": {
+      "status": "pass",
+      "detail": "8 native worker patches include the four debris corners. Until the held corner is built, queries see the original route. After commit, the detour is open and clearing the debris restores the shortcut."
+    },
+    "detour": {
+      "status": "pass",
+      "detail": "8 native worker patches include the four debris corners. Until the held corner is built, queries see the original route. After commit, the detour is open and clearing the debris restores the shortcut."
+    }
+  }
+]

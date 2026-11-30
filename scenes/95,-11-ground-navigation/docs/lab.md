@@ -1,6 +1,6 @@
 # Ground Navigation Lab reference
 
-[Creator quick start](../README.md) · [Recipe bank](recipes.md) · [Performance](performance.md)
+[Creator quick start](../README.md) · [Recipe bank](recipes.md) · [Performance](performance.md) · [Research and maintenance](research/)
 
 Run the commands in this guide from the Ground Navigation Lab directory with Node 24.
 
@@ -10,20 +10,45 @@ Use the check for the layer you changed. Preserve the manifest entry, an expecte
 
 | Change | Start in the source | Verify and keep |
 | --- | --- | --- |
-| New catalogue case or creator recipe | Register the case in the [manifest](../tools/catalog/manifest.json) and its Node implementation. For creator recipes, add the search terms and source links to the [recipe index](../tools/catalog/creator-recipes.json), the menu entry and the [cookbook](recipes.md#recipe-bank). | Run `pnpm compare:catalog --case=<case-id>`. Keep the JSON verdict and the expected outcomes. For a menu case, also record its Explorer behavior. |
+| New catalogue case or creator recipe | Register the case in the [manifest](../tools/catalog/manifest.json) and its Node implementation. Follow the [worked example](#trace-the-clicked-floor-recipe) for the recipe index, menu and expectation. | Run `pnpm compare:catalog --case=<case-id> --verify-only` for correctness. Run a measured comparison and update the records before invoking `pnpm verify:handoff`. Capture the menu verdict for an Explorer recipe. |
 | Traversal action or movement controller | Find the fixture in the [traversal registry](../src/traversal/registry.ts) and its [catalogue coverage mapping](../src/traversal/catalog-coverage.ts). | Run `pnpm test test/traversal.test.ts` and `pnpm compare:traversal`. Use `[ground-traversal]` for scene phases and `[traversal-compare]` for the dedicated SDK preview. |
 | Creator kit or prepared mesh | Change the [runtime adapter](../src/navmesh) or the [kit generator](../scripts/package-navmesh.mjs) and review the offline bake inputs. | Run `pnpm navmesh:pack --verify` and `pnpm navmesh:check-kits`. Run both copied starters on the target client when the runtime changes. Save the `[navmesh-two-floors]` verdict and timings. |
 | Procedural or native backend experiment | Start with the [procedural documentation](procedural.md#reproduce-the-measurements) or [planar-width probe](planar-width.md#reproduce). | Keep the input geometry, runtime version, raw results and replay snapshot together. Capture `[ground-procedural]` for the live procedural scene and record the tested SDK client. |
-| SDK-only physics, input or multiplayer | Use the [SDK integration probe](#check-live-sdk7-collisions-and-transforms) or [remote landing recipe](#remote-landing-pads). | Capture the local and two-guest runs separately and [prepare Explorer evidence](reproduce-catalogue.md#explorer-evidence). |
-
-For the stock smoke and the complete navcat/Detour catalogue, use the [catalogue reproduction guide](reproduce-catalogue.md). It lists the exact Moving AI files, patched Detour build and Explorer evidence format.
+| SDK-only physics, input or multiplayer | Use the [SDK integration probe](#check-live-sdk7-collisions-and-transforms) or [remote landing recipe](#remote-landing-pads). | Capture the local and two-guest runs separately. Keep the log prefix, revision and run identity with the verdict. See [choose live evidence](#choose-live-evidence). |
 | Published performance table | Start with the [existing measurement recipe](performance.md#reproduce-and-retain-measurements). | Keep raw timing alongside its fixture, variant, engine and client versions. Separate unsupported or inapplicable entries from measured passes. |
 
-The checked-in code and replay snapshots let you regenerate comparisons. Save run-specific JSON from `.comparison/` with the corresponding report before removing the checkout. For SDK results, retain structured verdicts and the runtime identity. Keep any temporary client logs you need for local diagnosis outside the report.
+For stock smoke and the complete navcat/Detour catalogue, use the [catalogue reproduction guide](reproduce-catalogue.md). For original runs, consult [historical evidence](../benchmarks/recorded/history/). Preserve structured, shareable test inputs and outputs with the corresponding report. Keep temporary client logs used for local diagnosis outside the report.
+
+### Trace the clicked-floor recipe
+
+Use **RECIPE-CLICK-FLOOR Pick the clicked floor from a ray hit** as a complete example of how an entry reaches both the comparison and the scene. The case checks two destinations at the same XZ. They must route to different Y coordinates.
+
+1. **Name and discovery.** The [manifest](../tools/catalog/manifest.json) owns the stable ID, title and suite. The [recipe index](../tools/catalog/creator-recipes.json) owns search terms, prerequisites and links to implementation. The [cookbook entry](recipes.md#recipe-click-floor) explains how to use the example.
+2. **Behavior and registration.** `pickFloorDestination` in the [shared implementation](../src/recipes/recipe-authoring.ts) filters the hits. The [Node fixture](../tools/catalog/recipe-authoring.ts) registers the assertions in `authoringRecipeCases`. The [catalogue runner](../scripts/compare-catalog.ts) imports that list. In Explorer, [the authoring registration](../src/recipes/recipe-authoring-scene.ts) mounts the live SDK raycast. The [scene entry point](../src/index.ts) puts it under **Creator recipes → SDK7 authoring → Click destination on stacked floors**.
+3. **Adverse control.** A hit on decoration or a hit with inconsistent elevation keeps the current goal. The Node fixture also flattens the upper goal to Y=0 and proves a planner can return a complete route to the wrong floor. Run the correctness check below. Both engines should pass, with no missing, unsupported or error verdicts. The fixture diagnostics show both selected targets and the wrong-floor endpoint.
+4. **Measurement and live evidence.** Run the same command without `--verify-only` to capture samples. Inspect the recipe row in the [per-case table](performance.md#per-case-performance) and the [recorded report](../benchmarks/recorded/catalog-full.json). Node supplies deterministic hit data. To establish a real SDK verdict, open the live menu on the target Explorer, compare the upper and lower cases, and preserve the `[ground-recipe]` record for the named case.
+
+```sh
+pnpm compare:catalog --case=RECIPE-CLICK-FLOOR --verify-only
+pnpm verify:handoff
+```
+
+The handoff check runs without an SDK build or Git metadata. It checks recipe registration in the index, cookbook and saved performance table, archive digests, local links and report provenance. If a fixture changes the expected result, retain the historical report and add fresh correctness and timing evidence for the changed behavior. To refresh the current benchmark, run `pnpm compare:catalog --full-evidence --update-report`. Review the updated performance guide, then copy `.comparison/catalog-full.json` and `.comparison/catalog-full-performance.md` to [benchmarks/recorded](../benchmarks/recorded/) together.
+
+### Choose live evidence
+
+| What the test depends on | Where to run it | What to retain |
+| --- | --- | --- |
+| Real SDK raycasts, collision assets, traversal and controller events | Run the [local SDK probe](#check-live-sdk7-collisions-and-transforms) or local preview with the target Explorer. Use its actual runtime and renderer. | `[sdk-navigation-integration]`, `[ground-traversal]` or `[ground-recipe]` events as appropriate. Include the client, SDK, scenario, captured revision and verdict. |
+| More than one authenticated actor or content resolution on a published realm | Follow [remote landing pads](#remote-landing-pads) or run the recipe on the deployed realm. Check the deploy job for the exact revision. Verify that the world resolves the active scene at the expected parcel and that its entity or content digest matches the test target. | Save the Git revision, deploy job URL, realm, parcel, active entity or digest, client version and verdict. A PR comment containing a realm link is only a launcher. The [deployment verification record](research/snapshots/navmesh-zone-deployment-2026-11-25.md) shows both a successful deploy and an independent content check. |
+
+The [Explorer evidence guide](reproduce-catalogue.md#explorer-evidence) shows the required event sequence and coverage command. The [Explorer capture tool](../tools/explorer/README.md) documents the capture profiles and offline verification. See [maintenance and preservation](research/maintenance.md#capture-explorer-evidence) for startup and authentication failure modes.
 
 ## Run the scene
 
-With Node 24:
+Use a checkout containing the sibling HTN Planner scene for the full SDK build and test suite. The delivery recipe imports that planner. From an exported navigation folder, use the [standalone handoff check](#trace-the-clicked-floor-recipe) and the [Node catalogue](reproduce-catalogue.md#run-the-full-catalogue-from-the-scene-folder).
+
+With Node 24, run the following commands.
 
 ```sh
 pnpm install

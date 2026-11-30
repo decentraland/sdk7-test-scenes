@@ -75,19 +75,14 @@ Use the [local SDK integration probe](lab.md#check-live-sdk7-collisions-and-tran
 
 Save the JSON payloads from `[sdk-navigation-integration]` in chronological order as two arrays. Use Explorer's scene log stream and collect each run from its first stage. Store the local array as `.comparison/explorer-local-events.json` and the multiplayer array as `.comparison/explorer-multiplayer-events.json`. The local probe needs its `start`, seven `result` events and `done`. Multiplayer needs `occupy-both`, `participants-ready`, `release-left` and the passing result with both pads initially occupied and only the right pad occupied at the end.
 
-For Unity Desktop Explorer, launch the observer with `--mcp-port 8011`. Collect the local log as soon as `done` appears and the hosted log as soon as the two-guest result appears. This reads the last 300 scene log lines. Use it in each session and change `$output` to the corresponding filename.
+For Unity Desktop Explorer, enable MCP with `--mcp-port 8011` and use the [capture tool](../tools/explorer/README.md). Take the cursor before entering the local probe, which starts on load, or before starting the hosted observation. Collect as soon as the required terminal event appears. Repeat in the hosted session with `$captureKind = 'multiplayer'`.
 
 ```powershell
-$output = Join-Path (Resolve-Path .comparison).Path 'explorer-local-events.json'
-$body = @{jsonrpc='2.0'; id=1; method='tools/call'; params=@{name='get_scene_logs'; arguments=@{limit=300}}} | ConvertTo-Json -Depth 6 -Compress
-$reply = Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8011/unity-explorer-mcp' -ContentType 'application/json' -Headers @{Accept='application/json, text/event-stream'} -Body $body
-$events = @(foreach ($block in $reply.result.content) {
-  foreach ($match in [regex]::Matches($block.text, '\[sdk-navigation-integration\] (\{[^\r\n]+\})')) {
-    $match.Groups[1].Value | ConvertFrom-Json
-  }
-})
-if (!$events.Length) { throw 'No SDK navigation events in the observer log' }
-[IO.File]::WriteAllText($output, (ConvertTo-Json -InputObject $events -Depth 12))
+New-Item -ItemType Directory -Force .comparison | Out-Null
+$captureKind = 'local'
+$cursor = pnpm exec node tools/explorer/capture.mjs --cursor --port 8011
+# Run the required probe after taking the cursor.
+pnpm exec node tools/explorer/capture.mjs --preset sdk-integration --port 8011 --parcel '95,-11' --since $cursor --payloads --out ".comparison/explorer-$captureKind-events.json"
 ```
 
 Save the actual capture dates and versions in `.comparison/explorer-provenance.json` using the following shape. Enter build and runtime information only in the `client` and `sdk` fields.
@@ -104,7 +99,7 @@ pnpm prepare:explorer-evidence .comparison/explorer-local-events.json .compariso
 pnpm verify:coverage .comparison/catalog-full-verification.json .comparison/explorer-coverage.json
 ```
 
-Archive the prepared evidence. The exporter keeps the required stages, outcomes and observations, plus SHA-256 of each source event array. User names, addresses, account identifiers and raw player logs stay out of this report. Native zero or absent raycast entity values are kept as evidence for the two-guest case. A one-guest smoke or the older local-only report cannot stand in for that stage.
+A successful capture means the selected rows had no detected issues. Run `prepare:explorer-evidence` to verify that the required stages and outcomes were captured. Archive its output. The exporter also stores SHA-256 of each source event array and retains native zero or absent raycast entity values for the two-guest case. It filters out user names, addresses, account identifiers and raw player logs. A one-guest smoke or the older local-only report cannot stand in for that stage.
 
 ## Verify with saved evidence
 
@@ -114,7 +109,7 @@ The checked-in [Explorer evidence](evidence/recorded-explorer.json) uses separat
 pnpm verify:coverage .comparison/catalog-full-verification.json docs/evidence/recorded-explorer.json
 ```
 
-The scene includes a full recorded Node measurement. The verifier also recognizes the byte-for-byte November 25 report retained in Kata **hetk EPIC: Сравнить подходы к навигации на процедурных и меняющихся SDK7-картах**. [Recorded measurements](../benchmarks/recorded/)
+The scene includes the [full recorded Node measurement](../benchmarks/recorded/) and the [byte-for-byte November 25 report](../benchmarks/recorded/history/initial/catalog-comparison.json). The same verifier accepts either report with the saved Explorer evidence.
 
 ```sh
 pnpm verify:coverage benchmarks/recorded/catalog-full.json docs/evidence/recorded-explorer.json

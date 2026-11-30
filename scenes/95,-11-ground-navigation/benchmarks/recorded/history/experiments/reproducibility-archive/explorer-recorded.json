@@ -1,0 +1,184 @@
+{
+  "format": 1,
+  "provenance": {
+    "local": {
+      "capturedOn": "2026-11-23",
+      "client": "Unity Desktop Explorer v0.199.0-alpha-main",
+      "sdk": "7.30.1",
+      "rawSha256": "1730cba061567023d272e290a2f83b2d4ff72a8b02d7d6a3211a5ef5d9c884fb"
+    },
+    "multiplayer": {
+      "capturedOn": "2026-11-25",
+      "client": "Unity Desktop Explorer v0.199.0-alpha-main observer with two Unity Editor guests on .zone",
+      "sdk": "7.30.1",
+      "rawSha256": "ffc63560efbf497bf394c35355fc2361fb5e69bf727ffb3a52da74ddcc9b527e"
+    }
+  },
+  "local": [
+    {
+      "stage": "start",
+      "count": 7
+    },
+    {
+      "stage": "result",
+      "id": "E22",
+      "title": "Дверь закрылась за один тик до подхода",
+      "verdict": "pass",
+      "detail": [
+        {
+          "backend": "navcat",
+          "status": "pass"
+        },
+        {
+          "backend": "detour",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "stage": "result",
+      "id": "GAME-10",
+      "title": "Door opening is a traversal action",
+      "verdict": "pass",
+      "detail": [
+        {
+          "backend": "navcat",
+          "status": "pass"
+        },
+        {
+          "backend": "detour",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "stage": "result",
+      "id": "GAME-24",
+      "title": "Partial route next to a sealed goal",
+      "verdict": "pass",
+      "detail": [
+        {
+          "backend": "navcat",
+          "status": "pass"
+        },
+        {
+          "backend": "detour",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "stage": "result",
+      "id": "E25",
+      "title": "Выбили агента из коридора",
+      "verdict": "pass",
+      "detail": [
+        {
+          "backend": "navcat",
+          "status": "pass"
+        },
+        {
+          "backend": "detour",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "stage": "result",
+      "id": "SDK-T01",
+      "title": "Подтверждение перехвата пришло через тик",
+      "verdict": "pass",
+      "detail": {
+        "oldResultTick": 19,
+        "newResultTick": 31,
+        "staleDeliveriesRejected": 2,
+        "supportRestored": true
+      }
+    },
+    {
+      "stage": "result",
+      "id": "SDK-T02",
+      "title": "Запечённая точка посадки ещё без коллайдера",
+      "verdict": "pass",
+      "detail": [
+        {
+          "kind": "collider",
+          "supported": true,
+          "loadingState": 4,
+          "holds": 7,
+          "decision": "land"
+        },
+        {
+          "kind": "decoration",
+          "supported": false,
+          "loadingState": 4,
+          "holds": 8,
+          "decision": "hold"
+        },
+        {
+          "kind": "missing",
+          "supported": false,
+          "loadingState": 3,
+          "holds": 3,
+          "decision": "hold"
+        }
+      ]
+    },
+    {
+      "stage": "result",
+      "id": "SDK-T04",
+      "title": "Переход между пространствами координат на поручне",
+      "verdict": "pass",
+      "detail": {
+        "maxPositionDeltaM": 0,
+        "maxYawDeltaDegrees": 8.537736462515939e-7
+      }
+    },
+    {
+      "stage": "done",
+      "count": 7,
+      "passed": 7
+    }
+  ],
+  "multiplayer": [
+    {
+      "stage": "avatar-instruction",
+      "phase": "occupy-both"
+    },
+    {
+      "stage": "avatar-instruction",
+      "phase": "participants-ready",
+      "count": 2
+    },
+    {
+      "stage": "avatar-instruction",
+      "phase": "release-left"
+    },
+    {
+      "stage": "result",
+      "id": "SDK-T03",
+      "title": "Два игрока на посадке без уникальных ID луча",
+      "verdict": "pass",
+      "detail": {
+        "initialOccupancy": [
+          true,
+          true
+        ],
+        "finalOccupancy": [
+          false,
+          true
+        ],
+        "remoteEntityId": 0,
+        "initialWireIds": [
+          null,
+          null
+        ],
+        "finalWireIds": [
+          null,
+          null
+        ],
+        "chosenLanding": "left"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1986 @@
+{
+  "schemaVersion": 1,
+  "reports": {
+    "experiments/bridge/destructible-bridge-explorer-results.json": {
+      "method": "bridge-explorer",
+      "inputs": [
+        "experiments/bridge/destructible-bridge.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": {
+        "commit": "3ffb1207b72fce5f7120d2303696870f6c9a6ce6",
+        "title": "feat: add timed two-lift transfer recipe for SDK7 navigation",
+        "dirty": true
+      },
+      "capturedAt": null,
+      "notes": "The associated staged bridge source has the same stable patch ID as 97052ae6946ce9e0ca852e8f130355834a6d7ce1 feat: compare navigation on a destructible SDK7 bridge."
+    },
+    "experiments/bridge/destructible-bridge.json": {
+      "method": "bridge-node",
+      "inputs": [
+        "../../../scripts/compare-destructible-bridge.ts"
+      ],
+      "versions": {
+        "Node": "v24.22.1"
+      },
+      "revision": {
+        "commit": "3ffb1207b72fce5f7120d2303696870f6c9a6ce6",
+        "title": "feat: add timed two-lift transfer recipe for SDK7 navigation",
+        "dirty": true
+      },
+      "capturedAt": null,
+      "notes": "The separately retained bridge patch has the same stable patch ID as 97052ae6946ce9e0ca852e8f130355834a6d7ce1 feat: compare navigation on a destructible SDK7 bridge."
+    },
+    "experiments/bridge/destructible-dotsnav-first-input.json": {
+      "method": "bridge-fixture",
+      "inputs": [
+        "../../../tools/dotsnav/destructible-fixture.ts"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Distinct recorded bytes for the first native trial."
+    },
+    "experiments/bridge/destructible-dotsnav-first-native.json": {
+      "method": "bridge-dotsnav",
+      "inputs": [
+        "experiments/bridge/destructible-dotsnav-first-input.json"
+      ],
+      "versions": {
+        "Unity": "6000.3.9f1",
+        "Entities": "1.4.2",
+        "Collections": "2.6.2"
+      },
+      "revision": null,
+      "capturedAt": null,
+      "notes": "First native pass before validator follow-up. Retained for comparison with the fresh rerun."
+    },
+    "experiments/bridge/destructible-dotsnav-first-verified.json": {
+      "method": "bridge-dotsnav-check",
+      "inputs": [
+        "experiments/bridge/destructible-dotsnav-first-input.json",
+        "experiments/bridge/destructible-dotsnav-first-native.json"
+      ],
+      "versions": {
+        "Unity": "6000.3.9f1"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/bridge/destructible-dotsnav-input.json": {
+      "method": "bridge-fixture",
+      "inputs": [
+        "../../../tools/dotsnav/destructible-fixture.ts"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/bridge/destructible-dotsnav-native.json": {
+      "method": "bridge-dotsnav",
+      "inputs": [
+        "experiments/bridge/destructible-dotsnav-input.json"
+      ],
+      "versions": {
+        "Unity": "6000.3.9f1",
+        "Entities": "1.4.2",
+        "Collections": "2.6.2"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/bridge/destructible-dotsnav-verified.json": {
+      "method": "bridge-dotsnav-check",
+      "inputs": [
+        "experiments/bridge/destructible-dotsnav-input.json",
+        "experiments/bridge/destructible-dotsnav-native.json"
+      ],
+      "versions": {
+        "Unity": "6000.3.9f1"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/bridge/random-bridge-explorer-results.json": {
+      "method": "random-explorer",
+      "inputs": [
+        "experiments/bridge/random-bridge.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Contains original live seeds and observed collision-control edits."
+    },
+    "experiments/bridge/random-bridge.json": {
+      "method": "random-node",
+      "inputs": [
+        "../../../scripts/compare-random-bridge.ts"
+      ],
+      "versions": {
+        "Node": "v24.22.1"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/catalogue-reruns/catalog-full-verification.json": {
+      "method": "catalogue-full-check",
+      "inputs": [
+        "../../../tools/catalog/manifest.json",
+        "../../../tools/catalog/benchmark-inputs.json"
+      ],
+      "versions": {
+        "Node": "v24.22.1",
+        "navcat": "0.4.1",
+        "recast-navigation-js": "0.44.0"
+      },
+      "revision": {
+        "commit": "cef41fc2dae73136efa9a9b577e68eba42bf9cbf",
+        "title": "feat: make SDK7 catalogue coverage reproducible",
+        "dirty": true
+      },
+      "capturedAt": "2026-11-30T16:45:37.983Z",
+      "notes": "Uses the regenerated, separately pinned patched-WASM digest written in the report."
+    },
+    "experiments/catalogue-reruns/catalog-RECIPE-BAKE-FRESHNESS.json": {
+      "method": "catalogue-case-RECIPE-BAKE-FRESHNESS-timed",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/catalogue-reruns/catalog-RECIPE-CROUCH.json": {
+      "method": "catalogue-case-RECIPE-CROUCH-timed",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/catalogue-reruns/catalog-RECIPE-GLB-MASKS.json": {
+      "method": "catalogue-case-RECIPE-GLB-MASKS-timed",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/catalogue-reruns/catalog-RECIPE-PORTAL-WALL.json": {
+      "method": "catalogue-case-RECIPE-PORTAL-WALL-timed",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/catalogue-reruns/catalog-RECIPE-RAYCAST.json": {
+      "method": "catalogue-case-RECIPE-RAYCAST-timed",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/catalogue-reruns/catalog-RECIPE-SWING-DOOR.json": {
+      "method": "catalogue-case-RECIPE-SWING-DOOR-timed",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/catalogue-reruns/catalog-stock-smoke.json": {
+      "method": "catalogue-stock",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": {
+        "Node": "v24.22.1",
+        "navcat": "0.4.1",
+        "recast-navigation-js": "0.44.0"
+      },
+      "revision": {
+        "commit": "cef41fc2dae73136efa9a9b577e68eba42bf9cbf",
+        "title": "feat: make SDK7 catalogue coverage reproducible",
+        "dirty": true
+      },
+      "capturedAt": "2026-11-30T16:44:58.266Z",
+      "notes": "Uses the stock package. Contains no custom WASM digest."
+    },
+    "experiments/catalogue-reruns/catalog-verification-E10.json": {
+      "method": "catalogue-case-E10-verify",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/catalogue-reruns/catalog-verification-E14.json": {
+      "method": "catalogue-case-E14-verify",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/catalogue-reruns/catalog-verification-E15.json": {
+      "method": "catalogue-case-E15-verify",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/catalogue-reruns/catalog-verification-E15B.json": {
+      "method": "catalogue-case-E15B-verify",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/catalogue-reruns/catalog-verification-E23.json": {
+      "method": "catalogue-case-E23-verify",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/catalogue-reruns/catalog-verification-GAME-14.json": {
+      "method": "catalogue-case-GAME-14-verify",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/catalogue-reruns/catalog-verification-M06.json": {
+      "method": "catalogue-case-M06-verify",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/catalogue-reruns/catalog-verification-RECIPE-BAKE-FRESHNESS.json": {
+      "method": "catalogue-case-RECIPE-BAKE-FRESHNESS-verify",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/catalogue-reruns/catalog-verification-RECIPE-CLICK-FLOOR.json": {
+      "method": "catalogue-case-RECIPE-CLICK-FLOOR-verify",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/catalogue-reruns/catalog-verification-RECIPE-GLB-MASKS.json": {
+      "method": "catalogue-case-RECIPE-GLB-MASKS-verify",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/catalogue-reruns/catalog-verification-RECIPE-PORTAL-WALL.json": {
+      "method": "catalogue-case-RECIPE-PORTAL-WALL-verify",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/catalogue-reruns/catalog-verification-RECIPE-RAYCAST.json": {
+      "method": "catalogue-case-RECIPE-RAYCAST-verify",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/clearance/landmass-legacy-procedural-check.json": {
+      "method": "legacy-landmass",
+      "inputs": [
+        "supplemental/fixtures.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/copy-kits/glb-kit-headless.json": {
+      "method": "kit-headless",
+      "inputs": [
+        "../../../creator/navcat/models/navmesh-example/two-floors.glb",
+        "../../../creator/navcat/tools/glb-routes.json",
+        "../../../creator/detour/models/navmesh-example/two-floors.glb",
+        "../../../creator/detour/tools/glb-routes.json",
+        "../../../scripts/check-navmesh-kits.mjs"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/copy-kits/glb-kit-measurements.json": {
+      "method": "glb-kit-node",
+      "inputs": [
+        "../../../creator/navcat/models/navmesh-example/two-floors.glb",
+        "../../../creator/navcat/tools/glb-routes.json",
+        "../../../creator/detour/models/navmesh-example/two-floors.glb",
+        "../../../creator/detour/tools/glb-routes.json"
+      ],
+      "versions": {
+        "Node": "v24.22.1",
+        "navcat": "0.4.1",
+        "recast-navigation-js": "0.44.0"
+      },
+      "revision": null,
+      "capturedAt": "2026-11-30",
+      "notes": "Original kit used stock Detour. The relative inputs link to today’s maintained models and routes."
+    },
+    "experiments/copy-kits/navmesh-zone-options.json": {
+      "method": "hosted-menu",
+      "inputs": [
+        "../../../creator/navcat/SOURCE.json",
+        "../../../creator/detour/SOURCE.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1",
+        "Unity Desktop Explorer": "v0.199.0-alpha-main"
+      },
+      "revision": {
+        "commit": "135a84275b007116423087c6c70c103f4af9f189",
+        "title": "feat: ship copyable SDK7 navcat and Detour kits"
+      },
+      "capturedAt": "2026-11-25"
+    },
+    "experiments/copy-kits/patched-folders-headless-final.json": {
+      "method": "kit-headless",
+      "inputs": [
+        "../../../creator/navcat/models/navmesh-example/two-floors.glb",
+        "../../../creator/navcat/tools/glb-routes.json",
+        "../../../creator/detour/models/navmesh-example/two-floors.glb",
+        "../../../creator/detour/tools/glb-routes.json",
+        "../../../scripts/check-navmesh-kits.mjs"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/copy-kits/patched-folders-headless.json": {
+      "method": "kit-headless",
+      "inputs": [
+        "../../../creator/navcat/models/navmesh-example/two-floors.glb",
+        "../../../creator/navcat/tools/glb-routes.json",
+        "../../../creator/detour/models/navmesh-example/two-floors.glb",
+        "../../../creator/detour/tools/glb-routes.json",
+        "../../../scripts/check-navmesh-kits.mjs"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/correctness-history/close-query-verify.json": {
+      "method": "isolated-correctness",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/correctness-history/clutter-radius-2.json": {
+      "method": "isolated-correctness",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/correctness-history/correctness-crowd-before.json": {
+      "method": "isolated-correctness",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/correctness-history/correctness-grid-before.json": {
+      "method": "isolated-correctness",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/correctness-history/correctness-small-before.json": {
+      "method": "isolated-correctness",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/correctness-history/crowd-managed-verify.json": {
+      "method": "isolated-correctness",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/correctness-history/crowd-padding-06.json": {
+      "method": "isolated-correctness",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/correctness-history/gate-trace-results.json": {
+      "method": "isolated-correctness",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/correctness-history/grid-radius-2.json": {
+      "method": "isolated-correctness",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/correctness-history/ground-cost-verify.json": {
+      "method": "isolated-correctness",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/correctness-history/warehouse-voxel-125.json": {
+      "method": "isolated-correctness",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/coupled-floors/coupled-floors-explorer-results.json": {
+      "method": "coupled-explorer",
+      "inputs": [
+        "../../../src/procedural/coupled-run.ts"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": {
+        "commit": "9e78bb88fa8a88153d7eba595af6c8c9b6e17388",
+        "title": "docs: preserve navigation maintenance and benchmark workflows",
+        "dirty": true
+      },
+      "capturedAt": null,
+      "notes": "Recorded while the first coupled patch was staged. Its stable patch ID matches 3878981c7196b20809f983595ff224cd4ca74e2d feat: verify atomic procedural edits across two SDK7 floors."
+    },
+    "experiments/coupled-floors/coupled-floors.json": {
+      "method": "coupled-node",
+      "inputs": [
+        "../../../src/procedural/coupled-run.ts"
+      ],
+      "versions": {
+        "Node": "v24.22.1"
+      },
+      "revision": {
+        "commit": "9e78bb88fa8a88153d7eba595af6c8c9b6e17388",
+        "title": "docs: preserve navigation maintenance and benchmark workflows",
+        "dirty": true
+      },
+      "capturedAt": null,
+      "notes": "Recorded while the first coupled patch was staged. The revision is the known base. The staged source has the same stable patch ID as 3878981c7196b20809f983595ff224cd4ca74e2d feat: verify atomic procedural edits across two SDK7 floors."
+    },
+    "experiments/coupled-floors/coupled-workers.json": {
+      "method": "workers-node",
+      "inputs": [
+        "../../../tools/catalog/coupled-floor-workers.ts"
+      ],
+      "versions": {
+        "Node": "v24.22.1"
+      },
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Kata confirms the measured JSON digest. The exact tested worktree revision was not recorded."
+    },
+    "experiments/crowd/crowd-load-windowed.json": {
+      "method": "crowd-explorer",
+      "inputs": [
+        "supplemental/crowd-load-node.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/delivery/htn-delivery-explorer-results.json": {
+      "method": "delivery-explorer",
+      "inputs": [
+        "experiments/delivery/htn-delivery-original-node.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": {
+        "commit": "267fb1485a8270f1aaa8a20c47f6f4cb4723def8",
+        "title": "feat: test runtime-randomized bridge damage in SDK7",
+        "dirty": true
+      },
+      "capturedAt": null,
+      "notes": "Twelve original Desktop Explorer states. The associated staged source matches f5a8f42ea6ebe703c3a6295695ce1ddc0fab0bf8 feat: demonstrate HTN and HFSM navigation in SDK7 delivery by stable patch ID."
+    },
+    "experiments/delivery/htn-delivery-original-node.json": {
+      "method": "delivery-node",
+      "inputs": [
+        "../../../scripts/compare-htn-delivery.ts"
+      ],
+      "versions": {
+        "Node": "v24.22.1"
+      },
+      "revision": {
+        "commit": "267fb1485a8270f1aaa8a20c47f6f4cb4723def8",
+        "title": "feat: test runtime-randomized bridge damage in SDK7",
+        "dirty": true
+      },
+      "capturedAt": null,
+      "notes": "Original 288-case delivery benchmark recovered by checksum. Revision identifies the base of the retained staged HTN patch, whose stable patch ID matches f5a8f42ea6ebe703c3a6295695ce1ddc0fab0bf8 feat: demonstrate HTN and HFSM navigation in SDK7 delivery."
+    },
+    "experiments/delivery/htn-delivery-profile-explorer-results.json": {
+      "method": "delivery-explorer",
+      "inputs": [
+        "experiments/delivery/htn-delivery-profile-node.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Sixteen Desktop Explorer states with the profile variant."
+    },
+    "experiments/delivery/htn-delivery-profile-node.json": {
+      "method": "delivery-node",
+      "inputs": [
+        "../../../scripts/compare-htn-delivery.ts"
+      ],
+      "versions": {
+        "Node": "v24.22.1"
+      },
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Original 384-case profiled delivery benchmark recovered by checksum. Its tested source revision was not captured."
+    },
+    "experiments/delivery/htn-delivery.json": {
+      "method": "delivery-node",
+      "inputs": [
+        "../../../scripts/compare-htn-delivery.ts"
+      ],
+      "versions": {
+        "Node": "v24.22.1"
+      },
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Third distinct, local measure. Its digest differs from the two original published-to-Kata runs. The source revision was not embedded."
+    },
+    "experiments/detour-ab/detour-runtime-ab-mesh.json": {
+      "method": "detour-ab-input",
+      "inputs": [
+        "../../../tools/navmesh/bake-detour.ts"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/detour-ab/detour-runtime-ab.json": {
+      "method": "detour-ab",
+      "inputs": [
+        "experiments/detour-ab/detour-runtime-ab-mesh.json"
+      ],
+      "versions": {
+        "Node": "v24.22.1",
+        "navcat": "0.4.1",
+        "recast-navigation-js": "0.44.0"
+      },
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Verify the factory SHA-256 in the report before comparing timing. Smoke files cover one process each."
+    },
+    "experiments/detour-ab/preservation-detour-ab-smoke.json": {
+      "method": "detour-ab",
+      "inputs": [
+        "experiments/detour-ab/detour-runtime-ab-mesh.json"
+      ],
+      "versions": {
+        "Node": "v24.22.1",
+        "navcat": "0.4.1",
+        "recast-navigation-js": "0.44.0"
+      },
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Verify the factory SHA-256 in the report before comparing timing. Smoke files cover one process each."
+    },
+    "experiments/detour-ab/preservation-detour-ab-stock-smoke.json": {
+      "method": "detour-ab",
+      "inputs": [
+        "experiments/detour-ab/detour-runtime-ab-mesh.json"
+      ],
+      "versions": {
+        "Node": "v24.22.1",
+        "navcat": "0.4.1",
+        "recast-navigation-js": "0.44.0"
+      },
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Verify the factory SHA-256 in the report before comparing timing. Smoke files cover one process each."
+    },
+    "experiments/explorer-integration/explorer-provenance.json": {
+      "method": "sdk-provenance",
+      "inputs": [
+        "supplemental/sdk-integration-acceptance.json",
+        "experiments/explorer-integration/zone-avatar-three-way-v2-events.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1",
+        "Unity Desktop Explorer": "v0.199.0-alpha-main"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/explorer-integration/sdk-integration-avatars.json": {
+      "method": "sdk-local",
+      "inputs": [
+        "../../../tools/sdk-detour-probe"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Historical local trial or partial capture. Inspect the stage list before assigning acceptance."
+    },
+    "experiments/explorer-integration/sdk-integration-initial.json": {
+      "method": "sdk-local",
+      "inputs": [
+        "../../../tools/sdk-detour-probe"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Historical local trial or partial capture. Inspect the stage list before assigning acceptance."
+    },
+    "experiments/explorer-integration/sdk-integration-three-explorers.json": {
+      "method": "sdk-local",
+      "inputs": [
+        "../../../tools/sdk-detour-probe"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Historical local trial or partial capture. Inspect the stage list before assigning acceptance."
+    },
+    "experiments/explorer-integration/zone-avatar-three-way-events.json": {
+      "method": "sdk-hosted",
+      "inputs": [
+        "experiments/explorer-integration/explorer-provenance.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1",
+        "Unity Desktop Explorer": "v0.199.0-alpha-main"
+      },
+      "revision": {
+        "commit": "36ebb740b0bc9b6097f64664f5cc1a281021cae7",
+        "title": "feat: add ground navigation recipes and remote landing probe"
+      },
+      "capturedAt": "2026-11-25",
+      "notes": "First hosted attempt, prior to the absent entity-ID fix. See the v2 file for corrected acceptance."
+    },
+    "experiments/explorer-integration/zone-avatar-three-way-v2-events.json": {
+      "method": "sdk-hosted",
+      "inputs": [
+        "experiments/explorer-integration/explorer-provenance.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1",
+        "Unity Desktop Explorer": "v0.199.0-alpha-main"
+      },
+      "revision": {
+        "commit": "052e7d0dc2e4a02bd8fd66a1e010feefcf90e65f",
+        "title": "fix: accept remote avatar rays without an entity ID"
+      },
+      "capturedAt": "2026-11-25"
+    },
+    "experiments/lift-transfer/lift-transfer-explorer-results.json": {
+      "method": "lift-explorer",
+      "inputs": [
+        "experiments/lift-transfer/lift-transfer.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": {
+        "commit": "d396a87a993a5ddbccfd6c2296d041a24e062c3d",
+        "title": "feat: compare worker-built tile updates across procedural floors",
+        "dirty": true
+      },
+      "capturedAt": null,
+      "notes": "Same staged source, separate run inside Desktop Explorer. Its stable patch ID matches 3ffb1207b72fce5f7120d2303696870f6c9a6ce6 feat: add timed two-lift transfer recipe for SDK7 navigation."
+    },
+    "experiments/lift-transfer/lift-transfer.json": {
+      "method": "lift-node",
+      "inputs": [
+        "../../../tools/catalog/lift-transfer-oracle.ts"
+      ],
+      "versions": {
+        "Node": "v24.22.1"
+      },
+      "revision": {
+        "commit": "d396a87a993a5ddbccfd6c2296d041a24e062c3d",
+        "title": "feat: compare worker-built tile updates across procedural floors",
+        "dirty": true
+      },
+      "capturedAt": null,
+      "notes": "Evidence predates the signed lift commit. Revision denotes the base of the retained staged patch, whose stable patch ID matches 3ffb1207b72fce5f7120d2303696870f6c9a6ce6 feat: add timed two-lift transfer recipe for SDK7 navigation."
+    },
+    "experiments/reproducibility-archive/catalog-stock-smoke.json": {
+      "method": "catalogue-stock",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": {
+        "Node": "v24.22.1",
+        "navcat": "0.4.1",
+        "recast-navigation-js": "0.44.0"
+      },
+      "revision": {
+        "commit": "cef41fc2dae73136efa9a9b577e68eba42bf9cbf",
+        "title": "feat: make SDK7 catalogue coverage reproducible",
+        "dirty": false
+      },
+      "capturedAt": "2026-11-30T15:54:24.663Z",
+      "notes": "Uses the stock package. Contains no custom WASM digest."
+    },
+    "experiments/reproducibility-archive/explorer-recorded.json": {
+      "method": "sdk-normalized",
+      "inputs": [
+        "supplemental/sdk-integration-acceptance.json",
+        "experiments/explorer-integration/zone-avatar-three-way-v2-events.json",
+        "experiments/explorer-integration/explorer-provenance.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1",
+        "Unity Desktop Explorer": "v0.199.0-alpha-main"
+      },
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Original normalized envelope from the SDK7 reproducibility archive. Two captures have independent source revisions and dates."
+    },
+    "experiments/reproducibility-archive/verification.json": {
+      "method": "archive-verification",
+      "inputs": [
+        "experiments/reproducibility-archive/catalog-stock-smoke.json",
+        "../catalog-full.json",
+        "experiments/reproducibility-archive/explorer-recorded.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Complete tool versions, inputs, tested failures and source identities are embedded in the file."
+    },
+    "experiments/traversal/traversal-compare-explorer-retry.json": {
+      "method": "traversal-explorer",
+      "inputs": [
+        "initial/traversal-node.json",
+        "../../../src/traversal/registry.ts"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/traversal/traversal-compare-windowed.json": {
+      "method": "traversal-explorer",
+      "inputs": [
+        "initial/traversal-node.json",
+        "../../../src/traversal/registry.ts"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/traversal/traversal-compare-with-elevator.json": {
+      "method": "traversal-explorer",
+      "inputs": [
+        "initial/traversal-node.json",
+        "../../../src/traversal/registry.ts"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "experiments/traversal/traversal-explorer.json": {
+      "method": "traversal-explorer",
+      "inputs": [
+        "initial/traversal-node.json",
+        "../../../src/traversal/registry.ts"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "initial/catalog-comparison.json": {
+      "method": "catalogue-historical",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": {
+        "Node": "v24.22.1",
+        "navcat": "0.4.1",
+        "recast-navigation-js": "0.44.0"
+      },
+      "revision": null,
+      "capturedAt": "2026-11-25",
+      "notes": "Pre-coverage-envelope timed report described by the archived catalogue performance note."
+    },
+    "initial/planar-width-explorer-results.json": {
+      "method": "planar-width-explorer",
+      "inputs": [
+        "supplemental/width-input.json",
+        "initial/planar-width-results.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "initial/planar-width-results.json": {
+      "method": "planar-width-node",
+      "inputs": [
+        "supplemental/width-input.json",
+        "initial/width-native.json"
+      ],
+      "versions": {
+        "Node": "v24.22.1",
+        "Unity": "6000.3.9f1",
+        "Entities": "1.4.2",
+        "Collections": "2.6.2"
+      },
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Node comparison cites the Unity reference. The two clocks have separate scope."
+    },
+    "initial/procedural-local-results.json": {
+      "method": "procedural-explorer",
+      "inputs": [
+        "initial/procedural-rounds.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1",
+        "Unity Desktop Explorer": "v0.200.0-alpha-main"
+      },
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Local three-floor smoke. Client version comes from the recorded procedural section."
+    },
+    "initial/procedural-native/landmass-fixture.json": {
+      "method": "procedural-native",
+      "inputs": [
+        "../../../scripts/compare-procedural-native.ts"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Saved island and mutation inputs. Fixture has no measured runtime."
+    },
+    "initial/procedural-native/landmass.json": {
+      "method": "procedural-native",
+      "inputs": [
+        "initial/procedural-native/landmass-fixture.json"
+      ],
+      "versions": {
+        "Node": "v24.22.1",
+        "Polyanya": "0.18.0",
+        "landmass": "0.9.3"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "initial/procedural-native/polyanya-fixture.json": {
+      "method": "procedural-native",
+      "inputs": [
+        "../../../scripts/compare-procedural-native.ts"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Saved planar vertices, triangles and queries. Fixture has no measured runtime."
+    },
+    "initial/procedural-native/polyanya.json": {
+      "method": "procedural-native",
+      "inputs": [
+        "initial/procedural-native/polyanya-fixture.json"
+      ],
+      "versions": {
+        "Node": "v24.22.1",
+        "Polyanya": "0.18.0",
+        "landmass": "0.9.3"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "initial/procedural-native/report.json": {
+      "method": "procedural-native",
+      "inputs": [
+        "initial/procedural-native/polyanya-fixture.json",
+        "initial/procedural-native/landmass-fixture.json",
+        "initial/procedural-native/polyanya.json",
+        "initial/procedural-native/landmass.json"
+      ],
+      "versions": {
+        "Node": "v24.22.1",
+        "Polyanya": "0.18.0",
+        "landmass": "0.9.3"
+      },
+      "revision": null,
+      "capturedAt": "2026-11-27T20:04:34.538Z"
+    },
+    "initial/procedural-retained-references-results.json": {
+      "method": "procedural-explorer",
+      "inputs": [
+        "initial/procedural-native/report.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Menu playback of native route references. Node and Rust produced the compared paths."
+    },
+    "initial/procedural-rounds.json": {
+      "method": "procedural-node",
+      "inputs": [
+        "../../../scripts/compare-procedural.ts"
+      ],
+      "versions": {
+        "Node": "v24.22.1",
+        "navcat": "0.4.1",
+        "recast-navigation-js": "0.44.0",
+        "SDK7": "7.30.1",
+        "ngraph.graph": "20.1.2",
+        "ngraph.path": "1.6.1"
+      },
+      "revision": null,
+      "capturedAt": "2026-11-27T20:08:32.310Z"
+    },
+    "initial/results.json": {
+      "method": "arena-node",
+      "inputs": [
+        "supplemental/fixtures.json"
+      ],
+      "versions": {
+        "Node": "v24.22.1",
+        "navcat": "0.4.1",
+        "recast-navigation-js": "0.44.0"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "initial/traversal-compare-acceptance.json": {
+      "method": "traversal-explorer",
+      "inputs": [
+        "initial/traversal-node.json",
+        "../../../src/traversal/registry.ts"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "initial/traversal-node.json": {
+      "method": "traversal-node",
+      "inputs": [
+        "../../../src/traversal/registry.ts"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "initial/width-native.json": {
+      "method": "planar-width-native",
+      "inputs": [
+        "supplemental/width-input.json"
+      ],
+      "versions": {
+        "Unity": "6000.3.9f1",
+        "Entities": "1.4.2",
+        "Collections": "2.6.2"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "initial/width-rerun.json": {
+      "method": "planar-width-native",
+      "inputs": [
+        "supplemental/width-input.json"
+      ],
+      "versions": {
+        "Unity": "6000.3.9f1",
+        "Entities": "1.4.2",
+        "Collections": "2.6.2"
+      },
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Second distinct native run."
+    },
+    "supplemental/catalog-default-limits.json": {
+      "method": "catalogue-default-historical",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "supplemental/catalog-verification.json": {
+      "method": "catalogue-patched-historical",
+      "inputs": [
+        "../../../tools/catalog/manifest.json"
+      ],
+      "versions": {
+        "navcat": "0.4.1",
+        "recast-navigation-js": "0.44.0"
+      },
+      "revision": null,
+      "capturedAt": "2026-11-25",
+      "notes": "Historical patched options documented in the unsupported implementation note. Factory digest was not stored in this array."
+    },
+    "supplemental/creator-recipes-explorer-map-api-resume-metrics.json": {
+      "method": "creator-map",
+      "inputs": [
+        "../../../tools/catalog/creator-recipes.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": "2026-11-25"
+    },
+    "supplemental/creator-recipes-explorer-map-api.json": {
+      "method": "creator-map",
+      "inputs": [
+        "../../../tools/catalog/creator-recipes.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": "2026-11-25"
+    },
+    "supplemental/creator-recipes-explorer-replay.json": {
+      "method": "creator-explorer",
+      "inputs": [
+        "../../../scripts/recipe-creator-behavior-replay.ts"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": "2026-11-25",
+      "notes": "Saved structured capture for replay. Contains the drawn level geometry and ordered ray observations."
+    },
+    "supplemental/creator-recipes-explorer-rerun-replay.json": {
+      "method": "creator-explorer",
+      "inputs": [
+        "../../../scripts/recipe-creator-behavior-replay.ts"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": "2026-11-25",
+      "notes": "Saved structured capture for replay. Contains the drawn level geometry and ordered ray observations."
+    },
+    "supplemental/creator-recipes-explorer-rerun.json": {
+      "method": "creator-explorer",
+      "inputs": [
+        "../../../tools/catalog/creator-recipes.json",
+        "supplemental/creator-recipes-explorer-rerun-replay.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1",
+        "Unity Desktop Explorer": "v0.199.0-alpha-main"
+      },
+      "revision": null,
+      "capturedAt": "2026-11-25"
+    },
+    "supplemental/creator-recipes-explorer-resume.json": {
+      "method": "creator-map",
+      "inputs": [
+        "../../../tools/catalog/creator-recipes.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": "2026-11-25"
+    },
+    "supplemental/creator-recipes-explorer.json": {
+      "method": "creator-explorer",
+      "inputs": [
+        "../../../tools/catalog/creator-recipes.json",
+        "supplemental/creator-recipes-explorer-replay.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": "2026-11-25",
+      "notes": "Initial 26/28 acceptance retains both failed controls."
+    },
+    "supplemental/crowd-load-explorer-retry.json": {
+      "method": "crowd-explorer",
+      "inputs": [
+        "supplemental/crowd-load-node.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "supplemental/crowd-load-explorer.json": {
+      "method": "crowd-explorer",
+      "inputs": [
+        "supplemental/crowd-load-node.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "supplemental/crowd-load-node.json": {
+      "method": "crowd-node",
+      "inputs": [
+        "../../../scripts/bake-crowd-load.ts"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "supplemental/detour-expanded-live-windowed.json": {
+      "method": "detour-preview",
+      "inputs": [
+        "../../../tools/catalog/upstream-patches/detour-sdk7-sliced-query-upstream.patch"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": "2026-11-25"
+    },
+    "supplemental/fixtures.json": {
+      "method": "arena-fixture",
+      "inputs": [
+        "../../../scripts/fixtures.ts"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null
+    },
+    "supplemental/godot.json": {
+      "method": "arena-native",
+      "inputs": [
+        "supplemental/fixtures.json"
+      ],
+      "versions": {
+        "Godot": "4.7.2-stable"
+      },
+      "revision": null,
+      "capturedAt": null
+    },
+    "supplemental/landmass.json": {
+      "method": "arena-native",
+      "inputs": [
+        "supplemental/fixtures.json"
+      ],
+      "versions": {
+        "landmass": "0.9.3"
+      },
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Native Rust release on Windows x86_64. Compiler version was not stored."
+    },
+    "supplemental/navmesh-copied-kits-explorer.json": {
+      "method": "kits-explorer",
+      "inputs": [
+        "../../../creator/navcat/SOURCE.json",
+        "../../../creator/detour/SOURCE.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1",
+        "Unity Desktop Explorer": "v0.199.0-alpha-main"
+      },
+      "revision": null,
+      "capturedAt": "2026-11-25",
+      "notes": "Local install acceptance. The subsequent hosted probe has separate evidence."
+    },
+    "supplemental/sdk-integration-acceptance-complete.json": {
+      "method": "sdk-normalized",
+      "inputs": [
+        "supplemental/sdk-integration-acceptance.json",
+        "experiments/explorer-integration/zone-avatar-three-way-v2-events.json",
+        "experiments/explorer-integration/explorer-provenance.json"
+      ],
+      "versions": {
+        "SDK7": "7.30.1",
+        "Unity Desktop Explorer": "v0.199.0-alpha-main"
+      },
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Historic combined verdict list. Use the separate archived normalized envelope to verify source digests. Hosted stage ran against the hosted commit in the raw capture entry."
+    },
+    "supplemental/sdk-integration-acceptance.json": {
+      "method": "sdk-local",
+      "inputs": [
+        "../../../tools/sdk-detour-probe"
+      ],
+      "versions": {
+        "SDK7": "7.30.1",
+        "Unity Desktop Explorer": "v0.199.0-alpha-main"
+      },
+      "revision": null,
+      "capturedAt": "2026-11-23"
+    },
+    "supplemental/sdk-integration-final.json": {
+      "method": "sdk-local",
+      "inputs": [
+        "../../../tools/sdk-detour-probe"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Earlier local precursor. It cannot certify hosted multiplayer."
+    },
+    "supplemental/sdk-integration-physical.json": {
+      "method": "sdk-local",
+      "inputs": [
+        "../../../tools/sdk-detour-probe"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Earlier local precursor. It cannot certify hosted multiplayer."
+    },
+    "supplemental/wall-segments-live-windowed.json": {
+      "method": "detour-preview",
+      "inputs": [
+        "../../../tools/catalog/upstream-patches/detour-wall-segments-upstream.patch"
+      ],
+      "versions": {
+        "SDK7": "7.30.1"
+      },
+      "revision": null,
+      "capturedAt": "2026-11-24"
+    },
+    "supplemental/width-input.json": {
+      "method": "planar-width-fixture",
+      "inputs": [
+        "../../../scripts/compare-planar-width.ts"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Includes base polygon and exact edit sequence."
+    },
+    "supplemental/width-results.json": {
+      "method": "planar-width-node",
+      "inputs": [
+        "supplemental/width-input.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null,
+      "notes": "No Unity result is paired with this SDK-only control."
+    },
+    "supplemental/width-tight.json": {
+      "method": "planar-width-node",
+      "inputs": [
+        "supplemental/width-input.json"
+      ],
+      "versions": null,
+      "revision": null,
+      "capturedAt": null,
+      "notes": "Preserved tighter-width control. Historical invocation and any input differences from the current fixture were not captured."
+    }
+  },
+  "methods": {
+    "archive-verification": {
+      "command": null,
+      "exactCommand": false,
+      "references": [
+        "../../../docs/reproduce-catalogue.md",
+        "../../../docs/performance.md"
+      ],
+      "notes": "Summary of the separately conducted stock, full, original-map and negative verifier checks. The recorded test count and factory hashes apply to that run."
+    },
+    "arena-fixture": {
+      "command": "pnpm compare:fixtures",
+      "exactCommand": false,
+      "references": [
+        "../../../scripts/export-fixtures.ts",
+        "../../../docs/lab.md"
+      ],
+      "notes": "The full arena runner also emits this fixture. The generating invocation was not captured."
+    },
+    "arena-native": {
+      "command": "pnpm compare",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/lab.md",
+        "../../../scripts/compare.ts"
+      ],
+      "notes": "Current reproduction runs all adapters together. The original standalone adapter flags were not captured."
+    },
+    "arena-node": {
+      "command": "pnpm compare --node-only",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/lab.md",
+        "../../../scripts/compare.ts"
+      ]
+    },
+    "bridge-dotsnav": {
+      "command": "./tools/dotsnav/run-width-probe.ps1 -Unity $unityExecutable -Upstream .comparison/dotsnav-src -Fixture .comparison/destructible-dotsnav-input.json -Result .comparison/destructible-dotsnav-native.json -ProbeSource ./tools/dotsnav/DestructibleProbe.cs -EntryMethod GroundNavigation.DestructibleProbe.Run",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/procedural.md",
+        "../../../tools/dotsnav/run-width-probe.ps1"
+      ],
+      "notes": "Rerun the matching fixture and preserve the paired native report."
+    },
+    "bridge-dotsnav-check": {
+      "command": "pnpm exec tsx tools/dotsnav/destructible-fixture.ts .comparison/destructible-dotsnav-native.json",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/procedural.md",
+        "../../../tools/dotsnav/destructible-fixture.ts"
+      ],
+      "notes": "Independent Node validation of Unity batch outputs. Pass the recorded native file corresponding to the candidate."
+    },
+    "bridge-explorer": {
+      "command": null,
+      "exactCommand": false,
+      "references": [
+        "../../../docs/procedural.md",
+        "../../../docs/research/maintenance.md"
+      ],
+      "notes": "Main scene Destructible bridge menu, all modes and variants. Includes physical ray support checks."
+    },
+    "bridge-fixture": {
+      "command": "pnpm exec tsx tools/dotsnav/destructible-fixture.ts",
+      "exactCommand": true,
+      "references": [
+        "../../../docs/procedural.md",
+        "../../../tools/dotsnav/destructible-fixture.ts"
+      ]
+    },
+    "bridge-node": {
+      "command": "pnpm compare:destructible-bridge",
+      "exactCommand": true,
+      "references": [
+        "../../../docs/procedural.md",
+        "../../../scripts/compare-destructible-bridge.ts"
+      ]
+    },
+    "catalogue-case-E10-verify": {
+      "command": "pnpm compare:catalog --verify-only --case=E10",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../docs/reproduce-catalogue.md"
+      ],
+      "notes": "The file records an isolated original outcome. Historic --detour-wasm override or precise environment was not always written to stdout."
+    },
+    "catalogue-case-E14-verify": {
+      "command": "pnpm compare:catalog --verify-only --case=E14",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../docs/reproduce-catalogue.md"
+      ],
+      "notes": "The file records an isolated original outcome. Historic --detour-wasm override or precise environment was not always written to stdout."
+    },
+    "catalogue-case-E15-verify": {
+      "command": "pnpm compare:catalog --verify-only --case=E15",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../docs/reproduce-catalogue.md"
+      ],
+      "notes": "The file records an isolated original outcome. Historic --detour-wasm override or precise environment was not always written to stdout."
+    },
+    "catalogue-case-E15B-verify": {
+      "command": "pnpm compare:catalog --verify-only --case=E15B",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../docs/reproduce-catalogue.md"
+      ],
+      "notes": "The file records an isolated original outcome. Historic --detour-wasm override or precise environment was not always written to stdout."
+    },
+    "catalogue-case-E23-verify": {
+      "command": "pnpm compare:catalog --verify-only --case=E23",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../docs/reproduce-catalogue.md"
+      ],
+      "notes": "The file records an isolated original outcome. Historic --detour-wasm override or precise environment was not always written to stdout."
+    },
+    "catalogue-case-GAME-14-verify": {
+      "command": "pnpm compare:catalog --verify-only --case=GAME-14",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../docs/reproduce-catalogue.md"
+      ],
+      "notes": "The file records an isolated original outcome. Historic --detour-wasm override or precise environment was not always written to stdout."
+    },
+    "catalogue-case-M06-verify": {
+      "command": "pnpm compare:catalog --verify-only --case=M06",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../docs/reproduce-catalogue.md"
+      ],
+      "notes": "The file records an isolated original outcome. Historic --detour-wasm override or precise environment was not always written to stdout."
+    },
+    "catalogue-case-RECIPE-BAKE-FRESHNESS-timed": {
+      "command": "pnpm compare:catalog --case=RECIPE-BAKE-FRESHNESS",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../docs/reproduce-catalogue.md"
+      ],
+      "notes": "The file records an isolated original outcome. Historic --detour-wasm override or precise environment was not always written to stdout."
+    },
+    "catalogue-case-RECIPE-BAKE-FRESHNESS-verify": {
+      "command": "pnpm compare:catalog --verify-only --case=RECIPE-BAKE-FRESHNESS",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../docs/reproduce-catalogue.md"
+      ],
+      "notes": "The file records an isolated original outcome. Historic --detour-wasm override or precise environment was not always written to stdout."
+    },
+    "catalogue-case-RECIPE-CLICK-FLOOR-verify": {
+      "command": "pnpm compare:catalog --verify-only --case=RECIPE-CLICK-FLOOR",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../docs/reproduce-catalogue.md"
+      ],
+      "notes": "The file records an isolated original outcome. Historic --detour-wasm override or precise environment was not always written to stdout."
+    },
+    "catalogue-case-RECIPE-CROUCH-timed": {
+      "command": "pnpm compare:catalog --case=RECIPE-CROUCH",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../docs/reproduce-catalogue.md"
+      ],
+      "notes": "The file records an isolated original outcome. Historic --detour-wasm override or precise environment was not always written to stdout."
+    },
+    "catalogue-case-RECIPE-GLB-MASKS-timed": {
+      "command": "pnpm compare:catalog --case=RECIPE-GLB-MASKS",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../docs/reproduce-catalogue.md"
+      ],
+      "notes": "The file records an isolated original outcome. Historic --detour-wasm override or precise environment was not always written to stdout."
+    },
+    "catalogue-case-RECIPE-GLB-MASKS-verify": {
+      "command": "pnpm compare:catalog --verify-only --case=RECIPE-GLB-MASKS",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../docs/reproduce-catalogue.md"
+      ],
+      "notes": "The file records an isolated original outcome. Historic --detour-wasm override or precise environment was not always written to stdout."
+    },
+    "catalogue-case-RECIPE-PORTAL-WALL-timed": {
+      "command": "pnpm compare:catalog --case=RECIPE-PORTAL-WALL",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../docs/reproduce-catalogue.md"
+      ],
+      "notes": "The file records an isolated original outcome. Historic --detour-wasm override or precise environment was not always written to stdout."
+    },
+    "catalogue-case-RECIPE-PORTAL-WALL-verify": {
+      "command": "pnpm compare:catalog --verify-only --case=RECIPE-PORTAL-WALL",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../docs/reproduce-catalogue.md"
+      ],
+      "notes": "The file records an isolated original outcome. Historic --detour-wasm override or precise environment was not always written to stdout."
+    },
+    "catalogue-case-RECIPE-RAYCAST-timed": {
+      "command": "pnpm compare:catalog --case=RECIPE-RAYCAST",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../docs/reproduce-catalogue.md"
+      ],
+      "notes": "The file records an isolated original outcome. Historic --detour-wasm override or precise environment was not always written to stdout."
+    },
+    "catalogue-case-RECIPE-RAYCAST-verify": {
+      "command": "pnpm compare:catalog --verify-only --case=RECIPE-RAYCAST",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../docs/reproduce-catalogue.md"
+      ],
+      "notes": "The file records an isolated original outcome. Historic --detour-wasm override or precise environment was not always written to stdout."
+    },
+    "catalogue-case-RECIPE-SWING-DOOR-timed": {
+      "command": "pnpm compare:catalog --case=RECIPE-SWING-DOOR",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../docs/reproduce-catalogue.md"
+      ],
+      "notes": "The file records an isolated original outcome. Historic --detour-wasm override or precise environment was not always written to stdout."
+    },
+    "catalogue-default-historical": {
+      "command": "pnpm compare:catalog",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../docs/research/snapshots/navmesh-catalog-correctness-fixes-2026-11-24.md"
+      ],
+      "notes": "Earlier default limits control. The original CLI and locally selected controls were not preserved."
+    },
+    "catalogue-full-check": {
+      "command": "pnpm compare:catalog --full-evidence --verify-only",
+      "exactCommand": true,
+      "references": [
+        "../../../docs/reproduce-catalogue.md",
+        "../../../docs/performance.md"
+      ],
+      "notes": "Correctness pass. The timed 327-pair reference is a different report."
+    },
+    "catalogue-historical": {
+      "command": "pnpm compare:catalog",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../docs/reproduce-catalogue.md",
+        "../../../docs/research/snapshots/navmesh-catalog-performance-2026-11-25.md"
+      ],
+      "notes": "Use the recorded fixture manifest and exact factory when comparing old timings. The historical runner predated the current --full-evidence command."
+    },
+    "catalogue-patched-historical": {
+      "command": "pnpm compare:catalog --verify-only \"--detour-wasm=$wasm\"",
+      "exactCommand": true,
+      "references": [
+        "../../../docs/research/snapshots/navmesh-unsupported-implementation-2026-11-25.md",
+        "../../../docs/reproduce-catalogue.md"
+      ],
+      "notes": "The historical combined binding run supplied a separately built factory."
+    },
+    "catalogue-stock": {
+      "command": "pnpm compare:catalog --stock-smoke",
+      "exactCommand": true,
+      "references": [
+        "../../../docs/reproduce-catalogue.md",
+        "../../../docs/performance.md"
+      ],
+      "notes": "Stock 157-case run. The original-map and patched-only scope is not equivalent to the full catalogue."
+    },
+    "coupled-explorer": {
+      "command": null,
+      "exactCommand": false,
+      "references": [
+        "../../../docs/procedural.md",
+        "../../../docs/research/maintenance.md"
+      ],
+      "notes": "Main scene scene-thread run. It did not establish that the Explorer client supports the Node worker harness."
+    },
+    "coupled-node": {
+      "command": "pnpm compare:coupled-floors",
+      "exactCommand": true,
+      "references": [
+        "../../../docs/procedural.md",
+        "../../../scripts/compare-coupled-floors.ts"
+      ]
+    },
+    "creator-explorer": {
+      "command": null,
+      "exactCommand": false,
+      "references": [
+        "../../../docs/research/snapshots/navmesh-creator-recipes-explorer-2026-11-25.md",
+        "../../../docs/research/snapshots/navmesh-creator-recipes-explorer-rerun-2026-11-25.md",
+        "../../../docs/research/maintenance.md"
+      ],
+      "notes": "Use the Creator recipes preview and logged SDK7 verdicts. See the focused map stages and replay assets separately."
+    },
+    "creator-map": {
+      "command": null,
+      "exactCommand": false,
+      "references": [
+        "../../../docs/research/snapshots/navmesh-explorer-map-lifecycle-2026-11-25.md",
+        "../../../docs/research/snapshots/navmesh-creator-recipes-explorer-rerun-2026-11-25.md",
+        "../../../docs/research/maintenance.md"
+      ],
+      "notes": "Includes the selected SDK7 UI call and visibility transitions. A result may scope out unsupported map behavior instead of verifying it."
+    },
+    "crowd-explorer": {
+      "command": null,
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../docs/research/maintenance.md"
+      ],
+      "notes": "The live preview uses SDK7 and a scene clock. Check the initial, retry and incomplete captures separately."
+    },
+    "crowd-node": {
+      "command": "pnpm compare:crowd-load",
+      "exactCommand": true,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../scripts/compare-crowd-load.ts"
+      ]
+    },
+    "delivery-explorer": {
+      "command": null,
+      "exactCommand": false,
+      "references": [
+        "../../../docs/htn-delivery.md",
+        "../../../docs/research/maintenance.md"
+      ],
+      "notes": "Run both engines and all menu variants at the documented source state. Report includes scene trace timing."
+    },
+    "delivery-node": {
+      "command": "pnpm compare:htn-delivery",
+      "exactCommand": true,
+      "references": [
+        "../../../docs/htn-delivery.md",
+        "../../../scripts/compare-htn-delivery.ts"
+      ],
+      "notes": "The original and profile inputs changed across revisions. Use the notes and source for the variant matrix."
+    },
+    "detour-ab": {
+      "command": "pnpm exec tsx scripts/compare-detour-runtime-ab.ts <stock|patched> <factory>",
+      "exactCommand": false,
+      "references": [
+        "../../../scripts/compare-detour-runtime-ab.ts",
+        "README.md"
+      ],
+      "notes": "Use a new process for each run and the matching factory hash. The saved report records the original alternation."
+    },
+    "detour-ab-input": {
+      "command": null,
+      "exactCommand": false,
+      "references": [
+        "../../../scripts/compare-detour-runtime-ab.ts",
+        "README.md"
+      ],
+      "notes": "The original prepared mesh bytes are archived. The original bake invocation was not retained."
+    },
+    "detour-preview": {
+      "command": null,
+      "exactCommand": false,
+      "references": [
+        "../../../docs/research/snapshots/navmesh-explorer-smoke-and-failure-triage-2026-11-24.md",
+        "../../../docs/research/snapshots/navmesh-unsupported-implementation-2026-11-25.md",
+        "../../../scripts/prepare-detour-sdk-probe.ts"
+      ],
+      "notes": "Separate windowed preview. Patched bindings and original SDK7 build are required."
+    },
+    "glb-kit-node": {
+      "command": "node tools/measure.mjs src/navmesh/runtime.mjs src/navmesh/examples/glb-mesh.ts tools/glb-routes.json",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/performance.md",
+        "../../../tools/navmesh/bake-readme.md"
+      ],
+      "notes": "Run within a copied kit. The guide supplies the full instructions for today's runtime, which uses patched Detour."
+    },
+    "hosted-menu": {
+      "command": null,
+      "exactCommand": false,
+      "references": [
+        "../../../docs/research/snapshots/navmesh-copyable-kits-acceptance-2026-11-25.md",
+        "../../../docs/performance.md"
+      ],
+      "notes": "Use the published scene's Two floors buttons. This source revision had stock Detour."
+    },
+    "isolated-correctness": {
+      "command": null,
+      "exactCommand": false,
+      "references": [
+        "../../../docs/research/snapshots/navmesh-catalog-correctness-fixes-2026-11-24.md",
+        "../../../docs/research/maintenance.md"
+      ],
+      "notes": "Temporary targeted experiments. Log rows were exported as JSONL. The exact invocation was not recovered. Compare the original verdict cells and use the current runbook to make a new run."
+    },
+    "kit-headless": {
+      "command": null,
+      "exactCommand": false,
+      "references": [
+        "../../../scripts/check-navmesh-kits.mjs",
+        "../../../docs/research/maintenance.md"
+      ],
+      "notes": "Compiled SDK7 runner with a mocked GLB renderer. This is a functional control, not Explorer acceptance."
+    },
+    "kits-explorer": {
+      "command": null,
+      "exactCommand": false,
+      "references": [
+        "../../../docs/research/snapshots/navmesh-copyable-kits-acceptance-2026-11-25.md",
+        "../../../docs/research/maintenance.md"
+      ],
+      "notes": "Original clean copy scenarios ran in a real desktop client. Current kit payloads differ from the older stock-Detour kits."
+    },
+    "legacy-landmass": {
+      "command": null,
+      "exactCommand": false,
+      "references": [
+        "../../../docs/lab.md",
+        "../../../docs/procedural.md",
+        "../../../tools/landmass/Cargo.toml"
+      ],
+      "notes": "One legacy arena cross-check, distinct from the procedural island replay."
+    },
+    "lift-explorer": {
+      "command": null,
+      "exactCommand": false,
+      "references": [
+        "../../../docs/procedural.md",
+        "../../../docs/research/maintenance.md"
+      ],
+      "notes": "Main scene Two timed lifts menu. Replay all three routes for each backend."
+    },
+    "lift-node": {
+      "command": "pnpm compare:lift-transfer",
+      "exactCommand": true,
+      "references": [
+        "../../../docs/procedural.md",
+        "../../../scripts/compare-lift-transfer.ts"
+      ]
+    },
+    "planar-width-explorer": {
+      "command": null,
+      "exactCommand": false,
+      "references": [
+        "../../../docs/planar-width.md",
+        "../../../docs/research/maintenance.md"
+      ],
+      "notes": "Open Changing passage width in the main scene. The replay shows recorded native results."
+    },
+    "planar-width-fixture": {
+      "command": "pnpm exec tsx scripts/compare-planar-width.ts --fixture",
+      "exactCommand": true,
+      "references": [
+        "../../../docs/planar-width.md",
+        "../../../scripts/compare-planar-width.ts"
+      ]
+    },
+    "planar-width-native": {
+      "command": "./tools/dotsnav/run-width-probe.ps1 -Unity $unityExecutable -Upstream .comparison/dotsnav-src -Fixture .comparison/width-input.json -Result .comparison/width-native.json",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/planar-width.md",
+        "../../../tools/dotsnav/run-width-probe.ps1"
+      ],
+      "notes": "The current command reproduces the native width probe. The exact original variable values were not archived."
+    },
+    "planar-width-node": {
+      "command": "pnpm compare:planar-width",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/planar-width.md",
+        "../../../scripts/compare-planar-width.ts"
+      ],
+      "notes": "The reference-enabled command takes the saved Unity output as its first argument. Width controls ran with distinct configurations."
+    },
+    "procedural-explorer": {
+      "command": null,
+      "exactCommand": false,
+      "references": [
+        "../../../docs/procedural.md",
+        "../../../docs/research/maintenance.md"
+      ],
+      "notes": "Use the main scene and select Procedural floors. The original launch command and desktop client binary digest were not retained."
+    },
+    "procedural-native": {
+      "command": "pnpm compare:procedural-native",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/procedural.md",
+        "../../../scripts/compare-procedural-native.ts"
+      ],
+      "notes": "One command recreates the paired inputs and Rust reports. Saved fixtures are also included for direct adapter runs."
+    },
+    "procedural-node": {
+      "command": "pnpm compare:procedural",
+      "exactCommand": true,
+      "references": [
+        "../../../docs/procedural.md",
+        "../../../scripts/compare-procedural.ts"
+      ]
+    },
+    "random-explorer": {
+      "command": null,
+      "exactCommand": false,
+      "references": [
+        "../../../docs/procedural.md",
+        "../../../docs/research/maintenance.md"
+      ],
+      "notes": "Main scene Random bridge damage menu. The originating live seeds are recorded in the JSON."
+    },
+    "random-node": {
+      "command": "pnpm compare:random-bridge",
+      "exactCommand": true,
+      "references": [
+        "../../../docs/procedural.md",
+        "../../../scripts/compare-random-bridge.ts"
+      ]
+    },
+    "sdk-hosted": {
+      "command": null,
+      "exactCommand": false,
+      "references": [
+        "../../../docs/research/snapshots/navmesh-multiplayer-zone-pass-2026-11-25.md",
+        "../../../docs/lab.md",
+        "../../../docs/reproduce-catalogue.md"
+      ],
+      "notes": "The hosted route needs the observer and two separate authenticated guests. Account data was excluded. Historic runtime ray entity and wire IDs are test values."
+    },
+    "sdk-local": {
+      "command": null,
+      "exactCommand": false,
+      "references": [
+        "../../../docs/lab.md",
+        "../../../docs/reproduce-catalogue.md",
+        "../../../scripts/prepare-detour-sdk-probe.ts"
+      ],
+      "notes": "Current local probe setup documents ports, staged events and fixture mode. Historical part runs include failed or aborted attempts."
+    },
+    "sdk-normalized": {
+      "command": "pnpm prepare:explorer-evidence benchmarks/recorded/history/supplemental/sdk-integration-acceptance.json benchmarks/recorded/history/experiments/explorer-integration/zone-avatar-three-way-v2-events.json benchmarks/recorded/history/experiments/explorer-integration/explorer-provenance.json .comparison/explorer-coverage.json",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/reproduce-catalogue.md",
+        "../../../scripts/prepare-explorer-evidence.ts"
+      ],
+      "notes": "Run the current exporter from the scene root to recreate the normalized result from the original stage inputs."
+    },
+    "sdk-provenance": {
+      "command": null,
+      "exactCommand": false,
+      "references": [
+        "../../../docs/reproduce-catalogue.md",
+        "../../../docs/research/snapshots/navmesh-multiplayer-zone-pass-2026-11-25.md"
+      ],
+      "notes": "Companion capture metadata records dates and exact clients for local and hosted stages."
+    },
+    "traversal-explorer": {
+      "command": "pnpm exec tsx scripts/prepare-detour-sdk-probe.ts --traversal-compare",
+      "exactCommand": false,
+      "references": [
+        "../../../docs/lab.md",
+        "../../../scripts/prepare-detour-sdk-probe.ts"
+      ],
+      "notes": "Preview preparation is followed by an Explorer session. The original launch flags were not recorded alongside these results."
+    },
+    "traversal-node": {
+      "command": "pnpm compare:traversal",
+      "exactCommand": true,
+      "references": [
+        "../../../docs/lab.md",
+        "../../../scripts/compare-traversal.ts"
+      ]
+    },
+    "workers-node": {
+      "command": "pnpm compare:coupled-workers",
+      "exactCommand": true,
+      "references": [
+        "../../../docs/procedural.md",
+        "../../../scripts/compare-coupled-workers.ts"
+      ]
+    }
+  }
+}

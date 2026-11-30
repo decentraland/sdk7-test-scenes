@@ -1,0 +1,72 @@
+[
+  {
+    "id": "G03",
+    "title": "rooms and deceptively close goals",
+    "engine": "navcat",
+    "status": "fail",
+    "detail": "room-32-32-4 (merged): grid oracle 40/40, legal paths at default 30/40, default query p95/p99 4.413/6.430 ms, load 13.3 ms, bake 343.5 ms, bake RSS delta 51.8 MiB, input vertices 784, longest 17.11 m, max waypoints 78, mean route/grid ratio 0.873, Dijkstra expanded 13506 / peak open 53, Navcat native sliced queries sampled 40/40, expanded 14513, peak open 78, full run 576.5 ms | Generated U: first significant move away from goal true, takes opening true, route/grid ratio 0.857, Navcat native sliced queries sampled 1/1, expanded 44, peak open 6"
+  },
+  {
+    "id": "G03",
+    "title": "rooms and deceptively close goals",
+    "engine": "detour",
+    "status": "fail",
+    "detail": "room-32-32-4 (merged): grid oracle 40/40, legal paths at default 36/40, expanded limits 36/40, default query p95/p99 0.955/2.795 ms, load 5.7 ms, bake 104.0 ms, bake RSS delta 1.6 MiB, input vertices 784, longest 17.33 m, max waypoints 85, mean route/grid ratio 0.880, Dijkstra expanded 13506 / peak open 53, native search counters unsupported by the Detour WASM binding, full run 204.3 ms | Generated U: first significant move away from goal true, takes opening true, route/grid ratio 0.860, native search counters unsupported by the Detour WASM binding"
+  },
+  {
+    "id": "G04",
+    "title": "deep maze",
+    "engine": "navcat",
+    "status": "fail",
+    "detail": "maze-32-32-2 (cells): grid oracle 10/10, legal paths at default 8/10, default query p95/p99 1.107/1.107 ms, load 18.3 ms, bake 112.3 ms, bake RSS delta 8.8 MiB, input vertices 2664, longest 31.73 m, max waypoints 90, mean route/grid ratio 0.867, Dijkstra expanded 5514 / peak open 27, Navcat native sliced queries sampled 10/10, expanded 3523, peak open 25, full run 238.1 ms | maze-32-32-2 (walls): grid oracle 10/10, legal paths at default 10/10, default query p95/p99 0.669/0.669 ms, load 6.8 ms, bake 255.7 ms, bake RSS delta 16.6 MiB, input vertices 5528, longest 32.08 m, max waypoints 73, mean route/grid ratio 0.877, Dijkstra expanded 5514 / peak open 27, Navcat native sliced queries sampled 10/10, expanded 2773, peak open 22, full run 505.8 ms | maze-128-128-1 (cells): grid oracle 10/10, legal paths at default 0/10, default query p95/p99 22.798/22.798 ms, load 15.3 ms, bake 1983.0 ms, bake RSS delta 150.8 MiB, input vertices 32764, longest 0.00 m, max waypoints 0, mean route/grid ratio 0.000, Dijkstra expanded 64503 / peak open 37, Navcat native sliced queries sampled 10/10, expanded 94423, peak open 61, full run 3799.6 ms | maze-128-128-1 (walls): grid oracle 10/10, legal paths at default 10/10, default query p95/p99 18.858/18.858 ms, load 9.2 ms, bake 3593.8 ms, bake RSS delta 176.8 MiB, input vertices 98308, longest 267.86 m, max waypoints 677, mean route/grid ratio 0.817, Dijkstra expanded 64503 / peak open 37, Navcat native sliced queries sampled 10/10, expanded 63317, peak open 44, full run 7538.3 ms"
+  },
+  {
+    "id": "G04",
+    "title": "deep maze",
+    "engine": "detour",
+    "status": "fail",
+    "detail": "maze-32-32-2 (cells): grid oracle 10/10, legal paths at default 0/10, expanded limits 0/10, default query p95/p99 0.245/0.245 ms, load 4.6 ms, bake 46.6 ms, bake RSS delta 0.2 MiB, input vertices 2664, longest 0.00 m, max waypoints 0, mean route/grid ratio 0.000, Dijkstra expanded 5514 / peak open 27, native search counters unsupported by the Detour WASM binding, full run 100.6 ms | maze-32-32-2 (walls): grid oracle 10/10, legal paths at default 10/10, default query p95/p99 0.317/0.317 ms, load 4.3 ms, bake 84.5 ms, bake RSS delta 0.8 MiB, input vertices 5528, longest 32.01 m, max waypoints 74, mean route/grid ratio 0.875, Dijkstra expanded 5514 / peak open 27, native search counters unsupported by the Detour WASM binding, full run 97.7 ms | maze-128-128-1 (cells): grid oracle 10/10, legal paths at default 0/10, expanded limits 7/10, default query p95/p99 0.774/0.774 ms, load 11.3 ms, bake 722.8 ms, bake RSS delta 8.4 MiB, input vertices 32764, longest 265.69 m, max waypoints 896, mean route/grid ratio 0.810, Dijkstra expanded 64503 / peak open 37, native search counters unsupported by the Detour WASM binding, full run 1552.3 ms | maze-128-128-1 (walls): grid oracle 10/10, legal paths at default 0/10, expanded limits 10/10, default query p95/p99 0.854/0.854 ms, load 9.2 ms, bake 2182.8 ms, bake RSS delta 25.7 MiB, input vertices 98308, longest 267.62 m, max waypoints 685, mean route/grid ratio 0.816, Dijkstra expanded 64503 / peak open 37, native search counters unsupported by the Detour WASM binding, full run 4277.3 ms"
+  },
+  {
+    "id": "G05",
+    "title": "obstacle density and disconnected islands",
+    "engine": "navcat",
+    "status": "fail",
+    "detail": "random-32-32-10 (merged): grid oracle 32/32, legal paths at default 32/32, default query p95/p99 0.693/0.841 ms, load 18.4 ms, bake 204.7 ms, bake RSS delta -57.7 MiB, input vertices 440, longest 13.64 m, max waypoints 54, mean route/grid ratio 0.929, Dijkstra expanded 14180 / peak open 98, full run 228.0 ms | random-32-32-20 (merged): grid oracle 32/32, legal paths at default 32/32, default query p95/p99 0.944/1.190 ms, load 7.3 ms, bake 176.2 ms, bake RSS delta -2.1 MiB, input vertices 744, longest 13.02 m, max waypoints 65, mean route/grid ratio 0.883, Dijkstra expanded 12836 / peak open 81, full run 201.2 ms | random-64-64-20 (merged): grid oracle 32/32, legal paths at default 30/32, default query p95/p99 4.005/4.360 ms, load 10.8 ms, bake 707.0 ms, bake RSS delta 2.3 MiB, input vertices 2768, longest 31.90 m, max waypoints 128, mean route/grid ratio 0.906, Dijkstra expanded 53199 / peak open 170, full run 796.0 ms | Disjoint islands stay unreachable. Strict projection rejects the blocked goal; explicit nearest projection travelled 0.250 m to a walkable goal cell."
+  },
+  {
+    "id": "G05",
+    "title": "obstacle density and disconnected islands",
+    "engine": "detour",
+    "status": "pass",
+    "detail": "random-32-32-10 (merged): grid oracle 32/32, legal paths at default 32/32, default query p95/p99 0.287/0.546 ms, load 4.6 ms, bake 55.8 ms, bake RSS delta 0.0 MiB, input vertices 440, longest 13.66 m, max waypoints 56, mean route/grid ratio 0.930, Dijkstra expanded 14180 / peak open 98, full run 69.3 ms | random-32-32-20 (merged): grid oracle 32/32, legal paths at default 32/32, default query p95/p99 0.266/0.271 ms, load 3.6 ms, bake 49.7 ms, bake RSS delta 0.0 MiB, input vertices 744, longest 13.70 m, max waypoints 62, mean route/grid ratio 0.890, Dijkstra expanded 12836 / peak open 81, full run 61.5 ms | random-64-64-20 (merged): grid oracle 32/32, legal paths at default 29/32, expanded limits 32/32, default query p95/p99 0.520/0.549 ms, load 4.1 ms, bake 186.2 ms, bake RSS delta 0.0 MiB, input vertices 2768, longest 31.99 m, max waypoints 129, mean route/grid ratio 0.911, Dijkstra expanded 53199 / peak open 170, full run 396.7 ms | Disjoint islands stay unreachable. Strict projection rejects the blocked goal; explicit nearest projection travelled 0.250 m to a walkable goal cell."
+  },
+  {
+    "id": "G07",
+    "title": "street-junction stress",
+    "engine": "navcat",
+    "status": "pass",
+    "detail": "Berlin_1_256 (merged): grid oracle 64/64, legal paths at default 64/64, default query p95/p99 9.316/12.674 ms, load 9.0 ms, bake 6268.5 ms, bake RSS delta 145.8 MiB, input vertices 8068, longest 107.31 m, max waypoints 133, mean route/grid ratio 0.947, Dijkstra expanded 1274159 / peak open 747, full run 7704.6 ms"
+  },
+  {
+    "id": "G07",
+    "title": "street-junction stress",
+    "engine": "detour",
+    "status": "fail",
+    "detail": "Berlin_1_256 (merged): grid oracle 64/64, legal paths at default 54/64, expanded limits 63/64, default query p95/p99 1.152/1.565 ms, load 9.8 ms, bake 2357.0 ms, bake RSS delta 3.5 MiB, input vertices 8068, longest 102.81 m, max waypoints 130, mean route/grid ratio 0.946, Dijkstra expanded 1274159 / peak open 747, full run 5589.1 ms"
+  },
+  {
+    "id": "M04",
+    "title": "warehouse aisle scale",
+    "engine": "navcat",
+    "status": "fail",
+    "detail": "Native queries with valid assigned endpoints and walked cells 159/384; original Moving AI 4-neighbour coordination with goal residency (done/requested:makespan/sum), path bounds and conflicts independently verified. warehouse-10-20-10-2-1/even 4/4:159/446 8/8:174/742 16/16:174/1581 31/32:181/2836 57/64:194/5744; warehouse-10-20-10-2-1/random 4/4:174/341 8/8:174/489 16/16:174/1112 30/32:174/2384 60/64:174/5427; room-64-64-16/even 4/4:178/497 6/8:178/624 14/16:189/1554 30/32:192/3173 60/64:193/6101; room-64-64-16/random 4/4:97/234 8/8:97/403 15/16:97/727 31/32:169/2234 61/64:169/3933; empty-32-32/even 4/4:29/79 8/8:35/182 16/16:35/337 32/32:40/736 64/64:45/1461; empty-32-32/random 4/4:29/59 8/8:43/177 16/16:43/367 32/32:43/698 64/64:43/1421"
+  },
+  {
+    "id": "M04",
+    "title": "warehouse aisle scale",
+    "engine": "detour",
+    "status": "fail",
+    "detail": "Native queries with valid assigned endpoints and walked cells 159/384; original Moving AI 4-neighbour coordination with goal residency (done/requested:makespan/sum), path bounds and conflicts independently verified. warehouse-10-20-10-2-1/even 4/4:159/446 8/8:174/742 16/16:174/1581 31/32:181/2836 57/64:194/5744; warehouse-10-20-10-2-1/random 4/4:174/341 8/8:174/489 16/16:174/1112 30/32:174/2384 60/64:174/5427; room-64-64-16/even 4/4:178/497 6/8:178/624 14/16:189/1554 30/32:192/3173 60/64:193/6101; room-64-64-16/random 4/4:97/234 8/8:97/403 15/16:97/727 31/32:169/2234 61/64:169/3933; empty-32-32/even 4/4:29/79 8/8:35/182 16/16:35/337 32/32:40/736 64/64:45/1461; empty-32-32/random 4/4:29/59 8/8:43/177 16/16:43/367 32/32:43/698 64/64:43/1421"
+  }
+]

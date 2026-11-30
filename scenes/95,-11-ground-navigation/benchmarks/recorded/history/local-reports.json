@@ -195,6 +195,409 @@
       "path": "experiments/clearance/landmass-legacy-procedural-check.json",
       "byteLength": 2399,
       "sha256": "95294ed160c1424069cdfeb62441511a4e846007fdc2beb1619b3e9ceb945ac6"
+    },
+    {
+      "group": "catalogue-reruns",
+      "source": "catalog-RECIPE-BAKE-FRESHNESS.json",
+      "path": "experiments/catalogue-reruns/catalog-RECIPE-BAKE-FRESHNESS.json",
+      "byteLength": 4684,
+      "sha256": "7208e7a14095e69e8c1a1145b16040d5dd60f9ec35238b187c504b34c66d3d30",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "catalogue-reruns",
+      "source": "catalog-RECIPE-CROUCH.json",
+      "path": "experiments/catalogue-reruns/catalog-RECIPE-CROUCH.json",
+      "byteLength": 29246,
+      "sha256": "8b6ba1539ffe53b7f653864f91d316adfe552beca1410c63ad132ae20fa2ea82",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "catalogue-reruns",
+      "source": "catalog-RECIPE-GLB-MASKS.json",
+      "path": "experiments/catalogue-reruns/catalog-RECIPE-GLB-MASKS.json",
+      "byteLength": 5043,
+      "sha256": "7a6b578741f6ef858675d0715e2abf7f1057a670faebda232633c25825a516ca",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "catalogue-reruns",
+      "source": "catalog-RECIPE-PORTAL-WALL.json",
+      "path": "experiments/catalogue-reruns/catalog-RECIPE-PORTAL-WALL.json",
+      "byteLength": 6078,
+      "sha256": "5621b7419a17b19296a81997570f5dffd7a2e8b70c8a1d611cc2ecb8fbbfc52f",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "catalogue-reruns",
+      "source": "catalog-RECIPE-RAYCAST.json",
+      "path": "experiments/catalogue-reruns/catalog-RECIPE-RAYCAST.json",
+      "byteLength": 18433,
+      "sha256": "bfdeed83f6336f5d79661f6c70e9d1dc528dae4223f0c15b222d84b1680c92d3",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "catalogue-reruns",
+      "source": "catalog-RECIPE-SWING-DOOR.json",
+      "path": "experiments/catalogue-reruns/catalog-RECIPE-SWING-DOOR.json",
+      "byteLength": 24976,
+      "sha256": "0d2716d363fa0af8f1e34bf7b1690bd464b0835198b2b8cb9155d2c8f527c355",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "catalogue-reruns",
+      "source": "catalog-full-verification.json",
+      "path": "experiments/catalogue-reruns/catalog-full-verification.json",
+      "byteLength": 211287,
+      "sha256": "f6f582c4ac4abbef33b4ac7fb2a093e9ceecd794d8627bef4ec221e8c965e377",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "catalogue-reruns",
+      "source": "catalog-stock-smoke.json",
+      "path": "experiments/catalogue-reruns/catalog-stock-smoke.json",
+      "byteLength": 194876,
+      "sha256": "acfd0dc88e19150a482e496dc11c2122b8aaf218a58841c2f587ec3f6ec2510d",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "catalogue-reruns",
+      "source": "catalog-verification-E10.json",
+      "path": "experiments/catalogue-reruns/catalog-verification-E10.json",
+      "byteLength": 1212,
+      "sha256": "7a09488670a7c38a12fa1ae2533c2e5015f02c3d90f64187dc2e2266f7028141",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "catalogue-reruns",
+      "source": "catalog-verification-E14.json",
+      "path": "experiments/catalogue-reruns/catalog-verification-E14.json",
+      "byteLength": 1778,
+      "sha256": "a5366dc88f09e074bbb80f0f96735514cf6598ba398b80f4be9b8d6e707f5edf",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "catalogue-reruns",
+      "source": "catalog-verification-E15.json",
+      "path": "experiments/catalogue-reruns/catalog-verification-E15.json",
+      "byteLength": 620,
+      "sha256": "993b97d4f548e52fa28f99d1b6a2ac7a90200a4e6dcea8387f21c0c78beef321",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "catalogue-reruns",
+      "source": "catalog-verification-E15B.json",
+      "path": "experiments/catalogue-reruns/catalog-verification-E15B.json",
+      "byteLength": 614,
+      "sha256": "2ccd3adad040a96efa627aa667f416791f79f09e404f90a17c3512ed93a1d24c",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "catalogue-reruns",
+      "source": "catalog-verification-E23.json",
+      "path": "experiments/catalogue-reruns/catalog-verification-E23.json",
+      "byteLength": 1367,
+      "sha256": "de77a7b44695db32923fb3a80a5a39c3fbbef69a8b680cf44189ccd215a26944",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "catalogue-reruns",
+      "source": "catalog-verification-GAME-14.json",
+      "path": "experiments/catalogue-reruns/catalog-verification-GAME-14.json",
+      "byteLength": 701,
+      "sha256": "2f2179736db9dc82ec335fe564618c69896078fffda0189913a29b6e483635bd",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "catalogue-reruns",
+      "source": "catalog-verification-M06.json",
+      "path": "experiments/catalogue-reruns/catalog-verification-M06.json",
+      "byteLength": 4094,
+      "sha256": "43ab0b5baa8495eee3d9fa1157f847305fdc6c54f3df060501f9393d0b4c29b9",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "catalogue-reruns",
+      "source": "catalog-verification-RECIPE-BAKE-FRESHNESS.json",
+      "path": "experiments/catalogue-reruns/catalog-verification-RECIPE-BAKE-FRESHNESS.json",
+      "byteLength": 1312,
+      "sha256": "b6f965afc2e48aafd2ebe08e2282e68297ac6e081815c1310f71e82c911d2a1c",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "catalogue-reruns",
+      "source": "catalog-verification-RECIPE-CLICK-FLOOR.json",
+      "path": "experiments/catalogue-reruns/catalog-verification-RECIPE-CLICK-FLOOR.json",
+      "byteLength": 1470,
+      "sha256": "e3a16789ae7d1c4e88a00c9ec69d2bb1af3c5b31c182c4424b2ba0e705868cbd",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "catalogue-reruns",
+      "source": "catalog-verification-RECIPE-GLB-MASKS.json",
+      "path": "experiments/catalogue-reruns/catalog-verification-RECIPE-GLB-MASKS.json",
+      "byteLength": 1665,
+      "sha256": "ebee4c84158bfcd37e5886503cdf1683356f0aadd839cf7f8ca6165cd247d8eb",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "catalogue-reruns",
+      "source": "catalog-verification-RECIPE-PORTAL-WALL.json",
+      "path": "experiments/catalogue-reruns/catalog-verification-RECIPE-PORTAL-WALL.json",
+      "byteLength": 3600,
+      "sha256": "45e20597ec6ba50d85a4be2842e75cd1c9afe1b5750aa2352fbfeddc56c6e5d7",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "catalogue-reruns",
+      "source": "catalog-verification-RECIPE-RAYCAST.json",
+      "path": "experiments/catalogue-reruns/catalog-verification-RECIPE-RAYCAST.json",
+      "byteLength": 3765,
+      "sha256": "a6978d498aded0cb408b176f62e9a848933ef823918920571cc54233d9741e8e",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "correctness-history",
+      "source": "close-query-verify.jsonl",
+      "path": "experiments/correctness-history/close-query-verify.json",
+      "byteLength": 5438,
+      "sha256": "fab302d9979199bda516555d250ae02f9bee9fb05e95f3871cf1a9790d4420dd",
+      "origin": "local comparison output",
+      "sourceSha256": "d70d3bed7148b7f3802a5fc8f6af2d65a85fb5e956edd46ef943eeacaa7a6a48",
+      "sourceEncoding": "jsonl"
+    },
+    {
+      "group": "correctness-history",
+      "source": "clutter-radius-2.jsonl",
+      "path": "experiments/correctness-history/clutter-radius-2.json",
+      "byteLength": 4678,
+      "sha256": "7542ee75e7bc79e0ad1a3fbb3396b0c795b6b991ce72f756c61764b14ab46843",
+      "origin": "local comparison output",
+      "sourceSha256": "7f29a25ad39340997af3aa0476892cc4b7bf19ca8ade80bbf0d5782fd691c97c",
+      "sourceEncoding": "jsonl"
+    },
+    {
+      "group": "correctness-history",
+      "source": "correctness-crowd-before.jsonl",
+      "path": "experiments/correctness-history/correctness-crowd-before.json",
+      "byteLength": 2810,
+      "sha256": "7d5ba72d4ea92965715f250508a9c55dc3846067b6e19ebf0d9232c43dfb35cb",
+      "origin": "local comparison output",
+      "sourceSha256": "dfde300b8d7c494eeac8570159e998f15b477b60c45acc978083638f21ac2898",
+      "sourceEncoding": "jsonl"
+    },
+    {
+      "group": "correctness-history",
+      "source": "correctness-grid-before.jsonl",
+      "path": "experiments/correctness-history/correctness-grid-before.json",
+      "byteLength": 9821,
+      "sha256": "b508737a721d0f943bae383381789e2421a0f2956c70a963308f4343d9b57326",
+      "origin": "local comparison output",
+      "sourceSha256": "a726b3d985c6f2058c9ca85a2428d32e3eeaa62cbfc08236d1274dc623b41536",
+      "sourceEncoding": "jsonl"
+    },
+    {
+      "group": "correctness-history",
+      "source": "correctness-small-before.jsonl",
+      "path": "experiments/correctness-history/correctness-small-before.json",
+      "byteLength": 9247,
+      "sha256": "a891035a8373929c915a535c37de0a43b0349c88312fef673bef11e815204c32",
+      "origin": "local comparison output",
+      "sourceSha256": "cd589027d8470ef69e7e3efb75fcd89aeaf8a2955ec94440239b59890ec2f8cf",
+      "sourceEncoding": "jsonl"
+    },
+    {
+      "group": "crowd",
+      "source": "crowd-load-windowed.json",
+      "path": "experiments/crowd/crowd-load-windowed.json",
+      "byteLength": 81,
+      "sha256": "56961e0bdbe854b75a89d173d589a62f4025feb05b625f0a5b9c31b237dffb7b",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "correctness-history",
+      "source": "crowd-managed-verify.jsonl",
+      "path": "experiments/correctness-history/crowd-managed-verify.json",
+      "byteLength": 4143,
+      "sha256": "4f19f1ef8dc213b5b06e30bdfc641d5011096efb7f8e4f2a7288d04a5301f6e4",
+      "origin": "local comparison output",
+      "sourceSha256": "178e15033c5e690890ff58759e849b1f2d7605c3185de339a02e2b477ef436c8",
+      "sourceEncoding": "jsonl"
+    },
+    {
+      "group": "correctness-history",
+      "source": "crowd-padding-06.jsonl",
+      "path": "experiments/correctness-history/crowd-padding-06.json",
+      "byteLength": 540,
+      "sha256": "81e180125d7e857ed25238eb8a78c4e3ba92a9d96f6caea3432bd723c2c54f50",
+      "origin": "local comparison output",
+      "sourceSha256": "27038748b0889bfd7363b7ace70204371f7f73c8a4c19e1868471957b6351e70",
+      "sourceEncoding": "jsonl"
+    },
+    {
+      "group": "bridge",
+      "source": "destructible-dotsnav-first-input.json",
+      "path": "experiments/bridge/destructible-dotsnav-first-input.json",
+      "byteLength": 9879,
+      "sha256": "a4d9756ce3172acef867b27b24a1e4ab9c793eeee6b0fc7409feed0a747421c2",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "explorer-integration",
+      "source": "explorer-provenance.json",
+      "path": "experiments/explorer-integration/explorer-provenance.json",
+      "byteLength": 326,
+      "sha256": "4600a54b6549554f2cb06e4c4a340111e1df3c7bc5409180bddbc03fef7cefe4",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "correctness-history",
+      "source": "gate-trace-results.jsonl",
+      "path": "experiments/correctness-history/gate-trace-results.json",
+      "byteLength": 2067,
+      "sha256": "c7bc99667a686397be5baab8e5bd375ec748c6681a1949b32ef4bffbe2c7d67d",
+      "origin": "local comparison output",
+      "sourceSha256": "f6ad384e9d4a648efa48e1814b5a0b9e2eefc52f4d6d39a42601263ace8e8722",
+      "sourceEncoding": "jsonl"
+    },
+    {
+      "group": "correctness-history",
+      "source": "grid-radius-2.jsonl",
+      "path": "experiments/correctness-history/grid-radius-2.json",
+      "byteLength": 8442,
+      "sha256": "4d220ec30a28871a80d0de56029fda3a6f99522002eeae5c7c24c2de9855113c",
+      "origin": "local comparison output",
+      "sourceSha256": "776d876de94810e31617c1d816cade873343cec7c6abdaaaa5243c07812cc082",
+      "sourceEncoding": "jsonl"
+    },
+    {
+      "group": "correctness-history",
+      "source": "ground-cost-verify.jsonl",
+      "path": "experiments/correctness-history/ground-cost-verify.json",
+      "byteLength": 5953,
+      "sha256": "8cd59da3ae2fbc24fefb2bdaf0c6779c220859add43c47deb1f4f5118ce8b4d2",
+      "origin": "local comparison output",
+      "sourceSha256": "310418fab2aae98f508c3627cd968b817f59b48bbc403a3e9c7c6c3536be66e6",
+      "sourceEncoding": "jsonl"
+    },
+    {
+      "group": "copy-kits",
+      "source": "navmesh-zone-options.json",
+      "path": "experiments/copy-kits/navmesh-zone-options.json",
+      "byteLength": 568,
+      "sha256": "b449cccb8f827972ccff69b9ee80dce24857af34ce12124866889dd933c1edab",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "detour-ab",
+      "source": "preservation-detour-ab-smoke.json",
+      "path": "experiments/detour-ab/preservation-detour-ab-smoke.json",
+      "byteLength": 1091,
+      "sha256": "447f50bb79c22e7d4c977f1ec178a1685f10420407fdcf55f547c1003ba56c01",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "detour-ab",
+      "source": "preservation-detour-ab-stock-smoke.json",
+      "path": "experiments/detour-ab/preservation-detour-ab-stock-smoke.json",
+      "byteLength": 1086,
+      "sha256": "632d493cd7afea3742eb94268602a021e2d7b0e6f09ecae063a2dc6251154901",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "explorer-integration",
+      "source": "sdk-integration-avatars.json",
+      "path": "experiments/explorer-integration/sdk-integration-avatars.json",
+      "byteLength": 5099,
+      "sha256": "ffbe6b85b0a484fe871c2ffb3377e58bdafd6d61d8aa55b278a6c8db9f8916aa",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "explorer-integration",
+      "source": "sdk-integration-initial.json",
+      "path": "experiments/explorer-integration/sdk-integration-initial.json",
+      "byteLength": 53,
+      "sha256": "57e1f075400381719f853813d04b46f5eb03dfd5e13fd84f2e5d4105dec0b1c8",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "explorer-integration",
+      "source": "sdk-integration-three-explorers.json",
+      "path": "experiments/explorer-integration/sdk-integration-three-explorers.json",
+      "byteLength": 5547,
+      "sha256": "7652b01ad19a935b45bfd19f5503861bb785cc68390e06ba54cb1f8c917186b2",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "correctness-history",
+      "source": "warehouse-voxel-125.jsonl",
+      "path": "experiments/correctness-history/warehouse-voxel-125.json",
+      "byteLength": 1753,
+      "sha256": "ba27dba11e912d0542e8b1d46bfc649e4754b057276afe0f25247900edda9e00",
+      "origin": "local comparison output",
+      "sourceSha256": "5f542b9e0e786b5f900f03349fdc04298946111cfd1631510ff8a4d88fe34d13",
+      "sourceEncoding": "jsonl"
+    },
+    {
+      "group": "explorer-integration",
+      "source": "zone-avatar-three-way-events.json",
+      "path": "experiments/explorer-integration/zone-avatar-three-way-events.json",
+      "byteLength": 456,
+      "sha256": "c54bbb61aabeb8b79b19aa5d90cd6a76c3243763531ad257ad559f25b7e42133",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "explorer-integration",
+      "source": "zone-avatar-three-way-v2-events.json",
+      "path": "experiments/explorer-integration/zone-avatar-three-way-v2-events.json",
+      "byteLength": 779,
+      "sha256": "ffc63560efbf497bf394c35355fc2361fb5e69bf727ffb3a52da74ddcc9b527e",
+      "origin": "local comparison output"
+    },
+    {
+      "group": "reproducibility-archive",
+      "source": "catalog-stock-smoke.json",
+      "path": "experiments/reproducibility-archive/catalog-stock-smoke.json",
+      "byteLength": 194841,
+      "sha256": "7fa9aca41b49179db839c7d83a526cdb7bbe3f74255443c9acd65b4b96457726",
+      "origin": "SDK7 reproducibility evidence archive",
+      "sourceSha256": "7fa9aca41b49179db839c7d83a526cdb7bbe3f74255443c9acd65b4b96457726"
+    },
+    {
+      "group": "reproducibility-archive",
+      "source": "explorer-recorded.json",
+      "path": "experiments/reproducibility-archive/explorer-recorded.json",
+      "byteLength": 4378,
+      "sha256": "218c21d90735a10e6f981a22a411bb1e7e122cd1e2a3e8fde084bdcc50c1a573",
+      "origin": "SDK7 reproducibility evidence archive",
+      "sourceSha256": "218c21d90735a10e6f981a22a411bb1e7e122cd1e2a3e8fde084bdcc50c1a573"
+    },
+    {
+      "group": "reproducibility-archive",
+      "source": "verification.json",
+      "path": "experiments/reproducibility-archive/verification.json",
+      "byteLength": 855,
+      "sha256": "c3c2dd08a049a99dc9f84e3db89306b68ee0632345bf30f0a3624e1e53336cfa",
+      "origin": "SDK7 reproducibility evidence archive",
+      "sourceSha256": "c3c2dd08a049a99dc9f84e3db89306b68ee0632345bf30f0a3624e1e53336cfa"
+    },
+    {
+      "group": "delivery",
+      "source": "htn-delivery-original-node.json",
+      "path": "experiments/delivery/htn-delivery-original-node.json",
+      "byteLength": 2444999,
+      "sha256": "6c1d76739512fc0d8d9196243837d79b43ec5df8782ed326127dad4d796ac5b6",
+      "origin": "Kata 1gbf TASK: Показать HTN, HFSM и navmesh в одном игровом SDK7-рецепте",
+      "sourceSha256": "6c1d76739512fc0d8d9196243837d79b43ec5df8782ed326127dad4d796ac5b6"
+    },
+    {
+      "group": "delivery",
+      "source": "htn-delivery-profile-node.json",
+      "path": "experiments/delivery/htn-delivery-profile-node.json",
+      "byteLength": 3086177,
+      "sha256": "8a5a009676b0086d77ff20d45cd85401eb45674a1a0dc73d9323f1881ad4b4e4",
+      "origin": "Kata dxj1 TASK: Связать рецепты навигации SDK7 с HTN Planner",
+      "sourceSha256": "8a5a009676b0086d77ff20d45cd85401eb45674a1a0dc73d9323f1881ad4b4e4"
     }
   ],
   "omitted": []

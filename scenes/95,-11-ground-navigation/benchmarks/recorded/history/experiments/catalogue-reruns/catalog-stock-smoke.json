@@ -1,0 +1,3847 @@
+{
+  "format": 1,
+  "mode": "stock-smoke",
+  "manifestSha256": "cdad5bffccb009b677a988a607b534e41761591b8febeb213ff15b3a07dbaa9b",
+  "capturedAt": "2026-11-30T16:44:58.266Z",
+  "revision": {
+    "commit": "cef41fc2dae73136efa9a9b577e68eba42bf9cbf",
+    "sceneDirty": true
+  },
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "win32",
+    "arch": "x64",
+    "os": "10.0.26300",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "navcat": "0.4.1",
+    "detour": "0.44.0",
+    "detourWasmSha256": null
+  },
+  "measuredTrials": 0,
+  "skipped": [
+    {
+      "id": "G02",
+      "title": "row/axis and diagonal sanity",
+      "catalog": "ground"
+    },
+    {
+      "id": "G03",
+      "title": "rooms and deceptively close goals",
+      "catalog": "ground"
+    },
+    {
+      "id": "G04",
+      "title": "deep maze",
+      "catalog": "ground"
+    },
+    {
+      "id": "G05",
+      "title": "obstacle density and disconnected islands",
+      "catalog": "ground"
+    },
+    {
+      "id": "G06",
+      "title": "organic dungeon regression",
+      "catalog": "ground"
+    },
+    {
+      "id": "G07",
+      "title": "street-junction stress",
+      "catalog": "ground"
+    },
+    {
+      "id": "M04",
+      "title": "warehouse aisle scale",
+      "catalog": "ground"
+    }
+  ],
+  "results": [
+    {
+      "id": "E01",
+      "title": "Два этажа с одинаковыми XZ",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Three coincident XZ pairs with height noise and a real ramp: complete, complete, complete"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Three coincident XZ pairs with height noise and a real ramp: complete, complete, complete"
+      }
+    },
+    {
+      "id": "E02",
+      "title": "Узкий вертикальный поиск",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Vertical misses for start and goal between decks return no points after a successful lower-floor query."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Vertical misses for start and goal between decks return no points after a successful lower-floor query."
+      }
+    },
+    {
+      "id": "E03",
+      "title": "Рампа через многослойный тайл",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Solo and 2 m tiles both connect the sloped decks and isolate the floor beneath."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Solo and 2 m tiles both connect the sloped decks and isolate the floor beneath."
+      }
+    },
+    {
+      "id": "E04",
+      "title": "Потолок ровно по высоте агента",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Native ceiling triangles and the swept capsule agree at H−1, H, H+1: [{\"status\":\"unreachable\",\"swept\":false},{\"status\":\"complete\",\"swept\":true},{\"status\":\"complete\",\"swept\":true}]"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Native ceiling triangles and the swept capsule agree at H−1, H, H+1: [{\"status\":\"unreachable\",\"swept\":false},{\"status\":\"complete\",\"swept\":true},{\"status\":\"complete\",\"swept\":true}]"
+      }
+    },
+    {
+      "id": "E05",
+      "title": "Размер агента выбирает маршрут",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Each bot must reach its route through the expected branch with a safe swept disc: [{\"radius\":0.18,\"clearance\":\"0.300\",\"status\":\"complete\",\"legal\":true},{\"radius\":0.36,\"clearance\":\"0.424\",\"status\":\"complete\",\"legal\":true},{\"radius\":0.18,\"clearance\":\"0.277\",\"status\":\"complete\",\"legal\":true},{\"radius\":0.36,\"clearance\":\"0.424\",\"status\":\"complete\",\"legal\":true}]"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Each bot must reach its route through the expected branch with a safe swept disc: [{\"radius\":0.18,\"clearance\":\"0.300\",\"status\":\"complete\",\"legal\":true},{\"radius\":0.36,\"clearance\":\"0.424\",\"status\":\"complete\",\"legal\":true},{\"radius\":0.18,\"clearance\":\"0.277\",\"status\":\"complete\",\"legal\":true},{\"radius\":0.36,\"clearance\":\"0.424\",\"status\":\"complete\",\"legal\":true}]"
+      }
+    },
+    {
+      "id": "E06",
+      "title": "Пороги шага и наклона",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Slope limit and steps: slopes complete, complete, unreachable; steps complete, complete, unreachable"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Slope limit and steps: slopes complete, complete, unreachable; steps complete, complete, unreachable"
+      }
+    },
+    {
+      "id": "E07",
+      "title": "Проход через границу тайла",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "S corridor across tile edges, one-cell offset and reflected negative coordinates."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "S corridor across tile edges, one-cell offset and reflected negative coordinates."
+      }
+    },
+    {
+      "id": "E08",
+      "title": "Стена на соседнем тайле",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Both radii and both rebuilds keep the route out of the wall immediately across a tile boundary."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Both radii and both rebuilds keep the route out of the wall immediately across a tile boundary."
+      }
+    },
+    {
+      "id": "E09",
+      "title": "Вогнутый контур с двумя отверстиями",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Three approaches retain connectivity without clipping either hole."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Three approaches retain connectivity without clipping either hole."
+      }
+    },
+    {
+      "id": "E10",
+      "title": "Вырожденный треугольник на краю",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Direct height reads after replacing baked detail triangles with near-coincident vertices: {\"triangles\":6,\"initial\":[{\"success\":true,\"height\":2.05},{\"success\":true,\"height\":2.05},{\"success\":true,\"height\":2.05}],\"malformed\":[{\"success\":true,\"height\":2.05},{\"success\":true,\"height\":2.05},{\"success\":true,\"height\":2.05}]}"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Native height queries before and after all sampled detail triangles were collapsed: {\"triangles\":4,\"initial\":[{\"success\":true,\"status\":1073741824,\"height\":2.049999952316284},{\"success\":true,\"status\":1073741824,\"height\":2.049999952316284},{\"success\":true,\"status\":1073741824,\"height\":2.049999952316284}],\"malformed\":[{\"success\":true,\"status\":1073741824,\"height\":2.049999952316284},{\"success\":true,\"status\":1073741824,\"height\":2.049999952316284},{\"success\":true,\"status\":1073741824,\"height\":2.049999952316284}]}"
+      }
+    },
+    {
+      "id": "E11",
+      "title": "Соседние рёбра и ложный переход",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "The 0.20 m SDK seam margin leaves only the authored bridge. The 0.70 m margin welds genuine floor polygons across the gap and the portal oracle rejects that route. {\"safe\":{\"complete\":true,\"gapCrossings\":[[8.3,0.05,2.3]],\"legal\":true},\"unsafe\":{\"complete\":true,\"gapCrossings\":[[1,0.05,2.3]],\"legal\":false}}"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "The 0.20 m SDK seam margin leaves only the authored bridge. The 0.70 m margin welds genuine floor polygons across the gap and the portal oracle rejects that route. {\"safe\":{\"complete\":true,\"gapCrossings\":[[8.300000190734863,0.05000000074505806,2.3]],\"legal\":true},\"unsafe\":{\"complete\":true,\"gapCrossings\":[[1,0.05000000074505806,2.3]],\"legal\":false}}"
+      }
+    },
+    {
+      "id": "E12",
+      "title": "Несовпадение шага сетки bake и runtime",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "SDK import guard rejects incompatible voxel size using the native tile metadata, then routes through the only door when restored."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "SDK import guard rejects incompatible voxel size using the native tile metadata, then routes through the only door when restored."
+      }
+    },
+    {
+      "id": "E13",
+      "title": "Третий край в одном вокселе",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "After welding to the bake grid, both the duplicate polygon edge and the thin wedge are diagnosed. The clean maps connect and malformed inputs give a safe route or refusal: [{\"conflicts\":2,\"status\":\"complete\",\"safe\":true},{\"conflicts\":3,\"status\":\"complete\",\"safe\":true}]"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "After welding to the bake grid, both the duplicate polygon edge and the thin wedge are diagnosed. The clean maps connect and malformed inputs give a safe route or refusal: [{\"conflicts\":2,\"status\":\"complete\",\"safe\":true},{\"conflicts\":3,\"status\":\"complete\",\"safe\":true}]"
+      }
+    },
+    {
+      "id": "E14",
+      "title": "Цена области при any-angle",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Standard search at 20x: {\"directCost\":86,\"chosenCost\":10.32455532033676,\"reachesGoal\":true,\"outside\":true}. Complete ray corridor versus ordinary A* at equal and 20x cost: {\"directCost\":10,\"chosenCost\":10,\"reachesGoal\":true,\"outside\":false,\"upstreamAnyAngleReachesGoal\":false} / {\"directCost\":86,\"chosenCost\":10.32455532033676,\"reachesGoal\":true,\"outside\":true,\"upstreamAnyAngleReachesGoal\":false}."
+      },
+      "detour": {
+        "status": "unsupported",
+        "detail": "This Detour WASM does not expose sliced search. Load the patched module."
+      }
+    },
+    {
+      "id": "E15",
+      "title": "Полигон с внутренней ссылкой 0",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Raycast, one-iteration sliced search and smooth path agree before and after re-inserting the node that originally had reference zero."
+      },
+      "detour": {
+        "status": "not-applicable",
+        "detail": "Reference 0 denotes no polygon in Detour. Invalid and stale references are checked in Недействительная ссылка после замены тайла."
+      }
+    },
+    {
+      "id": "E15B",
+      "title": "Недействительная ссылка после замены тайла",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Native invalid-ref sentinel and missing projection are rejected. The replaced tile invalidates its old ref and the fresh corridor succeeds."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Native invalid-ref sentinel and missing projection are rejected. The replaced tile invalidates its old ref and the fresh corridor succeeds."
+      }
+    },
+    {
+      "id": "E16",
+      "title": "Полный, частичный и ограниченный запросы",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Native complete and partial flags match the corridor endpoint. Navcat exposes no node-pool limit."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Native Detour flags and endpoints distinguish complete, disconnected, node-pool exhaustion and polygon-buffer truncation. {\"full\":{\"final\":27,\"reached\":true,\"partial\":false,\"exhausted\":false,\"truncated\":false,\"adapter\":\"complete\"},\"partial\":{\"final\":23.799999237060547,\"reached\":false,\"partial\":true,\"exhausted\":false,\"truncated\":false,\"adapter\":\"unreachable\"},\"limited\":{\"final\":16,\"reached\":false,\"partial\":true,\"exhausted\":true,\"truncated\":false,\"adapter\":\"unreachable\"},\"truncated\":{\"final\":4,\"reached\":false,\"partial\":false,\"exhausted\":false,\"truncated\":true,\"adapter\":\"unreachable\"}}"
+      }
+    },
+    {
+      "id": "E17",
+      "title": "Односторонний спуск",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Native routes over the ramp and directional link drive different traversal events: {\"oneWay\":{\"complete\":true,\"up\":[],\"down\":[\"drop\"],\"upRamp\":true,\"downRamp\":false},\"bidirectional\":{\"complete\":true,\"up\":[\"climb\"],\"down\":[\"drop\"],\"upRamp\":false,\"downRamp\":false},\"noDrop\":{\"complete\":true,\"up\":[],\"down\":[],\"upRamp\":true,\"downRamp\":true}}"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Native routes over the ramp and directional link drive different traversal events: {\"oneWay\":{\"complete\":true,\"up\":[],\"down\":[\"drop\"],\"upRamp\":true,\"downRamp\":false},\"bidirectional\":{\"complete\":true,\"up\":[\"climb\"],\"down\":[\"drop\"],\"upRamp\":false,\"downRamp\":false},\"noDrop\":{\"complete\":true,\"up\":[],\"down\":[],\"upRamp\":true,\"downRamp\":true}}"
+      }
+    },
+    {
+      "id": "E18",
+      "title": "Радиус привязки off-mesh на разных этажах",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Raw landing anchor radius and wrong-floor rejection, with a positive upper-anchor control: {\"inside\":[\"complete\",\"unreachable\"],\"outside\":[\"unreachable\",\"unreachable\"],\"floorRemoved\":[\"unreachable\",\"unreachable\"],\"intentionalUpper\":[\"unreachable\",\"complete\"]}"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Raw landing anchor radius and wrong-floor rejection, with a positive upper-anchor control: {\"inside\":[\"complete\",\"unreachable\"],\"outside\":[\"unreachable\",\"unreachable\"],\"floorRemoved\":[\"unreachable\",\"unreachable\"],\"intentionalUpper\":[\"unreachable\",\"complete\"]}"
+      }
+    },
+    {
+      "id": "E19",
+      "title": "Локальное движение у off-mesh",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Native walk remains on the launch deck. The separately authorized fixed-step action clears the gap and lands on the far deck: {\"local\":[1.65,0.1,1],\"crossedAirborne\":23,\"clearance\":0.4875,\"landed\":true}"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Native walk remains on the launch deck. The separately authorized fixed-step action clears the gap and lands on the far deck: {\"local\":[1.6500000953674316,0.10000000149011612,1],\"crossedAirborne\":23,\"clearance\":0.4875,\"landed\":true}"
+      }
+    },
+    {
+      "id": "E20",
+      "title": "Фильтры регионов и off-mesh",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Ground polygons of B and C have distinct flags; the independent link is allowed when excluding C or including A/B, while excluding B prevents entry."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Ground polygons of B and C have distinct flags; the independent link is allowed when excluding C or including A/B, while excluding B prevents entry."
+      }
+    },
+    {
+      "id": "E21",
+      "title": "Сериализация кэша с переходом",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "The serialized one-way link survives a fresh runtime and replacement of its source tile. {\"initial\":true,\"loaded\":true,\"evicted\":true,\"rebuilt\":true}"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "The serialized one-way link survives a fresh runtime and replacement of its source tile. {\"initial\":true,\"loaded\":true,\"evicted\":true,\"rebuilt\":true}"
+      }
+    },
+    {
+      "id": "E22",
+      "title": "Дверь закрылась за один тик до подхода",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "{\"stopped\":true,\"safe\":true,\"arrived\":true,\"original\":\"complete\",\"queued\":true,\"closed\":{\"route\":\"complete\",\"detour\":true,\"tiles\":2,\"changed\":[\"1,2\",\"2,2\"],\"gatesRebuilt\":true,\"ticks\":2,\"ms\":7.088999999999942},\"reopened\":{\"route\":\"complete\",\"shortcut\":true,\"tiles\":2,\"changed\":[\"1,2\",\"2,2\"],\"gatesRebuilt\":true,\"ticks\":2,\"ms\":5.460799999999836}}"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "{\"stopped\":true,\"safe\":true,\"arrived\":true,\"original\":\"complete\",\"queued\":true,\"closed\":{\"route\":\"complete\",\"detour\":true,\"tiles\":3,\"changed\":[\"2,1\",\"1,2\",\"2,2\"],\"gatesRebuilt\":true,\"ticks\":3,\"ms\":1.5504000000000815},\"reopened\":{\"route\":\"complete\",\"shortcut\":true,\"tiles\":3,\"changed\":[\"2,1\",\"1,2\",\"2,2\"],\"gatesRebuilt\":true,\"ticks\":3,\"ms\":0.4212999999999738}}"
+      }
+    },
+    {
+      "id": "E23",
+      "title": "Очередь препятствий под нагрузкой",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Shared application queue with capacity 64 and batches of eight. {\"burst\":{\"clear\":true,\"untouchedBeforeDrain\":true,\"beforeRetry\":64,\"deferred\":[64],\"allBlocked\":true,\"routeClear\":true,\"removed\":true,\"fifo\":true,\"maxBatch\":8},\"scheduled\":{\"clear\":true,\"untouchedBeforeDrain\":true,\"beforeRetry\":65,\"deferred\":[],\"allBlocked\":true,\"routeClear\":true,\"removed\":true,\"fifo\":true,\"maxBatch\":8},\"consistent\":true}"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Shared application queue with capacity 64 and batches of eight. {\"burst\":{\"clear\":true,\"untouchedBeforeDrain\":true,\"beforeRetry\":64,\"deferred\":[64],\"allBlocked\":true,\"routeClear\":true,\"removed\":true,\"fifo\":true,\"maxBatch\":8},\"scheduled\":{\"clear\":true,\"untouchedBeforeDrain\":true,\"beforeRetry\":65,\"deferred\":[],\"allBlocked\":true,\"routeClear\":true,\"removed\":true,\"fifo\":true,\"maxBatch\":8},\"consistent\":true} Native TileCache rejected the 65th request. After draining and retry, all centres were blocked and a long path matched the 8-request batching control."
+      }
+    },
+    {
+      "id": "E24",
+      "title": "Заменён тайл под сохранённым коридором",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Saved centre reference expires after eviction. Replacing the same native tile with a cut in its floor forces the new corridor through the bypass."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Saved centre reference expires after eviction. Replacing the same native tile with a cut in its floor forces the new corridor through the bypass."
+      }
+    },
+    {
+      "id": "E25",
+      "title": "Выбили агента из коридора",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Nearby nudge repairs the existing native corridor; far nudge needs projection and fresh search. Both traverse the L bend safely. {\"original\":true,\"repaired\":true,\"replanned\":true}"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Nearby nudge repairs the existing native corridor; far nudge needs projection and fresh search. Both traverse the L bend safely. {\"original\":true,\"repaired\":true,\"replanned\":true}"
+      }
+    },
+    {
+      "id": "E26",
+      "title": "Поворот и разъединение острова",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "A docks at 0°, the old portal is invalid at 45°, and B docks at 90°. Events A@0 → B@2; attached world pose remains continuous throughout rotation."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "A docks at 0°, the old portal is invalid at 45°, and B docks at 90°. Events A@0 → B@2; attached world pose remains continuous throughout rotation."
+      }
+    },
+    {
+      "id": "E27",
+      "title": "Разрешённые действия конкретного бота",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Eligible agent plans the short animation link. The other chooses the ramp. The first loses access before using the link, replans from its moved position, and arrives via the ramp."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Eligible agent plans the short animation link. The other chooses the ramp. The first loses access before using the link, replans from its moved position, and arrives via the ramp."
+      }
+    },
+    {
+      "id": "GAME-01",
+      "title": "One-way balcony descent",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Same-XZ balconies 4 m apart cannot shortcut the authored far-edge drop."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Same-XZ balconies 4 m apart cannot shortcut the authored far-edge drop."
+      }
+    },
+    {
+      "id": "GAME-02",
+      "title": "Off-mesh anchor near stacked floors",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Deleting the intended landing never attaches a lower endpoint to the upstairs polygon."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Deleting the intended landing never attaches a lower endpoint to the upstairs polygon."
+      }
+    },
+    {
+      "id": "GAME-03",
+      "title": "Low vent versus stairs by profile",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Standing, crouching and narrow profiles select three different legal passages."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Standing, crouching and narrow profiles select three different legal passages."
+      }
+    },
+    {
+      "id": "GAME-04",
+      "title": "Independent step and drop thresholds",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Four isolated ledges check independent fixed climb/drop expectations in both directions."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Four isolated ledges check independent fixed climb/drop expectations in both directions."
+      }
+    },
+    {
+      "id": "GAME-05",
+      "title": "Head strike while stepping up",
+      "catalog": "ground",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Both standing poses have headroom; only the low beam clips the moving capsule."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Both standing poses have headroom; only the low beam clips the moving capsule."
+      }
+    },
+    {
+      "id": "GAME-06",
+      "title": "Slow terrain versus short route",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Two native routes on one tagged mesh, ranked by travel time at half speed. {\"lengthM\":[10,15.24041102603577],\"timeAtNormalSpeed\":10,\"timeAtHalfSpeedOnDifficultTerrain\":[20,15.929068361812497],\"observedBranches\":[\"short\",\"long\",\"long\"],\"nativeWeightedBranch\":\"short\",\"pathLengthAtHalfSpeed\":15.24041102603577}"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Two native routes on one tagged mesh, ranked by travel time at half speed. {\"lengthM\":[10,15.240412934026763],\"timeAtNormalSpeed\":10,\"timeAtHalfSpeedOnDifficultTerrain\":[20,15.929070909063293],\"observedBranches\":[\"short\",\"long\",\"long\"],\"nativeWeightedBranch\":\"short\",\"pathLengthAtHalfSpeed\":15.240412934026763}"
+      }
+    },
+    {
+      "id": "GAME-07",
+      "title": "Budgeted search in a hairpin",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Same tiled mesh across budgets. A bounded query yields a safe, unfinished prefix. The expanded route rounds the remote wall end. {\"bounded\":true,\"prefixPoints\":1,\"stop\":[2.75,0.05,1],\"detourLength\":39.26568542494924,\"completed\":true,\"roundsEnd\":true,\"clearance\":0.21213203435596495}"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Same tiled mesh across budgets. A bounded query yields a safe, unfinished prefix. The expanded route rounds the remote wall end. {\"bounded\":true,\"prefixPoints\":1,\"stop\":[2.75,0.05000000074505806,0.9999998807907104],\"detourLength\":39.16568666501787,\"completed\":true,\"roundsEnd\":true,\"clearance\":0.17677707461779618}"
+      }
+    },
+    {
+      "id": "GAME-08",
+      "title": "Clearance preference across two valid lanes",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Two native routes on one tagged mesh, ranked by measured exposure after smoothing. {\"laneWidthsM\":[1.1,2.1],\"neutral\":{\"length\":10,\"exposure\":10,\"nativeExposure\":10,\"clearance\":0.5499999999999998,\"area\":3,\"complete\":true},\"alternative\":{\"length\":11.971524948324008,\"exposure\":1.1558159531830658,\"nativeExposure\":1.3904856012235092,\"clearance\":0.2499999618530273,\"area\":0,\"complete\":true},\"lower\":{\"length\":10,\"exposure\":10,\"nativeExposure\":10,\"clearance\":0.5499999999999998,\"area\":3,\"complete\":true},\"weighted\":{\"length\":11.971524948324008,\"exposure\":1.1558159531830658,\"nativeExposure\":1.3904856012235092,\"clearance\":0.2499999618530273,\"area\":0,\"complete\":true},\"nativeWeighted\":{\"length\":10,\"exposure\":10,\"nativeExposure\":10,\"clearance\":0.5499999999999998,\"area\":3,\"complete\":true},\"crossOver\":0.22899374540847325,\"multiplier\":1.388993745408473,\"highPenaltyCost\":{\"short\":13.88993745408473,\"long\":12.512415150280493,\"chosen\":12.512415150280493}}"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Two native routes on one tagged mesh, ranked by measured exposure after smoothing. {\"laneWidthsM\":[1.1,2.1],\"neutral\":{\"length\":10,\"exposure\":10,\"nativeExposure\":10,\"clearance\":0.5499999999999998,\"area\":3,\"complete\":true},\"alternative\":{\"length\":11.937734507189772,\"exposure\":1.163004983315488,\"nativeExposure\":1.4073767500339802,\"clearance\":0.2500000572204586,\"area\":0,\"complete\":true},\"lower\":{\"length\":10,\"exposure\":10,\"nativeExposure\":10,\"clearance\":0.5499999999999998,\"area\":3,\"complete\":true},\"weighted\":{\"length\":11.937734507189772,\"exposure\":1.163004983315488,\"nativeExposure\":1.4073767500339802,\"clearance\":0.2500000572204586,\"area\":0,\"complete\":true},\"nativeWeighted\":{\"length\":10,\"exposure\":10,\"nativeExposure\":10,\"clearance\":0.5499999999999998,\"area\":3,\"complete\":true},\"crossOver\":0.22551140097960595,\"multiplier\":1.385511400979606,\"highPenaltyCost\":{\"short\":13.85511400979606,\"long\":12.480294289801495,\"chosen\":12.480294289801495}}"
+      }
+    },
+    {
+      "id": "GAME-09",
+      "title": "Independently blocked adjacent doors",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Two actual blockers inside the same coarse tile. Checks both directions and stale movement across all four states, then reopens both. {\"tile\":\"1,0\",\"trials\":[true,true,true,true,true]}"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Two actual blockers inside the same coarse tile. Checks both directions and stale movement across all four states, then reopens both. {\"tile\":\"1,0\",\"trials\":[true,true,true,true,true]}"
+      }
+    },
+    {
+      "id": "GAME-10",
+      "title": "Door opening is a traversal action",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "{\"opens\":{\"start\":\"complete\",\"choseDoor\":true,\"requested\":true,\"waited\":3,\"opened\":true,\"replanned\":false,\"shortCrossings\":1,\"longCrossings\":0,\"arrived\":true},\"denied\":{\"start\":\"complete\",\"choseDoor\":false,\"requested\":false,\"waited\":0,\"opened\":false,\"replanned\":false,\"shortCrossings\":0,\"longCrossings\":1,\"arrived\":true},\"locks\":{\"start\":\"complete\",\"choseDoor\":true,\"requested\":true,\"waited\":3,\"opened\":false,\"replanned\":true,\"shortCrossings\":0,\"longCrossings\":1,\"arrived\":true}}"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "{\"opens\":{\"start\":\"complete\",\"choseDoor\":true,\"requested\":true,\"waited\":3,\"opened\":true,\"replanned\":false,\"shortCrossings\":1,\"longCrossings\":0,\"arrived\":true},\"denied\":{\"start\":\"complete\",\"choseDoor\":false,\"requested\":false,\"waited\":0,\"opened\":false,\"replanned\":false,\"shortCrossings\":0,\"longCrossings\":1,\"arrived\":true},\"locks\":{\"start\":\"complete\",\"choseDoor\":true,\"requested\":true,\"waited\":3,\"opened\":false,\"replanned\":true,\"shortCrossings\":0,\"longCrossings\":1,\"arrived\":true}}"
+      }
+    },
+    {
+      "id": "GAME-11",
+      "title": "Team-gated connector",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Both teams share identical endpoints and geometry. Transfer swaps their route privileges and fences each team’s cached route by ownership revision."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Both teams share identical endpoints and geometry. Transfer swaps their route privileges and fences each team’s cached route by ownership revision."
+      }
+    },
+    {
+      "id": "GAME-12",
+      "title": "Temporary actor versus static blockage",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "The moving actor clears in 1 s, waits 26 ticks, collisions 0, no transient replan. The fixed blockage requires one replan and yields unreachable."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "The moving actor clears in 1 s, waits 26 ticks, collisions 0, no transient replan. The fixed blockage requires one replan and yields unreachable."
+      }
+    },
+    {
+      "id": "GAME-13",
+      "title": "Moving docking bridge",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Separate, overlapping, latched, unlocked and separated gave false/false/true/false/false; the active transfer backed out from x=3.63 to the source anchor without teleporting."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Separate, overlapping, latched, unlocked and separated gave false/false/true/false/false; the active transfer backed out from x=3.63 to the source anchor without teleporting."
+      }
+    },
+    {
+      "id": "GAME-14",
+      "title": "Batched debris edits across tile seams",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "8 native worker patches include the four debris corners. Until the held corner is built, queries see the original route. After commit, the detour is open and clearing the debris restores the shortcut."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "8 native worker patches include the four debris corners. Until the held corner is built, queries see the original route. After commit, the detour is open and clearing the debris restores the shortcut."
+      }
+    },
+    {
+      "id": "GAME-15",
+      "title": "Escaping a newly inaccessible starting point",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "The current top-floor region becomes excluded for ordinary requests. Its occupant alone uses the one-time exit and cannot re-enter. The floor below stays usable. {\"original\":\"complete\",\"occupied\":[1.4499999999999997,3.0500000000000003,2],\"inbound\":\"unreachable\",\"normalOutbound\":\"unreachable\",\"recovery\":\"complete\",\"safe\":true,\"leftRegion\":true,\"end\":[7,3.0500000000000003,2]}"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "The current top-floor region becomes excluded for ordinary requests. Its occupant alone uses the one-time exit and cannot re-enter. The floor below stays usable. {\"original\":\"complete\",\"occupied\":[1.4500000476837127,3.049999952316284,1.999999946355814],\"inbound\":\"unreachable\",\"normalOutbound\":\"unreachable\",\"recovery\":\"complete\",\"safe\":true,\"leftRegion\":true,\"end\":[7,3.049999952316284,2]}"
+      }
+    },
+    {
+      "id": "GAME-16",
+      "title": "Multiple occupancy slots",
+      "catalog": "ground",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Capsule occupancy reserves one lane, rejects a full cell or wide mover, then resumes through the released slot"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Capsule occupancy reserves one lane, rejects a full cell or wide mover, then resumes through the released slot"
+      }
+    },
+    {
+      "id": "GAME-17",
+      "title": "Elevator boarding window",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Passed required variants: ready, missed, disabled, wait",
+        "metrics": {
+          "ticks": 739,
+          "variants": 4
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Passed required variants: ready, missed, disabled, wait",
+        "metrics": {
+          "ticks": 739,
+          "variants": 4
+        }
+      }
+    },
+    {
+      "id": "GAME-18",
+      "title": "Reach an approach point for an object outside navmesh",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Visibility filtering selects the clear approach or refuses it when only the occluded pose remains."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Visibility filtering selects the clear approach or refuses it when only the occluded pose remains."
+      }
+    },
+    {
+      "id": "GAME-19",
+      "title": "Cheapest of multiple approach goals",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "The farther ground candidate beats an isolated candidate and an upstairs detour in either order."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "The farther ground candidate beats an isolated candidate and an upstairs detour in either order."
+      }
+    },
+    {
+      "id": "GAME-20",
+      "title": "Out-of-order result when target changes floor",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Late downstairs result cannot replace the upstairs route. Removing its only link invalidates the old map result with the same query ID."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Late downstairs result cannot replace the upstairs route. Removing its only link invalidates the old map result with the same query ID."
+      }
+    },
+    {
+      "id": "GAME-21",
+      "title": "Unloaded nav tile and streaming frontier",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "The follower stops before the unloaded footprint, distinguishes unknown from loaded-blocked, replans from the held pose on load, and stops safely after mid-route removal."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "The follower stops before the unloaded footprint, distinguishes unknown from loaded-blocked, replans from the held pose on load, and stops safely after mid-route removal."
+      }
+    },
+    {
+      "id": "GAME-22",
+      "title": "Hazard cost changes with identical geometry",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Only the risk-sensitive profile replanned when the +6 m penalty changed. Both queries reused one labeled mesh; duplicate cost updates caused no replan: {\"selection\":[\"short\",\"long\",\"long\",\"short\"],\"replans\":3,\"lengths\":[8,11.268556237938794]}"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Only the risk-sensitive profile replanned when the +6 m penalty changed. Both queries reused one labeled mesh; duplicate cost updates caused no replan: {\"selection\":[\"short\",\"long\",\"long\",\"short\"],\"replans\":3,\"lengths\":[8,11.268556353986089]}"
+      }
+    },
+    {
+      "id": "GAME-23",
+      "title": "Shared target and cache invalidation under load",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Cold/warm p50/p95/p99 ms by group and event. FIFO allows four requests per tick. An independent request must finish within nine ticks; superseded routes cannot escape. [{\"size\":1,\"valid\":true,\"staleRejected\":2,\"staleReturned\":0,\"stages\":[{\"coldMs\":[0.2762,0.2762,0.2762],\"warmMs\":[0.0022,0.0022,0.0022],\"nativeQueriesPerTick\":[2,0],\"singletonTicks\":1},{\"coldMs\":[0.1853,0.1853,0.1853],\"warmMs\":[0.0048,0.0048,0.0048],\"nativeQueriesPerTick\":[2,0],\"singletonTicks\":1},{\"coldMs\":[0.0872,0.0872,0.0872],\"warmMs\":[0.0007,0.0007,0.0007],\"nativeQueriesPerTick\":[2,0],\"singletonTicks\":1}]},{\"size\":8,\"valid\":true,\"staleRejected\":2,\"staleReturned\":0,\"stages\":[{\"coldMs\":[0.0639,0.1486,0.1486],\"warmMs\":[0.0004,0.001,0.001],\"nativeQueriesPerTick\":[4,4,1,0,0],\"singletonTicks\":3},{\"coldMs\":[0.0803,0.1683,0.1683],\"warmMs\":[0.0007,0.0033,0.0033],\"nativeQueriesPerTick\":[3,4,2,0,0],\"singletonTicks\":3},{\"coldMs\":[0.0274,0.085,0.085],\"warmMs\":[0.0002,0.0012,0.0012],\"nativeQueriesPerTick\":[3,4,2,0,0],\"singletonTicks\":3}]},{\"size\":32,\"valid\":true,\"staleRejected\":2,\"staleReturned\":0,\"stages\":[{\"coldMs\":[0.0529,0.3409,0.3638],\"warmMs\":[0.0004,0.001,0.0061],\"nativeQueriesPerTick\":[4,4,4,4,4,4,4,4,1,0,0,0,0,0,0,0,0],\"singletonTicks\":9},{\"coldMs\":[0.0528,0.3796,0.4656],\"warmMs\":[0.0005,0.0008,0.0011],\"nativeQueriesPerTick\":[3,4,4,4,4,4,4,4,2,0,0,0,0,0,0,0,0],\"singletonTicks\":9},{\"coldMs\":[0.028,0.078,0.1062],\"warmMs\":[0.0004,0.0008,0.001],\"nativeQueriesPerTick\":[3,4,4,4,4,4,4,4,2,0,0,0,0,0,0,0,0],\"singletonTicks\":9}]}]"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Cold/warm p50/p95/p99 ms by group and event. FIFO allows four requests per tick. An independent request must finish within nine ticks; superseded routes cannot escape. [{\"size\":1,\"valid\":true,\"staleRejected\":2,\"staleReturned\":0,\"stages\":[{\"coldMs\":[0.1331,0.1331,0.1331],\"warmMs\":[0.001,0.001,0.001],\"nativeQueriesPerTick\":[2,0],\"singletonTicks\":1},{\"coldMs\":[0.1572,0.1572,0.1572],\"warmMs\":[0.0006,0.0006,0.0006],\"nativeQueriesPerTick\":[2,0],\"singletonTicks\":1},{\"coldMs\":[0.0248,0.0248,0.0248],\"warmMs\":[0.0006,0.0006,0.0006],\"nativeQueriesPerTick\":[2,0],\"singletonTicks\":1}]},{\"size\":8,\"valid\":true,\"staleRejected\":2,\"staleReturned\":0,\"stages\":[{\"coldMs\":[0.0327,0.0507,0.0507],\"warmMs\":[0.0004,0.0006,0.0006],\"nativeQueriesPerTick\":[4,4,1,0,0],\"singletonTicks\":3},{\"coldMs\":[0.035,0.0716,0.0716],\"warmMs\":[0.0004,0.0008,0.0008],\"nativeQueriesPerTick\":[3,4,2,0,0],\"singletonTicks\":3},{\"coldMs\":[0.0175,0.0297,0.0297],\"warmMs\":[0.0005,0.0006,0.0006],\"nativeQueriesPerTick\":[3,4,2,0,0],\"singletonTicks\":3}]},{\"size\":32,\"valid\":true,\"staleRejected\":2,\"staleReturned\":0,\"stages\":[{\"coldMs\":[0.0301,0.0653,0.0928],\"warmMs\":[0.0004,0.0006,0.0006],\"nativeQueriesPerTick\":[4,4,4,4,4,4,4,4,1,0,0,0,0,0,0,0,0],\"singletonTicks\":9},{\"coldMs\":[0.0151,0.0402,0.1131],\"warmMs\":[0.0004,0.0006,0.014],\"nativeQueriesPerTick\":[3,4,4,4,4,4,4,4,2,0,0,0,0,0,0,0,0],\"singletonTicks\":9},{\"coldMs\":[0.0078,0.0124,0.0156],\"warmMs\":[0.0002,0.0005,0.0005],\"nativeQueriesPerTick\":[3,4,4,4,4,4,4,4,2,0,0,0,0,0,0,0,0],\"singletonTicks\":9}]}]"
+      }
+    },
+    {
+      "id": "GAME-24",
+      "title": "Partial route next to a sealed goal",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "The native partial prefix ends before the solid wall. The follower holds at its safe boundary: {\"safe\":true,\"stop\":[4.75,0.05,1],\"held\":true,\"distance\":0.8015609770940697,\"reachedPrefixEnd\":true,\"reachedGoal\":false}"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "The native partial prefix ends before the solid wall. The follower holds at its safe boundary: {\"safe\":true,\"stop\":[4.75,0.05000000074505806,1],\"held\":true,\"distance\":0.8015609771405451,\"reachedPrefixEnd\":true,\"reachedGoal\":false}"
+      }
+    },
+    {
+      "id": "GAME-25",
+      "title": "Goal tolerance widens accepted endpoints",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Native projected endpoint is 0.802 m from the sealed target. A 0.7 m tolerance refuses it and a 0.9 m tolerance accepts the safe position."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Native projected endpoint is 0.802 m from the sealed target. A 0.7 m tolerance refuses it and a 0.9 m tolerance accepts the safe position."
+      }
+    },
+    {
+      "id": "GAME-26",
+      "title": "Route around an avoid-only surface",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "The same native heightfield and endpoints use the marked ground when enabled. Only its polygon flags force a walkable detour; no obstacle was added."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "The same native heightfield and endpoints use the marked ground when enabled. Only its polygon flags force a walkable detour; no obstacle was added."
+      }
+    },
+    {
+      "id": "GAME-27",
+      "title": "Query against repeated updates",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "300 queries around 100 seeded blockers; 150 started while a worker reported a native tile build in progress. Invalid routes 0."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "300 queries around 100 seeded blockers; 150 started while a worker reported a native tile build in progress. Invalid routes 0."
+      }
+    },
+    {
+      "id": "GAME-28",
+      "title": "Rebuild completion fence",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "A finished tile patch from the superseded worker batch cannot satisfy the current fence. Only the last current tile publishes the new detour."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "A finished tile patch from the superseded worker batch cannot satisfy the current fence. Only the last current tile publishes the new detour."
+      }
+    },
+    {
+      "id": "GAME-29",
+      "title": "Navigation tile eviction and repopulation",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Leaving the streaming radius removes the native tile from lookup and route search. Returning recreates the route with a fresh reference."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Leaving the streaming radius removes the native tile from lookup and route search. Returning recreates the route with a fresh reference."
+      }
+    },
+    {
+      "id": "G01",
+      "title": "blocked corner",
+      "catalog": "ground",
+      "layer": "benchmark",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Neither the grid nor the surface permits corner cutting."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Neither the grid nor the surface permits corner cutting."
+      }
+    },
+    {
+      "id": "P01",
+      "title": "shortest path around a hole",
+      "catalog": "ground",
+      "layer": "benchmark",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "All segments avoid the hole; stretch 1.008 and 1.008."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "All segments avoid the hole; stretch 1.008 and 1.008."
+      }
+    },
+    {
+      "id": "P02",
+      "title": "tessellation invariance",
+      "catalog": "ground",
+      "layer": "benchmark",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Four tessellations: lengths 8.391, 8.391, 8.391, 8.391"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Four tessellations: lengths 8.391, 8.357, 8.391, 8.357"
+      }
+    },
+    {
+      "id": "P03",
+      "title": "clearance straddles threshold",
+      "catalog": "ground",
+      "layer": "benchmark",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Exact free-width oracle and swept clearance through a 1 cm bake with/without extra margin: [{\"width\":0.56,\"margin\":0,\"possible\":false,\"accepted\":false,\"clear\":false},{\"width\":0.64,\"margin\":0,\"possible\":true,\"accepted\":true,\"clear\":true},{\"width\":0.56,\"margin\":0.04,\"possible\":false,\"accepted\":false,\"clear\":false},{\"width\":0.64,\"margin\":0.04,\"possible\":false,\"accepted\":false,\"clear\":false}]"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Exact free-width oracle and swept clearance through a 1 cm bake with/without extra margin: [{\"width\":0.56,\"margin\":0,\"possible\":false,\"accepted\":false,\"clear\":false},{\"width\":0.64,\"margin\":0,\"possible\":true,\"accepted\":true,\"clear\":true},{\"width\":0.56,\"margin\":0.04,\"possible\":false,\"accepted\":false,\"clear\":false},{\"width\":0.64,\"margin\":0.04,\"possible\":false,\"accepted\":false,\"clear\":false}]"
+      }
+    },
+    {
+      "id": "P04",
+      "title": "short expensive vs long cheap surfaces",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Native area IDs distinguish the 6 m ×3 and about 10 m ×1 branches. The independent segment integral includes the shared connector costs and measures the weighted difference. {\"lengthsWithConnectors\":[8,12.041991535024756],\"costsWithConnectors\":[20,12.041991535024756],\"sampledAreas\":[6,0],\"costDifference\":7.958008464975244,\"chosenAreas\":[true,true]}"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Native area IDs distinguish the 6 m ×3 and about 10 m ×1 branches. The independent segment integral includes the shared connector costs and measures the weighted difference. {\"lengthsWithConnectors\":[8,12.006273742436862],\"costsWithConnectors\":[20,12.006273742436862],\"sampledAreas\":[6,0],\"costDifference\":7.993726257563138,\"chosenAreas\":[true,true]}"
+      }
+    },
+    {
+      "id": "P05",
+      "title": "stacked, gated directed traversal",
+      "catalog": "ground",
+      "layer": "planner",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Stacked floors, gated edge and authored return remain distinct."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Stacked floors, gated edge and authored return remain distinct."
+      }
+    },
+    {
+      "id": "P06",
+      "title": "static many-query scaling",
+      "catalog": "ground",
+      "layer": "benchmark",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Open-floor oracle and isolated answer cache: {\"matches\":4000,\"buildMs\":22.773700000001554,\"loadMs\":0.1728000000002794,\"bytes\":13525,\"firstQueryMs\":0.07280000000173459,\"workloads\":[{\"goalCount\":121,\"p50p95p99Ms\":[0.010300000001734588,0.017899999998917338,0.04530000000158907]},{\"goalCount\":5,\"p50p95p99Ms\":[0.013900000001740409,0.03110000000015134,0.09179999999832944]},{\"goalCount\":1,\"p50p95p99Ms\":[0.019499999998515705,0.02380000000266591,0.06120000000009895]}],\"cachedRepeatMs\":[0.00020000000222353265,0.00030000000333529897,0.0005999999993946403],\"nativeCalls\":1,\"baselineBytes\":{\"rss\":547078144,\"heapTotal\":268996608,\"heapUsed\":194764488,\"external\":70532507,\"arrayBuffers\":578549},\"sampledPeakBytes\":{\"rss\":547078144,\"heap\":194764488,\"external\":70540828},\"gcCount\":1,\"gcMs\":8.907700061798096}"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Open-floor oracle and isolated answer cache: {\"matches\":4000,\"buildMs\":4.770999999997002,\"loadMs\":0.10850000000209548,\"bytes\":2712,\"firstQueryMs\":0.1375000000007276,\"workloads\":[{\"goalCount\":121,\"p50p95p99Ms\":[0.020400000001245644,0.029200000000855653,0.10619999999835272]},{\"goalCount\":5,\"p50p95p99Ms\":[0.019799999998213025,0.024099999998725252,0.043600000000878936]},{\"goalCount\":1,\"p50p95p99Ms\":[0.020899999999528518,0.02449999999953434,0.040300000000570435]}],\"cachedRepeatMs\":[0.00020000000222353265,0.00029999999969732016,0.0004000000008090865],\"nativeCalls\":1,\"baselineBytes\":{\"rss\":541290496,\"heapTotal\":270401536,\"heapUsed\":167829136,\"external\":70540828,\"arrayBuffers\":484567},\"sampledPeakBytes\":{\"rss\":541773824,\"heap\":187185728,\"external\":70540828},\"gcCount\":1,\"gcMs\":0.9228000640869141}"
+      }
+    },
+    {
+      "id": "P07",
+      "title": "clutter-speed curves",
+      "catalog": "ground",
+      "layer": "benchmark",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "60 shared seeded maps. 30 Hz follower and swept circular capsule, arrival and independent grid time ratio: [{\"density\":0.1,\"reachable\":19,\"unreachable\":1,\"arrived\":19,\"collisions\":0,\"falselyReachable\":0,\"timeRatio\":0.9590622774872828},{\"density\":0.2,\"reachable\":20,\"unreachable\":0,\"arrived\":20,\"collisions\":0,\"falselyReachable\":0,\"timeRatio\":0.9459798763056735},{\"density\":0.3,\"reachable\":14,\"unreachable\":6,\"arrived\":14,\"collisions\":0,\"falselyReachable\":0,\"timeRatio\":0.910050008424036}]"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "60 shared seeded maps. 30 Hz follower and swept circular capsule, arrival and independent grid time ratio: [{\"density\":0.1,\"reachable\":19,\"unreachable\":1,\"arrived\":19,\"collisions\":0,\"falselyReachable\":0,\"timeRatio\":0.9590622875865096},{\"density\":0.2,\"reachable\":20,\"unreachable\":0,\"arrived\":20,\"collisions\":0,\"falselyReachable\":0,\"timeRatio\":0.9459798858957331},{\"density\":0.3,\"reachable\":14,\"unreachable\":6,\"arrived\":14,\"collisions\":0,\"falselyReachable\":0,\"timeRatio\":0.9100499928921345}]"
+      }
+    },
+    {
+      "id": "T01",
+      "title": "edge changes under an existing path",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "200 queries at start/live position match fresh Dijkstra. 100 snapshot acknowledgements 0.031 ms, invalidation 0.031 ms, requery 4.743 ms, swept recovery max 188 ticks; never entered a closed gate."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "200 queries at start/live position match fresh Dijkstra. 100 snapshot acknowledgements 0.022 ms, invalidation 0.023 ms, requery 4.700 ms, swept recovery max 187 ticks; never entered a closed gate."
+      }
+    },
+    {
+      "id": "T02",
+      "title": "wait for a safe doorway",
+      "catalog": "ground",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Time-expanded controller: waits two ticks, arrives at tick 4; no-wait and permanent blockage rejected"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Time-expanded controller: waits two ticks, arrives at tick 4; no-wait and permanent blockage rejected"
+      }
+    },
+    {
+      "id": "T03",
+      "title": "stopping distance under scheduled closure",
+      "catalog": "ground",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Integrated braking at ≤0.05 s stops after 2.00 m; predictive policy rejects 1 m approach"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Integrated braking at ≤0.05 s stops after 2.00 m; predictive policy rejects 1 m approach"
+      }
+    },
+    {
+      "id": "T04",
+      "title": "collision hidden between ticks",
+      "catalog": "ground",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Continuous sweep finds collision at t=0.5 s missed by endpoint samples; delayed departure clears both traces"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Continuous sweep finds collision at t=0.5 s missed by endpoint samples; delayed departure clears both traces"
+      }
+    },
+    {
+      "id": "T05",
+      "title": "weights change under load",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "101 native live-position queries matched the independent weighted branch oracle; five adjacent switches, remote changes left length and lane unchanged. Native query atomically exposes first and full points: max 0.187 ms."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "101 native live-position queries matched the independent weighted branch oracle; five adjacent switches, remote changes left length and lane unchanged. Native query atomically exposes first and full points: max 0.078 ms."
+      }
+    },
+    {
+      "id": "T06",
+      "title": "recurring moving obstacle through clutter",
+      "catalog": "ground",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Shared static layouts, 4 phases × 3 speeds, 30 Hz follower and swept circles. 143 waits prevented contact. 10% [{\"phase\":0,\"arrivals\":57,\"blocked\":3,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":1.5,\"arrivals\":57,\"blocked\":3,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":3,\"arrivals\":57,\"blocked\":3,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":4.5,\"arrivals\":57,\"blocked\":3,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0}]; 20% [{\"phase\":0,\"arrivals\":60,\"blocked\":0,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":1.5,\"arrivals\":60,\"blocked\":0,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":3,\"arrivals\":60,\"blocked\":0,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":4.5,\"arrivals\":60,\"blocked\":0,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0}]; 30% [{\"phase\":0,\"arrivals\":42,\"blocked\":18,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":1.5,\"arrivals\":42,\"blocked\":18,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":3,\"arrivals\":42,\"blocked\":18,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":4.5,\"arrivals\":42,\"blocked\":18,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0}]"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Shared static layouts, 4 phases × 3 speeds, 30 Hz follower and swept circles. 143 waits prevented contact. 10% [{\"phase\":0,\"arrivals\":57,\"blocked\":3,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":1.5,\"arrivals\":57,\"blocked\":3,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":3,\"arrivals\":57,\"blocked\":3,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":4.5,\"arrivals\":57,\"blocked\":3,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0}]; 20% [{\"phase\":0,\"arrivals\":60,\"blocked\":0,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":1.5,\"arrivals\":60,\"blocked\":0,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":3,\"arrivals\":60,\"blocked\":0,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":4.5,\"arrivals\":60,\"blocked\":0,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0}]; 30% [{\"phase\":0,\"arrivals\":42,\"blocked\":18,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":1.5,\"arrivals\":42,\"blocked\":18,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":3,\"arrivals\":42,\"blocked\":18,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0},{\"phase\":4.5,\"arrivals\":42,\"blocked\":18,\"falseRoutes\":0,\"stalls\":0,\"walls\":0,\"timeouts\":0,\"contacts\":0}]"
+      }
+    },
+    {
+      "id": "M01",
+      "title": "passing bay and opposing swap",
+      "catalog": "ground",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Joint-state BFS rejects two-node swap and solves passing-bay swap in 4 ticks"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Joint-state BFS rejects two-node swap and solves passing-bay swap in 4 ticks"
+      }
+    },
+    {
+      "id": "M02",
+      "title": "goal residency changes solvability",
+      "catalog": "ground",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Resident prevents transit, disappearance clears it in 2 ticks, explicit parking moves both agents to their goals"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Resident prevents transit, disappearance clears it in 2 ticks, explicit parking moves both agents to their goals"
+      }
+    },
+    {
+      "id": "M03",
+      "title": "cyclic traffic vs swaps",
+      "catalog": "ground",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Joint-state rules permit one-tick three-agent rotation and reject a head-on edge swap"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Joint-state rules permit one-tick three-agent rotation and reject a head-on edge swap"
+      }
+    },
+    {
+      "id": "M05",
+      "title": "dense antipodal circle and precision",
+      "catalog": "ground",
+      "layer": "benchmark",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "48 native sweeps with a 0.06 m steering margin; completed fraction 0.00–1.00; unsafe sweeps 0; min gap 0.6380 m; max stall 11.37 s; max p95 0.0530 ms/agent"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "48 native sweeps with a 0.06 m steering margin; completed fraction 0.00–1.00; unsafe sweeps 0; min gap 0.6147 m; max stall 8.22 s; max p95 0.0090 ms/agent"
+      }
+    },
+    {
+      "id": "M06",
+      "title": "crossing flows and gate event",
+      "catalog": "ground",
+      "layer": "benchmark",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Native incremental rebuild with controlled entry and parking: {\"settled\":true,\"probeStates\":\"101\",\"motionRetained\":{\"drift\":0,\"velocityReset\":0},\"events\":[{\"closed\":true,\"requestedAt\":1.4333333333333333,\"rebuiltAfterSeconds\":0.36666666666666664,\"tiles\":12,\"replanned\":32,\"completedQueries\":32,\"movingAtRequest\":26},{\"closed\":false,\"requestedAt\":11.433333333333334,\"rebuiltAfterSeconds\":0.36666666666666664,\"tiles\":12,\"replanned\":32,\"completedQueries\":32,\"movingAtRequest\":15}],\"safety\":true,\"contactTicks\":0,\"gateTicks\":0,\"gateTicksWhileUpdating\":0,\"minDistance\":0.5046560985243127,\"progress\":true,\"completed\":[8,8,8,8],\"byOriginalLane\":[16,16],\"waitSecondsPerArm\":[24.66666666666705,81.6666666666646,65.79999999999883,114.73333333332938],\"maxBacklog\":32,\"longestStallSeconds\":0.03333333333333333,\"longestNoArrivalSeconds\":5.3,\"recoverySeconds\":0.6,\"wrongComplete\":0,\"rejectedRequests\":0}. Native crowd-only baseline (fail): {\"settled\":true,\"probeStates\":\"101\",\"motionRetained\":{\"drift\":0,\"velocityReset\":0},\"events\":[{\"closed\":true,\"requestedAt\":1.4333333333333333,\"rebuiltAfterSeconds\":0.36666666666666664,\"tiles\":12,\"replanned\":32,\"completedQueries\":32,\"movingAtRequest\":32},{\"closed\":false,\"requestedAt\":11.433333333333334,\"rebuiltAfterSeconds\":0.36666666666666664,\"tiles\":12,\"replanned\":32,\"completedQueries\":32,\"movingAtRequest\":25}],\"safety\":false,\"contactTicks\":294,\"gateTicks\":11,\"gateTicksWhileUpdating\":10,\"minDistance\":0.3119018565588312,\"progress\":false,\"completed\":[1,0,3,0],\"byOriginalLane\":[2,2],\"waitSecondsPerArm\":[40.93333333333357,42.36666666666682,26.033333333333786,37.800000000000416],\"maxBacklog\":32,\"longestStallSeconds\":0,\"longestNoArrivalSeconds\":16.933333333333334,\"recoverySeconds\":5.5,\"wrongComplete\":0,\"rejectedRequests\":0}"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Native incremental rebuild with controlled entry and parking: {\"settled\":true,\"probeStates\":\"101\",\"motionRetained\":{\"drift\":0,\"velocityReset\":0},\"events\":[{\"closed\":true,\"requestedAt\":1.4333333333333333,\"rebuiltAfterSeconds\":0.36666666666666664,\"tiles\":12,\"replanned\":32,\"completedQueries\":32,\"movingAtRequest\":26},{\"closed\":false,\"requestedAt\":11.433333333333334,\"rebuiltAfterSeconds\":0.36666666666666664,\"tiles\":12,\"replanned\":32,\"completedQueries\":32,\"movingAtRequest\":15}],\"safety\":true,\"contactTicks\":0,\"gateTicks\":0,\"gateTicksWhileUpdating\":0,\"minDistance\":0.5046560985243127,\"progress\":true,\"completed\":[8,8,8,8],\"byOriginalLane\":[16,16],\"waitSecondsPerArm\":[24.66666666666705,81.6666666666646,65.79999999999883,114.73333333332938],\"maxBacklog\":32,\"longestStallSeconds\":0.03333333333333333,\"longestNoArrivalSeconds\":5.3,\"recoverySeconds\":0.6,\"wrongComplete\":0,\"rejectedRequests\":0}. Native crowd-only baseline (fail): {\"settled\":true,\"probeStates\":\"101\",\"motionRetained\":{\"drift\":0,\"velocityReset\":0},\"events\":[{\"closed\":true,\"requestedAt\":1.4333333333333333,\"rebuiltAfterSeconds\":0.36666666666666664,\"tiles\":12,\"replanned\":32,\"completedQueries\":32,\"movingAtRequest\":32},{\"closed\":false,\"requestedAt\":11.433333333333334,\"rebuiltAfterSeconds\":0.36666666666666664,\"tiles\":12,\"replanned\":32,\"completedQueries\":32,\"movingAtRequest\":30}],\"safety\":false,\"contactTicks\":246,\"gateTicks\":9,\"gateTicksWhileUpdating\":9,\"minDistance\":0.3935192317558517,\"progress\":false,\"completed\":[4,3,4,3],\"byOriginalLane\":[9,5],\"waitSecondsPerArm\":[16.03333333333329,23.80000000000034,23.966666666667017,26.46666666666714],\"maxBacklog\":32,\"longestStallSeconds\":0,\"longestNoArrivalSeconds\":14.766666666666666,\"recoverySeconds\":3.3333333333333335,\"wrongComplete\":0,\"rejectedRequests\":0}"
+      }
+    },
+    {
+      "id": "GAME-T01",
+      "title": "Разбег из неподходящей позы",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Passed required variants: ready, side-on, side-on-minus, side-on-plus, wall",
+        "metrics": {
+          "ticks": 302,
+          "variants": 5
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Passed required variants: ready, side-on, side-on-minus, side-on-plus, wall",
+        "metrics": {
+          "ticks": 302,
+          "variants": 5
+        }
+      }
+    },
+    {
+      "id": "GAME-T02",
+      "title": "Пролёт через область цели без посадки",
+      "catalog": "advanced-variant",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Only descending foot contact completed the jump. Replan started at the measured lower support."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Only descending foot contact completed the jump. Replan started at the measured lower support."
+      }
+    },
+    {
+      "id": "GAME-T03",
+      "title": "Выход из приседа вплотную к рву",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Passed required variants: clear-beam, moving-beam",
+        "metrics": {
+          "ticks": 72,
+          "variants": 2
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Passed required variants: clear-beam, moving-beam",
+        "metrics": {
+          "ticks": 72,
+          "variants": 2
+        }
+      }
+    },
+    {
+      "id": "GAME-T04",
+      "title": "Касание пусковой платформы по событию",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "A 10 cm miss did not fire. The matching physical pad fired once even with repeated events."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "A 10 cm miss did not fire. The matching physical pad fired once even with repeated events."
+      }
+    },
+    {
+      "id": "GAME-T05",
+      "title": "Импульс перескочил промежуточные точки",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Physical arrival can consume the second pad past waypoints. It cannot consume a skipped switch or replay the first pad."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Physical arrival can consume the second pad past waypoints. It cannot consume a skipped switch or replay the first pad."
+      }
+    },
+    {
+      "id": "GAME-T06",
+      "title": "Боковой сброс и восстановление посадки",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Touchdowns and routes around the gap: left/target/right, complete:13/complete:13"
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Touchdowns and routes around the gap: left/target/right, complete:13/complete:13"
+      }
+    },
+    {
+      "id": "GAME-T07",
+      "title": "Ресурс закончился после поиска",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Sprint spent the planned stamina. The takeoff guard rejected, waited on the ledge, or consumed exactly one jump."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Sprint spent the planned stamina. The takeoff guard rejected, waited on the ledge, or consumed exactly one jump."
+      }
+    },
+    {
+      "id": "GAME-T08",
+      "title": "Перелезание за нужную полку",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Passed required variants: clear, wrong-ledge",
+        "metrics": {
+          "ticks": 158,
+          "variants": 2
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Passed required variants: clear, wrong-ledge",
+        "metrics": {
+          "ticks": 159,
+          "variants": 2
+        }
+      }
+    },
+    {
+      "id": "GAME-T09",
+      "title": "Зацеп есть, но ставить ноги некуда",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "The hand pose reached all three profiles. Foot placement corrected onto the narrow flat shelf, then rejected the slope and rear wall."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "The hand pose reached all three profiles. Foot placement corrected onto the narrow flat shelf, then rejected the slope and rear wall."
+      }
+    },
+    {
+      "id": "GAME-T10",
+      "title": "Перелезание только с вершины прыжка",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "The low barrier accepted a running grab. The high grab was in range at the apex, outside range two 30 Hz ticks earlier/later."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "The low barrier accepted a running grab. The high grab was in range at the apex, outside range two 30 Hz ticks earlier/later."
+      }
+    },
+    {
+      "id": "GAME-T11",
+      "title": "Перелезть, проскользить и сразу перепрыгнуть",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "The low beam delays standing. A late brake preserves standing clearance but leaves too little momentum for the final gap."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "The low beam delays standing. A late brake preserves standing clearance but leaves too little momentum for the final gap."
+      }
+    },
+    {
+      "id": "GAME-T12",
+      "title": "Боковой контакт со стеной и отскок",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Only an airborne oblique contact on a continuous wall reached the deck. With the shortcut rejected, the planner found the walkaround."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Only an airborne oblique contact on a continuous wall reached the deck. With the shortcut rejected, the planner found the walkaround."
+      }
+    },
+    {
+      "id": "GAME-T13",
+      "title": "Лестница доступна только с правильной стороны",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Passed required variants: front-approach, side-approach, behind-approach",
+        "metrics": {
+          "ticks": 178,
+          "variants": 3
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Passed required variants: front-approach, side-approach, behind-approach",
+        "metrics": {
+          "ticks": 178,
+          "variants": 3
+        }
+      }
+    },
+    {
+      "id": "GAME-T14",
+      "title": "Физика подхватила нисходящую лестницу раньше цели",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Early attachment took over only the matching descending route. A wrong ladder resolved to its own reachable exit."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Early attachment took over only the matching descending route. A wrong ladder resolved to its own reachable exit."
+      }
+    },
+    {
+      "id": "GAME-T15",
+      "title": "Верх лестницы ещё не конец перехода",
+      "catalog": "advanced-variant",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Passed required variants: beam-exit-open, beam-exit-blocked",
+        "metrics": {
+          "ticks": 273,
+          "variants": 2
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Passed required variants: beam-exit-open, beam-exit-blocked",
+        "metrics": {
+          "ticks": 273,
+          "variants": 2
+        }
+      }
+    },
+    {
+      "id": "GAME-T16",
+      "title": "Локальное исключение после повторных промахов",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Three measured misses followed by a native rear bypass at 3 s: miss/miss/miss/walk-detour. Same-revision peer: arrived; refreshed revision: arrived."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Three measured misses followed by a native rear bypass at 3 s: miss/miss/miss/walk-detour. Same-revision peer: arrived; refreshed revision: arrived."
+      }
+    },
+    {
+      "id": "GAME-T17",
+      "title": "Посадка соскользнула, попытка потратила время",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Measured ascent/slip/recovery at 60 Hz. A successful retry charges the entire first attempt; two slips spend the budget and walk the supported side route."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Measured ascent/slip/recovery at 60 Hz. A successful retry charges the entire first attempt; two slips spend the budget and walk the supported side route."
+      }
+    },
+    {
+      "id": "TALK-T01",
+      "title": "Разбег зависит от состояния в точке старта",
+      "catalog": "advanced-variant",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Passed required variants: ready, too-slow, build-speed",
+        "metrics": {
+          "ticks": 74,
+          "variants": 3
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Passed required variants: ready, too-slow, build-speed",
+        "metrics": {
+          "ticks": 74,
+          "variants": 3
+        }
+      }
+    },
+    {
+      "id": "TALK-T02",
+      "title": "Та же высота прыжка, разная дальность из-за быстрого падения",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "The same one-metre apex gave different landing distances. The profile change bypassed the cached connection for the same mesh revision."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "The same one-metre apex gave different landing distances. The profile change bypassed the cached connection for the same mesh revision."
+      }
+    },
+    {
+      "id": "TALK-T03",
+      "title": "Короткий прыжок с риском против длинного надёжного",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Deterministic replay yielded three of five short landings and five of five long landings. Attempts outside takeoff support counted as failures."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Deterministic replay yielded three of five short landings and five of five long landings. Attempts outside takeoff support counted as failures."
+      }
+    },
+    {
+      "id": "TALK-T04",
+      "title": "Два корректных прыжка образуют непроходимую цепочку",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Passed required variants: room-to-brake, short-landing",
+        "metrics": {
+          "ticks": 78,
+          "variants": 2
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Passed required variants: room-to-brake, short-landing",
+        "metrics": {
+          "ticks": 78,
+          "variants": 2
+        }
+      }
+    },
+    {
+      "id": "TALK-T05",
+      "title": "Ускоритель и двойной прыжок через этаж",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Only the boost and one available midair impulse reached the roof near 1.283 seconds. Ground contact restored the spent action."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Only the boost and one available midair impulse reached the roof near 1.283 seconds. Ground contact restored the spent action."
+      }
+    },
+    {
+      "id": "TALK-T06",
+      "title": "Генератор 3D-фикстур с доказательством проходимости",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Motion-first seed 1897: {\"firstCommand\":{\"velocity\":[4.192813731776551,4.15,1.5549775077030064],\"time\":0.76},\"middle\":[5.686538436150178,0.5160000000000005,3.181782905854285],\"turnTicks\":40,\"secondCommand\":{\"velocity\":[-4.1277815971290694,4.05,3.5865495634730906],\"time\":0.71},\"goal\":[2.7558135021885386,0.871,5.72823309592018]}. Removing the intermediate support broke first contact and native reachability despite unchanged authored links."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Motion-first seed 1897: {\"firstCommand\":{\"velocity\":[4.192813731776551,4.15,1.5549775077030064],\"time\":0.76},\"middle\":[5.686538436150178,0.5160000000000005,3.181782905854285],\"turnTicks\":40,\"secondCommand\":{\"velocity\":[-4.1277815971290694,4.05,3.5865495634730906],\"time\":0.71},\"goal\":[2.7558135021885386,0.871,5.72823309592018]}. Removing the intermediate support broke first contact and native reachability despite unchanged authored links."
+      }
+    },
+    {
+      "id": "TALK-T07",
+      "title": "Свободная траектория vault без опоры для руки",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Passed required variants: clear, missing-grip, low-opening, narrow-landing, no-grip-low, no-grip-narrow, low-narrow, all-blocked, remove-handhold",
+        "metrics": {
+          "ticks": 626,
+          "variants": 9
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Passed required variants: clear, missing-grip, low-opening, narrow-landing, no-grip-low, no-grip-narrow, low-narrow, all-blocked, remove-handhold",
+        "metrics": {
+          "ticks": 622,
+          "variants": 9
+        }
+      }
+    },
+    {
+      "id": "TALK-T08",
+      "title": "Тонкая полка между пробами",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "The swept approach found the first fitting centre across eight shelf phases. Fixed probes missed some valid phases, and narrow supports were rejected."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "The swept approach found the first fitting centre across eight shelf phases. Fixed probes missed some valid phases, and narrow supports were rejected."
+      }
+    },
+    {
+      "id": "TALK-T09",
+      "title": "Mantle перехватывает уже начатый прыжок",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "The same reachable hand pose preserved an ascending jump and allowed a requested grab on descent."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "The same reachable hand pose preserved an ascending jump and allowed a requested grab on descent."
+      }
+    },
+    {
+      "id": "TALK-T10",
+      "title": "Поисковый зонд видит скрытую комнату, капсула не проходит",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Passed required variants: window-low, window-high",
+        "metrics": {
+          "ticks": 51,
+          "variants": 2
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Passed required variants: window-low, window-high",
+        "metrics": {
+          "ticks": 51,
+          "variants": 2
+        }
+      }
+    },
+    {
+      "id": "TALK-T11",
+      "title": "Цепочка «вис → вис» без возврата на пол",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Passed required variants: clear, missing-transfer",
+        "metrics": {
+          "ticks": 142,
+          "variants": 2
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Passed required variants: clear, missing-transfer",
+        "metrics": {
+          "ticks": 142,
+          "variants": 2
+        }
+      }
+    },
+    {
+      "id": "TALK-T12",
+      "title": "Точка входа валидна только вместе с направлением и клипом",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Overlapping zones resolved by the valid pose and clip. A 14° correction fit, a 16° correction failed, and turning toward the nearer zone hit the wall."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Overlapping zones resolved by the valid pose and clip. A 14° correction fit, a 16° correction failed, and turning toward the nearer zone hit the wall."
+      }
+    },
+    {
+      "id": "TALK-T13",
+      "title": "Автогенерация не раздувает граф и сохраняет необходимые переходы",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Twenty-four redundant links were pruned with a cost bound. The gap and conditional-door backup remained necessary and reachable."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Twenty-four redundant links were pruned with a cost bound. The gap and conditional-door backup remained necessary and reachable."
+      }
+    },
+    {
+      "id": "TALK-T14",
+      "title": "Падение после vault сбрасывает переносимый импульс",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "The measured landing drop retained horizontal motion on the shallow vault and reset it on the deep vault, changing the next jump outcome."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "The measured landing drop retained horizontal motion on the shallow vault and reset it on the deep vault, changing the next jump outcome."
+      }
+    },
+    {
+      "id": "TALK-T15",
+      "title": "Поздняя коррекция прыжка за пределом управляемости",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Early observation corrected the target approach. The later observation remained outside the landing interval and landed below without teleportation."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Early observation corrected the target approach. The later observation remained outside the landing interval and landed below without teleportation."
+      }
+    },
+    {
+      "id": "EXEC-T01",
+      "title": "Отмена запроса в двух фазах прыжка",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Passed required variants: clear, cancel-before, cancel-airborne",
+        "metrics": {
+          "ticks": 156,
+          "variants": 3
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Passed required variants: clear, cancel-before, cancel-airborne",
+        "metrics": {
+          "ticks": 156,
+          "variants": 3
+        }
+      }
+    },
+    {
+      "id": "EXEC-T02",
+      "title": "Позднее завершение отменённого перехода",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Generation and attempt survive ID reuse and teleport. Terminal outcomes are abort, abort, finish."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Generation and attempt survive ID reuse and teleport. Terminal outcomes are abort, abort, finish."
+      }
+    },
+    {
+      "id": "EXEC-T03",
+      "title": "Один источник перемещения и возврат в avoidance",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "The jump and blocked safe descent are sole motion owners while the peer triggers steering proposals. Walk resumes on support with the previous avoidance setting."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "The jump and blocked safe descent are sole motion owners while the peer triggers steering proposals. Walk resumes on support with the previous avoidance setting."
+      }
+    },
+    {
+      "id": "EXEC-T04",
+      "title": "Повторный вход из события waypoint",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "The follower reached the ladder. Reentrant and next-tick duplicate waypoints issued one real upstairs query after commit."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "The follower reached the ladder. Reentrant and next-tick duplicate waypoints issued one real upstairs query after commit."
+      }
+    },
+    {
+      "id": "EXEC-T05",
+      "title": "Реверсивный переход и локальные координаты",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "One reserved ladder ID climbs and descends from the opposite endpoints in XZ. World events: enter 8.00/0.00/8.00, exit 8.35/2.00/8.20, enter 8.35/2.00/8.20, exit 8.00/0.00/8.00."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "One reserved ladder ID climbs and descends from the opposite endpoints in XZ. World events: enter 8.00/0.00/8.00, exit 8.35/2.00/8.20, enter 8.35/2.00/8.20, exit 8.00/0.00/8.00."
+      }
+    },
+    {
+      "id": "EXEC-T06",
+      "title": "Широкий переход с несколькими точками приземления",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "One segment action clipped to 0.00–0.29 and 0.69–1.00; native matched slots true; swept capsule gap 1.900 m; obstacle contacts 0; closure leaves no slot."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "One segment action clipped to 0.00–0.29 and 0.69–1.00; native matched slots true; swept capsule gap 1.900 m; obstacle contacts 0; closure leaves no slot."
+      }
+    },
+    {
+      "id": "EXEC-T07",
+      "title": "Встречная очередь на однополосной лестнице",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Passed required variants: solo, clear, clear-reversed, cancel-reservation",
+        "metrics": {
+          "ticks": 1377,
+          "variants": 4
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Passed required variants: solo, clear, clear-reversed, cancel-reservation",
+        "metrics": {
+          "ticks": 1377,
+          "variants": 4
+        }
+      }
+    },
+    {
+      "id": "EXEC-T08",
+      "title": "Лестница свободна, сход занят",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Passed required variants: blocked-exit, exit-timeout",
+        "metrics": {
+          "ticks": 267,
+          "variants": 2
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Passed required variants: blocked-exit, exit-timeout",
+        "metrics": {
+          "ticks": 267,
+          "variants": 2
+        }
+      }
+    },
+    {
+      "id": "EXEC-T09",
+      "title": "Привязка к движущейся опоре при ожидании",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "All 15 moving-support snapshots were used despite concurrent native walk queries (1,2,3,4,5,6,7,8,9,10,11,12,13,14,15). The final route originates at the measured world contact."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "All 15 moving-support snapshots were used despite concurrent native walk queries (1,2,3,4,5,6,7,8,9,10,11,12,13,14,15). The final route originates at the measured world contact."
+      }
+    },
+    {
+      "id": "EXEC-T10",
+      "title": "Прыжок вдоль стены, ложный контакт пола",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "The grounded run-up and upward sweep hit the wall. Midair retrigger was refused, the ascent matched independent ballistics, and exactly one genuine landing fired."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "The grounded run-up and upward sweep hit the wall. Midair retrigger was refused, the ascent matched independent ballistics, and exactly one genuine landing fired."
+      }
+    },
+    {
+      "id": "EXEC-T11",
+      "title": "Касание кромки при посадке",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Both enter waypoint tolerance. The supported descent lands on the deck, while the observed side hit slides out and lands on the lower floor."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Both enter waypoint tolerance. The supported descent lands on the deck, while the observed side hit slides out and lands on the lower floor."
+      }
+    },
+    {
+      "id": "EXEC-T12",
+      "title": "Ложный автоподъём вдоль стены",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "At 30, 60 and 120 Hz, persistent side contact preserves 5 m of tangential displacement and never starts an autostep."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "At 30, 60 and 120 Hz, persistent side contact preserves 5 m of tangential displacement and never starts an autostep."
+      }
+    },
+    {
+      "id": "EXEC-T13",
+      "title": "Ступень подходящей высоты с непригодным верхом",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Identical step heights. The short top refuses atomically; moving the barrier back admits a supported autostep."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Identical step heights. The short top refuses atomically; moving the barrier back admits a supported autostep."
+      }
+    },
+    {
+      "id": "EXEC-T14",
+      "title": "Исчезнувшая посадочная поверхность после отрыва",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Passed required variants: clear, remove-landing",
+        "metrics": {
+          "ticks": 115,
+          "variants": 2
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Passed required variants: clear, remove-landing",
+        "metrics": {
+          "ticks": 115,
+          "variants": 2
+        }
+      }
+    },
+    {
+      "id": "EXEC-T15",
+      "title": "Анимация закончилась, корпус не дошёл",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Early/late clips cannot settle a mantle before position, facing and support match. A post-grab obstruction returns to safe ground without a snap."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Early/late clips cannot settle a mantle before position, facing and support match. A post-grab obstruction returns to safe ground without a snap."
+      }
+    },
+    {
+      "id": "EXEC-T16",
+      "title": "Два близких перехода, обязательная промежуточная опора",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Passed required variants: room-to-brake, close-waypoints, close-waypoints-60hz",
+        "metrics": {
+          "ticks": 194,
+          "variants": 3
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Passed required variants: room-to-brake, close-waypoints, close-waypoints-60hz",
+        "metrics": {
+          "ticks": 194,
+          "variants": 3
+        }
+      }
+    },
+    {
+      "id": "SDK-T01",
+      "title": "Подтверждение перехвата пришло через тик",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "adapted",
+      "navcat": {
+        "status": "pass",
+        "detail": "Passed required variants: stale-probe",
+        "metrics": {
+          "ticks": 46,
+          "variants": 1
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Passed required variants: stale-probe",
+        "metrics": {
+          "ticks": 46,
+          "variants": 1
+        }
+      }
+    },
+    {
+      "id": "SDK-T02",
+      "title": "Запечённая точка посадки ещё без коллайдера",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "adapted",
+      "navcat": {
+        "status": "pass",
+        "detail": "A real pre-baked route exists. Synthetic SDK asset and collider signals independently gate launch; Explorer asset loading is outside this test."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "A real pre-baked route exists. Synthetic SDK asset and collider signals independently gate launch; Explorer asset loading is outside this test."
+      }
+    },
+    {
+      "id": "SDK-T03",
+      "title": "Два игрока на посадке без уникальных ID луча",
+      "catalog": "advanced",
+      "layer": "controller",
+      "coverage": "adapted",
+      "navcat": {
+        "status": "pass",
+        "detail": "Synthetic ray results use sample position and current sequence: duplicate remote-avatar ID 0 does not release the wrong landing zone."
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Synthetic ray results use sample position and current sequence: duplicate remote-avatar ID 0 does not release the wrong landing zone."
+      }
+    },
+    {
+      "id": "SDK-T04",
+      "title": "Переход между пространствами координат на поручне",
+      "catalog": "advanced",
+      "layer": "integration",
+      "coverage": "adapted",
+      "navcat": {
+        "status": "pass",
+        "detail": "Passed required variants: rotating-grip",
+        "metrics": {
+          "ticks": 156,
+          "variants": 1
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Passed required variants: rotating-grip",
+        "metrics": {
+          "ticks": 156,
+          "variants": 1
+        }
+      }
+    },
+    {
+      "id": "RECIPE-GLB-MASKS",
+      "title": "Pointer-only glass and a hidden physics wall",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "The named physical mesh forces a continuously clear bypass. Without the bypass the goal is unreachable. Replacing the collider with the visible mesh leaves a route crossing the physical wall. A corner-cut path fails the sweep. {\"selected\":[\"barrier_collider\"],\"wrongSelection\":[\"glass\"],\"directZ\":3,\"aroundZ\":4.7,\"sweptClear\":true,\"sealed\":\"unreachable\",\"wrongZ\":3,\"cornerControl\":true}",
+        "metrics": {
+          "recipeBakeMs": 37.26559999999881,
+          "recipeBakeCount": 4,
+          "recipeQueryMs": 0.23500000000785803,
+          "recipeQueryCount": 4,
+          "geometrySelectionMs": 1.2721000000019558,
+          "geometrySelections": 3
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "The named physical mesh forces a continuously clear bypass. Without the bypass the goal is unreachable. Replacing the collider with the visible mesh leaves a route crossing the physical wall. A corner-cut path fails the sweep. {\"selected\":[\"barrier_collider\"],\"wrongSelection\":[\"glass\"],\"directZ\":3,\"aroundZ\":4.699999809265137,\"sweptClear\":true,\"sealed\":\"unreachable\",\"wrongZ\":3,\"cornerControl\":true}",
+        "metrics": {
+          "recipeBakeMs": 11.265499999994063,
+          "recipeBakeCount": 4,
+          "recipeQueryMs": 0.17709999999351567,
+          "recipeQueryCount": 4,
+          "geometrySelectionMs": 0.5877000000036787,
+          "geometrySelections": 3
+        }
+      }
+    },
+    {
+      "id": "RECIPE-BAKE-FRESHNESS",
+      "title": "Refresh a bake after editing a GLB in place",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Only the authoring geometry and bake settings are hashed. {\"route\":\"complete\",\"recolorCacheHit\":true,\"changedGeometry\":\"unreachable\",\"movedCacheHit\":false,\"pathOnlyWouldAcceptStale\":true,\"byteHashWouldRebakeRecolor\":true}",
+        "metrics": {
+          "recipeBakeMs": 30.780700000010256,
+          "recipeBakeCount": 3,
+          "recipeQueryMs": 0.539600000003702,
+          "recipeQueryCount": 5,
+          "geometryFingerprintMs": 2.7842000000018743,
+          "fingerprintCount": 4
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Only the authoring geometry and bake settings are hashed. {\"route\":\"complete\",\"recolorCacheHit\":true,\"changedGeometry\":\"unreachable\",\"movedCacheHit\":false,\"pathOnlyWouldAcceptStale\":true,\"byteHashWouldRebakeRecolor\":true}",
+        "metrics": {
+          "recipeBakeMs": 11.639899999994668,
+          "recipeBakeCount": 3,
+          "recipeQueryMs": 0.2895999999891501,
+          "recipeQueryCount": 5,
+          "geometryFingerprintMs": 1.3383000000103493,
+          "fingerprintCount": 4
+        }
+      }
+    },
+    {
+      "id": "RECIPE-CLICK-FLOOR",
+      "title": "Pick the clicked floor from a ray hit",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Injected SDK-shaped hits select both floors at equal XZ, ignore decoration and preserve the goal on a miss. Dropping Y produces a valid route to the wrong floor. {\"low\":{\"floor\":\"lower\",\"point\":[8,0,11]},\"high\":{\"floor\":\"upper\",\"point\":[8,3,11]},\"preserved\":true,\"flatEnd\":[8,0.05,11]}",
+        "metrics": {
+          "recipeBakeMs": 132.83980000000156,
+          "recipeBakeCount": 1,
+          "recipeQueryMs": 0.3775999999998021,
+          "recipeQueryCount": 3,
+          "destinationSelectionMs": 0.3039000000062515,
+          "destinationSelections": 4
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Injected SDK-shaped hits select both floors at equal XZ, ignore decoration and preserve the goal on a miss. Dropping Y produces a valid route to the wrong floor. {\"low\":{\"floor\":\"lower\",\"point\":[8,0,11]},\"high\":{\"floor\":\"upper\",\"point\":[8,3,11]},\"preserved\":true,\"flatEnd\":[8,0.05000000074505806,11]}",
+        "metrics": {
+          "recipeBakeMs": 37.50419999999576,
+          "recipeBakeCount": 1,
+          "recipeQueryMs": 0.17489999999816064,
+          "recipeQueryCount": 3,
+          "destinationSelectionMs": 0.10809999999764841,
+          "destinationSelections": 4
+        }
+      }
+    },
+    {
+      "id": "RECIPE-RAYCAST",
+      "title": "Reject a navmesh shortcut to another floor",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "[{\"variant\":\"upper\",\"verdict\":\"pass\",\"detail\":\"The horizontal ray reaches both XZ targets. The polygon check accepts only the same-floor shortcut.\"},{\"variant\":\"lower\",\"verdict\":\"pass\",\"detail\":\"The horizontal ray reaches both XZ targets. The polygon check accepts only the same-floor shortcut.\"},{\"variant\":\"wall\",\"verdict\":\"pass\",\"detail\":\"Lower wall stops the navmesh ray. This layout has no alternative route.\"}]",
+        "metrics": {
+          "upper.bakes": 1,
+          "upper.shortcutQueries": 2,
+          "upper.routeQueries": 1,
+          "upper.lowerRayPolygons": 7,
+          "upper.upperRayPolygons": 7,
+          "upper.travelledMetres": 21.966615373987608,
+          "upper.scenarioSeconds": 9.984825169994375,
+          "upper.motionViolations": 0,
+          "upper.bakeMs": 45.76180000000022,
+          "upper.queryMs": 0.5362999999997555,
+          "upper.ticks": 300,
+          "lower.bakes": 1,
+          "lower.shortcutQueries": 2,
+          "lower.routeQueries": 1,
+          "lower.lowerRayPolygons": 7,
+          "lower.upperRayPolygons": 7,
+          "lower.travelledMetres": 3.1000000000000005,
+          "lower.scenarioSeconds": 1.4090909090909092,
+          "lower.motionViolations": 0,
+          "lower.bakeMs": 47.93729999999778,
+          "lower.queryMs": 0.3079000000070664,
+          "lower.ticks": 43,
+          "wall.bakes": 1,
+          "wall.shortcutQueries": 2,
+          "wall.routeQueries": 1,
+          "wall.lowerRayPolygons": 1,
+          "wall.upperRayPolygons": 1,
+          "wall.travelledMetres": 0,
+          "wall.scenarioSeconds": 0.8999999999999999,
+          "wall.motionViolations": 0,
+          "wall.bakeMs": 48.96110000000044,
+          "wall.queryMs": 0.25660000000789296,
+          "wall.ticks": 27
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "[{\"variant\":\"upper\",\"verdict\":\"pass\",\"detail\":\"The horizontal ray reaches both XZ targets. The polygon check accepts only the same-floor shortcut.\"},{\"variant\":\"lower\",\"verdict\":\"pass\",\"detail\":\"The horizontal ray reaches both XZ targets. The polygon check accepts only the same-floor shortcut.\"},{\"variant\":\"wall\",\"verdict\":\"pass\",\"detail\":\"Lower wall stops the navmesh ray. This layout has no alternative route.\"}]",
+        "metrics": {
+          "upper.bakes": 1,
+          "upper.shortcutQueries": 2,
+          "upper.routeQueries": 1,
+          "upper.lowerRayPolygons": 7,
+          "upper.upperRayPolygons": 7,
+          "upper.travelledMetres": 22.11813251143121,
+          "upper.scenarioSeconds": 10.053696596105103,
+          "upper.motionViolations": 0,
+          "upper.bakeMs": 15.923699999999371,
+          "upper.queryMs": 1.7250000000058208,
+          "upper.ticks": 302,
+          "lower.bakes": 1,
+          "lower.shortcutQueries": 2,
+          "lower.routeQueries": 1,
+          "lower.lowerRayPolygons": 7,
+          "lower.upperRayPolygons": 7,
+          "lower.travelledMetres": 3.1000000000000005,
+          "lower.scenarioSeconds": 1.4090909090909092,
+          "lower.motionViolations": 0,
+          "lower.bakeMs": 14.735599999999977,
+          "lower.queryMs": 0.3656000000119093,
+          "lower.ticks": 43,
+          "wall.bakes": 1,
+          "wall.shortcutQueries": 2,
+          "wall.routeQueries": 1,
+          "wall.lowerRayPolygons": 1,
+          "wall.upperRayPolygons": 1,
+          "wall.travelledMetres": 0,
+          "wall.scenarioSeconds": 0.8999999999999999,
+          "wall.motionViolations": 0,
+          "wall.bakeMs": 13.337500000001455,
+          "wall.queryMs": 0.28710000000864966,
+          "wall.ticks": 27
+        }
+      }
+    },
+    {
+      "id": "RECIPE-SWING-DOOR",
+      "title": "Wait outside a swinging door's arc",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "[{\"variant\":\"pocket\",\"verdict\":\"pass\",\"detail\":\"The pocket stays clear for the entire swing, then the short route opens.\"},{\"variant\":\"bypass\",\"verdict\":\"pass\",\"detail\":\"The waiting point has no usable support. The closed mesh selects the verified bypass.\"},{\"variant\":\"endpoints\",\"verdict\":\"pass\",\"detail\":\"The endpoint-only control collides at mid-swing.\"}]",
+        "metrics": {
+          "pocket.bakes": 2,
+          "pocket.routeQueries": 4,
+          "pocket.pocketReachable": 1,
+          "pocket.chosePocket": 1,
+          "pocket.pocketClearanceMetres": 0.2510309178776031,
+          "pocket.unsafeClearanceMetres": -0.25,
+          "pocket.travelledMetres": 5.346652350079926,
+          "pocket.scenarioSeconds": 2.9848419745997523,
+          "pocket.motionViolations": 0,
+          "pocket.crossingObserved": 1,
+          "pocket.collisionObserved": 0,
+          "pocket.bakeMs": 60.330000000001746,
+          "pocket.queryMs": 0.2401999999929103,
+          "pocket.ticks": 90,
+          "bypass.bakes": 2,
+          "bypass.routeQueries": 4,
+          "bypass.pocketReachable": 0,
+          "bypass.chosePocket": 0,
+          "bypass.pocketClearanceMetres": 0.2510309178776031,
+          "bypass.unsafeClearanceMetres": -0.25,
+          "bypass.travelledMetres": 8.242901347596883,
+          "bypass.scenarioSeconds": 3.7467733398167677,
+          "bypass.motionViolations": 0,
+          "bypass.crossingObserved": 1,
+          "bypass.collisionObserved": 0,
+          "bypass.bakeMs": 58.726800000004005,
+          "bypass.queryMs": 0.26490000000194414,
+          "bypass.ticks": 113,
+          "endpoints.bakes": 2,
+          "endpoints.routeQueries": 4,
+          "endpoints.pocketReachable": 1,
+          "endpoints.chosePocket": 0,
+          "endpoints.pocketClearanceMetres": 0.2510309178776031,
+          "endpoints.unsafeClearanceMetres": -0.25,
+          "endpoints.travelledMetres": 1.403403121049641,
+          "endpoints.scenarioSeconds": 0.915183235486095,
+          "endpoints.motionViolations": 0,
+          "endpoints.crossingObserved": 0,
+          "endpoints.collisionObserved": 1,
+          "endpoints.bakeMs": 67.81399999999849,
+          "endpoints.queryMs": 0.2554000000018277,
+          "endpoints.ticks": 28
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "[{\"variant\":\"pocket\",\"verdict\":\"pass\",\"detail\":\"The pocket stays clear for the entire swing, then the short route opens.\"},{\"variant\":\"bypass\",\"verdict\":\"pass\",\"detail\":\"The waiting point has no usable support. The closed mesh selects the verified bypass.\"},{\"variant\":\"endpoints\",\"verdict\":\"pass\",\"detail\":\"The endpoint-only control collides at mid-swing.\"}]",
+        "metrics": {
+          "pocket.bakes": 2,
+          "pocket.routeQueries": 4,
+          "pocket.pocketReachable": 1,
+          "pocket.chosePocket": 1,
+          "pocket.pocketClearanceMetres": 0.2510309178776031,
+          "pocket.unsafeClearanceMetres": -0.25,
+          "pocket.travelledMetres": 5.346652676975933,
+          "pocket.scenarioSeconds": 2.984842125898098,
+          "pocket.motionViolations": 0,
+          "pocket.crossingObserved": 1,
+          "pocket.collisionObserved": 0,
+          "pocket.bakeMs": 18.88980000000447,
+          "pocket.queryMs": 0.21360000000277068,
+          "pocket.ticks": 90,
+          "bypass.bakes": 2,
+          "bypass.routeQueries": 4,
+          "bypass.pocketReachable": 0,
+          "bypass.chosePocket": 0,
+          "bypass.pocketClearanceMetres": 0.2510309178776031,
+          "bypass.unsafeClearanceMetres": -0.25,
+          "bypass.travelledMetres": 8.348902170920875,
+          "bypass.scenarioSeconds": 3.7949555322367625,
+          "bypass.motionViolations": 0,
+          "bypass.crossingObserved": 1,
+          "bypass.collisionObserved": 0,
+          "bypass.bakeMs": 19.957000000002154,
+          "bypass.queryMs": 0.2771000000066124,
+          "bypass.ticks": 114,
+          "endpoints.bakes": 2,
+          "endpoints.routeQueries": 4,
+          "endpoints.pocketReachable": 1,
+          "endpoints.chosePocket": 0,
+          "endpoints.pocketClearanceMetres": 0.2510309178776031,
+          "endpoints.unsafeClearanceMetres": -0.25,
+          "endpoints.travelledMetres": 1.4034032771792735,
+          "endpoints.scenarioSeconds": 0.9151833078087308,
+          "endpoints.motionViolations": 0,
+          "endpoints.crossingObserved": 0,
+          "endpoints.collisionObserved": 1,
+          "endpoints.bakeMs": 19.52969999999914,
+          "endpoints.queryMs": 0.14739999998710118,
+          "endpoints.ticks": 28
+        }
+      }
+    },
+    {
+      "id": "RECIPE-CROUCH",
+      "title": "Switch NPC height for a low passage",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "[{\"variant\":\"crouch\",\"verdict\":\"pass\",\"detail\":\"Stand, crouch, stand. The early-rise reference intersects the ceiling footprint.\"},{\"variant\":\"disabled\",\"verdict\":\"pass\",\"detail\":\"The crouch profile cannot use this tunnel, so the standing route takes the bypass.\"},{\"variant\":\"too-low\",\"verdict\":\"pass\",\"detail\":\"The crouch profile cannot use this tunnel, so the standing route takes the bypass.\"},{\"variant\":\"wrong-floor\",\"verdict\":\"pass\",\"detail\":\"A short route with a roof waypoint fails the ground-support check. The standing route takes the bypass.\"}]",
+        "metrics": {
+          "crouch.bakes": 2,
+          "crouch.routeQueries": 4,
+          "crouch.ceilingMetres": 1.25,
+          "crouch.crouchClearanceMetres": 0.19999999999999996,
+          "crouch.roofRejectedInMotion": 0,
+          "crouch.travelledMetres": 7,
+          "crouch.scenarioSeconds": 3.181818181818177,
+          "crouch.motionViolations": 0,
+          "crouch.stanceChanges": 2,
+          "crouch.bakeMs": 53.63429999999789,
+          "crouch.queryMs": 0.27040000000124564,
+          "crouch.ticks": 96,
+          "disabled.bakes": 1,
+          "disabled.routeQueries": 3,
+          "disabled.ceilingMetres": 1.25,
+          "disabled.crouchClearanceMetres": 0.19999999999999996,
+          "disabled.roofRejectedInMotion": 0,
+          "disabled.travelledMetres": 9.366562550444929,
+          "disabled.scenarioSeconds": 4.257528432020422,
+          "disabled.motionViolations": 0,
+          "disabled.stanceChanges": 0,
+          "disabled.bakeMs": 25.08629999999539,
+          "disabled.queryMs": 0.18659999999363208,
+          "disabled.ticks": 128,
+          "too-low.bakes": 2,
+          "too-low.routeQueries": 4,
+          "too-low.ceilingMetres": 1,
+          "too-low.crouchClearanceMetres": -0.050000000000000044,
+          "too-low.roofRejectedInMotion": 0,
+          "too-low.travelledMetres": 9.366562550444929,
+          "too-low.scenarioSeconds": 4.257528432020422,
+          "too-low.motionViolations": 0,
+          "too-low.stanceChanges": 0,
+          "too-low.bakeMs": 49.85559999999532,
+          "too-low.queryMs": 0.4437999999936437,
+          "too-low.ticks": 128,
+          "wrong-floor.bakes": 2,
+          "wrong-floor.routeQueries": 4,
+          "wrong-floor.ceilingMetres": 1.25,
+          "wrong-floor.crouchClearanceMetres": 0.19999999999999996,
+          "wrong-floor.roofRejectedInMotion": 1,
+          "wrong-floor.travelledMetres": 9.366562550444929,
+          "wrong-floor.scenarioSeconds": 4.257528432020422,
+          "wrong-floor.motionViolations": 0,
+          "wrong-floor.stanceChanges": 0,
+          "wrong-floor.bakeMs": 51.96179999999731,
+          "wrong-floor.queryMs": 0.2629000000015367,
+          "wrong-floor.ticks": 128
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "[{\"variant\":\"crouch\",\"verdict\":\"pass\",\"detail\":\"Stand, crouch, stand. The early-rise reference intersects the ceiling footprint.\"},{\"variant\":\"disabled\",\"verdict\":\"pass\",\"detail\":\"The crouch profile cannot use this tunnel, so the standing route takes the bypass.\"},{\"variant\":\"too-low\",\"verdict\":\"pass\",\"detail\":\"The crouch profile cannot use this tunnel, so the standing route takes the bypass.\"},{\"variant\":\"wrong-floor\",\"verdict\":\"pass\",\"detail\":\"A short route with a roof waypoint fails the ground-support check. The standing route takes the bypass.\"}]",
+        "metrics": {
+          "crouch.bakes": 2,
+          "crouch.routeQueries": 4,
+          "crouch.ceilingMetres": 1.25,
+          "crouch.crouchClearanceMetres": 0.19999999999999996,
+          "crouch.roofRejectedInMotion": 0,
+          "crouch.travelledMetres": 7,
+          "crouch.scenarioSeconds": 3.181818181818177,
+          "crouch.motionViolations": 0,
+          "crouch.stanceChanges": 2,
+          "crouch.bakeMs": 16.21020000000135,
+          "crouch.queryMs": 0.20139999999810243,
+          "crouch.ticks": 96,
+          "disabled.bakes": 1,
+          "disabled.routeQueries": 3,
+          "disabled.ceilingMetres": 1.25,
+          "disabled.crouchClearanceMetres": 0.19999999999999996,
+          "disabled.roofRejectedInMotion": 0,
+          "disabled.travelledMetres": 9.36656262056298,
+          "disabled.scenarioSeconds": 4.257528463892265,
+          "disabled.motionViolations": 0,
+          "disabled.stanceChanges": 0,
+          "disabled.bakeMs": 7.502599999999802,
+          "disabled.queryMs": 0.17529999999533175,
+          "disabled.ticks": 128,
+          "too-low.bakes": 2,
+          "too-low.routeQueries": 4,
+          "too-low.ceilingMetres": 1,
+          "too-low.crouchClearanceMetres": -0.050000000000000044,
+          "too-low.roofRejectedInMotion": 0,
+          "too-low.travelledMetres": 9.36656262056298,
+          "too-low.scenarioSeconds": 4.257528463892265,
+          "too-low.motionViolations": 0,
+          "too-low.stanceChanges": 0,
+          "too-low.bakeMs": 15.767200000002049,
+          "too-low.queryMs": 0.15130000000499422,
+          "too-low.ticks": 128,
+          "wrong-floor.bakes": 2,
+          "wrong-floor.routeQueries": 4,
+          "wrong-floor.ceilingMetres": 1.25,
+          "wrong-floor.crouchClearanceMetres": 0.19999999999999996,
+          "wrong-floor.roofRejectedInMotion": 1,
+          "wrong-floor.travelledMetres": 9.36656262056298,
+          "wrong-floor.scenarioSeconds": 4.257528463892265,
+          "wrong-floor.motionViolations": 0,
+          "wrong-floor.stanceChanges": 0,
+          "wrong-floor.bakeMs": 16.192900000001828,
+          "wrong-floor.queryMs": 0.21229999999923166,
+          "wrong-floor.ticks": 128
+        }
+      }
+    },
+    {
+      "id": "RECIPE-LONG-FRAME",
+      "title": "Preserve two turns in a long frame",
+      "catalog": "recipe",
+      "layer": "controller",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "[{\"variant\":\"substeps\",\"verdict\":\"pass\",\"detail\":\"One 300 ms step visits both corners in order and matches nine short steps within 2 cm.\"},{\"variant\":\"chord\",\"verdict\":\"pass\",\"detail\":\"The direct chord reaches the same pose but crosses the boundary between turns. The swept-volume check rejects it.\"}]",
+        "metrics": {
+          "substeps.frameSeconds": 0.3,
+          "substeps.referenceSteps": 9,
+          "substeps.turnsTraversed": 2,
+          "substeps.endErrorMetres": 0,
+          "substeps.chordBlocked": 1,
+          "substeps.ticks": 78,
+          "chord.frameSeconds": 0.3,
+          "chord.referenceSteps": 9,
+          "chord.turnsTraversed": 2,
+          "chord.endErrorMetres": 0,
+          "chord.chordBlocked": 1,
+          "chord.ticks": 63
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "[{\"variant\":\"substeps\",\"verdict\":\"pass\",\"detail\":\"One 300 ms step visits both corners in order and matches nine short steps within 2 cm.\"},{\"variant\":\"chord\",\"verdict\":\"pass\",\"detail\":\"The direct chord reaches the same pose but crosses the boundary between turns. The swept-volume check rejects it.\"}]",
+        "metrics": {
+          "substeps.frameSeconds": 0.3,
+          "substeps.referenceSteps": 9,
+          "substeps.turnsTraversed": 2,
+          "substeps.endErrorMetres": 0,
+          "substeps.chordBlocked": 1,
+          "substeps.ticks": 78,
+          "chord.frameSeconds": 0.3,
+          "chord.referenceSteps": 9,
+          "chord.turnsTraversed": 2,
+          "chord.endErrorMetres": 0,
+          "chord.chordBlocked": 1,
+          "chord.ticks": 63
+        }
+      }
+    },
+    {
+      "id": "RECIPE-INTERCEPT",
+      "title": "Intercept a patrol on the upper gallery",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "[{\"variant\":\"predictive\",\"verdict\":\"pass\",\"detail\":\"The forecast chooses the near ramp. The pursuer waits on the upper gallery for the other patrol.\"},{\"variant\":\"reactive\",\"verdict\":\"pass\",\"detail\":\"Pursuing the old lower-floor position first misses the meeting deadline.\"},{\"variant\":\"stationary\",\"verdict\":\"pass\",\"detail\":\"A stationary target stays on the lower deck. Its route uses no ramp.\"}]",
+        "metrics": {
+          "predictive.predictiveArrivalSeconds": 2.666860952266577,
+          "predictive.reactiveArrivalSeconds": 6.68855134102399,
+          "predictive.meetingSeconds": 4,
+          "predictive.predictedGapAtMeetingMetres": 0,
+          "predictive.reactiveGapAtDeadlineMetres": 6.120093403363277,
+          "predictive.captureRadiusMetres": 0.35,
+          "predictive.ticks": 135,
+          "predictive.bakeMs": 47.15389999999752,
+          "predictive.queryMs": 0.5320999999894411,
+          "predictive.bakes": 1,
+          "predictive.queries": 6,
+          "reactive.predictiveArrivalSeconds": 2.666860952266577,
+          "reactive.reactiveArrivalSeconds": 6.68855134102399,
+          "reactive.meetingSeconds": 4,
+          "reactive.predictedGapAtMeetingMetres": 0,
+          "reactive.reactiveGapAtDeadlineMetres": 6.120093403363277,
+          "reactive.captureRadiusMetres": 0.35,
+          "reactive.ticks": 153,
+          "reactive.bakeMs": 50.349400000006426,
+          "reactive.queryMs": 0.5071999999927357,
+          "reactive.bakes": 1,
+          "reactive.queries": 6,
+          "stationary.predictiveArrivalSeconds": 2.666860952266577,
+          "stationary.reactiveArrivalSeconds": 6.68855134102399,
+          "stationary.meetingSeconds": 4,
+          "stationary.predictedGapAtMeetingMetres": 0,
+          "stationary.reactiveGapAtDeadlineMetres": 6.120093403363277,
+          "stationary.captureRadiusMetres": 0.35,
+          "stationary.ticks": 65,
+          "stationary.bakeMs": 45.13829999999871,
+          "stationary.queryMs": 0.2172000000209664,
+          "stationary.bakes": 1,
+          "stationary.queries": 6
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "[{\"variant\":\"predictive\",\"verdict\":\"pass\",\"detail\":\"The forecast chooses the near ramp. The pursuer waits on the upper gallery for the other patrol.\"},{\"variant\":\"reactive\",\"verdict\":\"pass\",\"detail\":\"Pursuing the old lower-floor position first misses the meeting deadline.\"},{\"variant\":\"stationary\",\"verdict\":\"pass\",\"detail\":\"A stationary target stays on the lower deck. Its route uses no ramp.\"}]",
+        "metrics": {
+          "predictive.predictiveArrivalSeconds": 2.6668610526275356,
+          "predictive.reactiveArrivalSeconds": 6.688551491533813,
+          "predictive.meetingSeconds": 4,
+          "predictive.predictedGapAtMeetingMetres": 0,
+          "predictive.reactiveGapAtDeadlineMetres": 6.120093301634327,
+          "predictive.captureRadiusMetres": 0.35,
+          "predictive.ticks": 135,
+          "predictive.bakeMs": 11.055000000000291,
+          "predictive.queryMs": 0.17290000000502914,
+          "predictive.bakes": 1,
+          "predictive.queries": 6,
+          "reactive.predictiveArrivalSeconds": 2.6668610526275356,
+          "reactive.reactiveArrivalSeconds": 6.688551491533813,
+          "reactive.meetingSeconds": 4,
+          "reactive.predictedGapAtMeetingMetres": 0,
+          "reactive.reactiveGapAtDeadlineMetres": 6.120093301634327,
+          "reactive.captureRadiusMetres": 0.35,
+          "reactive.ticks": 153,
+          "reactive.bakeMs": 10.999900000002526,
+          "reactive.queryMs": 0.21000000000640284,
+          "reactive.bakes": 1,
+          "reactive.queries": 6,
+          "stationary.predictiveArrivalSeconds": 2.6668610526275356,
+          "stationary.reactiveArrivalSeconds": 6.688551491533813,
+          "stationary.meetingSeconds": 4,
+          "stationary.predictedGapAtMeetingMetres": 0,
+          "stationary.reactiveGapAtDeadlineMetres": 6.120093301634327,
+          "stationary.captureRadiusMetres": 0.35,
+          "stationary.ticks": 65,
+          "stationary.bakeMs": 13.276499999999942,
+          "stationary.queryMs": 0.17920000000594882,
+          "stationary.bakes": 1,
+          "stationary.queries": 6
+        }
+      }
+    },
+    {
+      "id": "RECIPE-CONCEALED",
+      "title": "Choose a route with continuous cover",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "[{\"variant\":\"hidden\",\"verdict\":\"pass\",\"detail\":\"Both endpoints are out of view. The short route crosses the sight cone. Selected covered detour.\"},{\"variant\":\"unobserved\",\"verdict\":\"pass\",\"detail\":\"Both endpoints are out of view. The short route crosses the sight cone. Selected shortest route without surveillance.\"},{\"variant\":\"no-cover\",\"verdict\":\"pass\",\"detail\":\"Both endpoints are out of view. The short route crosses the sight cone. Both routes are exposed without the wall, so the NPC waits.\"}]",
+        "metrics": {
+          "hidden.shortMetres": 8.050000002980234,
+          "hidden.detourMetres": 11.181411609040213,
+          "hidden.shortVisibleMetres": 1.892645218184252,
+          "hidden.detourVisibleMetres": 0,
+          "hidden.exposedShortSamples": 75,
+          "hidden.exposedCoveredDetourSamples": 0,
+          "hidden.exposedOpenDetourSamples": 145,
+          "hidden.ticks": 148,
+          "hidden.bakeMs": 18.333300000005693,
+          "hidden.queryMs": 0.24940000000060536,
+          "hidden.bakes": 1,
+          "hidden.queries": 4,
+          "unobserved.shortMetres": 8.050000002980234,
+          "unobserved.detourMetres": 11.181411609040213,
+          "unobserved.shortVisibleMetres": 0,
+          "unobserved.detourVisibleMetres": 0,
+          "unobserved.exposedShortSamples": 75,
+          "unobserved.exposedCoveredDetourSamples": 0,
+          "unobserved.exposedOpenDetourSamples": 145,
+          "unobserved.ticks": 113,
+          "unobserved.bakeMs": 16.27900000000227,
+          "unobserved.queryMs": 0.22610000000713626,
+          "unobserved.bakes": 1,
+          "unobserved.queries": 4,
+          "no-cover.shortMetres": 8.050000002980234,
+          "no-cover.detourMetres": 11.181411609040213,
+          "no-cover.shortVisibleMetres": 1.892645218184252,
+          "no-cover.detourVisibleMetres": 3.6144457433402257,
+          "no-cover.exposedShortSamples": 75,
+          "no-cover.exposedCoveredDetourSamples": 0,
+          "no-cover.exposedOpenDetourSamples": 145,
+          "no-cover.ticks": 51,
+          "no-cover.bakeMs": 15.467900000003283,
+          "no-cover.queryMs": 0.24099999999452848,
+          "no-cover.bakes": 1,
+          "no-cover.queries": 4
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "[{\"variant\":\"hidden\",\"verdict\":\"pass\",\"detail\":\"Both endpoints are out of view. The short route crosses the sight cone. Selected covered detour.\"},{\"variant\":\"unobserved\",\"verdict\":\"pass\",\"detail\":\"Both endpoints are out of view. The short route crosses the sight cone. Selected shortest route without surveillance.\"},{\"variant\":\"no-cover\",\"verdict\":\"pass\",\"detail\":\"Both endpoints are out of view. The short route crosses the sight cone. Both routes are exposed without the wall, so the NPC waits.\"}]",
+        "metrics": {
+          "hidden.shortMetres": 8.05,
+          "hidden.detourMetres": 11.216890827028202,
+          "hidden.shortVisibleMetres": 1.892645218184252,
+          "hidden.detourVisibleMetres": 0,
+          "hidden.exposedShortSamples": 76,
+          "hidden.exposedCoveredDetourSamples": 0,
+          "hidden.exposedOpenDetourSamples": 145,
+          "hidden.ticks": 148,
+          "hidden.bakeMs": 6.275999999998021,
+          "hidden.queryMs": 0.14089999999850988,
+          "hidden.bakes": 1,
+          "hidden.queries": 4,
+          "unobserved.shortMetres": 8.05,
+          "unobserved.detourMetres": 11.216890827028202,
+          "unobserved.shortVisibleMetres": 0,
+          "unobserved.detourVisibleMetres": 0,
+          "unobserved.exposedShortSamples": 76,
+          "unobserved.exposedCoveredDetourSamples": 0,
+          "unobserved.exposedOpenDetourSamples": 145,
+          "unobserved.ticks": 113,
+          "unobserved.bakeMs": 5.778200000000652,
+          "unobserved.queryMs": 0.18199999999342253,
+          "unobserved.bakes": 1,
+          "unobserved.queries": 4,
+          "no-cover.shortMetres": 8.05,
+          "no-cover.detourMetres": 11.216890827028202,
+          "no-cover.shortVisibleMetres": 1.892645218184252,
+          "no-cover.detourVisibleMetres": 3.615231576552612,
+          "no-cover.exposedShortSamples": 76,
+          "no-cover.exposedCoveredDetourSamples": 0,
+          "no-cover.exposedOpenDetourSamples": 145,
+          "no-cover.ticks": 51,
+          "no-cover.bakeMs": 6.07220000000234,
+          "no-cover.queryMs": 0.16849999999976717,
+          "no-cover.bakes": 1,
+          "no-cover.queries": 4
+        }
+      }
+    },
+    {
+      "id": "RECIPE-CONVEYOR",
+      "title": "Reverse a conveyor without trapping NPCs",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "[{\"variant\":\"forward\",\"verdict\":\"pass\",\"detail\":\"The 5 m belt runs at 3 m/s. Eastbound: belt. Westbound: bypass. The displayed route exercises bypass.\"},{\"variant\":\"reversed\",\"verdict\":\"pass\",\"detail\":\"The 5 m belt runs at -3 m/s. Eastbound: bypass. Westbound: belt. The displayed route exercises bypass.\"},{\"variant\":\"stopped\",\"verdict\":\"pass\",\"detail\":\"The 5 m belt runs at 0 m/s. Eastbound: belt. Westbound: belt. The displayed route exercises belt.\"},{\"variant\":\"no-bypass\",\"verdict\":\"pass\",\"detail\":\"The 5 m belt runs at 3 m/s. Eastbound: belt. Westbound: blocked. The displayed route exercises blocked.\"}]",
+        "metrics": {
+          "forward.beltMetresPerSecond": 3,
+          "forward.beltLengthMetres": 5.050000002980233,
+          "forward.bypassLengthMetres": 8.022516707322342,
+          "forward.eastboundSeconds": 1.0100000005960466,
+          "forward.westboundSeconds": 4.011258353661171,
+          "forward.eastboundCanTravel": 1,
+          "forward.westboundCanTravel": 1,
+          "forward.ticks": 142,
+          "forward.bakeMs": 11.20180000000255,
+          "forward.queryMs": 0.2503999999971711,
+          "forward.bakes": 1,
+          "forward.queries": 8,
+          "reversed.beltMetresPerSecond": -3,
+          "reversed.beltLengthMetres": 5.050000002980233,
+          "reversed.bypassLengthMetres": 8.022516707322342,
+          "reversed.eastboundSeconds": 4.011258353661171,
+          "reversed.westboundSeconds": 1.0100000005960468,
+          "reversed.eastboundCanTravel": 1,
+          "reversed.westboundCanTravel": 1,
+          "reversed.ticks": 142,
+          "reversed.bakeMs": 10.289499999998952,
+          "reversed.queryMs": 0.33150000000023283,
+          "reversed.bakes": 1,
+          "reversed.queries": 8,
+          "stopped.beltMetresPerSecond": 0,
+          "stopped.beltLengthMetres": 5.050000002980233,
+          "stopped.bypassLengthMetres": 8.022516707322342,
+          "stopped.eastboundSeconds": 2.5250000014901164,
+          "stopped.westboundSeconds": 2.525000001490117,
+          "stopped.eastboundCanTravel": 1,
+          "stopped.westboundCanTravel": 1,
+          "stopped.ticks": 97,
+          "stopped.bakeMs": 10.773200000003271,
+          "stopped.queryMs": 0.16180000000167638,
+          "stopped.bakes": 1,
+          "stopped.queries": 8,
+          "no-bypass.beltMetresPerSecond": 3,
+          "no-bypass.beltLengthMetres": 5.050000002980233,
+          "no-bypass.bypassLengthMetres": 0,
+          "no-bypass.eastboundSeconds": 1.0100000005960466,
+          "no-bypass.westboundSeconds": 0,
+          "no-bypass.eastboundCanTravel": 1,
+          "no-bypass.westboundCanTravel": 0,
+          "no-bypass.ticks": 51,
+          "no-bypass.bakeMs": 3.6195000000006985,
+          "no-bypass.queryMs": 0.11809999999240972,
+          "no-bypass.bakes": 1,
+          "no-bypass.queries": 4
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "[{\"variant\":\"forward\",\"verdict\":\"pass\",\"detail\":\"The 5 m belt runs at 3 m/s. Eastbound: belt. Westbound: bypass. The displayed route exercises bypass.\"},{\"variant\":\"reversed\",\"verdict\":\"pass\",\"detail\":\"The 5 m belt runs at -3 m/s. Eastbound: bypass. Westbound: belt. The displayed route exercises bypass.\"},{\"variant\":\"stopped\",\"verdict\":\"pass\",\"detail\":\"The 5 m belt runs at 0 m/s. Eastbound: belt. Westbound: belt. The displayed route exercises belt.\"},{\"variant\":\"no-bypass\",\"verdict\":\"pass\",\"detail\":\"The 5 m belt runs at 3 m/s. Eastbound: belt. Westbound: blocked. The displayed route exercises blocked.\"}]",
+        "metrics": {
+          "forward.beltMetresPerSecond": 3,
+          "forward.beltLengthMetres": 5.05,
+          "forward.bypassLengthMetres": 8.161958022724656,
+          "forward.eastboundSeconds": 1.01,
+          "forward.westboundSeconds": 4.0809790113625,
+          "forward.eastboundCanTravel": 1,
+          "forward.westboundCanTravel": 1,
+          "forward.ticks": 144,
+          "forward.bakeMs": 3.1142999999938183,
+          "forward.queryMs": 0.2772000000040862,
+          "forward.bakes": 1,
+          "forward.queries": 8,
+          "reversed.beltMetresPerSecond": -3,
+          "reversed.beltLengthMetres": 5.05,
+          "reversed.bypassLengthMetres": 8.161958022724656,
+          "reversed.eastboundSeconds": 4.080979011362328,
+          "reversed.westboundSeconds": 1.01,
+          "reversed.eastboundCanTravel": 1,
+          "reversed.westboundCanTravel": 1,
+          "reversed.ticks": 144,
+          "reversed.bakeMs": 2.989800000003015,
+          "reversed.queryMs": 0.16789999999309657,
+          "reversed.bakes": 1,
+          "reversed.queries": 8,
+          "stopped.beltMetresPerSecond": 0,
+          "stopped.beltLengthMetres": 5.05,
+          "stopped.bypassLengthMetres": 8.161958022724656,
+          "stopped.eastboundSeconds": 2.525,
+          "stopped.westboundSeconds": 2.525,
+          "stopped.eastboundCanTravel": 1,
+          "stopped.westboundCanTravel": 1,
+          "stopped.ticks": 97,
+          "stopped.bakeMs": 2.926999999996042,
+          "stopped.queryMs": 0.15610000000015134,
+          "stopped.bakes": 1,
+          "stopped.queries": 8,
+          "no-bypass.beltMetresPerSecond": 3,
+          "no-bypass.beltLengthMetres": 5.05,
+          "no-bypass.bypassLengthMetres": 0,
+          "no-bypass.eastboundSeconds": 1.01,
+          "no-bypass.westboundSeconds": 0,
+          "no-bypass.eastboundCanTravel": 1,
+          "no-bypass.westboundCanTravel": 0,
+          "no-bypass.ticks": 51,
+          "no-bypass.bakeMs": 1.3484000000025844,
+          "no-bypass.queryMs": 0.0695999999952619,
+          "no-bypass.bakes": 1,
+          "no-bypass.queries": 4
+        }
+      }
+    },
+    {
+      "id": "RECIPE-ROBOT-TURN",
+      "title": "Test a long robot's turn at a station",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "[{\"variant\":\"wide\",\"verdict\":\"pass\",\"detail\":\"Station selected: wide. End poses fit a 1.50 m bay. The centered turn needs 1.551 m.\"},{\"variant\":\"narrow-only\",\"verdict\":\"pass\",\"detail\":\"Station selected: none. End poses fit a 1.50 m bay. The centered turn needs 1.551 m.\"},{\"variant\":\"circle\",\"verdict\":\"pass\",\"detail\":\"Station selected: narrow. End poses fit a 1.50 m bay. The centered turn needs 0.550 m.\"}]",
+        "metrics": {
+          "wide.requiredWidthMetres": 1.5508062419270823,
+          "wide.sampledWidthMetres": 1.5508060600986964,
+          "wide.narrowWidthMetres": 1.5,
+          "wide.selectedWidthMetres": 1.7,
+          "wide.candidates": 2,
+          "wide.ticks": 165,
+          "wide.bakeMs": 17.78360000000248,
+          "wide.queryMs": 0.2154999999984284,
+          "wide.bakes": 1,
+          "wide.queries": 4,
+          "narrow-only.requiredWidthMetres": 1.5508062419270823,
+          "narrow-only.sampledWidthMetres": 1.5508060600986964,
+          "narrow-only.narrowWidthMetres": 1.5,
+          "narrow-only.selectedWidthMetres": 0,
+          "narrow-only.candidates": 1,
+          "narrow-only.ticks": 117,
+          "narrow-only.bakeMs": 14.950500000006286,
+          "narrow-only.queryMs": 0.10379999999713618,
+          "narrow-only.bakes": 1,
+          "narrow-only.queries": 2,
+          "circle.requiredWidthMetres": 0.55,
+          "circle.sampledWidthMetres": 0.55,
+          "circle.narrowWidthMetres": 1.5,
+          "circle.selectedWidthMetres": 1.5,
+          "circle.candidates": 2,
+          "circle.ticks": 117,
+          "circle.bakeMs": 20.900399999998626,
+          "circle.queryMs": 0.2164000000047963,
+          "circle.bakes": 1,
+          "circle.queries": 4
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "[{\"variant\":\"wide\",\"verdict\":\"pass\",\"detail\":\"Station selected: wide. End poses fit a 1.50 m bay. The centered turn needs 1.551 m.\"},{\"variant\":\"narrow-only\",\"verdict\":\"pass\",\"detail\":\"Station selected: none. End poses fit a 1.50 m bay. The centered turn needs 1.551 m.\"},{\"variant\":\"circle\",\"verdict\":\"pass\",\"detail\":\"Station selected: narrow. End poses fit a 1.50 m bay. The centered turn needs 0.550 m.\"}]",
+        "metrics": {
+          "wide.requiredWidthMetres": 1.5508062419270823,
+          "wide.sampledWidthMetres": 1.5508060600986964,
+          "wide.narrowWidthMetres": 1.5,
+          "wide.selectedWidthMetres": 1.7,
+          "wide.candidates": 2,
+          "wide.ticks": 165,
+          "wide.bakeMs": 6.51929999999993,
+          "wide.queryMs": 0.1754000000000815,
+          "wide.bakes": 1,
+          "wide.queries": 4,
+          "narrow-only.requiredWidthMetres": 1.5508062419270823,
+          "narrow-only.sampledWidthMetres": 1.5508060600986964,
+          "narrow-only.narrowWidthMetres": 1.5,
+          "narrow-only.selectedWidthMetres": 0,
+          "narrow-only.candidates": 1,
+          "narrow-only.ticks": 117,
+          "narrow-only.bakeMs": 5.568200000001525,
+          "narrow-only.queryMs": 0.10769999999320135,
+          "narrow-only.bakes": 1,
+          "narrow-only.queries": 2,
+          "circle.requiredWidthMetres": 0.55,
+          "circle.sampledWidthMetres": 0.55,
+          "circle.narrowWidthMetres": 1.5,
+          "circle.selectedWidthMetres": 1.5,
+          "circle.candidates": 2,
+          "circle.ticks": 117,
+          "circle.bakeMs": 6.5275000000037835,
+          "circle.queryMs": 0.1621999999988475,
+          "circle.bakes": 1,
+          "circle.queries": 4
+        }
+      }
+    },
+    {
+      "id": "RECIPE-PATROL",
+      "title": "Patrol within a radius on the intended floor",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "[{\"id\":\"checked\",\"passed\":true,\"detail\":\"A bounded seeded sample keeps only positions with the intended Y, XZ radius and a complete corridor.\"},{\"id\":\"raw\",\"passed\":true,\"detail\":\"Native sampling returns some positions past the requested radius because it bounds candidate polygons.\"}]",
+        "metrics": {
+          "checked.radiusMetres": 2,
+          "checked.sampleAttempts": 192,
+          "checked.accepted": 12,
+          "checked.outsideRadius": 71,
+          "checked.checkedCorridors": 12,
+          "checked.replayMatched": 1,
+          "raw.radiusMetres": 2,
+          "raw.sampleAttempts": 192,
+          "raw.accepted": 12,
+          "raw.outsideRadius": 71,
+          "raw.checkedCorridors": 12,
+          "raw.replayMatched": 1,
+          "recipeBakeMs": 19.554300000003423,
+          "recipeBakeCount": 2,
+          "recipeQueryMs": 5.059300000015355,
+          "recipeQueryCount": 31
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "[{\"id\":\"checked\",\"passed\":true,\"detail\":\"A bounded seeded sample keeps only positions with the intended Y, XZ radius and a complete corridor.\"},{\"id\":\"raw\",\"passed\":true,\"detail\":\"Native sampling returns some positions past the requested radius because it bounds candidate polygons.\"}]",
+        "metrics": {
+          "checked.radiusMetres": 2,
+          "checked.sampleAttempts": 192,
+          "checked.accepted": 12,
+          "checked.outsideRadius": 83,
+          "checked.checkedCorridors": 12,
+          "checked.replayMatched": 1,
+          "raw.radiusMetres": 2,
+          "raw.sampleAttempts": 192,
+          "raw.accepted": 12,
+          "raw.outsideRadius": 83,
+          "raw.checkedCorridors": 12,
+          "raw.replayMatched": 1,
+          "recipeBakeMs": 7.582399999999325,
+          "recipeBakeCount": 2,
+          "recipeQueryMs": 4.573699999964447,
+          "recipeQueryCount": 31
+        }
+      }
+    },
+    {
+      "id": "RECIPE-AREA-WAYPOINTS",
+      "title": "Distinguish area crossings from portal crossings",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "[{\"id\":\"areas\",\"passed\":true,\"detail\":\"The same corridor yields distinct portal and area events. A clipped waypoint list must not complete the route. {\\\"plain\\\":[[2,0.2500000029802322,3],[8,0.2500000029802322,3]],\\\"areas\\\":[[2,0.2500000029802322,3],[5,0.2500000029802322,3],[7,0.2500000029802322,3],[8,0.2500000029802322,3]],\\\"all\\\":[[2,0.2500000029802322,3],[3,0.2500000029802322,3],[5,0.2500000029802322,3],[7,0.2500000029802322,3],[8,0.2500000029802322,3]],\\\"truncated\\\":{\\\"points\\\":[[2,0.2500000029802322,3],[3,0.2500000029802322,3],[5,0.2500000029802322,3]],\\\"success\\\":true,\\\"end\\\":false,\\\"limited\\\":true}}\"},{\"id\":\"all\",\"passed\":true,\"detail\":\"The same corridor yields distinct portal and area events. A clipped waypoint list must not complete the route. {\\\"plain\\\":[[2,0.2500000029802322,3],[8,0.2500000029802322,3]],\\\"areas\\\":[[2,0.2500000029802322,3],[5,0.2500000029802322,3],[7,0.2500000029802322,3],[8,0.2500000029802322,3]],\\\"all\\\":[[2,0.2500000029802322,3],[3,0.2500000029802322,3],[5,0.2500000029802322,3],[7,0.2500000029802322,3],[8,0.2500000029802322,3]],\\\"truncated\\\":{\\\"points\\\":[[2,0.2500000029802322,3],[3,0.2500000029802322,3],[5,0.2500000029802322,3]],\\\"success\\\":true,\\\"end\\\":false,\\\"limited\\\":true}}\"},{\"id\":\"limited\",\"passed\":true,\"detail\":\"The same corridor yields distinct portal and area events. A clipped waypoint list must not complete the route. {\\\"plain\\\":[[2,0.2500000029802322,3],[8,0.2500000029802322,3]],\\\"areas\\\":[[2,0.2500000029802322,3],[5,0.2500000029802322,3],[7,0.2500000029802322,3],[8,0.2500000029802322,3]],\\\"all\\\":[[2,0.2500000029802322,3],[3,0.2500000029802322,3],[5,0.2500000029802322,3],[7,0.2500000029802322,3],[8,0.2500000029802322,3]],\\\"truncated\\\":{\\\"points\\\":[[2,0.2500000029802322,3],[3,0.2500000029802322,3],[5,0.2500000029802322,3]],\\\"success\\\":true,\\\"end\\\":false,\\\"limited\\\":true}}\"}]",
+        "metrics": {
+          "areas.corridorPolygons": 4,
+          "areas.defaultWaypoints": 2,
+          "areas.areaWaypoints": 4,
+          "areas.allWaypoints": 5,
+          "areas.clippedWaypoints": 3,
+          "areas.limited": 1,
+          "all.corridorPolygons": 4,
+          "all.defaultWaypoints": 2,
+          "all.areaWaypoints": 4,
+          "all.allWaypoints": 5,
+          "all.clippedWaypoints": 3,
+          "all.limited": 1,
+          "limited.corridorPolygons": 4,
+          "limited.defaultWaypoints": 2,
+          "limited.areaWaypoints": 4,
+          "limited.allWaypoints": 5,
+          "limited.clippedWaypoints": 3,
+          "limited.limited": 1,
+          "recipeBakeMs": 9.343500000002678,
+          "recipeBakeCount": 3,
+          "recipeQueryMs": 0.8011000000115018,
+          "recipeQueryCount": 15
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "[{\"id\":\"areas\",\"passed\":true,\"detail\":\"The same corridor yields distinct portal and area events. A clipped waypoint list must not complete the route. {\\\"plain\\\":[[2,0.25,3],[8,0.25,3]],\\\"areas\\\":[[2,0.25,3],[5,0.25,3],[7,0.25,3],[8,0.25,3]],\\\"all\\\":[[2,0.25,3],[3,0.25,3],[5,0.25,3],[7,0.25,3],[8,0.25,3]],\\\"truncated\\\":{\\\"points\\\":[[2,0.25,3],[3,0.25,3],[5,0.25,3]],\\\"success\\\":true,\\\"end\\\":false,\\\"limited\\\":true}}\"},{\"id\":\"all\",\"passed\":true,\"detail\":\"The same corridor yields distinct portal and area events. A clipped waypoint list must not complete the route. {\\\"plain\\\":[[2,0.25,3],[8,0.25,3]],\\\"areas\\\":[[2,0.25,3],[5,0.25,3],[7,0.25,3],[8,0.25,3]],\\\"all\\\":[[2,0.25,3],[3,0.25,3],[5,0.25,3],[7,0.25,3],[8,0.25,3]],\\\"truncated\\\":{\\\"points\\\":[[2,0.25,3],[3,0.25,3],[5,0.25,3]],\\\"success\\\":true,\\\"end\\\":false,\\\"limited\\\":true}}\"},{\"id\":\"limited\",\"passed\":true,\"detail\":\"The same corridor yields distinct portal and area events. A clipped waypoint list must not complete the route. {\\\"plain\\\":[[2,0.25,3],[8,0.25,3]],\\\"areas\\\":[[2,0.25,3],[5,0.25,3],[7,0.25,3],[8,0.25,3]],\\\"all\\\":[[2,0.25,3],[3,0.25,3],[5,0.25,3],[7,0.25,3],[8,0.25,3]],\\\"truncated\\\":{\\\"points\\\":[[2,0.25,3],[3,0.25,3],[5,0.25,3]],\\\"success\\\":true,\\\"end\\\":false,\\\"limited\\\":true}}\"}]",
+        "metrics": {
+          "areas.corridorPolygons": 4,
+          "areas.defaultWaypoints": 2,
+          "areas.areaWaypoints": 4,
+          "areas.allWaypoints": 5,
+          "areas.clippedWaypoints": 3,
+          "areas.limited": 1,
+          "all.corridorPolygons": 4,
+          "all.defaultWaypoints": 2,
+          "all.areaWaypoints": 4,
+          "all.allWaypoints": 5,
+          "all.clippedWaypoints": 3,
+          "all.limited": 1,
+          "limited.corridorPolygons": 4,
+          "limited.defaultWaypoints": 2,
+          "limited.areaWaypoints": 4,
+          "limited.allWaypoints": 5,
+          "limited.clippedWaypoints": 3,
+          "limited.limited": 1,
+          "recipeBakeMs": 5.574700000004668,
+          "recipeBakeCount": 3,
+          "recipeQueryMs": 0.818200000001525,
+          "recipeQueryCount": 15
+        }
+      }
+    },
+    {
+      "id": "RECIPE-SPILL",
+      "title": "Apply a spill to one floor only",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "[{\"id\":\"lower\",\"passed\":true,\"detail\":\"Exact polygon containment and floor scope prevent a lower spill from altering the upper route. {\\\"low\\\":[8,24,28,44,60,76,72],\\\"high\\\":[10,26,42,58,74],\\\"tagged\\\":[40,56],\\\"narrow\\\":[40,56],\\\"baselineLower\\\":[8,24,40,56,72],\\\"baselineUpper\\\":[10,26,42,58,74],\\\"truncatedProbe\\\":false}\"},{\"id\":\"wide\",\"passed\":true,\"detail\":\"The broad Y window marks both aligned decks in the negative control, so the upper route also detours.\"}]",
+        "metrics": {
+          "lower.taggedPolygons": 2,
+          "lower.lowerPolygons": 2,
+          "lower.upperPolygons": 2,
+          "lower.queryCandidates": 12,
+          "lower.truncatedProbe": 0,
+          "lower.upperStillDirect": 1,
+          "wide.taggedPolygons": 4,
+          "wide.lowerPolygons": 2,
+          "wide.upperPolygons": 2,
+          "wide.queryCandidates": 12,
+          "wide.truncatedProbe": 0,
+          "wide.upperStillDirect": 0,
+          "recipeBakeMs": 68.50500000000466,
+          "recipeBakeCount": 2,
+          "recipeQueryMs": 0.796600000016042,
+          "recipeQueryCount": 20
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "[{\"id\":\"lower\",\"passed\":true,\"detail\":\"Exact polygon containment and floor scope prevent a lower spill from altering the upper route. {\\\"low\\\":[5505024,5636096,6291456,6422528,6553600,6684672,6029312],\\\"high\\\":[5505025,5636097,5767169,5898241,6029313],\\\"tagged\\\":[5767168,5898240],\\\"narrow\\\":[5767168,5898240],\\\"baselineLower\\\":[5505024,5636096,5767168,5898240,6029312],\\\"baselineUpper\\\":[5505025,5636097,5767169,5898241,6029313],\\\"truncatedProbe\\\":true}\"},{\"id\":\"wide\",\"passed\":true,\"detail\":\"The broad Y window marks both aligned decks in the negative control, so the upper route also detours.\"}]",
+        "metrics": {
+          "lower.taggedPolygons": 2,
+          "lower.lowerPolygons": 2,
+          "lower.upperPolygons": 2,
+          "lower.queryCandidates": 12,
+          "lower.truncatedProbe": 1,
+          "lower.upperStillDirect": 1,
+          "wide.taggedPolygons": 4,
+          "wide.lowerPolygons": 2,
+          "wide.upperPolygons": 2,
+          "wide.queryCandidates": 12,
+          "wide.truncatedProbe": 1,
+          "wide.upperStillDirect": 0,
+          "recipeBakeMs": 26.70560000000114,
+          "recipeBakeCount": 2,
+          "recipeQueryMs": 1.92960000000312,
+          "recipeQueryCount": 30
+        }
+      }
+    },
+    {
+      "id": "RECIPE-LINK-DISPATCH",
+      "title": "Dispatch distinct actions with coincident off-mesh links",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "[{\"id\":\"normal\",\"passed\":true,\"detail\":\"Coincident geometry cannot identify the action. The corridor’s chosen link key alone tells the executor whether to climb or vault. {\\\"staff\\\":13,\\\"public\\\":17,\\\"coordinateOnly\\\":13,\\\"staleRejectedAfterReuse\\\":true,\\\"denied\\\":true,\\\"sameGeometry\\\":true}\"},{\"id\":\"reversed\",\"passed\":true,\"detail\":\"Coincident geometry cannot identify the action. The corridor’s chosen link key alone tells the executor whether to climb or vault. {\\\"staff\\\":13,\\\"public\\\":17,\\\"coordinateOnly\\\":13,\\\"staleRejectedAfterReuse\\\":true,\\\"denied\\\":true,\\\"sameGeometry\\\":true}\"}]",
+        "metrics": {
+          "normal.distinctActions": 2,
+          "normal.waypointCount": 4,
+          "normal.staleRefCheckAvailable": 1,
+          "normal.staleRefRejected": 1,
+          "reversed.distinctActions": 2,
+          "reversed.waypointCount": 4,
+          "reversed.staleRefCheckAvailable": 1,
+          "reversed.staleRefRejected": 1,
+          "recipeBakeMs": 4.953300000008312,
+          "recipeBakeCount": 2,
+          "recipeQueryMs": 0.39670000000478467,
+          "recipeQueryCount": 12
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "[{\"id\":\"normal\",\"passed\":true,\"detail\":\"Coincident geometry cannot identify the action. The corridor’s chosen link key alone tells the executor whether to climb or vault. {\\\"staff\\\":13,\\\"public\\\":17,\\\"coordinateOnly\\\":13,\\\"denied\\\":true,\\\"sameGeometry\\\":true}\"},{\"id\":\"reversed\",\"passed\":true,\"detail\":\"Coincident geometry cannot identify the action. The corridor’s chosen link key alone tells the executor whether to climb or vault. {\\\"staff\\\":13,\\\"public\\\":17,\\\"coordinateOnly\\\":13,\\\"denied\\\":true,\\\"sameGeometry\\\":true}\"}]",
+        "metrics": {
+          "normal.distinctActions": 2,
+          "normal.waypointCount": 4,
+          "normal.staleRefCheckAvailable": 0,
+          "normal.staleRefRejected": 0,
+          "reversed.distinctActions": 2,
+          "reversed.waypointCount": 4,
+          "reversed.staleRefCheckAvailable": 0,
+          "reversed.staleRefRejected": 0,
+          "recipeBakeMs": 4.380300000004354,
+          "recipeBakeCount": 2,
+          "recipeQueryMs": 0.4820000000036089,
+          "recipeQueryCount": 10
+        }
+      }
+    },
+    {
+      "id": "RECIPE-BAKE-LANDING",
+      "title": "Preserve an intermediate landing during bake",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "[{\"id\":\"kept\",\"passed\":true,\"detail\":\"The same authored landing is navigable only when the minimum region area preserves it. Links independently control connectivity. {\\\"landingPresent\\\":true,\\\"largeIslandsPresent\\\":true,\\\"linkIds\\\":[3,5],\\\"minArea\\\":4}\"},{\"id\":\"removed\",\"passed\":true,\"detail\":\"The same authored landing is navigable only when the minimum region area preserves it. Links independently control connectivity. {\\\"landingPresent\\\":false,\\\"largeIslandsPresent\\\":true,\\\"minArea\\\":100}\"},{\"id\":\"no-links\",\"passed\":true,\"detail\":\"The same authored landing is navigable only when the minimum region area preserves it. Links independently control connectivity. {\\\"landingPresent\\\":true,\\\"largeIslandsPresent\\\":true,\\\"minArea\\\":4}\"}]",
+        "metrics": {
+          "kept.minRegionCells": 4,
+          "kept.estimatedLandingInteriorCells": 63,
+          "kept.hasLanding": 1,
+          "kept.corridorLinks": 2,
+          "removed.minRegionCells": 100,
+          "removed.estimatedLandingInteriorCells": 63,
+          "removed.hasLanding": 0,
+          "removed.corridorLinks": 0,
+          "no-links.minRegionCells": 4,
+          "no-links.estimatedLandingInteriorCells": 63,
+          "no-links.hasLanding": 1,
+          "no-links.corridorLinks": 0,
+          "recipeBakeMs": 7.18119999999908,
+          "recipeBakeCount": 3,
+          "recipeQueryMs": 0.19329999999172287,
+          "recipeQueryCount": 13
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "[{\"id\":\"kept\",\"passed\":true,\"detail\":\"The same authored landing is navigable only when the minimum region area preserves it. Links independently control connectivity. {\\\"landingPresent\\\":true,\\\"largeIslandsPresent\\\":true,\\\"linkIds\\\":[3,5],\\\"minArea\\\":4}\"},{\"id\":\"removed\",\"passed\":true,\"detail\":\"The same authored landing is navigable only when the minimum region area preserves it. Links independently control connectivity. {\\\"landingPresent\\\":false,\\\"largeIslandsPresent\\\":true,\\\"minArea\\\":100}\"},{\"id\":\"no-links\",\"passed\":true,\"detail\":\"The same authored landing is navigable only when the minimum region area preserves it. Links independently control connectivity. {\\\"landingPresent\\\":true,\\\"largeIslandsPresent\\\":true,\\\"minArea\\\":4}\"}]",
+        "metrics": {
+          "kept.minRegionCells": 4,
+          "kept.estimatedLandingInteriorCells": 63,
+          "kept.hasLanding": 1,
+          "kept.corridorLinks": 2,
+          "removed.minRegionCells": 100,
+          "removed.estimatedLandingInteriorCells": 63,
+          "removed.hasLanding": 0,
+          "removed.corridorLinks": 0,
+          "no-links.minRegionCells": 4,
+          "no-links.estimatedLandingInteriorCells": 63,
+          "no-links.hasLanding": 1,
+          "no-links.corridorLinks": 0,
+          "recipeBakeMs": 4.6229999999995925,
+          "recipeBakeCount": 3,
+          "recipeQueryMs": 0.2629000000015367,
+          "recipeQueryCount": 13
+        }
+      }
+    },
+    {
+      "id": "RECIPE-CROWD-OVERRIDE",
+      "title": "Override and reset velocity in an active crowd",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "[{\"id\":\"normal\",\"passed\":true,\"detail\":\"The same crowd processes the authored requests without writing an agent position. {\\\"accepted\\\":true,\\\"goalMovedFirst\\\":true,\\\"pocket\\\":[3.4365255736421343,0.2500000029802322,4.012363315246762],\\\"afterReset\\\":[3.4365255736421343,0.2500000029802322,4.23014109302454],\\\"stopDrift\\\":0,\\\"maxZ\\\":5.7,\\\"last\\\":[5.992057239865514,0.2500000029802322,4.504154959667421],\\\"neverArrivedA\\\":true}\"},{\"id\":\"no-override\",\"passed\":true,\"detail\":\"The same crowd processes the authored requests without writing an agent position. {\\\"accepted\\\":true,\\\"goalMovedFirst\\\":true,\\\"pocket\\\":[5.448888888888889,0.2500000029802322,2],\\\"afterReset\\\":[7.048888888888883,0.2500000029802322,2],\\\"stopDrift\\\":0.5333333333333314,\\\"maxZ\\\":4.492187933532676,\\\"last\\\":[6.004588150975478,0.2500000029802322,4.492187933532676],\\\"neverArrivedA\\\":true}\"},{\"id\":\"no-reset\",\"passed\":true,\"detail\":\"The same crowd processes the authored requests without writing an agent position. {\\\"accepted\\\":true,\\\"goalMovedFirst\\\":true,\\\"pocket\\\":[3.4365255736421343,0.2500000029802322,4.012363315246762],\\\"afterReset\\\":[3.4365255736421343,0.2500000029802322,5.612363315246756],\\\"stopDrift\\\":0.5333333333333314,\\\"maxZ\\\":5.612363315246756,\\\"last\\\":[3.4365255736421343,0.2500000029802322,5.612363315246756],\\\"neverArrivedA\\\":true}\"},{\"id\":\"raw-reset\",\"passed\":true,\"detail\":\"Measure residual motion when clearing the target without an explicit hold. {\\\"accepted\\\":true,\\\"goalMovedFirst\\\":true,\\\"pocket\\\":[3.4365255736421343,0.2500000029802322,4.012363315246762],\\\"afterReset\\\":[4.558051173977714,0.2500000029802322,3.9199111902376167],\\\"stopDrift\\\":0.533333333333333,\\\"maxZ\\\":4.4959415664456435,\\\"last\\\":[5.992080836919658,0.2500000029802322,4.4959415664456435],\\\"neverArrivedA\\\":true}\"}]",
+        "metrics": {
+          "normal.crowdSteps": 324,
+          "normal.stopDriftMetres": 0,
+          "normal.farthestZ": 5.7,
+          "normal.enteredPocket": 1,
+          "normal.arrivedAtB": 1,
+          "no-override.crowdSteps": 249,
+          "no-override.stopDriftMetres": 0.5333333333333314,
+          "no-override.farthestZ": 4.492187933532676,
+          "no-override.enteredPocket": 0,
+          "no-override.arrivedAtB": 1,
+          "no-reset.crowdSteps": 79,
+          "no-reset.stopDriftMetres": 0.5333333333333314,
+          "no-reset.farthestZ": 5.612363315246756,
+          "no-reset.enteredPocket": 1,
+          "no-reset.arrivedAtB": 0,
+          "raw-reset.crowdSteps": 249,
+          "raw-reset.stopDriftMetres": 0.533333333333333,
+          "raw-reset.farthestZ": 4.4959415664456435,
+          "raw-reset.enteredPocket": 1,
+          "raw-reset.arrivedAtB": 1,
+          "recipeBakeMs": 20.693000000013853,
+          "recipeBakeCount": 4,
+          "recipeQueryMs": 0,
+          "recipeQueryCount": 0
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "[{\"id\":\"normal\",\"passed\":true,\"detail\":\"The same crowd processes the authored requests without writing an agent position. {\\\"accepted\\\":true,\\\"goalMovedFirst\\\":true,\\\"pocket\\\":[3.4365248680114746,0.25,4.012362003326416],\\\"afterReset\\\":[3.4365248680114746,0.25,4.23013973236084],\\\"stopDrift\\\":0,\\\"maxZ\\\":5.699999809265137,\\\"last\\\":[5.992056846618652,0.25,4.504154682159424],\\\"neverArrivedA\\\":true}\"},{\"id\":\"no-override\",\"passed\":true,\"detail\":\"The same crowd processes the authored requests without writing an agent position. {\\\"accepted\\\":true,\\\"goalMovedFirst\\\":true,\\\"pocket\\\":[5.448885917663574,0.25,2],\\\"afterReset\\\":[5.666663646697998,0.25,2],\\\"stopDrift\\\":0,\\\"maxZ\\\":4.491366386413574,\\\"last\\\":[5.9988484382629395,0.25,4.491366386413574],\\\"neverArrivedA\\\":true}\"},{\"id\":\"no-reset\",\"passed\":true,\"detail\":\"The same crowd processes the authored requests without writing an agent position. {\\\"accepted\\\":true,\\\"goalMovedFirst\\\":true,\\\"pocket\\\":[3.4365248680114746,0.25,4.012362003326416],\\\"afterReset\\\":[3.4365248680114746,0.25,5.61236047744751],\\\"stopDrift\\\":0.5333328247070312,\\\"maxZ\\\":5.61236047744751,\\\"last\\\":[3.4365248680114746,0.25,5.61236047744751],\\\"neverArrivedA\\\":true}\"},{\"id\":\"raw-reset\",\"passed\":true,\"detail\":\"Measure residual motion when clearing the target without an explicit hold. {\\\"accepted\\\":true,\\\"goalMovedFirst\\\":true,\\\"pocket\\\":[3.4365248680114746,0.25,4.012362003326416],\\\"afterReset\\\":[3.4365248680114746,0.25,4.23013973236084],\\\"stopDrift\\\":0,\\\"maxZ\\\":4.49912691116333,\\\"last\\\":[5.991701126098633,0.25,4.49912691116333],\\\"neverArrivedA\\\":true}\"}]",
+        "metrics": {
+          "normal.crowdSteps": 324,
+          "normal.stopDriftMetres": 0,
+          "normal.farthestZ": 5.699999809265137,
+          "normal.enteredPocket": 1,
+          "normal.arrivedAtB": 1,
+          "no-override.crowdSteps": 249,
+          "no-override.stopDriftMetres": 0,
+          "no-override.farthestZ": 4.491366386413574,
+          "no-override.enteredPocket": 0,
+          "no-override.arrivedAtB": 1,
+          "no-reset.crowdSteps": 79,
+          "no-reset.stopDriftMetres": 0.5333328247070312,
+          "no-reset.farthestZ": 5.61236047744751,
+          "no-reset.enteredPocket": 1,
+          "no-reset.arrivedAtB": 0,
+          "raw-reset.crowdSteps": 249,
+          "raw-reset.stopDriftMetres": 0,
+          "raw-reset.farthestZ": 4.49912691116333,
+          "raw-reset.enteredPocket": 1,
+          "raw-reset.arrivedAtB": 1,
+          "recipeBakeMs": 7.4223000000056345,
+          "recipeBakeCount": 4,
+          "recipeQueryMs": 0,
+          "recipeQueryCount": 0
+        }
+      }
+    },
+    {
+      "id": "RECIPE-CROWD-POLICY",
+      "title": "Route one crowd with per-agent access policies",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "[{\"id\":\"individual\",\"passed\":true,\"detail\":\"Two agents in one crowd take distinct lanes. Swapping the filters swaps lanes on the way back. {\\\"first\\\":{\\\"acknowledged\\\":true,\\\"lanes\\\":[-1,1],\\\"arrived\\\":2},\\\"returnLanes\\\":[1,-1],\\\"secondArrived\\\":2}\"},{\"id\":\"shared\",\"passed\":true,\"detail\":\"The shared-filter control sends both agents through Staff. {\\\"acknowledged\\\":true,\\\"lanes\\\":[-1,-1],\\\"arrived\\\":2}\"}]",
+        "metrics": {
+          "individual.crowdSteps": 540,
+          "individual.arrivedAtSharedGoal": 2,
+          "individual.arrivedBack": 2,
+          "individual.initialStaffLane": 1,
+          "individual.initialPublicLane": 1,
+          "shared.crowdSteps": 270,
+          "shared.arrivedAtSharedGoal": 2,
+          "shared.arrivedBack": 0,
+          "shared.initialStaffLane": 2,
+          "shared.initialPublicLane": 0,
+          "recipeBakeMs": 35.072099999990314,
+          "recipeBakeCount": 2,
+          "recipeQueryMs": 0,
+          "recipeQueryCount": 0
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "[{\"id\":\"individual\",\"passed\":true,\"detail\":\"Two agents in one crowd take distinct lanes. Swapping the filters swaps lanes on the way back. {\\\"first\\\":{\\\"acknowledged\\\":true,\\\"lanes\\\":[-1,1],\\\"arrived\\\":2},\\\"returnLanes\\\":[1,-1],\\\"secondArrived\\\":2}\"},{\"id\":\"shared\",\"passed\":true,\"detail\":\"The shared-filter control sends both agents through Staff. {\\\"acknowledged\\\":true,\\\"lanes\\\":[-1,-1],\\\"arrived\\\":2}\"}]",
+        "metrics": {
+          "individual.crowdSteps": 540,
+          "individual.arrivedAtSharedGoal": 2,
+          "individual.arrivedBack": 2,
+          "individual.initialStaffLane": 1,
+          "individual.initialPublicLane": 1,
+          "shared.crowdSteps": 270,
+          "shared.arrivedAtSharedGoal": 2,
+          "shared.arrivedBack": 0,
+          "shared.initialStaffLane": 2,
+          "shared.initialPublicLane": 0,
+          "recipeBakeMs": 18.084299999994982,
+          "recipeBakeCount": 2,
+          "recipeQueryMs": 0,
+          "recipeQueryCount": 0
+        }
+      }
+    },
+    {
+      "id": "RECIPE-PORTAL-WALL",
+      "title": "Classify a portal as a wall per NPC",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "[{\"id\":\"allowed\",\"passed\":true,\"detail\":\"The identical line is a portal with the staff filter and a wall with the visitor filter. An unfiltered overlay misleads visitor diagnostics. {\\\"enabled\\\":[{\\\"ref\\\":null,\\\"a\\\":[1.3,0.2500000029802322,2.3],\\\"b\\\":[3,0.2500000029802322,2.3]},{\\\"ref\\\":2,\\\"a\\\":[3,0.2500000029802322,2.3],\\\"b\\\":[3,0.2500000029802322,3.7]},{\\\"ref\\\":null,\\\"a\\\":[3,0.2500000029802322,3.7],\\\"b\\\":[1.3,0.2500000029802322,3.7]},{\\\"ref\\\":null,\\\"a\\\":[1.3,0.2500000029802322,3.7],\\\"b\\\":[1.3,0.2500000029802322,2.3]}],\\\"disabled\\\":[{\\\"ref\\\":null,\\\"a\\\":[1.3,0.2500000029802322,2.3],\\\"b\\\":[3,0.2500000029802322,2.3]},{\\\"ref\\\":null,\\\"a\\\":[3,0.2500000029802322,2.3],\\\"b\\\":[3,0.2500000029802322,3.7]},{\\\"ref\\\":null,\\\"a\\\":[3,0.2500000029802322,3.7],\\\"b\\\":[1.3,0.2500000029802322,3.7]},{\\\"ref\\\":null,\\\"a\\\":[1.3,0.2500000029802322,3.7],\\\"b\\\":[1.3,0.2500000029802322,2.3]}],\\\"wallOnly\\\":[{\\\"ref\\\":null,\\\"a\\\":[1.3,0.2500000029802322,2.3],\\\"b\\\":[3,0.2500000029802322,2.3]},{\\\"ref\\\":null,\\\"a\\\":[3,0.2500000029802322,2.3],\\\"b\\\":[3,0.2500000029802322,3.7]},{\\\"ref\\\":null,\\\"a\\\":[3,0.2500000029802322,3.7],\\\"b\\\":[1.3,0.2500000029802322,3.7]},{\\\"ref\\\":null,\\\"a\\\":[1.3,0.2500000029802322,3.7],\\\"b\\\":[1.3,0.2500000029802322,2.3]}]}\"},{\"id\":\"denied\",\"passed\":true,\"detail\":\"The identical line is a portal with the staff filter and a wall with the visitor filter. An unfiltered overlay misleads visitor diagnostics. {\\\"enabled\\\":[{\\\"ref\\\":null,\\\"a\\\":[1.3,0.2500000029802322,2.3],\\\"b\\\":[3,0.2500000029802322,2.3]},{\\\"ref\\\":2,\\\"a\\\":[3,0.2500000029802322,2.3],\\\"b\\\":[3,0.2500000029802322,3.7]},{\\\"ref\\\":null,\\\"a\\\":[3,0.2500000029802322,3.7],\\\"b\\\":[1.3,0.2500000029802322,3.7]},{\\\"ref\\\":null,\\\"a\\\":[1.3,0.2500000029802322,3.7],\\\"b\\\":[1.3,0.2500000029802322,2.3]}],\\\"disabled\\\":[{\\\"ref\\\":null,\\\"a\\\":[1.3,0.2500000029802322,2.3],\\\"b\\\":[3,0.2500000029802322,2.3]},{\\\"ref\\\":null,\\\"a\\\":[3,0.2500000029802322,2.3],\\\"b\\\":[3,0.2500000029802322,3.7]},{\\\"ref\\\":null,\\\"a\\\":[3,0.2500000029802322,3.7],\\\"b\\\":[1.3,0.2500000029802322,3.7]},{\\\"ref\\\":null,\\\"a\\\":[1.3,0.2500000029802322,3.7],\\\"b\\\":[1.3,0.2500000029802322,2.3]}],\\\"wallOnly\\\":[{\\\"ref\\\":null,\\\"a\\\":[1.3,0.2500000029802322,2.3],\\\"b\\\":[3,0.2500000029802322,2.3]},{\\\"ref\\\":null,\\\"a\\\":[3,0.2500000029802322,2.3],\\\"b\\\":[3,0.2500000029802322,3.7]},{\\\"ref\\\":null,\\\"a\\\":[3,0.2500000029802322,3.7],\\\"b\\\":[1.3,0.2500000029802322,3.7]},{\\\"ref\\\":null,\\\"a\\\":[1.3,0.2500000029802322,3.7],\\\"b\\\":[1.3,0.2500000029802322,2.3]}]}\"}]",
+        "metrics": {
+          "allowed.visiblePortals": 1,
+          "allowed.drawnSegments": 4,
+          "allowed.deniedPortalIsWall": 1,
+          "denied.visiblePortals": 0,
+          "denied.drawnSegments": 4,
+          "denied.deniedPortalIsWall": 1,
+          "recipeBakeMs": 2.7718000000095344,
+          "recipeBakeCount": 2,
+          "recipeQueryMs": 0.625000000007276,
+          "recipeQueryCount": 10
+        }
+      },
+      "detour": {
+        "status": "unsupported",
+        "detail": "The bundled Detour WASM lacks getPolyWallSegments. Use --detour-wasm= with a module built with the binding."
+      }
+    },
+    {
+      "id": "RECIPE-PRUNE-ISLANDS",
+      "title": "Prune unreachable islands from multiple spawns",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "[{\"id\":\"two-spawns\",\"passed\":true,\"detail\":\"Directed flood fill keeps legal spawn regions and the outward landing. Reverse-only decoration is rejected. {\\\"towardSpawn\\\":true,\\\"awayFromSpawn\\\":false,\\\"retained\\\":[true,true,true,false,false]}\"},{\"id\":\"one-spawn\",\"passed\":true,\"detail\":\"Directed flood fill keeps legal spawn regions and the outward landing. Reverse-only decoration is rejected. {\\\"towardSpawn\\\":true,\\\"awayFromSpawn\\\":false,\\\"retained\\\":[true,false,true,false,false]}\"}]",
+        "metrics": {
+          "two-spawns.seedCount": 2,
+          "two-spawns.retainedLocations": 3,
+          "two-spawns.prunedLocations": 2,
+          "one-spawn.seedCount": 1,
+          "one-spawn.retainedLocations": 2,
+          "one-spawn.prunedLocations": 3,
+          "recipeBakeMs": 9.804799999998068,
+          "recipeBakeCount": 2,
+          "recipeQueryMs": 0.24630000000615837,
+          "recipeQueryCount": 28
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "[{\"id\":\"two-spawns\",\"passed\":true,\"detail\":\"Directed flood fill keeps legal spawn regions and the outward landing. Reverse-only decoration is rejected. {\\\"towardSpawn\\\":true,\\\"awayFromSpawn\\\":false,\\\"retained\\\":[true,true,true,false,false]}\"},{\"id\":\"one-spawn\",\"passed\":true,\"detail\":\"Directed flood fill keeps legal spawn regions and the outward landing. Reverse-only decoration is rejected. {\\\"towardSpawn\\\":true,\\\"awayFromSpawn\\\":false,\\\"retained\\\":[true,false,true,false,false]}\"}]",
+        "metrics": {
+          "two-spawns.seedCount": 2,
+          "two-spawns.retainedLocations": 3,
+          "two-spawns.prunedLocations": 2,
+          "one-spawn.seedCount": 1,
+          "one-spawn.retainedLocations": 2,
+          "one-spawn.prunedLocations": 3,
+          "recipeBakeMs": 6.5873999999967054,
+          "recipeBakeCount": 2,
+          "recipeQueryMs": 0.3602000000028056,
+          "recipeQueryCount": 28
+        }
+      }
+    },
+    {
+      "id": "RECIPE-MIRRORED-GLB",
+      "title": "Mirrored ramp in a nested GLB",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "One and two negative axes need different winding. Correct routes pass three independent height sections per ramp. [{\"winding\":\"correct\",\"facing\":[true,true],\"reached\":[true,true]},{\"winding\":\"ignore-reflection\",\"facing\":[false,true],\"reached\":[false,true]},{\"winding\":\"always-reflect\",\"facing\":[true,false],\"reached\":[true,false]}] {\"meshInstances\":2,\"crossSections\":6,\"maxHeightErrorMetres\":0.05217989748001106,\"rejectedWindingControls\":2}",
+        "metrics": {
+          "meshInstances": 2,
+          "crossSections": 6,
+          "maxHeightErrorMetres": 0.05217989748001106,
+          "rejectedWindingControls": 2,
+          "recipeBakeMs": 33.47500000000582,
+          "recipeQueryMs": 0.712599999998929,
+          "recipeBakeCount": 3,
+          "recipeQueryCount": 30
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "One and two negative axes need different winding. Correct routes pass three independent height sections per ramp. [{\"winding\":\"correct\",\"facing\":[true,true],\"reached\":[true,true]},{\"winding\":\"ignore-reflection\",\"facing\":[false,true],\"reached\":[false,true]},{\"winding\":\"always-reflect\",\"facing\":[true,false],\"reached\":[true,false]}] {\"meshInstances\":2,\"crossSections\":6,\"maxHeightErrorMetres\":0.05217987602233887,\"rejectedWindingControls\":2}",
+        "metrics": {
+          "meshInstances": 2,
+          "crossSections": 6,
+          "maxHeightErrorMetres": 0.05217987602233887,
+          "rejectedWindingControls": 2,
+          "recipeBakeMs": 12.443400000003749,
+          "recipeQueryMs": 0.6606999999930849,
+          "recipeBakeCount": 3,
+          "recipeQueryCount": 30
+        }
+      }
+    },
+    {
+      "id": "RECIPE-NAMED-MARKERS",
+      "title": "Follow the named patrol markers",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Patrol follows authored names on both floors after recreation and the group move. Missing patrol-b prevents any route. {\"namedMarkers\":3,\"reachedMarkers\":6,\"missingMarkerRejected\":1,\"staleIdRejected\":1}",
+        "metrics": {
+          "namedMarkers": 3,
+          "reachedMarkers": 6,
+          "missingMarkerRejected": 1,
+          "staleIdRejected": 1,
+          "recipeBakeMs": 171.45180000000255,
+          "recipeQueryMs": 0.7202000000106636,
+          "recipeBakeCount": 1,
+          "recipeQueryCount": 6
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Patrol follows authored names on both floors after recreation and the group move. Missing patrol-b prevents any route. {\"namedMarkers\":3,\"reachedMarkers\":6,\"missingMarkerRejected\":1,\"staleIdRejected\":1}",
+        "metrics": {
+          "namedMarkers": 3,
+          "reachedMarkers": 6,
+          "missingMarkerRejected": 1,
+          "staleIdRejected": 1,
+          "recipeBakeMs": 48.992700000002515,
+          "recipeQueryMs": 0.35539999999309657,
+          "recipeBakeCount": 1,
+          "recipeQueryCount": 6
+        }
+      }
+    },
+    {
+      "id": "RECIPE-L-PARCELS",
+      "title": "Keep navigation inside L-shaped parcels",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Logical 4 m display parcels. Union erosion keeps both seams and protects the cutout. The AABB cuts across the hole. Per-parcel erosion breaks the seams. {\"crossedSeams\":2,\"rejectedCutout\":1,\"relocatedMatches\":1,\"rawAabbCrossesCutout\":1,\"perParcelBreaksSeams\":1}",
+        "metrics": {
+          "crossedSeams": 2,
+          "rejectedCutout": 1,
+          "relocatedMatches": 1,
+          "rawAabbCrossesCutout": 1,
+          "perParcelBreaksSeams": 1,
+          "recipeBakeMs": 113.8605000000025,
+          "recipeQueryMs": 0.3589999999894644,
+          "recipeBakeCount": 4,
+          "recipeQueryCount": 8
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Logical 4 m display parcels. Union erosion keeps both seams and protects the cutout. The AABB cuts across the hole. Per-parcel erosion breaks the seams. {\"crossedSeams\":2,\"rejectedCutout\":1,\"relocatedMatches\":1,\"rawAabbCrossesCutout\":1,\"perParcelBreaksSeams\":1}",
+        "metrics": {
+          "crossedSeams": 2,
+          "rejectedCutout": 1,
+          "relocatedMatches": 1,
+          "rawAabbCrossesCutout": 1,
+          "perParcelBreaksSeams": 1,
+          "recipeBakeMs": 30.05609999999433,
+          "recipeQueryMs": 0.28529999998863786,
+          "recipeBakeCount": 4,
+          "recipeQueryCount": 8
+        }
+      }
+    },
+    {
+      "id": "RECIPE-ANIMATOR",
+      "title": "Drive in-place animation from actual locomotion",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Native route and speed-based clip policy. Intent-only control idles during braking. The checked-in GLB has a visibly drifting root-motion control. {\"clips\":{\"idle\":0,\"walk\":0,\"drift\":1.399999976158142},\"maxRootDifference\":0,\"falseIdleTicks\":14,\"realIdleMidroute\":true,\"reachedGoal\":true}",
+        "metrics": {
+          "locomotionTicks": 159,
+          "maxRootDifferenceMetres": 0,
+          "falseIdleTicks": 14,
+          "rootMotionControlMetres": 1.399999976158142,
+          "recipeBakeMs": 68.96540000000095,
+          "recipeQueryMs": 0.15620000000490109,
+          "recipeBakeCount": 1,
+          "recipeQueryCount": 2
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Native route and speed-based clip policy. Intent-only control idles during braking. The checked-in GLB has a visibly drifting root-motion control. {\"clips\":{\"idle\":0,\"walk\":0,\"drift\":1.399999976158142},\"maxRootDifference\":0,\"falseIdleTicks\":14,\"realIdleMidroute\":true,\"reachedGoal\":true}",
+        "metrics": {
+          "locomotionTicks": 159,
+          "maxRootDifferenceMetres": 0,
+          "falseIdleTicks": 14,
+          "rootMotionControlMetres": 1.399999976158142,
+          "recipeBakeMs": 20.677300000003015,
+          "recipeQueryMs": 0.1260000000038417,
+          "recipeBakeCount": 1,
+          "recipeQueryCount": 2
+        }
+      }
+    },
+    {
+      "id": "RECIPE-SCENE-RESUME",
+      "title": "Resume navigation after the fullscreen UI closes",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Injected visibility and revision events, native route replanning. The stale 500 ms control crosses the closed gate. {\"holdError\":0,\"first\":{\"from\":[5.35,0.2,4],\"position\":[5.111380008335814,0.2500000029802322,4.074568747395058],\"revision\":1,\"stepSeconds\":0.1},\"staleStep\":{\"from\":[5.35,0.2,4],\"position\":[6.85,0.2500000029802322,4],\"revision\":0,\"stepSeconds\":0.5},\"maxZ\":7.25,\"collision\":false,\"position\":[11.049710295189971,0.2500000029802322,4.18889912172189],\"caughtStaleCrossing\":true}",
+        "metrics": {
+          "hiddenHoldErrorMetres": 0,
+          "resumeStepMs": 100,
+          "resumeTicks": 162,
+          "staleCrossedGate": 1,
+          "detourMaxZ": 7.25,
+          "recipeBakeMs": 61.50060000000667,
+          "recipeQueryMs": 0.32360000000335276,
+          "recipeBakeCount": 2,
+          "recipeQueryCount": 3
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Injected visibility and revision events, native route replanning. The stale 500 ms control crosses the closed gate. {\"holdError\":0,\"first\":{\"from\":[5.35,0.2,4],\"position\":[5.111379912293119,0.25,4.074568755225468],\"revision\":1,\"stepSeconds\":0.1},\"staleStep\":{\"from\":[5.35,0.2,4],\"position\":[6.849999904632568,0.25,4],\"revision\":0,\"stepSeconds\":0.5},\"maxZ\":7.25,\"collision\":false,\"position\":[11.049710235437068,0.25,4.1888992511642265],\"caughtStaleCrossing\":true}",
+        "metrics": {
+          "hiddenHoldErrorMetres": 0,
+          "resumeStepMs": 100,
+          "resumeTicks": 162,
+          "staleCrossedGate": 1,
+          "detourMaxZ": 7.25,
+          "recipeBakeMs": 20.211200000005192,
+          "recipeQueryMs": 0.17139999999926658,
+          "recipeBakeCount": 2,
+          "recipeQueryCount": 3
+        }
+      }
+    },
+    {
+      "id": "RECIPE-EXPLORER-REPLAY",
+      "title": "Replay Explorer navigation events in Node",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "Reassigned SDK IDs emit the same authored events. Replay requires the current fixture and exact event decisions. {\"portable\":true,\"floor\":\"bridge\",\"end\":[8,3.0500000000000003,11.5],\"decisions\":[\"request:underpass\",\"navmesh:1\",\"request:bridge\",\"accepted:bridge\",\"stale:underpass\"],\"failures\":[true,true,true]}",
+        "metrics": {
+          "traceBytes": 579,
+          "traceEvents": 5,
+          "replayedRequests": 1,
+          "rejectedControls": 3,
+          "recipeBakeMs": 150.63780000000406,
+          "recipeQueryMs": 0.5161000000080094,
+          "recipeBakeCount": 1,
+          "recipeQueryCount": 3
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "Reassigned SDK IDs emit the same authored events. Replay requires the current fixture and exact event decisions. {\"portable\":true,\"floor\":\"bridge\",\"end\":[8,3.049999952316284,11.5],\"decisions\":[\"request:underpass\",\"navmesh:1\",\"request:bridge\",\"accepted:bridge\",\"stale:underpass\"],\"failures\":[true,true,true]}",
+        "metrics": {
+          "traceBytes": 579,
+          "traceEvents": 5,
+          "replayedRequests": 1,
+          "rejectedControls": 3,
+          "recipeBakeMs": 45.22920000000158,
+          "recipeQueryMs": 0.29780000000755535,
+          "recipeBakeCount": 1,
+          "recipeQueryCount": 3
+        }
+      }
+    },
+    {
+      "id": "RECIPE-IMPORT-ROLLBACK",
+      "title": "Keep the previous mesh after a failed import",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "[{\"id\":\"atomic\",\"passed\":true,\"detail\":\"Two tiles staged, then the schema check failed. Revision A survived intact. A full retry published B and invalidated the cached route.\"},{\"id\":\"incremental\",\"passed\":true,\"detail\":\"The bad control exposes a complete route through two updated gates and one old gate before recovery.\"}]",
+        "metrics": {
+          "atomic.recipeBakeMs": 15.967899999996007,
+          "atomic.recipeBakeCount": 2,
+          "atomic.recipeQueryMs": 0.29050000000279397,
+          "atomic.recipeQueryCount": 3,
+          "atomic.recipeImportMs": 0.5854999999937718,
+          "atomic.importedBeforeFailure": 2,
+          "atomic.published": 1,
+          "atomic.mixedObserved": 0,
+          "atomic.staleRejected": 1,
+          "incremental.recipeBakeMs": 14.73399999999674,
+          "incremental.recipeBakeCount": 2,
+          "incremental.recipeQueryMs": 0.346399999994901,
+          "incremental.recipeQueryCount": 3,
+          "incremental.recipeImportMs": 0.7471000000150525,
+          "incremental.importedBeforeFailure": 2,
+          "incremental.published": 1,
+          "incremental.mixedObserved": 1,
+          "incremental.staleRejected": 1,
+          "recipeBakeMs": 30.701899999992747,
+          "recipeBakeCount": 4,
+          "recipeQueryMs": 0.636899999997695,
+          "recipeQueryCount": 6
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "[{\"id\":\"atomic\",\"passed\":true,\"detail\":\"Two tiles staged, then the schema check failed. Revision A survived intact. A full retry published B and invalidated the cached route.\"},{\"id\":\"incremental\",\"passed\":true,\"detail\":\"The bad control exposes a complete route through two updated gates and one old gate before recovery.\"}]",
+        "metrics": {
+          "atomic.recipeBakeMs": 9.029200000004494,
+          "atomic.recipeBakeCount": 2,
+          "atomic.recipeQueryMs": 0.21420000000216532,
+          "atomic.recipeQueryCount": 3,
+          "atomic.recipeImportMs": 0.3836999999912223,
+          "atomic.importedBeforeFailure": 2,
+          "atomic.published": 1,
+          "atomic.mixedObserved": 0,
+          "atomic.staleRejected": 1,
+          "incremental.recipeBakeMs": 6.667500000003201,
+          "incremental.recipeBakeCount": 2,
+          "incremental.recipeQueryMs": 0.13079999999899883,
+          "incremental.recipeQueryCount": 3,
+          "incremental.recipeImportMs": 0.2594000000099186,
+          "incremental.importedBeforeFailure": 2,
+          "incremental.published": 1,
+          "incremental.mixedObserved": 1,
+          "incremental.staleRejected": 1,
+          "recipeBakeMs": 15.696700000007695,
+          "recipeBakeCount": 4,
+          "recipeQueryMs": 0.34500000000116415,
+          "recipeQueryCount": 6
+        }
+      }
+    },
+    {
+      "id": "RECIPE-STREAMING-MEMORY",
+      "title": "Bound tile residency over repeated visits",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "[{\"id\":\"window\",\"passed\":true,\"detail\":\"A sliding window stays within three live tiles. Evicted refs become invalid, transient agents are removed and only the latest route survives.\"},{\"id\":\"retain\",\"passed\":true,\"detail\":\"Disabling eviction and corridor release retains all six tiles and every route across 100 laps.\"}]",
+        "metrics": {
+          "window.laps": 100,
+          "window.warmup": 10,
+          "window.peakResidentAfterWarmup": 3,
+          "window.residentOutOfWindow": 0,
+          "window.installs": 601,
+          "window.evictions": 598,
+          "window.staleRefs": 299,
+          "window.retainedRoutes": 1,
+          "window.liveAgents": 0,
+          "window.routeSuccesses": 300,
+          "window.recipeBakeMs": 4.417699999998149,
+          "window.recipeBakeCount": 1,
+          "window.recipeQueryMs": 4.414199999933771,
+          "window.recipeQueryCount": 600,
+          "window.tileLifecycleMs": 10.752999999909662,
+          "window.agentLifecycleMs": 3.538200000031793,
+          "window.memorySamples": 10,
+          "window.jsHeapChangeBytes": 12237320,
+          "window.jsHeapRangeBytes": 12237320,
+          "window.rssChangeBytes": 65536,
+          "window.observedPlateauToleranceBytes": 16777216,
+          "window.jsHeapWithinTolerance": 1,
+          "retain.laps": 100,
+          "retain.warmup": 10,
+          "retain.peakResidentAfterWarmup": 6,
+          "retain.residentOutOfWindow": 896,
+          "retain.installs": 6,
+          "retain.evictions": 0,
+          "retain.staleRefs": 0,
+          "retain.retainedRoutes": 300,
+          "retain.liveAgents": 0,
+          "retain.routeSuccesses": 300,
+          "retain.recipeBakeMs": 7.278800000000047,
+          "retain.recipeBakeCount": 1,
+          "retain.recipeQueryMs": 2.458600000019942,
+          "retain.recipeQueryCount": 600,
+          "retain.tileLifecycleMs": 0.5415000000939472,
+          "retain.agentLifecycleMs": 2.484500000035041,
+          "retain.memorySamples": 10,
+          "retain.jsHeapChangeBytes": 6895560,
+          "retain.jsHeapRangeBytes": 6895560,
+          "retain.rssChangeBytes": 0,
+          "retain.observedPlateauToleranceBytes": 16777216,
+          "retain.jsHeapWithinTolerance": 1,
+          "recipeBakeMs": 11.696499999998196,
+          "recipeBakeCount": 2,
+          "recipeQueryMs": 6.872799999953713,
+          "recipeQueryCount": 1200
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "[{\"id\":\"window\",\"passed\":true,\"detail\":\"A sliding window stays within three live tiles. Evicted refs become invalid, transient agents are removed and only the latest route survives.\"},{\"id\":\"retain\",\"passed\":true,\"detail\":\"Disabling eviction and corridor release retains all six tiles and every route across 100 laps.\"}]",
+        "metrics": {
+          "window.laps": 100,
+          "window.warmup": 10,
+          "window.peakResidentAfterWarmup": 3,
+          "window.residentOutOfWindow": 0,
+          "window.installs": 601,
+          "window.evictions": 598,
+          "window.staleRefs": 299,
+          "window.retainedRoutes": 1,
+          "window.liveAgents": 0,
+          "window.routeSuccesses": 300,
+          "window.recipeBakeMs": 2.589299999999639,
+          "window.recipeBakeCount": 1,
+          "window.recipeQueryMs": 4.353300000024319,
+          "window.recipeQueryCount": 600,
+          "window.tileLifecycleMs": 4.301600000013423,
+          "window.agentLifecycleMs": 1.5326000000350177,
+          "window.memorySamples": 10,
+          "window.jsHeapChangeBytes": 3152776,
+          "window.jsHeapRangeBytes": 3152776,
+          "window.rssChangeBytes": 0,
+          "window.observedPlateauToleranceBytes": 16777216,
+          "window.jsHeapWithinTolerance": 1,
+          "window.wasmHeapCapacityStartBytes": 67108864,
+          "window.wasmHeapCapacityEndBytes": 67108864,
+          "retain.laps": 100,
+          "retain.warmup": 10,
+          "retain.peakResidentAfterWarmup": 6,
+          "retain.residentOutOfWindow": 896,
+          "retain.installs": 6,
+          "retain.evictions": 0,
+          "retain.staleRefs": 0,
+          "retain.retainedRoutes": 300,
+          "retain.liveAgents": 0,
+          "retain.routeSuccesses": 300,
+          "retain.recipeBakeMs": 3.071799999997893,
+          "retain.recipeBakeCount": 1,
+          "retain.recipeQueryMs": 5.555699999902572,
+          "retain.recipeQueryCount": 600,
+          "retain.tileLifecycleMs": 0.4914000000717351,
+          "retain.agentLifecycleMs": 1.3899000000819797,
+          "retain.memorySamples": 10,
+          "retain.jsHeapChangeBytes": 2556096,
+          "retain.jsHeapRangeBytes": 2556096,
+          "retain.rssChangeBytes": 0,
+          "retain.observedPlateauToleranceBytes": 16777216,
+          "retain.jsHeapWithinTolerance": 1,
+          "retain.wasmHeapCapacityStartBytes": 67108864,
+          "retain.wasmHeapCapacityEndBytes": 67108864,
+          "recipeBakeMs": 5.661099999997532,
+          "recipeBakeCount": 2,
+          "recipeQueryMs": 9.908999999926891,
+          "recipeQueryCount": 1200
+        }
+      }
+    },
+    {
+      "id": "RECIPE-URGENT-REPLAN",
+      "title": "Schedule an urgent route without starving background work",
+      "catalog": "recipe",
+      "layer": "integration",
+      "coverage": "specified",
+      "navcat": {
+        "status": "pass",
+        "detail": "[{\"id\":\"priority\",\"passed\":true,\"detail\":\"The leader gets a new bypass on the closing tick. A background quota makes progress through the burst and the old result is discarded.\"},{\"id\":\"fifo\",\"passed\":true,\"detail\":\"FIFO makes the leading NPC wait behind old background jobs. The fresh route takes the bypass when finally scheduled.\"}]",
+        "metrics": {
+          "priority.recipeBakeMs": 5.712100000004284,
+          "priority.recipeBakeCount": 2,
+          "priority.recipeQueryMs": 1.6799999999784632,
+          "priority.recipeQueryCount": 72,
+          "priority.queryBudgetPeak": 4,
+          "priority.maxTickQueryMs": 0.1926000000021304,
+          "priority.bgCompletions": 63,
+          "priority.invalidRoutes": 0,
+          "priority.leaderTick": 3,
+          "priority.leaderDelayTicks": 0,
+          "priority.staleRejected": 1,
+          "priority.ticksWithBgAndUrgent": 3,
+          "priority.finish": 18,
+          "fifo.recipeBakeMs": 5.417399999998452,
+          "fifo.recipeBakeCount": 2,
+          "fifo.recipeQueryMs": 1.6885999999576597,
+          "fifo.recipeQueryCount": 72,
+          "fifo.queryBudgetPeak": 4,
+          "fifo.maxTickQueryMs": 0.2878000000055181,
+          "fifo.bgCompletions": 63,
+          "fifo.invalidRoutes": 0,
+          "fifo.leaderTick": 17,
+          "fifo.leaderDelayTicks": 14,
+          "fifo.staleRejected": 1,
+          "fifo.ticksWithBgAndUrgent": 14,
+          "fifo.finish": 18,
+          "recipeBakeMs": 11.129500000002736,
+          "recipeBakeCount": 4,
+          "recipeQueryMs": 3.368599999936123,
+          "recipeQueryCount": 144
+        }
+      },
+      "detour": {
+        "status": "pass",
+        "detail": "[{\"id\":\"priority\",\"passed\":true,\"detail\":\"The leader gets a new bypass on the closing tick. A background quota makes progress through the burst and the old result is discarded.\"},{\"id\":\"fifo\",\"passed\":true,\"detail\":\"FIFO makes the leading NPC wait behind old background jobs. The fresh route takes the bypass when finally scheduled.\"}]",
+        "metrics": {
+          "priority.recipeBakeMs": 2.237200000003213,
+          "priority.recipeBakeCount": 2,
+          "priority.recipeQueryMs": 1.0646000000197091,
+          "priority.recipeQueryCount": 72,
+          "priority.queryBudgetPeak": 4,
+          "priority.maxTickQueryMs": 0.12210000000050059,
+          "priority.bgCompletions": 63,
+          "priority.invalidRoutes": 0,
+          "priority.leaderTick": 3,
+          "priority.leaderDelayTicks": 0,
+          "priority.staleRejected": 1,
+          "priority.ticksWithBgAndUrgent": 3,
+          "priority.finish": 18,
+          "fifo.recipeBakeMs": 2.0932000000029802,
+          "fifo.recipeBakeCount": 2,
+          "fifo.recipeQueryMs": 1.0141000000221538,
+          "fifo.recipeQueryCount": 72,
+          "fifo.queryBudgetPeak": 4,
+          "fifo.maxTickQueryMs": 0.09900000000197906,
+          "fifo.bgCompletions": 63,
+          "fifo.invalidRoutes": 0,
+          "fifo.leaderTick": 17,
+          "fifo.leaderDelayTicks": 14,
+          "fifo.staleRejected": 1,
+          "fifo.ticksWithBgAndUrgent": 14,
+          "fifo.finish": 18,
+          "recipeBakeMs": 4.330400000006193,
+          "recipeBakeCount": 4,
+          "recipeQueryMs": 2.078700000041863,
+          "recipeQueryCount": 144
+        }
+      }
+    }
+  ]
+}

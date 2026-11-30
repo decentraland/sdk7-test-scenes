@@ -1,0 +1,133 @@
+[
+  {
+    "stage": "start",
+    "count": 8
+  },
+  {
+    "stage": "result",
+    "id": "E22",
+    "title": "Дверь закрылась за один тик до подхода",
+    "verdict": "pass",
+    "detail": [
+      {
+        "backend": "navcat",
+        "status": "pass",
+        "detail": "{\"stopped\":true,\"safe\":true,\"arrived\":true,\"original\":\"complete\",\"queued\":true,\"closed\":{\"route\":\"complete\",\"detour\":true,\"tiles\":2,\"changed\":[\"1,2\",\"2,2\"],\"gatesRebuilt\":true,\"ticks\":2,\"ms\":7},\"reopened\":{\"route\":\"complete\",\"shortcut\":true,\"tiles\":2,\"changed\":[\"1,2\",\"2,2\"],\"gatesRebuilt\":true,\"ticks\":2,\"ms\":3}}"
+      },
+      {
+        "backend": "detour",
+        "status": "pass",
+        "detail": "{\"stopped\":true,\"safe\":true,\"arrived\":true,\"original\":\"complete\",\"queued\":true,\"closed\":{\"route\":\"complete\",\"detour\":true,\"tiles\":3,\"changed\":[\"2,1\",\"1,2\",\"2,2\"],\"gatesRebuilt\":true,\"ticks\":3,\"ms\":1},\"reopened\":{\"route\":\"complete\",\"shortcut\":true,\"tiles\":3,\"changed\":[\"2,1\",\"1,2\",\"2,2\"],\"gatesRebuilt\":true,\"ticks\":3,\"ms\":0}}"
+      }
+    ]
+  },
+  {
+    "stage": "result",
+    "id": "GAME-10",
+    "title": "Door opening is a traversal action",
+    "verdict": "pass",
+    "detail": [
+      {
+        "backend": "navcat",
+        "status": "pass",
+        "detail": "{\"opens\":{\"start\":\"complete\",\"choseDoor\":true,\"requested\":true,\"waited\":3,\"opened\":true,\"replanned\":false,\"shortCrossings\":1,\"longCrossings\":0,\"arrived\":true},\"denied\":{\"start\":\"complete\",\"choseDoor\":false,\"requested\":false,\"waited\":0,\"opened\":false,\"replanned\":false,\"shortCrossings\":0,\"longCrossings\":1,\"arrived\":true},\"locks\":{\"start\":\"complete\",\"choseDoor\":true,\"requested\":true,\"waited\":3,\"opened\":false,\"replanned\":true,\"shortCrossings\":0,\"longCrossings\":1,\"arrived\":true}}"
+      },
+      {
+        "backend": "detour",
+        "status": "pass",
+        "detail": "{\"opens\":{\"start\":\"complete\",\"choseDoor\":true,\"requested\":true,\"waited\":3,\"opened\":true,\"replanned\":false,\"shortCrossings\":1,\"longCrossings\":0,\"arrived\":true},\"denied\":{\"start\":\"complete\",\"choseDoor\":false,\"requested\":false,\"waited\":0,\"opened\":false,\"replanned\":false,\"shortCrossings\":0,\"longCrossings\":1,\"arrived\":true},\"locks\":{\"start\":\"complete\",\"choseDoor\":true,\"requested\":true,\"waited\":3,\"opened\":false,\"replanned\":true,\"shortCrossings\":0,\"longCrossings\":1,\"arrived\":true}}"
+      }
+    ]
+  },
+  {
+    "stage": "result",
+    "id": "GAME-24",
+    "title": "Partial route next to a sealed goal",
+    "verdict": "pass",
+    "detail": [
+      {
+        "backend": "navcat",
+        "status": "pass",
+        "detail": "The native partial prefix ends before the solid wall. The follower holds at its safe boundary: {\"safe\":true,\"stop\":[4.75,0.05,1],\"held\":true,\"distance\":0.8015609770940697,\"reachedPrefixEnd\":true,\"reachedGoal\":false}"
+      },
+      {
+        "backend": "detour",
+        "status": "pass",
+        "detail": "The native partial prefix ends before the solid wall. The follower holds at its safe boundary: {\"safe\":true,\"stop\":[4.75,0.05000000074505806,1],\"held\":true,\"distance\":0.8015609771405451,\"reachedPrefixEnd\":true,\"reachedGoal\":false}"
+      }
+    ]
+  },
+  {
+    "stage": "result",
+    "id": "E25",
+    "title": "Выбили агента из коридора",
+    "verdict": "pass",
+    "detail": [
+      {
+        "backend": "navcat",
+        "status": "pass",
+        "detail": "Nearby nudge repairs the existing native corridor; far nudge needs projection and fresh search. Both traverse the L bend safely. {\"original\":true,\"repaired\":true,\"replanned\":true}"
+      },
+      {
+        "backend": "detour",
+        "status": "pass",
+        "detail": "Nearby nudge repairs the existing native corridor; far nudge needs projection and fresh search. Both traverse the L bend safely. {\"original\":true,\"repaired\":true,\"replanned\":true}"
+      }
+    ]
+  },
+  {
+    "stage": "result",
+    "id": "SDK-T01",
+    "title": "Подтверждение перехвата пришло через тик",
+    "verdict": "pass",
+    "detail": {
+      "oldResultTick": 19,
+      "newResultTick": 31,
+      "staleDeliveriesRejected": 2,
+      "supportRestored": true
+    }
+  },
+  {
+    "stage": "result",
+    "id": "SDK-T02",
+    "title": "Запечённая точка посадки ещё без коллайдера",
+    "verdict": "pass",
+    "detail": [
+      {
+        "kind": "collider",
+        "loadingState": 4,
+        "supported": true,
+        "holds": 7,
+        "decision": "land"
+      },
+      {
+        "kind": "decoration",
+        "loadingState": 4,
+        "supported": false,
+        "holds": 8,
+        "decision": "hold"
+      },
+      {
+        "kind": "missing",
+        "loadingState": 3,
+        "supported": false,
+        "holds": 3,
+        "decision": "hold"
+      }
+    ]
+  },
+  {
+    "stage": "result",
+    "id": "SDK-T04",
+    "title": "Переход между пространствами координат на поручне",
+    "verdict": "pass",
+    "detail": {
+      "maxPositionDeltaM": 0,
+      "maxYawDeltaDegrees": 8.537736462515939E-07
+    }
+  },
+  {
+    "stage": "avatar-instruction",
+    "phase": "occupy-both"
+  }
+]

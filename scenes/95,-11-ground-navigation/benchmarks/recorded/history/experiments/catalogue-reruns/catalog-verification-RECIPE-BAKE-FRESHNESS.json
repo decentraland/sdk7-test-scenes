@@ -1,0 +1,33 @@
+[
+  {
+    "id": "RECIPE-BAKE-FRESHNESS",
+    "title": "Refresh a bake after editing a GLB in place",
+    "catalog": "recipe",
+    "layer": "integration",
+    "coverage": "specified",
+    "navcat": {
+      "status": "pass",
+      "detail": "Only the authoring geometry and bake settings are hashed. {\"route\":\"complete\",\"recolorCacheHit\":true,\"changedGeometry\":\"unreachable\",\"movedCacheHit\":false,\"pathOnlyWouldAcceptStale\":true,\"byteHashWouldRebakeRecolor\":true}",
+      "metrics": {
+        "recipeBakeMs": 194.90890000000036,
+        "recipeBakeCount": 3,
+        "recipeQueryMs": 7.177499999999327,
+        "recipeQueryCount": 5,
+        "geometryFingerprintMs": 2.4978000000000975,
+        "fingerprintCount": 4
+      }
+    },
+    "detour": {
+      "status": "pass",
+      "detail": "Only the authoring geometry and bake settings are hashed. {\"route\":\"complete\",\"recolorCacheHit\":true,\"changedGeometry\":\"unreachable\",\"movedCacheHit\":false,\"pathOnlyWouldAcceptStale\":true,\"byteHashWouldRebakeRecolor\":true}",
+      "metrics": {
+        "recipeBakeMs": 48.33240000000069,
+        "recipeBakeCount": 3,
+        "recipeQueryMs": 4.965799999999945,
+        "recipeQueryCount": 5,
+        "geometryFingerprintMs": 2.335399999999936,
+        "fingerprintCount": 4
+      }
+    }
+  }
+]

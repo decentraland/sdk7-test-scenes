@@ -1,0 +1,24 @@
+[
+  {
+    "backend": "navcat",
+    "status": "pass",
+    "detail": "Reached upper floor. Isolated platform rejected.\nOpen 6 ms · 64 queries in 6 ms",
+    "metrics": {
+      "openMs": 6,
+      "queryBatchMs": 6,
+      "queries": 64,
+      "finalY": 3.1
+    }
+  },
+  {
+    "backend": "detour",
+    "status": "pass",
+    "detail": "Reached upper floor. Isolated platform rejected.\nOpen 32 ms · 64 queries in 4 ms",
+    "metrics": {
+      "openMs": 32,
+      "queryBatchMs": 4,
+      "queries": 64,
+      "finalY": 3.1000001430511475
+    }
+  }
+]

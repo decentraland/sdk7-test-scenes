@@ -1,0 +1,12 @@
+{
+  "local": {
+    "sdk": "7.30.1",
+    "client": "Unity Desktop Explorer v0.199.0-alpha-main",
+    "capturedOn": "2026-11-23"
+  },
+  "multiplayer": {
+    "sdk": "7.30.1",
+    "client": "Unity Desktop Explorer v0.199.0-alpha-main observer with two Unity Editor guests on .zone",
+    "capturedOn": "2026-11-25"
+  }
+}

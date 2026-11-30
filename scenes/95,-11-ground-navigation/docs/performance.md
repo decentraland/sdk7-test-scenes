@@ -282,7 +282,7 @@ Recipe phase medians use the same measured trials as the end-to-end table. Each 
 
 `specified` is the default label for a registered test. It does not certify that the test exercises every condition in the research recipe. The full catalogue run covers the two Node backends. Explorer playback and the standalone Godot and landmass comparisons cover separate fixture sets.
 
-Use `pnpm compare:catalog --verify-only` for a single correctness pass and `--case` to select one scenario. The verifier writes `.comparison/catalog-verification.json` or a per-case file with the same prefix. Pass the custom WASM with `--detour-wasm` to verify the Detour portal-filter and sliced-search bindings.
+Use `pnpm compare:catalog --verify-only` for a single correctness pass and `--case` to select one scenario. The verifier writes `.comparison/catalog-verification.json` or a per-case file with the same prefix. The runner loads the shipped patched Detour WASM by default. `--detour-wasm` selects a different factory for a maintainer comparison.
 
 The November 25, 2026 correctness run with custom WASM covered 164 scenarios. Navcat passed 164 and Detour passed 163. The original valid-zero-reference case is not applicable to Detour. Every applicable case passed. The standalone SDK7 probe also verified the four portal/filter variants and Detour sliced any-angle in Desktop Explorer.
 

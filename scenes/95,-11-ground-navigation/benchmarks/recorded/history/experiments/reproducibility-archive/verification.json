@@ -1,0 +1,26 @@
+{
+  "commit": "cef41fc2dae73136efa9a9b577e68eba42bf9cbf",
+  "title": "feat: make SDK7 catalogue coverage reproducible",
+  "sceneDirty": false,
+  "toolchain": {
+    "sdk": "7.30.1",
+    "emscripten": "4.0.10",
+    "pnpm": "10.33.0",
+    "node": "v24.22.1",
+    "cmake": "3.31.6",
+    "ninja": "1.13.0"
+  },
+  "independentWasmBuilds": [
+    "6220ab732e1984fcbf728d72384157d6a51512ba9bad3a7d41a5ab2e794610f2",
+    "6220ab732e1984fcbf728d72384157d6a51512ba9bad3a7d41a5ab2e794610f2"
+  ],
+  "originalMovingAiFiles": 26,
+  "stockCases": 157,
+  "catalogueCovered": 164,
+  "measuredPairs": 327,
+  "warmups": 1,
+  "trialsPerPair": 5,
+  "sceneTests": 187,
+  "oldLocalError": "The old local SDK log has no multiplayer stage.",
+  "stockAsFullError": "Use the full Node catalogue with original Moving AI inputs and the pinned patched Detour."
+}
