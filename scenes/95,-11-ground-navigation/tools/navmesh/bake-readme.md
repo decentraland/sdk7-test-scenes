@@ -4,12 +4,12 @@ Use Node 24. The optional bake tool only runs while preparing assets. Copy the r
 
 ## Start with a GLB
 
-In these commands, the extracted offline kit and your SDK7 scene are sibling folders. Replace `my-sdk7-scene` with your directory name.
+Run these commands from the selected engine's `tools/` folder. Keep it beside the engine folder's `src/` and `models/` directories to run the sample. To bake your scene, change the model and output paths.
 
 ```sh
-node glb-surfaces.mjs ../my-sdk7-scene/models/navmesh-example/two-floors.glb glb-surfaces.json
-node bake.mjs glb-surfaces.json ../my-sdk7-scene/src/navmesh/examples/glb-mesh.ts
-node measure.mjs ../my-sdk7-scene/src/navmesh/runtime.mjs ../my-sdk7-scene/src/navmesh/examples/glb-mesh.ts glb-routes.json
+node glb-surfaces.mjs ../models/navmesh-example/two-floors.glb glb-surfaces.json
+node bake.mjs glb-surfaces.json ../src/navmesh/examples/glb-mesh.ts
+node measure.mjs ../src/navmesh/runtime.mjs ../src/navmesh/examples/glb-mesh.ts glb-routes.json
 ```
 
 The starter GLB has a translated parent, a mirrored ramp, an upper deck and an isolated upper platform. A decorative bridge touches the island but carries no physics, so the default bake must reject that route. Mount `startGlbNavigationExample()` from the SDK7 kit. Then replace the GLB, change the route points in `glb-layout.ts` and `glb-routes.json`, and rerun the commands.
@@ -34,7 +34,7 @@ The input uses SDK7 scene-local coordinate triples `[x, y, z]` and indexed trian
 
 The optional top-level `settings` object overrides the baker defaults. For example, `{ "radius": 0.3, "height": 1.6, "climb": 0.3 }` describes an agent in metres. Rebuild when colliders, their transforms or effective bake settings change. Add your own tests for reachable and unreachable endpoints.
 
-`SOURCE.json` records versions and checksums. The Detour bake kit uses the same stock WASM as the consumer kit.
+`../SOURCE.json` records versions and checksums. The Detour baker reads the same patched factory as its SDK7 runtime from `../src/navmesh/detour-wasm.mjs`.
 
 Copy `measure.mjs` separately when you want Node timings for your prepared mesh. Give it the matching SDK7 runtime, mesh and a route list. The sample `routes.json` records expected outcomes for the supplied surfaces.
 

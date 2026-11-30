@@ -9,8 +9,8 @@ const wallSegments = process.argv.includes('--wall-segments')
 const creatorRecipes = process.argv.includes('--creator-recipes')
 const recipeCase = process.argv.find((arg) => arg.startsWith('--recipe-case='))?.slice('--recipe-case='.length)
 const wasmModule = process.argv.find((arg) => arg.startsWith('--detour-wasm='))?.slice('--detour-wasm='.length)
-if (wallSegments && (!wasmModule || sdkIntegration || traversal || crowdLoad || creatorRecipes)) {
-  throw new Error('--wall-segments requires --detour-wasm=<wasm-compat.js> and its own probe.')
+if (wallSegments && (sdkIntegration || traversal || crowdLoad || creatorRecipes)) {
+  throw new Error('--wall-segments requires its own probe.')
 }
 if (creatorRecipes && (sdkIntegration || traversal || crowdLoad)) throw new Error('--creator-recipes requires its own probe.')
 if (recipeCase !== undefined && !creatorRecipes) throw new Error('--recipe-case requires --creator-recipes.')
@@ -30,7 +30,9 @@ await writeFile(resolve(folder, 'scene.json'), JSON.stringify(scene))
 await writeFile(resolve(folder, 'package.json'), JSON.stringify({ name: 'sdk7-detour-probe', private: true, type: 'module' }))
 await writeFile(resolve(folder, 'tsconfig.json'), JSON.stringify({
   extends: '@dcl/sdk/types/tsconfig.ecs7.json',
-  compilerOptions: { strict: true, skipLibCheck: true, module: 'esnext', moduleResolution: 'bundler' },
+  compilerOptions: { strict: true, skipLibCheck: true, module: 'esnext', moduleResolution: 'bundler',
+    paths: Object.fromEntries(['recast-navigation', 'recast-navigation/generators'].map((name) =>
+      [name, [resolve('src/navmesh/recast')]])) },
   include: ['src/**/*.ts']
 }))
 await writeFile(resolve(folder, '.dclignore'), '.*\nnode_modules\nsrc\npackage.json\ntsconfig.json\n')
@@ -38,9 +40,9 @@ const entry = creatorRecipes
   ? "import { runCreatorRecipesAcceptance } from '../../../tools/sdk-detour-probe/creator-recipes-acceptance'\n" +
     'export function main() { runCreatorRecipesAcceptance(' + (JSON.stringify(recipeCase) ?? '') + ') }\n'
   : wallSegments
-  ? "import factory from './detour-wasm.js'\n" +
+  ? (wasmModule ? "import factory from './detour-wasm.js'\n" : '') +
     "import { runWallSegmentsProbe } from '../../../tools/sdk-detour-probe/wall-segments-scene'\n" +
-    'export function main() { void runWallSegmentsProbe(factory) }\n'
+    'export function main() { void runWallSegmentsProbe(' + (wasmModule ? 'factory' : '') + ') }\n'
   : sdkIntegration
   ? "import { runSdkIntegrationScene } from '../../../tools/sdk-detour-probe/sdk-integration-scene'\n" +
     'export function main() { runSdkIntegrationScene(' + sdkAvatars + ') }\n'

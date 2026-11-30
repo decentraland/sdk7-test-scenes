@@ -137,21 +137,21 @@ The main scene bundles [navcat](https://github.com/isaac-mason/navcat) and mathc
 
 ### Rebuild the copy kits
 
-Run `pnpm navmesh:pack` to regenerate the downloads and `pnpm navmesh:pack --verify` to check the packaged files. Run `pnpm navmesh:check-kits` to unpack them in temporary folders, check both offline bakes and route sets, and build clean SDK7 projects that mount the GLB starter in an existing `main()`. Add `--primitive` to build the original primitive starter instead. The script prints the preview folders and the raw Node timings.
+Run `pnpm navmesh:bindings --verify` to verify the local Detour JS bindings and `pnpm navmesh:pack --verify` to check the [creator folders](../creator/). `pnpm navmesh:pack` refreshes the generated example files. `pnpm navmesh:check-kits` copies each folder into a clean SDK7 project, checks the offline bakes, runs both route sets and exercises the Detour extensions. Add `--primitive` to build the original primitive starter. The script prints the preview folders and the raw Node timings.
 
-## Optional Detour wall-segment binding
+<a id="optional-detour-wall-segment-binding"></a>
 
-`RECIPE-PORTAL-WALL` **Classify a portal as a wall per NPC** runs on Detour when the WASM module exposes `dtNavMeshQuery::getPolyWallSegments`. The check uses the same Detour mesh and query filter for each segment. The baseline module from recast-navigation-js 0.44.0 reports this recipe as unsupported. An opt-in build keeps the pinned C++ Detour implementation and adds a wrapper, WebIDL declarations and a typed query method.
+## Patched Detour queries
 
-The same patched module exposes `initSlicedFindPath`, `updateSlicedFindPath` and `finalizeSlicedFindPath`. Use `pnpm compare:catalog --verify-only --case=E14 "--detour-wasm=$wasm"` for **Цена области при any-angle**. The test checks the route after smoothing, one-iteration updates, a truncated buffer, a total iteration budget, an invalid reference and a disconnected upper floor. The local SDK7 probe logs this result as `[detour-sliced-search]`.
+`RECIPE-PORTAL-WALL` **Classify a portal as a wall per NPC** uses the bundled binding for `dtNavMeshQuery::getPolyWallSegments`. The check uses the same Detour mesh and changes the query filter for each NPC. The [creator folder](../creator/detour/) exposes the same binding through `getPatchedDetour`.
 
-In PowerShell, set `$wasm` to the built single-file `recast-navigation.wasm-compat.js`.
+The same patched module exposes `initSlicedFindPath`, `updateSlicedFindPath` and `finalizeSlicedFindPath`. Use `pnpm compare:catalog --verify-only --case=E14` for **Цена области при any-angle**. The test checks the route after smoothing, one-iteration updates, a truncated buffer, a total iteration budget, an invalid reference and a disconnected upper floor. The local SDK7 probe logs this result as `[detour-sliced-search]`.
 
-```powershell
-pnpm exec tsx scripts/check-detour-wall-segments.ts $wasm
-pnpm compare:catalog --case=RECIPE-PORTAL-WALL "--detour-wasm=$wasm"
-pnpm exec tsx scripts/prepare-detour-sdk-probe.ts --wall-segments "--detour-wasm=$wasm"
+```sh
+pnpm exec tsx scripts/check-detour-wall-segments.ts creator/detour/src/navmesh/detour-wasm.mjs
+pnpm compare:catalog --case=RECIPE-PORTAL-WALL
+pnpm exec tsx scripts/prepare-detour-sdk-probe.ts --wall-segments
 pnpm exec sdk-commands build --skip-install --dir .comparison/wall-segments-sdk
 ```
 
-The Node check verifies both access filters, a partially connected tile seam, walls-only mode, short output, invalid refs and repeated allocation and cleanup. The prepared SDK7 probe embeds the selected module and prints `[detour-wall-segments]` with the allowed and denied variants for each backend. It uses the coarse scene clock. Catalogue reports identify the selected module by SHA-256.
+The Node check verifies both access filters, a partially connected tile seam, walls-only mode, short output, invalid refs and repeated allocation and cleanup. The prepared SDK7 probe embeds the scene's module and prints `[detour-wall-segments]` with the allowed and denied variants for each backend. It uses the coarse scene clock. Catalogue reports identify the module by SHA-256. The [reproduction guide](reproduce-catalogue.md#rebuild-the-patched-detour-factory) lists the source revisions and build recipe.

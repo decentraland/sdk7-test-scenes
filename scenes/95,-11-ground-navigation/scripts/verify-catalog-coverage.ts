@@ -43,9 +43,13 @@ if (Array.isArray(node)) {
       !Array.isArray(node.skipped) || node.skipped.length !== 0 ||
       node.environment?.detourWasmSha256 !== benchmarkInputs.detourWasmSha256 ||
       node.movingAiSha256 !== digest(JSON.stringify(benchmarkInputs.movingAi)) ||
-      (node.measuredTrials !== 0 && node.measuredTrials !== 5) ||
-      !/^[0-9a-f]{40}$/.test(node.revision?.commit) || typeof node.revision?.sceneDirty !== 'boolean') {
+      (node.measuredTrials !== 0 && node.measuredTrials !== 5)) {
     throw new Error('Use the full Node catalogue with original Moving AI inputs and the pinned patched Detour. Run --full-evidence.')
+  }
+  const { commit, sceneDirty } = node.revision ?? {}
+  const snapshot = commit === null && sceneDirty === null
+  if (!snapshot && (!/^[0-9a-f]{40}$/.test(commit) || typeof sceneDirty !== 'boolean')) {
+    throw new Error('Node evidence needs checkout or source snapshot provenance.')
   }
   if (node.manifestSha256 !== digest(JSON.stringify(manifest))) {
     throw new Error('The Node report was generated for a different catalogue manifest. Re-run --full-evidence.')
@@ -53,7 +57,8 @@ if (Array.isArray(node)) {
   rows = node.results
   console.log('Node evidence (' + (node.measuredTrials ? 'measured' : 'correctness') + '): ' +
     node.capturedAt + ' with Node ' + node.environment.node + '.')
-  if (node.revision.sceneDirty) console.log('The Node report was captured with local scene changes.')
+  if (snapshot) console.log('Node report provenance: downloaded source snapshot.')
+  else if (sceneDirty) console.log('The Node report was captured with local scene changes.')
 }
 const explorer = readExplorerEvidence(JSON.parse(liveFile.toString('utf8')))
 const liveCases = new Set([...explorer.local, ...explorer.multiplayer].flatMap((event) =>

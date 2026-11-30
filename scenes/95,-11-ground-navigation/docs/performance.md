@@ -2,7 +2,7 @@
 
 [Creator quick start](../README.md) · [Recipe bank](recipes.md) · [Lab and native reference results](lab.md#recorded-results)
 
-Use a case with similar geometry, agent size and traffic. Check which runtime and backend passed before comparing timings. The download table in the [README](../README.md#choose-and-copy-a-navigation-kit) reports ZIP and SDK7 bundle bytes. Runtime measurements below use elapsed time.
+Use a case with similar geometry, agent size and traffic. Check which runtime and backend passed before comparing timings. Find the [creator folders](../creator/) and [recorded catalogue results](../benchmarks/recorded/). Runtime measurements below use elapsed time.
 
 ## Choose what to measure
 
@@ -36,7 +36,7 @@ Run each comparison from the scene root. Keep the raw JSON and the revision and 
 
 For catalogue coverage across runtimes, pass the full Node report and an Explorer evidence report to `pnpm verify:coverage <full-node-catalogue.json> <explorer-evidence.json>`. The Explorer report preserves separate local and two-guest stages. Capture the exact commit, SDK and client version, backend build, seed, agent dimensions and whether the observed time is startup, query, update or movement. [Saved evidence and commands](reproduce-catalogue.md#verify-with-saved-evidence) · [Coverage and client boundaries](coverage-audit.md#what-the-lab-proves)
 
-The Node runner measures repeatable CPU work. Check target Explorer frame and queue costs with [SDK7 performance tools](https://docs.decentraland.org/creator/scenes-sdk7/optimizing/performance-optimization). Batch small queries when only `Date.now` is available and check the timer resolution. The optional `measure.mjs` from either offline ZIP records initial open and timed route batches for your own input data. Its archive README gives the command and sample inputs.
+The Node runner measures repeatable CPU work. Check target Explorer frame and queue costs with SDK7 performance tools. Batch small queries when only `Date.now` is available and check the timer resolution. Each creator folder's `tools/measure.mjs` records initial open and timed route batches for your own input data. [Bake and measurement commands](../creator/detour/tools/) · [SDK7 performance tools](https://docs.decentraland.org/creator/scenes-sdk7/optimizing/performance-optimization)
 
 ## Two-floor menu example
 
@@ -60,7 +60,7 @@ One Windows Node 24.22.1 run per engine on November 30, 2026. Each engine opened
 
 ## Per-case performance
 
-Use `pnpm compare:catalog --full-evidence --update-report --detour-wasm=<path-to-wasm-compat.js>` from the lab checkout to refresh this section. The runner writes `.comparison/catalog-full.json` and `.comparison/catalog-full-performance.md`. Prepare the original inputs and pinned module first. [Full reproduction](reproduce-catalogue.md#full-node-catalogue-and-timings)
+Use `pnpm compare:catalog --full-evidence --update-report` from the lab folder to refresh this section. The runner checks the included inputs and writes `.comparison/catalog-full.json` and `.comparison/catalog-full-performance.md`. [Full reproduction](reproduce-catalogue.md#run-the-full-catalogue-from-the-scene-folder)
 
 The saved full coverage check pairs the Node measurements with recorded local and hosted Explorer verdicts. [Verify saved evidence](reproduce-catalogue.md#verify-with-saved-evidence)
 
@@ -302,7 +302,7 @@ pnpm exec sdk-commands build --skip-install --dir .comparison/detour-sdk
 pnpm exec sdk-commands start --skip-build --no-watch --dir .comparison/detour-sdk --port 8145 --mcp --mcp-port 8146
 ```
 
-Read `[detour-sdk-probe]` in Explorer's scene logs. The probe uses the stock embedded WASM build in `recast-navigation@0.44.0` and imports precomputed Detour maps. There is no remote request for the maps, special client build or host plugin. Both decks and gate states come from the same authored surfaces and bake parameters, using each engine's own baker. This probe measures queries and crowd updates without rendering agents or rebaking.
+Read `[detour-sdk-probe]` in Explorer's scene logs. The probe imports precomputed Detour maps and now uses the same patched WASM as the scene. Both decks and gate states come from the same authored surfaces and bake parameters, using each engine's own baker. The probe measures queries and crowd updates. The results below were recorded with the upstream factory.
 
 The local Desktop Explorer run on SDK 7.30.1 on November 23, 2026 initialized Detour in 59 ms. The imports and setup of two query meshes and a crowd took 3 ms. Both backends returned the expected verdict on all six live route scenarios. Detour's measured query mean was lower on three scenarios and navcat's was lower on the other three. On six opposing agents both backends reached 6/6 with zero overlap steps. The mean over 450 updates was 0.244 ms for navcat and 0.067 ms for Detour. The scene exposed `Date.now`, so individual sub-millisecond timings and p95 from that clock are unreliable. Query means come from batches of 32, with alternating engine order on each step. Crowd means describe this one probe run.
 

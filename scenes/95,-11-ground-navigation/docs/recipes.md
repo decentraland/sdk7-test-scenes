@@ -68,7 +68,7 @@ if (route.status === 'complete') {
 ### Choose an engine by the failing requirement
 
 - **navcat** is the pure JS starting point for baked walking routes and the lab's live cached-tile and custom geometry examples. Check the actual query options when you need raw polygon refs, shortcut tests or crowd filters.
-- **Detour** is useful for an existing Recast pipeline, its native TileCache, or a Detour-specific query. The copy kit embeds stock WASM. Verify initialization and a complete route in the target Explorer. The individual recipe says when a custom Detour binding is needed.
+- **Detour** is useful for an existing Recast pipeline, its native TileCache, or a Detour-specific query. The [creator folder](../creator/detour/) includes the patched WASM and examples for its additional wall-segment and sliced-search queries. Verify the runtime on your target Explorer.
 - **Authored paths and cell graphs** are useful when movement already fits lane, room, tile or portal rules. The procedural example combines them with navmesh legs through a graph of transitions.
 - **Game actions and controllers** add abilities, animation, body sweeps, timing and reservations to a plan. The same planner can drive different actions for different NPCs.
 
@@ -401,7 +401,7 @@ Classify the same edge with the same filter used to steer and plan that NPC. For
 
 **Pass check.** The same edge is a wall or a portal depending on the NPC filter. **Failure control.** A shared permissive filter reports the doorway as open for both agents.
 
-**Reproduce.** `pnpm compare:catalog --case=RECIPE-PORTAL-WALL`. Use navcat's wall segment query or pass --detour-wasm=<built-wasm-compat.js> to test the optional Detour binding on the same fixture.
+**Reproduce.** `pnpm compare:catalog --case=RECIPE-PORTAL-WALL` runs navcat and the included patched Detour on the same fixture.
 
 **Source.** [recipe-engine.ts](../src/recipes/recipe-engine.ts) · [recipe-engine-topology.ts](../src/recipes/recipe-engine-topology.ts) · [recipe-engine-navcat.ts](../src/recipes/recipe-engine-navcat.ts) · [recipe-engine.ts](../tools/catalog/recipe-engine.ts) · [recipe-engine-detour.ts](../tools/catalog/recipe-engine-detour.ts)
 

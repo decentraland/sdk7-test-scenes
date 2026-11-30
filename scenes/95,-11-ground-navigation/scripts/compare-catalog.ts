@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { createRequire } from 'node:module'
 import { cpus, release } from 'node:os'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -38,12 +39,13 @@ const verifyOnly = stockSmoke || args.includes('--verify-only')
 const measuredTrials = verifyOnly ? 0 : 5
 const selectedId = args.find((arg) => arg.startsWith('--case='))?.slice('--case='.length)
 const detourWasm = args.find((arg) => arg.startsWith('--detour-wasm='))?.slice('--detour-wasm='.length)
+const bundledFactory = 'creator/detour/src/navmesh/detour-wasm.mjs'
 const updateReport = args.includes('--update-report') || args.includes('--update-readme')
 if (stockSmoke && (fullEvidence || detourWasm !== undefined || selectedId !== undefined)) {
   throw new Error('--stock-smoke runs the entire built-in Node subset on stock Detour.')
 }
-if (fullEvidence && (!detourWasm || selectedId !== undefined)) {
-  throw new Error('--full-evidence needs --detour-wasm=<recast-navigation.wasm-compat.js> and the complete catalogue.')
+if (fullEvidence && selectedId !== undefined) {
+  throw new Error('--full-evidence needs the complete catalogue.')
 }
 const skipped = stockSmoke ? manifest.filter(({ id }) => benchmarkInputs.movingAiCases.includes(id)) : []
 const selectedEntries = manifest.filter((entry) => !skipped.includes(entry) && (selectedId === undefined || entry.id === selectedId))
@@ -54,11 +56,19 @@ const outputName = stockSmoke ? 'catalog-stock-smoke' : fullEvidence ? 'catalog-
   : verifyOnly ? 'catalog-verification' + (selectedId ? '-' + selectedId : '')
     : selectedId === undefined ? 'catalog-comparison' : 'catalog-' + selectedId
 const sha256 = (bytes: Buffer | string) => createHash('sha256').update(bytes).digest('hex')
-process.env.DCL_MAPF_DATA ??= resolve('.comparison/movingai')
-const revision = stockSmoke || fullEvidence ? {
-  commit: execFileSync('git', ['-C', process.cwd(), 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
-  sceneDirty: execFileSync('git', ['-C', process.cwd(), 'status', '--porcelain', '--', '.'], { encoding: 'utf8' }).trim() !== '',
-} : undefined
+process.env.DCL_MAPF_DATA ??= resolve('benchmarks/moving-ai')
+function checkoutRevision() {
+  const git = (...args: string[]) => execFileSync('git', ['-C', process.cwd(), ...args], {
+    encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+  }).trim()
+  try {
+    git('ls-files', '--error-unmatch', '--', 'tools/catalog/manifest.json')
+    return { commit: git('rev-parse', 'HEAD'), sceneDirty: git('status', '--porcelain', '--', '.') !== '' }
+  } catch {
+    return { commit: null, sceneDirty: null }
+  }
+}
+const revision = stockSmoke || fullEvidence ? checkoutRevision() : undefined
 if (fullEvidence) {
   for (const [file, { sha256: expected }] of Object.entries(benchmarkInputs.movingAi)) {
     let bytes: Buffer
@@ -93,7 +103,13 @@ if (traversalRequirements.size !== TRAVERSAL_CASE_REQUIREMENTS.length ||
 }
 
 let detourWasmHash: string | undefined
-if (detourWasm !== undefined) {
+if (stockSmoke) {
+  const require = createRequire(import.meta.url)
+  const wrapper = createRequire(require.resolve('recast-navigation'))
+  const core = createRequire(wrapper.resolve('@recast-navigation/core'))
+  const { default: factory } = await import(pathToFileURL(core.resolve('@recast-navigation/wasm')).href)
+  await init(factory)
+} else if (detourWasm !== undefined) {
   if (!detourWasm) throw new Error('--detour-wasm= requires a path to a WASM module factory.')
   const path = resolve(detourWasm)
   detourWasmHash = sha256(await readFile(path))
@@ -104,6 +120,10 @@ if (detourWasm !== undefined) {
   if (typeof factory !== 'function') throw new Error('The Detour WASM module must export a default factory.')
   await init(factory)
 } else {
+  detourWasmHash = sha256(await readFile(bundledFactory))
+  if (fullEvidence && detourWasmHash !== benchmarkInputs.detourWasmSha256) {
+    throw new Error('Bundled Detour factory does not match the catalogue pin.')
+  }
   await init()
 }
 function measureTraversal(record: typeof TRAVERSAL_RUNS[number]) {

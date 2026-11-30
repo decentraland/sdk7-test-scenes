@@ -1,0 +1,3 @@
+creator/detour/src/navmesh/detour-wasm.mjs binary
+benchmarks/moving-ai/*.map -text -diff
+benchmarks/moving-ai/**/*.scen -text -diff

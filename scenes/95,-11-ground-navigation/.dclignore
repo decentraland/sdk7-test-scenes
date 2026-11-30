@@ -8,5 +8,6 @@ src
 scripts
 test
 tools
-downloads
+creator
+benchmarks
 tsconfig.json

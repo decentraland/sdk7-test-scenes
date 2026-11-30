@@ -30,6 +30,12 @@ importers:
       '@dcl/sdk-commands':
         specifier: 7.30.1
         version: 7.30.1(@well-known-components/interfaces@1.5.2)
+      '@recast-navigation/core':
+        specifier: 0.44.0
+        version: 0.44.0
+      '@recast-navigation/generators':
+        specifier: 0.44.0
+        version: 0.44.0
       '@types/node':
         specifier: ^24.0.0
         version: 24.19.2

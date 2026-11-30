@@ -2,28 +2,31 @@
 
 Run the commands from `scenes/95,-11-ground-navigation` in a checkout containing Ground Navigation Lab. The catalogue compares navcat and Detour across planner, controller, integration and benchmark cases. The four-engine arena has its own runner. [Arena comparison](lab.md#reproduce-the-comparison)
 
-## Stock smoke from a clean checkout
+## Run the full catalogue from the scene folder
 
 Use Node 24 and pnpm 10.33.0 as pinned in [package.json](../package.json). Install the lockfile once. The Node catalogue can run with dependency install scripts disabled.
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
-pnpm compare:catalog --stock-smoke
+pnpm compare:catalog --full-evidence --verify-only
+pnpm verify:coverage .comparison/catalog-full-verification.json docs/evidence/recorded-explorer.json
 ```
 
-This runs the 157 built-in cases once with navcat and stock Detour and writes `.comparison/catalog-stock-smoke.json`. Seven cases need original Moving AI input and appear by name under `skipped`. Two built-in Detour tests require patched bindings and report `unsupported` in the stock run. The smoke report records Node evidence only. It needs no downloaded maps, custom WASM or Explorer session.
+The scene includes the checked Moving AI inputs, [patched JS factory with embedded WASM](../creator/detour/src/navmesh/detour-wasm.mjs) and recorded Explorer evidence. Use a Git checkout or the downloaded scene folder. The runner labels a folder without a checkout as a source snapshot. For timings, omit `--verify-only`, then use `.comparison/catalog-full.json` in the verification command.
+
+To inspect or verify a completed run, use the [recorded table and raw JSON](../benchmarks/recorded/). To check against upstream Detour, maintainers can run `pnpm compare:catalog --stock-smoke` on 157 built-in Node cases. Seven original-map cases are listed as skipped. The upstream module lacks the two patched bindings tested by the lab.
 
 ## Full Node catalogue and timings
 
-### Original Moving AI inputs
+### Refresh the Moving AI inputs
 
 ```sh
 pnpm compare:fetch-inputs
 ```
 
-The downloader fetches the original ZIPs, extracts the 26 exact inputs needed by the catalogue and checks their SHA-256. It keeps the files in `.comparison/movingai`. Set `DCL_MAPF_DATA` before both the download and the run to use another directory. The pins include the exact archive name, output path and SHA-256 for each map and scenario. The Dragon Age arena uses the grid format example query. MAPF inputs use the first even or random scenario specified by the case. [Input manifest](../tools/catalog/benchmark-inputs.json) · [Dragon Age: Origins maps](https://movingai.com/benchmarks/dao/index.html) · [Moving AI MAPF downloads and attribution](https://movingai.com/benchmarks/mapf.html)
+This maintenance command verifies the 26 files in `benchmarks/moving-ai/` and restores missing files from the official upstream archives. Set `DCL_MAPF_DATA` before both the download and the run to use another directory. The pins include the archive name, output path and SHA-256 for each input. The Dragon Age arena uses the grid format example query. MAPF inputs use the first even or random scenario specified by the case. [Included data and attribution](../benchmarks/moving-ai/) · [Input manifest](../tools/catalog/benchmark-inputs.json)
 
-### Patched Detour
+### Rebuild the patched Detour factory
 
 The measured reference uses recast-navigation-js 0.44.0 and the C++ revision pinned by its build script. The lab patch adds native wall-segment and sliced-search bindings. It also maps paths embedded in C++ assertions to a fixed prefix so changing the checkout directory leaves the WASM hash stable. The following PowerShell commands fetch both revisions and build the single-file factory with the pinned Windows toolchain. [Local patch](../tools/catalog/patched-detour.patch) · [recast-navigation-js source](https://github.com/isaac-mason/recast-navigation-js/tree/8a2ece9f8b4947fcb328e17c7ac76c41744021b3) · [C++ source](https://github.com/isaac-mason/recastnavigation/tree/599fd0f023181c0a484df2a18cf1d75a3553852e) · [Emscripten SDK](https://emscripten.org/docs/getting_started/downloads.html)
 
@@ -55,11 +58,11 @@ $wasm = Join-Path $wasmSource 'build/recast-navigation.wasm-compat.js'
 (Get-FileHash -LiteralPath $wasm -Algorithm SHA256).Hash.ToLower()
 ```
 
-Expected SHA-256 of `recast-navigation.wasm-compat.js` is `6220ab732e1984fcbf728d72384157d6a51512ba9bad3a7d41a5ab2e794610f2`. Keep the build path short on Windows. The JS factory embeds the WASM. The November 25 measurement table records the earlier factory hash produced before the patch normalized assertion paths. [Binding checks in Node and Explorer](lab.md#optional-detour-wall-segment-binding)
+Expected SHA-256 of `recast-navigation.wasm-compat.js` is `6220ab732e1984fcbf728d72384157d6a51512ba9bad3a7d41a5ab2e794610f2`. Keep the build path short on Windows. To update the bundled factory, replace `creator/detour/src/navmesh/detour-wasm.mjs`, update the pin if the built revision changed, then run `pnpm navmesh:bindings` and `pnpm navmesh:pack`. The November 25 measurement table records the earlier factory hash produced before the patch normalized assertion paths. [Binding checks in Node and Explorer](lab.md#optional-detour-wall-segment-binding)
 
 ```powershell
-pnpm compare:catalog --full-evidence --verify-only "--detour-wasm=$wasm"
-pnpm compare:catalog --full-evidence "--detour-wasm=$wasm"
+pnpm compare:catalog --full-evidence --verify-only
+pnpm compare:catalog --full-evidence
 ```
 
 The first command runs correctness checks once and writes `.comparison/catalog-full-verification.json`. The second writes the full timed report to `.comparison/catalog-full.json` and the Markdown table to `.comparison/catalog-full-performance.md`. Keep the JSON and the generated Markdown together. The JSON records the checkout commit, whether scene files were modified, the Node version, OS and CPU, backend versions, WASM hash and input-manifest hash. The runner checks the original data before starting either run.
@@ -111,10 +114,10 @@ The checked-in [Explorer evidence](evidence/recorded-explorer.json) uses separat
 pnpm verify:coverage .comparison/catalog-full-verification.json docs/evidence/recorded-explorer.json
 ```
 
-The saved November 25 Node measurements are also usable. Recover the original `catalog-comparison.json` from the archive headed **Ground Navigation Lab raw ZIP** in Kata **hetk EPIC: Сравнить подходы к навигации на процедурных и меняющихся SDK7-картах**. Follow the archive index to join and decode the 14 Base64 chunks. Keep the JSON bytes as extracted. The verifier recognizes its SHA-256 from the [input manifest](../tools/catalog/benchmark-inputs.json).
+The scene includes a full recorded Node measurement. The verifier also recognizes the byte-for-byte November 25 report retained in Kata **hetk EPIC: Сравнить подходы к навигации на процедурных и меняющихся SDK7-картах**. [Recorded measurements](../benchmarks/recorded/)
 
 ```sh
-pnpm verify:coverage .comparison/catalog-comparison.json docs/evidence/recorded-explorer.json
+pnpm verify:coverage benchmarks/recorded/catalog-full.json docs/evidence/recorded-explorer.json
 ```
 
 The current catalogue reports **164/164** covered with this evidence, including one case specific to navcat's internal zero link. A verification pass matches the named cases to the recorded Node and SDK observations. Re-run the affected evidence when a fixture or assertion changes, even if its ID and title stay the same. Run a fresh live probe for a verdict on another Explorer build.

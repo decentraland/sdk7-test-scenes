@@ -8,7 +8,7 @@ const require = createRequire(import.meta.url)
 const sdkTools = createRequire(require.resolve('@dcl/sdk-commands/package.json'))
 const extract = sdkTools('extract-zip')
 const { movingAi } = require('../tools/catalog/benchmark-inputs.json')
-const output = resolve(process.env.DCL_MAPF_DATA ?? '.comparison/movingai')
+const output = resolve(process.env.DCL_MAPF_DATA ?? 'benchmarks/moving-ai')
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
 
 for (const [file, pin] of Object.entries(movingAi)) {

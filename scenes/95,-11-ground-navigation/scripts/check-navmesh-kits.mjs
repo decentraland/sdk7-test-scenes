@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
-import { mkdir, mkdtemp, readFile, symlink, writeFile } from 'node:fs/promises'
+import { cp, mkdir, mkdtemp, readFile, symlink, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -8,8 +8,6 @@ import { spawn } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 
 const require = createRequire(import.meta.url)
-const sdkTools = createRequire(require.resolve('@dcl/sdk-commands/package.json'))
-const extract = sdkTools('extract-zip')
 const root = await mkdtemp(join(tmpdir(), 'sdk7-navmesh-kits-'))
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
 console.log('Consumer fixtures: ' + root)
@@ -22,17 +20,12 @@ async function run(cwd, ...args) {
   })
 }
 
-const checksums = await readFile('downloads/SHA256SUMS', 'utf8')
-async function unpack(backend, kind, dir) {
-  const filename = backend + '-' + kind + '-v1.zip'
-  const archive = resolve('downloads', filename)
-  const sum = sha256(await readFile(archive)) + '  ' + filename
-  if (!checksums.split('\n').includes(sum)) throw new Error(filename + ' does not match SHA256SUMS.')
-  await mkdir(dir, { recursive: true })
-  await extract(archive, { dir })
+async function copyKit(backend, dir) {
+  await cp(resolve('creator', backend), dir, { recursive: true })
   const manifest = JSON.parse(await readFile(join(dir, 'SOURCE.json'), 'utf8'))
   for (const [file, expected] of Object.entries(manifest.files)) {
-    const contents = await readFile(join(dir, file))
+    const bytes = await readFile(join(dir, file))
+    const contents = expected.text ? Buffer.from(bytes.toString('utf8').replaceAll('\r\n', '\n')) : bytes
     if (contents.length !== expected.bytes || sha256(contents) !== expected.sha256) throw new Error(file + ' checksum mismatch.')
   }
 }
@@ -43,9 +36,8 @@ const starter = primitive ? 'startNavigationExample' : 'startGlbNavigationExampl
 const entry = primitive ? 'starter' : 'glb-starter'
 for (const backend of ['navcat', 'detour']) {
   const scene = join(root, backend)
-  const offline = join(root, backend + '-offline')
-  await unpack(backend, 'sdk7', scene)
-  await unpack(backend, 'bake', offline)
+  const offline = join(scene, 'tools')
+  await copyKit(backend, scene)
   await run(offline, 'bake.mjs', 'surfaces.json', 'baked.ts')
   await run(offline, 'glb-surfaces.mjs', join(scene, glbModel), 'glb-surfaces.json')
   const { surfaces } = JSON.parse(await readFile(join(offline, 'glb-surfaces.json'), 'utf8'))
@@ -69,12 +61,13 @@ for (const backend of ['navcat', 'detour']) {
   await run(offline, 'bake.mjs', 'all-surfaces.json', 'all-baked.ts')
   const sourceMesh = join(scene, 'src/navmesh/examples/mesh.ts')
   await writeFile(join(offline, 'verify.mjs'), String.raw`
-import { openNavigation } from ${JSON.stringify(pathToFileURL(join(scene, 'src/navmesh/runtime.mjs')).href)}
+import * as api from ${JSON.stringify(pathToFileURL(join(scene, 'src/navmesh/runtime.mjs')).href)}
+const { openNavigation } = api
 import mesh from './baked.ts'
 import glbMesh from './glb-baked.ts'
 import allMesh from './all-baked.ts'
 import { readFile } from 'node:fs/promises'
-const starter = await readFile(${JSON.stringify(sourceMesh)}, 'utf8')
+const starter = (await readFile(${JSON.stringify(sourceMesh)}, 'utf8')).replaceAll('\r\n', '\n')
 if (JSON.stringify(mesh) !== starter.slice('export default '.length, -' as const\n'.length)) {
   throw new Error('Baker does not reproduce the starter mesh.')
 }
@@ -99,7 +92,7 @@ console.log(mesh.backend + ': copied runtime and bake pass')
 const glbPath = ${JSON.stringify(join(scene, 'src/navmesh/examples/glb-mesh.ts'))}
 const shipped = await readFile(glbPath, 'utf8')
 const rebaked = await readFile(new URL('./glb-baked.ts', import.meta.url), 'utf8')
-if (shipped !== rebaked) throw new Error('The shipped GLB mesh differs from the offline rebake.')
+if (shipped.replaceAll('\r\n', '\n') !== rebaked) throw new Error('The shipped GLB mesh differs from the offline rebake.')
 for (const [data, expected] of [[glbMesh, 'unreachable'], [allMesh, 'complete']]) {
   const navigation = await openNavigation(data)
   try {
@@ -110,6 +103,29 @@ for (const [data, expected] of [[glbMesh, 'unreachable'], [allMesh, 'complete']]
     }
   } finally {
     navigation.dispose()
+  }
+}
+if (mesh.backend === 'detour') {
+  const advanced = await api.getPatchedDetour(glbMesh)
+  try {
+    const start = [12.4, 0, 2.6]
+    const goal = [8, 3, 11.5]
+    const edges = advanced.wallSegmentsAt(start, { includePortals: true })
+    if (!edges?.success || edges.truncated || !edges.segments.length || edges.segments.some(({ start, end }) => start[2] < 0 || end[2] < 0) ||
+        !advanced.wallSegmentsAt(start, { includePortals: true, maxSegments: 1 })?.truncated) {
+      throw new Error('Patched wall segments did not return SDK-local edges.')
+    }
+    const sliced = advanced.findSlicedCorridor(start, goal, { iterationsPerBatch: 1 })
+    if (!sliced.complete || sliced.refs.length < 2 || sliced.batches < 2 ||
+        advanced.findSlicedCorridor(start, goal, { maxIterations: 1 }).complete ||
+        advanced.findSlicedCorridor([8, 0, 7], [7.5, 3, 3]).complete) {
+      throw new Error('Patched sliced search did not enforce budgets or reject a disconnected goal.')
+    }
+    advanced.setFlags(0, 0)
+    if (advanced.wallSegmentsAt(start) !== undefined) throw new Error('Patched query ignored its include filter.')
+  } finally {
+    advanced.dispose()
+    advanced.dispose()
   }
 }
 `)
@@ -130,7 +146,7 @@ for (const [data, expected] of [[glbMesh, 'unreachable'], [allMesh, 'complete']]
     compilerOptions: { strict: true, skipLibCheck: true },
     include: ['src/**/*.ts'],
   }))
-  await writeFile(join(scene, '.dclignore'), '.*\nnode_modules\nsrc\npackage.json\ntsconfig.json\n**/*.md\n')
+  await writeFile(join(scene, '.dclignore'), '.*\nnode_modules\nsrc\ntools\nlicenses\npackage.json\ntsconfig.json\n**/*.md\n')
   await writeFile(join(scene, 'src/index.ts'), `
 import { engine, Transform } from '@dcl/sdk/ecs'
 import { ${starter} } from './navmesh/examples/${entry}'

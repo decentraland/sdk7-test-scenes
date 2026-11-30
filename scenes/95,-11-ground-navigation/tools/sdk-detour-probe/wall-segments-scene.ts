@@ -5,7 +5,7 @@ import { detourAnyAngleCosts } from '../catalog/detour-any-angle'
 import { buildEngineDetour } from '../catalog/recipe-engine-detour'
 import { supportsDetourWallSegments } from './detour-wall-segments'
 
-export async function runWallSegmentsProbe(factory: NonNullable<Parameters<typeof init>[0]>) {
+export async function runWallSegmentsProbe(factory?: Parameters<typeof init>[0]) {
   const log = (data: Record<string, unknown>) => console.log('[detour-wall-segments] ' + JSON.stringify(data))
   try {
     await init(factory)

@@ -5,6 +5,10 @@
     "moduleResolution": "bundler",
     "module": "esnext",
     "resolveJsonModule": true,
+    "paths": {
+      "recast-navigation": ["./src/navmesh/recast"],
+      "recast-navigation/generators": ["./src/navmesh/recast"]
+    },
     "skipLibCheck": true
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "scripts/**/*.ts", "test/**/*.ts"]

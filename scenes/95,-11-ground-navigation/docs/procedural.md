@@ -17,7 +17,7 @@ The four selectable seeds generate repeatable three-deck layouts using one notch
 | Prepared rooms · navcat | Import one offline-baked local mesh per NPC profile. Transform queries into the room frame and connect the results through directed portal edges. |
 | Direct polygons · navcat | Create five connected convex polygons with analytically inset boundaries from the room shape. Compare their first route and distance with the baked room. |
 | Full bake · navcat | Bake the entire round at open and rebuild from its surfaces after the edit. |
-| Full bake · Detour | Same round inputs, stock Recast/Detour WASM and a full bake after the edit. |
+| Full bake · Detour | Same round inputs, the scene's patched Recast/Detour WASM and a full bake after the edit. |
 | Local edits · Detour TileCache | Prepare tiled layers and add a native box obstacle across the tile seam. Apply one TileCache update per SDK tick while the bot holds. Replan once the queue reports ready. |
 | Cell graph · ngraph.path | Build a floor-local 25 cm cardinal graph with conservative footprint checks. The shared portal graph supplies direction, profile and floor IDs. |
 | Cached tiles · navcat | Cache static heightfields in the columns whose bake borders intersect the passage. Re-rasterize the support and box contributions on a copy of the cached field. Bake one affected column per update, then publish the complete batch. The gap variant leaves the removable support out. |
