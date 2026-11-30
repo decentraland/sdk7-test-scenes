@@ -14,6 +14,16 @@ export function main() {
 
 Open the scene in Explorer. The yellow NPC should reach the marker on the upper floor. The label reports **PASS**, including the unreachable control on the isolated platform. The `[navmesh-two-floors]` log reports import and the timed query batch.
 
+## Use a GLB level
+
+Copy `models/navmesh-example/` into your scene alongside `src/navmesh/`. Swap the import and call in your existing `main()` for `startGlbNavigationExample` from `./navmesh/examples/glb-starter`. The copy kit ships a mesh for this model, so you can run the example immediately.
+
+To swap in your own level, replace the model, update the `model`, `start`, `goal` and `isolated` fields in `src/navmesh/examples/glb-layout.ts`, then use the matching offline kit to regenerate `src/navmesh/examples/glb-mesh.ts`. Its README walks through GLB collider selection, coordinates and measurements. The route goal uses the position of the walkable surface under the NPC's feet. Preview both the upper-floor arrival and the unreachable control after each geometry change.
+
+The starter loads `GltfContainer` at scene origin with physics on the invisible `_collider` meshes only. Put level translations, rotations and scales in the GLB hierarchy so the visible model, collision geometry, prepared mesh and NPC all share the same SDK scene frame. If your game already mounts its model with custom physics masks, use that container and connect your NPC to the runtime as shown below. Pass the matching physics node names explicitly when you bake.
+
+## Connect your own NPC
+
 Copy only the runtime files and `types.ts` if you already have your own controller. Open the prepared mesh once, reuse the navigator to query XYZ scene-local coordinates, then dispose it before discarding it.
 
 ```ts

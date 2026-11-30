@@ -47,6 +47,17 @@ The Node runner measures repeatable CPU work. Check target Explorer frame and qu
 
 One run on Desktop Explorer `v0.199.0-alpha-main`, SDK 7.30.1, on November 25, 2026. The first Detour open includes WASM initialization. The scene uses `Date.now` and these small batches are a smoke comparison.
 
+## GLB copy kit
+
+The offline kits extracted and baked the same two-floor GLB separately. Both reached the upper deck and rejected the isolated platform. Adding the decorative bridge as a bake surface made the isolated platform reachable in both engines.
+
+| Backend | First open | Upper deck, 128 queries | Isolated platform, 128 queries |
+| --- | ---: | ---: | ---: |
+| navcat 0.4.1 | 0.16 ms | 10.41 ms (5.91–23.25) | 3.66 ms (2.40–10.18) |
+| Detour 0.44.0 stock WASM | 58.14 ms | 7.95 ms (4.18–13.07) | 1.37 ms (1.09–2.36) |
+
+One Windows Node 24.22.1 run per engine on November 30, 2026. Each engine opened once in a fresh process and checked each route before recording five consecutive 128-query batches. The table shows batch medians and min–max ranges, including early batches. Detour's first open includes WASM initialization. Reproduce with the offline kit's `measure.mjs` and `glb-routes.json`. [Walkthrough](../tools/navmesh/bake-readme.md#start-with-a-glb)
+
 ## Per-case performance
 
 Use `pnpm compare:catalog --update-report` from the lab checkout to refresh this section. The existing `--update-readme` flag refreshes the same table. The runner writes raw results to `.comparison/catalog-comparison.json` and the generated block to `.comparison/catalog-performance.md`. To reproduce the patched Detour coverage in the snapshot, pass `--detour-wasm=<path-to-wasm-compat.js>` as described in [Optional Detour wall-segment binding](lab.md#optional-detour-wall-segment-binding).

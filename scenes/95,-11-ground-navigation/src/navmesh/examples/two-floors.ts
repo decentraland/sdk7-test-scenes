@@ -1,7 +1,10 @@
-import { Billboard, ColliderLayer, engine, Material, MeshCollider, MeshRenderer, TextShape, Transform, type Entity } from '@dcl/sdk/ecs'
+import {
+  Billboard, ColliderLayer, engine, GltfContainer, GltfContainerLoadingState, LoadingState, Material, MeshCollider,
+  MeshRenderer, TextShape, Transform, type Entity,
+} from '@dcl/sdk/ecs'
 import { Color4, Quaternion, Vector3 } from '@dcl/sdk/math'
 import { SCENARIOS, SLABS } from './layout'
-import type { OpenNavigation, PreparedMesh } from '../types'
+import type { OpenNavigation, Point, PreparedMesh } from '../types'
 
 export type TwoFloorResult = {
   status: 'pass' | 'fail'
@@ -9,18 +12,28 @@ export type TwoFloorResult = {
   metrics?: Record<string, number>
 }
 
+export type TwoFloorLayout = {
+  model: string
+  start: Point
+  goal: Point
+  isolated: { start: Point; goal: Point }
+}
+
 export function mountTwoFloorExample(
   openNavigation: OpenNavigation,
   data: PreparedMesh,
   onResult?: (result: TwoFloorResult) => void,
   queries = 0,
+  layout?: TwoFloorLayout,
 ) {
   const entities: Entity[] = []
   let cancelled = false
+  let model: Entity | undefined
+  let waitForModel: (() => void) | undefined
   let movement: ((dt: number) => void) | undefined
   const names = { navcat: 'navcat', detour: 'Detour' }
-  const { start, goal } = SCENARIOS[0]
-  const isolated = SCENARIOS[3]
+  const { start, goal } = layout ?? SCENARIOS[0]
+  const isolated = layout?.isolated ?? SCENARIOS[3]
   const floorColor = Color4.fromHexString('#697eac')
   const markerColor = Color4.fromHexString('#52dbc2')
   function entity(position: Vector3, scale = Vector3.One(), rotation = Quaternion.Identity()) {
@@ -32,7 +45,15 @@ export function mountTwoFloorExample(
   function paint(id: Entity, color: Color4) {
     Material.setBasicMaterial(id, { diffuseColor: color })
   }
-  for (const slab of SLABS) {
+  if (layout) {
+    model = entity(Vector3.Zero())
+    GltfContainer.create(model, {
+      src: layout.model,
+      visibleMeshesCollisionMask: ColliderLayer.CL_NONE,
+      invisibleMeshesCollisionMask: ColliderLayer.CL_PHYSICS,
+    })
+  }
+  for (const slab of layout ? [] : SLABS) {
     const dy = slab.farY - slab.nearY
     const dz = slab.maxZ - slab.minZ
     const angle = Math.atan2(dy, dz)
@@ -55,8 +76,8 @@ export function mountTwoFloorExample(
   const marker = entity(Vector3.create(goal[0], goal[1] + .15, goal[2]), Vector3.create(.45, .3, .45))
   MeshRenderer.setBox(marker)
   paint(marker, markerColor)
-  const label = entity(Vector3.create(8, 2.2, 3))
-  TextShape.create(label, { text: names[data.backend] + ' · Opening prepared mesh', fontSize: 2 })
+  const label = entity(layout ? Vector3.create(start[0], start[1] + 2.2, start[2]) : Vector3.create(8, 2.2, 3))
+  TextShape.create(label, { text: names[data.backend] + (layout ? ' · Loading GLB' : ' · Opening prepared mesh'), fontSize: 2 })
   Billboard.create(label)
 
   function finish(result: TwoFloorResult) {
@@ -116,11 +137,31 @@ export function mountTwoFloorExample(
     engine.addSystem(movement)
   }
 
-  void run().catch((error: unknown) => {
-    if (!cancelled) finish({ status: 'fail', detail: String(error) })
-  })
+  function begin() {
+    TextShape.getMutable(label).text = names[data.backend] + ' · Opening prepared mesh'
+    void run().catch((error: unknown) => {
+      if (!cancelled) finish({ status: 'fail', detail: String(error) })
+    })
+  }
+  if (model === undefined) begin()
+  else {
+    const glb = model
+    const deadline = Date.now() + 15_000
+    function checkModel() {
+      const state = GltfContainerLoadingState.getOrNull(glb)?.currentState
+      const failed = state === LoadingState.NOT_FOUND || state === LoadingState.FINISHED_WITH_ERROR || Date.now() >= deadline
+      if (state !== LoadingState.FINISHED && !failed) return
+      engine.removeSystem(checkModel)
+      waitForModel = undefined
+      if (state === LoadingState.FINISHED) begin()
+      else finish({ status: 'fail', detail: 'Could not load GLB: ' + GltfContainer.get(glb).src })
+    }
+    waitForModel = checkModel
+    engine.addSystem(checkModel)
+  }
   return () => {
     cancelled = true
+    if (waitForModel) engine.removeSystem(waitForModel)
     if (movement) engine.removeSystem(movement)
     for (const id of entities) engine.removeEntity(id)
   }

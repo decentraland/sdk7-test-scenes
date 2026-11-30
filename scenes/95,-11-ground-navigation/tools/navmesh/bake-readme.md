@@ -1,6 +1,30 @@
-# Bake walkable surfaces
+# Bake walkable surfaces from a model
 
 Use Node 24. The optional bake tool only runs while preparing assets. Copy the resulting TypeScript data file to your scene and pass it to the SDK7 kit for the same backend.
+
+## Start with a GLB
+
+In these commands, the extracted offline kit and your SDK7 scene are sibling folders. Replace `my-sdk7-scene` with your directory name.
+
+```sh
+node glb-surfaces.mjs ../my-sdk7-scene/models/navmesh-example/two-floors.glb glb-surfaces.json
+node bake.mjs glb-surfaces.json ../my-sdk7-scene/src/navmesh/examples/glb-mesh.ts
+node measure.mjs ../my-sdk7-scene/src/navmesh/runtime.mjs ../my-sdk7-scene/src/navmesh/examples/glb-mesh.ts glb-routes.json
+```
+
+The starter GLB has a translated parent, a mirrored ramp, an upper deck and an isolated upper platform. A decorative bridge touches the island but carries no physics, so the default bake must reject that route. Mount `startGlbNavigationExample()` from the SDK7 kit. Then replace the GLB, change the route points in `glb-layout.ts` and `glb-routes.json`, and rerun the commands.
+
+Use the `_collider` suffix on each collision object. The extractor walks the GLB's default scene and checks the node, its mesh and its parent for `_collider`, ignoring case. For custom SDK masks or authored collision mask overrides, pass all of your physics nodes by exact name after the output path. An explicit list replaces automatic selection. This only controls the bake. Use the same geometry in your scene's own collision setup. Include the blocking geometry as well as floors and ramps. Use simplified collision meshes if the visible geometry is detailed.
+
+```sh
+node glb-surfaces.mjs level.glb surfaces.json Ground_collider Vault_collider Wall_collider
+```
+
+The exported vertices are SDK7 scene-local `[x, y, z]` in metres with Y up. The sample's `GltfContainer` uses an identity SDK transform. Leave it at the origin and put placement in the GLB node hierarchy. The tool applies parent and child matrices or translation, rotation and scale, reflects glTF X for the SDK frame and reverses triangle winding if the combined transform reflects the mesh. Author the original floor and ramp triangles with their fronts facing up. A mirrored ramp still needs the same front-facing side as an unmirrored one. [glTF transforms and winding](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#transformations) · [Decentraland collider naming](https://docs.decentraland.org/creator/3d-modeling-and-animations/colliders)
+
+Export the collider geometry as static, uncompressed GLB 2.0 triangles with embedded buffers and Float32 positions. Apply animation and deformation before exporting. The extractor reports unsupported selected geometry such as skinned, compressed or sparse meshes. It reads the default scene's rest transforms.
+
+## Start with indexed surfaces
 
 ```sh
 node bake.mjs surfaces.json mesh.ts

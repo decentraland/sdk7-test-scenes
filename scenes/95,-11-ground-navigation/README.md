@@ -37,10 +37,10 @@ The downloadable Detour kit uses the stock WASM. Some advanced lab tests use [an
 
 | Engine | SDK7 copy kit | Optional offline tools | Clean SDK7 bundle |
 | --- | --- | --- | ---: |
-| navcat 0.4.1 + mathcat 0.0.12 | [25,592 B](downloads/navcat-sdk7-v1.zip?raw=true) | [Bake and measure · 37,049 B](downloads/navcat-bake-v1.zip?raw=true) | 3,187,784 B |
-| Detour via recast-navigation 0.44.0 | [235,886 B](downloads/detour-sdk7-v1.zip?raw=true) | [Bake and measure · 232,470 B](downloads/detour-bake-v1.zip?raw=true) | 5,114,504 B |
+| navcat 0.4.1 + mathcat 0.0.12 | [32,291 B](downloads/navcat-sdk7-v1.zip?raw=true) | [GLB, bake and measure · 41,404 B](downloads/navcat-bake-v1.zip?raw=true) | 3,179,690 B |
+| Detour via recast-navigation 0.44.0 | [241,063 B](downloads/detour-sdk7-v1.zip?raw=true) | [GLB, bake and measure · 236,825 B](downloads/detour-bake-v1.zip?raw=true) | 5,113,990 B |
 
-The bundle figures include the SDK7 7.30.1 runtime, starter and example mesh. The ZIP figures are the bytes you download. [Archive checksums](downloads/SHA256SUMS)
+The bundle figures include the SDK7 7.30.1 runtime, GLB starter script and prepared mesh. The GLB asset is loaded separately. [Archive checksums](downloads/SHA256SUMS)
 
 Copy `src/navmesh` from one SDK7 kit into your existing scene. The kit includes the selected engine and its dependencies. Add the import and call to your existing entry point.
 
@@ -55,6 +55,22 @@ export function main() {
 Open your scene in Explorer and check the same upper-floor arrival and unreachable platform. Both kits passed in Desktop Explorer `v0.199.0-alpha-main`. Find timing details in the `[navmesh-two-floors]` log.
 
 To use your own NPC, follow the archive README for opening a prepared mesh once and feeding complete route points to your controller. The matching offline kit bakes indexed collision triangles in scene coordinates and times your own route list. Keep the bundled licence notices with the code and use `SOURCE.json` to check versions.
+
+### Use your own GLB level
+
+Copy `models/navmesh-example/` along with `src/navmesh/` from either SDK7 ZIP. Call `startGlbNavigationExample()` from `./navmesh/examples/glb-starter` in your existing `main()`. The starter uses the same follower as the primitive example. Its GLB includes a transformed ramp to the upper deck and an isolated platform that must stay unreachable.
+
+To adapt it, replace the GLB and edit `src/navmesh/examples/glb-layout.ts`. Run `glb-surfaces.mjs` from the matching offline ZIP to extract the physical meshes, then run `bake.mjs` to regenerate `glb-mesh.ts`. Update `glb-routes.json` and measure both engines on the same endpoints. [Full copy and bake walkthrough](tools/navmesh/bake-readme.md) · [Reading the measurements](docs/performance.md#glb-copy-kit)
+
+On this GLB fixture in Node, median batches of 128 upper-floor queries took **10.41 ms** in navcat and **7.95 ms** in Detour. For the unreachable platform, batches took **3.66 ms** and **1.37 ms**, respectively. The first open took **0.16 ms** in navcat and **58.14 ms** in Detour including WASM startup. [Method and ranges](docs/performance.md#glb-copy-kit)
+
+| Capability | Where to get it | Case to try |
+| --- | --- | --- |
+| Load a prepared mesh, route across floors and reject a disconnected goal | Both SDK7 ZIPs expose `openNavigation`, `route` and `dispose`. The offline ZIPs extract and bake GLB colliders. | **GLB two-floor starter**. The upper deck is reachable. The isolated platform is unreachable unless the decorative bridge is deliberately included in the bake. |
+| Match physics masks or pick a target on the correct floor | The GLB tool selects named meshes. The SDK raycast and target-selection logic lives in the lab recipes. | [GLB collision masks](docs/recipes.md#recipe-glb-masks) · [Pick the clicked floor](docs/recipes.md#recipe-click-floor) |
+| Change obstacles, rebuild tiles, steer crowds or execute jumps and lifts | Copy the matching lab components for the game mechanic. The prepared-mesh ZIP provides the route query. | [Coupled floor edits](docs/procedural.md#coupled-floor-edits) · [Crowd access policies](docs/recipes.md#recipe-crowd-policy) · [Traversal and recovery](docs/recipes.md#traversal-and-recovery) |
+| Classify a doorway as a wall for one NPC or time-slice a search | Lab recipes can use the optional patched Detour WASM. The Detour copy ZIP uses stock WASM. | [Portal as wall](docs/recipes.md#recipe-portal-wall) · [Sliced Detour query](docs/lab.md#optional-detour-wall-segment-binding) |
+| Plan goals with HTN and execute route and interaction states with HFSM | Compose the lab's behavior and navigation components. | [Helper door delivery](docs/htn-delivery.md) |
 
 If you use a coding agent, give it this README and the recipe closest to your mechanic.
 

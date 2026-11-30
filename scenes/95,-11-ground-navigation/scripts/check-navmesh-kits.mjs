@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import assert from 'node:assert/strict'
 import { mkdir, mkdtemp, readFile, symlink, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
@@ -36,16 +37,42 @@ async function unpack(backend, kind, dir) {
   }
 }
 
+const glbModel = 'models/navmesh-example/two-floors.glb'
+const primitive = process.argv.includes('--primitive')
+const starter = primitive ? 'startNavigationExample' : 'startGlbNavigationExample'
+const entry = primitive ? 'starter' : 'glb-starter'
 for (const backend of ['navcat', 'detour']) {
   const scene = join(root, backend)
   const offline = join(root, backend + '-offline')
   await unpack(backend, 'sdk7', scene)
   await unpack(backend, 'bake', offline)
   await run(offline, 'bake.mjs', 'surfaces.json', 'baked.ts')
+  await run(offline, 'glb-surfaces.mjs', join(scene, glbModel), 'glb-surfaces.json')
+  const { surfaces } = JSON.parse(await readFile(join(offline, 'glb-surfaces.json'), 'utf8'))
+  assert.equal(surfaces.length, 4, 'Extract only the four physics surfaces.')
+  assert.deepEqual(surfaces.map(({ vertices }) => [0, 1, 2].map((axis) => {
+    const values = vertices.map((vertex) => vertex[axis])
+    return [Math.round(Math.min(...values)), Math.round(Math.max(...values))]
+  })), [
+    [[2, 14], [0, 0], [2, 14]], [[2, 5], [0, 3], [3, 9]],
+    [[2, 14], [3, 3], [9, 13]], [[6, 9], [3, 3], [2, 4]],
+  ], 'Preserve the nested, mirrored and matrix-transformed SDK positions.')
+  assert.ok(surfaces.every(({ vertices, triangles }) => {
+    const [a, b, c] = triangles.map((index) => vertices[index])
+    return (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]) > 0
+  }), 'All collider tops face up in SDK coordinates.')
+  await run(offline, 'glb-surfaces.mjs', join(scene, glbModel), 'decorative.json', 'decorative-bridge_visual')
+  const decorative = JSON.parse(await readFile(join(offline, 'decorative.json'), 'utf8')).surfaces
+  assert.equal(decorative.length, 1, 'Explicit selection replaces the suffix rule.')
+  await writeFile(join(offline, 'all-surfaces.json'), JSON.stringify({ surfaces: [...surfaces, ...decorative] }))
+  await run(offline, 'bake.mjs', 'glb-surfaces.json', 'glb-baked.ts')
+  await run(offline, 'bake.mjs', 'all-surfaces.json', 'all-baked.ts')
   const sourceMesh = join(scene, 'src/navmesh/examples/mesh.ts')
   await writeFile(join(offline, 'verify.mjs'), String.raw`
 import { openNavigation } from ${JSON.stringify(pathToFileURL(join(scene, 'src/navmesh/runtime.mjs')).href)}
 import mesh from './baked.ts'
+import glbMesh from './glb-baked.ts'
+import allMesh from './all-baked.ts'
 import { readFile } from 'node:fs/promises'
 const starter = await readFile(${JSON.stringify(sourceMesh)}, 'utf8')
 if (JSON.stringify(mesh) !== starter.slice('export default '.length, -' as const\n'.length)) {
@@ -69,9 +96,26 @@ if (upper.status !== 'complete' || Math.abs(upper.points.at(-1)[1] - 3) > .35 ||
 nav.dispose()
 nav.dispose()
 console.log(mesh.backend + ': copied runtime and bake pass')
+const glbPath = ${JSON.stringify(join(scene, 'src/navmesh/examples/glb-mesh.ts'))}
+const shipped = await readFile(glbPath, 'utf8')
+const rebaked = await readFile(new URL('./glb-baked.ts', import.meta.url), 'utf8')
+if (shipped !== rebaked) throw new Error('The shipped GLB mesh differs from the offline rebake.')
+for (const [data, expected] of [[glbMesh, 'unreachable'], [allMesh, 'complete']]) {
+  const navigation = await openNavigation(data)
+  try {
+    const upper = navigation.route([12.4, 0, 2.6], [8, 3, 11.5])
+    const island = navigation.route([8, 0, 7], [7.5, 3, 3])
+    if (upper.status !== 'complete' || Math.abs(upper.points.at(-1)[1] - 3) > .35 || island.status !== expected) {
+      throw new Error('The GLB geometry did not reproduce the upper route and decorative bridge control.')
+    }
+  } finally {
+    navigation.dispose()
+  }
+}
 `)
   await run(offline, 'verify.mjs')
   await run(offline, 'measure.mjs', join(scene, 'src/navmesh/runtime.mjs'), 'baked.ts', 'routes.json')
+  await run(offline, 'measure.mjs', join(scene, 'src/navmesh/runtime.mjs'), 'glb-baked.ts', 'glb-routes.json')
   const sceneJson = JSON.parse(await readFile('scene.json', 'utf8'))
   sceneJson.display = { title: 'Copied navmesh kit · ' + backend }
   sceneJson.spawnPoints = sceneJson.spawnPoints.slice(0, 1)
@@ -89,12 +133,12 @@ console.log(mesh.backend + ': copied runtime and bake pass')
   await writeFile(join(scene, '.dclignore'), '.*\nnode_modules\nsrc\npackage.json\ntsconfig.json\n**/*.md\n')
   await writeFile(join(scene, 'src/index.ts'), `
 import { engine, Transform } from '@dcl/sdk/ecs'
-import { startNavigationExample } from './navmesh/examples/starter'
+import { ${starter} } from './navmesh/examples/${entry}'
 
 export function main() {
   // Existing game-owned entry point and entity.
   Transform.create(engine.addEntity(), { position: { x: 1, y: 0, z: 1 } })
-  startNavigationExample()
+  ${starter}()
 }
 `)
   const modules = join(scene, 'node_modules/@dcl')

@@ -3,8 +3,11 @@ import { mkdir, readFile, realpath, writeFile } from 'node:fs/promises'
 import { createRequire, isBuiltin } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { getSurfaces, SCENARIOS } from '../src/navmesh/examples/layout.ts'
+import { glbLayout } from '../src/navmesh/examples/glb-layout.ts'
 import { prepareMesh as prepareNavcat } from '../tools/navmesh/bake-navcat.ts'
 import { prepareMesh as prepareDetour } from '../tools/navmesh/bake-detour.ts'
+import { makeExampleGlb } from '../tools/navmesh/example-glb.mjs'
+import { collectGlbSurfaces } from '../tools/navmesh/glb-surfaces.mjs'
 
 const require = createRequire(import.meta.url)
 const sdkTools = createRequire(require.resolve('@dcl/sdk-commands/package.json'))
@@ -89,6 +92,12 @@ async function publish(name, bytes) {
 
 if (!verify) await mkdir(output, { recursive: true })
 const checksums = []
+const model = makeExampleGlb()
+const glbSurfaces = collectGlbSurfaces(model).surfaces
+const glbRoutes = [
+  { id: 'upper-floor', start: glbLayout.start, goal: glbLayout.goal, expected: 'complete' },
+  { id: 'isolated-platform', ...glbLayout.isolated, expected: 'unreachable' },
+]
 for (const backend of backends) {
   const { name } = backend
   const notices = { 'licenses/Ground Navigation Lab.txt': await text('LICENSE') }
@@ -100,6 +109,7 @@ for (const backend of backends) {
     'node', backend,
   )
   const starter = await backend.prepare(getSurfaces(true))
+  const glbStarter = await backend.prepare(glbSurfaces)
   const kits = [
     ['sdk7', {
       'README.md': await text('tools/navmesh/consumer-readme.md'),
@@ -110,11 +120,17 @@ for (const backend of backends) {
       'src/navmesh/examples/two-floors.ts': await text('src/navmesh/examples/two-floors.ts'),
       'src/navmesh/examples/mesh.ts': 'export default ' + JSON.stringify(starter) + ' as const\n',
       'src/navmesh/examples/starter.ts': "import { openNavigation } from '../runtime.mjs'\nimport mesh from './mesh'\nimport { mountTwoFloorExample } from './two-floors'\n\nexport function startNavigationExample() {\n  return mountTwoFloorExample(openNavigation, mesh)\n}\n",
+      [glbLayout.model]: model,
+      'src/navmesh/examples/glb-layout.ts': await text('src/navmesh/examples/glb-layout.ts'),
+      'src/navmesh/examples/glb-mesh.ts': 'export default ' + JSON.stringify(glbStarter) + ' as const\n',
+      'src/navmesh/examples/glb-starter.ts': "import { openNavigation } from '../runtime.mjs'\nimport mesh from './glb-mesh'\nimport { glbLayout } from './glb-layout'\nimport { mountTwoFloorExample } from './two-floors'\n\nexport function startGlbNavigationExample() {\n  return mountTwoFloorExample(openNavigation, mesh, undefined, 64, glbLayout)\n}\n",
     }],
     ['bake', {
       'README.md': await text('tools/navmesh/bake-readme.md'),
       'bake.mjs': baker,
+      'glb-surfaces.mjs': await text('tools/navmesh/glb-surfaces.mjs'),
       'measure.mjs': await text('tools/navmesh/measure.mjs'),
+      'glb-routes.json': JSON.stringify(glbRoutes, null, 2) + '\n',
       'surfaces.json': JSON.stringify({ surfaces: getSurfaces(true) }, null, 2) + '\n',
       'routes.json': JSON.stringify(SCENARIOS.filter(({ doorOpen }) => doorOpen).map(({ id, start, goal, expected }) =>
         ({ id, start, goal, expected })), null, 2) + '\n',

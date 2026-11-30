@@ -135,7 +135,7 @@ The main scene bundles [navcat](https://github.com/isaac-mason/navcat) and mathc
 
 ### Rebuild the copy kits
 
-Run `pnpm navmesh:pack` to regenerate the downloads and `pnpm navmesh:pack --verify` to check the packaged files. Run `pnpm navmesh:check-kits` to unpack them in temporary folders and verify independent Node routes, the offline bake and SDK7 builds with standard SDK dependencies.
+Run `pnpm navmesh:pack` to regenerate the downloads and `pnpm navmesh:pack --verify` to check the packaged files. Run `pnpm navmesh:check-kits` to unpack them in temporary folders, check both offline bakes and route sets, and build clean SDK7 projects that mount the GLB starter in an existing `main()`. Add `--primitive` to build the original primitive starter instead. The script prints the preview folders and the raw Node timings.
 
 ## Optional Detour wall-segment binding
 
