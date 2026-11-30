@@ -2,7 +2,7 @@
 
 This is a dated record of the experiment. See the current [coverage audit](../../coverage-audit.md) and [reproduction guide](../../reproduce-catalogue.md) for what is implemented and how to rerun it.
 
-Source notes from Kata **3jt7 TASK: Собрать библиотеку рецептов наземной навигации SDK7 для креаторов**.
+Historical source notes **TASK: Собрать библиотеку рецептов наземной навигации SDK7 для креаторов**.
 
 # Node · замеры всего каталога SDK7
 

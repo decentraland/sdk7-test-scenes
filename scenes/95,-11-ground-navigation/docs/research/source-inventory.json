@@ -110,7 +110,7 @@
       "path": "docs/research/snapshots/navmesh-catalog-correctness-fixes-2026-11-24.md",
       "kind": "research-note",
       "sourceSha256": "fd553409a9f4eb134fe0457c134ece5fb62ce44796138dbc60969dd3d4b18552",
-      "sha256": "fd553409a9f4eb134fe0457c134ece5fb62ce44796138dbc60969dd3d4b18552"
+      "sha256": "69d7be9830713438eeb5762092b3e9c931e57b6895414876314f85b58497a52d"
     },
     {
       "source": "navmesh-catalog-performance-2026-11-25.md",
@@ -124,14 +124,14 @@
       "path": "docs/research/snapshots/navmesh-consumer-bundle-proof-2026-11-25.md",
       "kind": "research-note",
       "sourceSha256": "ecbbe460755d965070a543ceb2f1bfaf9809a5bca33d2597a06c6419937d493c",
-      "sha256": "ecbbe460755d965070a543ceb2f1bfaf9809a5bca33d2597a06c6419937d493c"
+      "sha256": "3f7b032d13394fc5a6defbb0fff2087aacb9a4ca695a89e4a637fe6d92bae0b5"
     },
     {
       "source": "navmesh-consumer-htn-2026-11-25.md",
       "path": "docs/research/snapshots/navmesh-consumer-htn-2026-11-25.md",
       "kind": "research-note",
       "sourceSha256": "5664ab42d4c3b499869e66e3b5c16a85d41b5fabd69c209489bc52067c381882",
-      "sha256": "35a5b6cae0fd63d70cdf5671922d0795f32f19d86430aea130b5b3c20ed1cab4"
+      "sha256": "5aa28ec04044a477930658c51bfa43e7147b0ea54274ff5b3138e9e03be15d2a"
     },
     {
       "source": "navmesh-consumer-official-catalog-2026-11-25.md",
@@ -152,7 +152,7 @@
       "path": "docs/research/snapshots/navmesh-copyable-kits-acceptance-2026-11-25.md",
       "kind": "research-note",
       "sourceSha256": "83d145b5da7a26d1a6d101086bca27100d9ae3f739780e9bdf1d90f45b2b03bb",
-      "sha256": "83d145b5da7a26d1a6d101086bca27100d9ae3f739780e9bdf1d90f45b2b03bb"
+      "sha256": "1f42f724a932a2ac331129a84d0d881c78c3745ec295943bcce99af16e781fbd"
     },
     {
       "source": "navmesh-creator-consumer-check-2026-11-25.md",
@@ -180,7 +180,7 @@
       "path": "docs/research/snapshots/navmesh-detour-wall-segments-2026-11-24.md",
       "kind": "research-note",
       "sourceSha256": "9196a57ba48f1670f295839bd301e1b7cfb43b5add6a6f97a99be75e98e3c3d8",
-      "sha256": "9196a57ba48f1670f295839bd301e1b7cfb43b5add6a6f97a99be75e98e3c3d8"
+      "sha256": "2aec36f66458b009319215244a3d6b517c0d3782a1bf6a34c147003e9712c708"
     },
     {
       "source": "navmesh-existing-recipes-best-practices-audit-2026-11-24.md",
@@ -215,7 +215,7 @@
       "path": "docs/research/snapshots/navmesh-multilevel-hybrids-2026-11-27.md",
       "kind": "research-note",
       "sourceSha256": "24de20455d22917f8e641f25458404ce59bdced6a78be70f6e0d8f5179be405b",
-      "sha256": "4f3909a6e34a4f6e8a0e8dd5bf4b91f12ac68fd6c57f2ce52d3f9154f8867690"
+      "sha256": "dfcc5f08c6436408991692fbdc7132f03a7aee5c16ff1a644c9e28890b276ede"
     },
     {
       "source": "navmesh-multiplayer-explorer-attempt-2026-11-25.md",
@@ -236,14 +236,14 @@
       "path": "docs/research/snapshots/navmesh-procedural-candidate-audit-2026-11-27.md",
       "kind": "research-note",
       "sourceSha256": "df7912527d1db2c793cfe1d59ed2ea1b56ac6399d9c834b72106203a1cd382a7",
-      "sha256": "27af80eccdfa1da4e612878f98282003fbdedef389194117e4976d2ec14a3c8c"
+      "sha256": "8268d83f0ec1c275722a78d89be70a5fd20b4424a618b5811abceb67e2aca034"
     },
     {
       "source": "navmesh-procedural-rounds-and-game-ai-examples-2026-11-27.md",
       "path": "docs/research/snapshots/navmesh-procedural-rounds-and-game-ai-examples-2026-11-27.md",
       "kind": "research-note",
       "sourceSha256": "4145c4bf4e8b71202cdf779f73a0f9c28d91dac27df1f256e93d055889fee79f",
-      "sha256": "591806377608f1312eac809828203145b5058a051e1c814cbd5100a5b4d5d118"
+      "sha256": "d9d42d51c9c60a199e390623bd13cbb45e86c1251ecdb8aabb1f7d33da87a884"
     },
     {
       "source": "navmesh-readme-acceptance-2026-11-25.md",
@@ -264,28 +264,28 @@
       "path": "docs/research/snapshots/navmesh-readme-reference-2026-11-25.md",
       "kind": "research-note",
       "sourceSha256": "d8f52bada5187b25dbd941c6683b6c0d802accbb5c505bbdb99610a0f2225613",
-      "sha256": "d8f52bada5187b25dbd941c6683b6c0d802accbb5c505bbdb99610a0f2225613"
+      "sha256": "9b819616f93987a07305591e14891dc0a35674c58def7b6fb8334813a9db3017"
     },
     {
       "source": "navmesh-sdk7-self-contained-and-baseline-failures-2026-11-24.md",
       "path": "docs/research/snapshots/navmesh-sdk7-self-contained-and-baseline-failures-2026-11-24.md",
       "kind": "research-note",
       "sourceSha256": "3a2e2972f06760fdd6acfbb8cac5e5514664fc7b54a92bce9cba58e918c02db9",
-      "sha256": "3a2e2972f06760fdd6acfbb8cac5e5514664fc7b54a92bce9cba58e918c02db9"
+      "sha256": "2cb98921cd218f0e63613f2b99b98221fdf266f31bf535f200729a40b3a25954"
     },
     {
       "source": "navmesh-session-retro-2026-11-25.md",
       "path": "docs/research/snapshots/navmesh-session-retro-2026-11-25.md",
       "kind": "research-note",
       "sourceSha256": "f5e128dd9adb8cb1dd0fc1e63b10abeb2c46ce7525792d61f198d13aa22cce4c",
-      "sha256": "3b54ba2aca32ae71c64c8702e6071f9e728f12055882564f9939400ba3e2be95"
+      "sha256": "a858f5298ea419335a2fd7316c9b18ec782db8c227ec088674e5b8808831777e"
     },
     {
       "source": "navmesh-ticket-coverage-audit-2026-11-25.md",
       "path": "docs/research/snapshots/navmesh-ticket-coverage-audit-2026-11-25.md",
       "kind": "research-note",
       "sourceSha256": "4aa9c04648f6db867349050a90f6a30568c9cd8303bca3ee3695ea0a88e1cae8",
-      "sha256": "83c857de46d4be0fd1a821fd91bbb991afaf9523d530eb0c86d7942479556241"
+      "sha256": "c56bb218cbaa9b82b9fe6589c437785401bc4e32b16b2de91c166009ea1a72de"
     },
     {
       "source": "navmesh-unsupported-api-retrospective-2026-11-24.md",
@@ -299,7 +299,7 @@
       "path": "docs/research/snapshots/navmesh-unsupported-implementation-2026-11-25.md",
       "kind": "research-note",
       "sourceSha256": "7616b198f61da14d996ddd43fecb7149ff2ae94f8ba4ef943cab7baaba435d8c",
-      "sha256": "8f05a4ca4794d32cf6ffaaa27ebc680ec27476db938547057974577b90792cfc"
+      "sha256": "05ad0f963819f5cc466b1f1ec8d55f093212cfb8764a185dca7f4f0f526bf55a"
     },
     {
       "source": "navmesh-zone-deployment-2026-11-25.md",
@@ -313,14 +313,14 @@
       "path": "docs/research/snapshots/pathfinding-decentraland-2026-10-19.md",
       "kind": "research-note",
       "sourceSha256": "7c3a2614486829d1fb384e2cf52748cc56d25626bc5fb46f47ae0c3bf43199cd",
-      "sha256": "7c3a2614486829d1fb384e2cf52748cc56d25626bc5fb46f47ae0c3bf43199cd"
+      "sha256": "e0fcc9af1dedc94a02e66bb628572e11888bf9df4017d876ed9edfa10ae5c4a0"
     },
     {
       "source": "pathfinding-decentraland-second-pass-2026-11-23.md",
       "path": "docs/research/snapshots/pathfinding-decentraland-second-pass-2026-11-23.md",
       "kind": "research-note",
       "sourceSha256": "0cf7a22868293cba8d3eb7afe309435f1610ef38eb3b71c63945d8e7815b00b5",
-      "sha256": "0cf7a22868293cba8d3eb7afe309435f1610ef38eb3b71c63945d8e7815b00b5"
+      "sha256": "672ea0d1cff972eaa94fe63e24bb11ab13e4dd6c23cee1f91bfb8c54d87d12c1"
     }
   ],
   "historicalReferences": []

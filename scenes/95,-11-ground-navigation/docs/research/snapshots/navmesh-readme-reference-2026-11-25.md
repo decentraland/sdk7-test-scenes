@@ -20,22 +20,22 @@ Lead with the outcome for SDK7 creators. Route an NPC to the intended floor, aro
 
 Keep stock Detour and the custom wall-segment and sliced-search build distinct. Compare in the runtime and phase that matters. Node full-case medians include setup and assertions, exclude one-time WASM initialization, and often reflect bake time. Explorer's `Date.now` supports batched comparisons, with limited resolution for individual sub-millisecond work. Shared controller cases and native replays cover separate work. The catalogue command updates both generated tables in the scene README between markers. Keep that block low in the README, or update the writer and links together if it moves. [Lab, lines 217–227][lab-probe] · [Lab, lines 254–281][lab-catalogue] · [Report writer, line 181][writer] · [Report generator, lines 45–78][generator]
 
-[feedback-opening]: <../sdk7-test-scenes-navigation/scenes/0,-1-scene-feedback/README.md#L3-L29>
-[feedback-setup]: <../sdk7-test-scenes-navigation/scenes/0,-1-scene-feedback/README.md#L40-L158>
-[feedback-selection]: <../sdk7-test-scenes-navigation/scenes/0,-1-scene-feedback/README.md#L160-L169>
-[htn-opening]: <../sdk7-test-scenes-navigation/scenes/96,-11-htn-planner/README.md#L3-L26>
-[htn-setup]: <../sdk7-test-scenes-navigation/scenes/96,-11-htn-planner/README.md#L28-L93>
-[htn-examples]: <../sdk7-test-scenes-navigation/scenes/96,-11-htn-planner/README.md#L151-L197>
-[htn-measurements]: <../sdk7-test-scenes-navigation/scenes/96,-11-htn-planner/README.md#L199-L249>
-[lab-opening]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/README.md#L3-L24>
-[lab-kits]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/README.md#L22-L39>
-[lab-fixtures]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/README.md#L41-L71>
-[lab-recipes]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/README.md#L73-L89>
-[lab-practices]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/README.md#L121-L146>
-[lab-choice]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/README.md#L130-L140>
-[lab-measurements]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/README.md#L168-L221>
-[lab-probe]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/README.md#L217-L227>
-[lab-catalogue]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/README.md#L223-L281>
-[kit]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/tools/navmesh/consumer-readme.md#L3-L31>
-[writer]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/scripts/compare-catalog.ts#L181-L182>
-[generator]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/tools/catalog/performance-report.ts#L45-L78>
+[feedback-opening]: https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/0,-1-scene-feedback/README.md#L3-L29
+[feedback-setup]: https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/0,-1-scene-feedback/README.md#L40-L158
+[feedback-selection]: https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/0,-1-scene-feedback/README.md#L160-L169
+[htn-opening]: https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/96,-11-htn-planner/README.md#L3-L26
+[htn-setup]: https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/96,-11-htn-planner/README.md#L28-L93
+[htn-examples]: https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/96,-11-htn-planner/README.md#L151-L197
+[htn-measurements]: https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/96,-11-htn-planner/README.md#L199-L249
+[lab-opening]: ../../../README.md#L3-L24
+[lab-kits]: ../../../README.md#L22-L39
+[lab-fixtures]: ../../../README.md#L41-L71
+[lab-recipes]: ../../../README.md#L73-L89
+[lab-practices]: ../../../README.md#L121-L146
+[lab-choice]: ../../../README.md#L130-L140
+[lab-measurements]: ../../../README.md#L168-L221
+[lab-probe]: ../../../README.md#L217-L227
+[lab-catalogue]: ../../../README.md#L223-L281
+[kit]: ../../../tools/navmesh/consumer-readme.md#L3-L31
+[writer]: ../../../scripts/compare-catalog.ts#L181-L182
+[generator]: ../../../tools/catalog/performance-report.ts#L45-L78

@@ -51,31 +51,31 @@
 **Критерий готовности.** Две чистые сцены с одними штатными зависимостями SDK. В каждую скопировать только один движок, notices и готовую сетку, подключить её из своего `main()`. Без сети и установки пакетов проверить штатную production-сборку, граф импортов, размер и список публикации. Убедиться, что сохранились игровые файлы, а в публикации есть требуемые данные и notices. В целевом Explorer пройти минимальный маршрут с переходом между этажами и проверить отказ для недостижимой цели. Если включать Node bake, отдельно перепечь свой вход, собрать обновлённые данные и повторить Preview. [Проверки установки HTN][install-tests] · [Граница публикации SDK][sdk-scene-files]
 
 [scene]: https://github.com/decentraland/sdk7-test-scenes/tree/122a3ff2e87b7e89a6c6ea415eb140dd51716125/scenes/96,-11-htn-planner
-[module]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/96,-11-htn-planner/src/htn-planner/README.md:6>
-[installer]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/96,-11-htn-planner/scripts/htn-install.mjs:30>
-[howto]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/96,-11-htn-planner/src/htn-planner/HOW-TO.md:7>
-[testing]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/96,-11-htn-planner/docs/consumer-testing.md>
-[benchmark]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/96,-11-htn-planner/docs/consumer-benchmark.md>
-[authoring]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/96,-11-htn-planner/tools/htn-authoring/README.md>
-[run-bundled]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/96,-11-htn-planner/scripts/run-bundled.mjs:3>
-[generation]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/96,-11-htn-planner/src/htn-planner/README.md:100>
-[update]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/96,-11-htn-planner/src/htn-planner/README.md:162>
-[version]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/96,-11-htn-planner/src/htn-planner/README.md:177>
-[licenses]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/96,-11-htn-planner/src/htn-planner/README.md:210>
-[notices]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/96,-11-htn-planner/tools/htn-authoring/notices.mjs:13>
-[install-tests]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/96,-11-htn-planner/test/tools/install.test.ts:68>
-[consumer-tests]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/96,-11-htn-planner/test/tools/consumer-check.test.ts:22>
+[module]: https://github.com/decentraland/sdk7-test-scenes/blob/122a3ff2e87b7e89a6c6ea415eb140dd51716125/scenes/96,-11-htn-planner/src/htn-planner/README.md#L6
+[installer]: https://github.com/decentraland/sdk7-test-scenes/blob/122a3ff2e87b7e89a6c6ea415eb140dd51716125/scenes/96,-11-htn-planner/scripts/htn-install.mjs#L30
+[howto]: https://github.com/decentraland/sdk7-test-scenes/blob/122a3ff2e87b7e89a6c6ea415eb140dd51716125/scenes/96,-11-htn-planner/src/htn-planner/HOW-TO.md#L7
+[testing]: https://github.com/decentraland/sdk7-test-scenes/blob/122a3ff2e87b7e89a6c6ea415eb140dd51716125/scenes/96,-11-htn-planner/docs/consumer-testing.md
+[benchmark]: https://github.com/decentraland/sdk7-test-scenes/blob/122a3ff2e87b7e89a6c6ea415eb140dd51716125/scenes/96,-11-htn-planner/docs/consumer-benchmark.md
+[authoring]: https://github.com/decentraland/sdk7-test-scenes/blob/122a3ff2e87b7e89a6c6ea415eb140dd51716125/scenes/96,-11-htn-planner/tools/htn-authoring/README.md
+[run-bundled]: https://github.com/decentraland/sdk7-test-scenes/blob/122a3ff2e87b7e89a6c6ea415eb140dd51716125/scenes/96,-11-htn-planner/scripts/run-bundled.mjs#L3
+[generation]: https://github.com/decentraland/sdk7-test-scenes/blob/122a3ff2e87b7e89a6c6ea415eb140dd51716125/scenes/96,-11-htn-planner/src/htn-planner/README.md#L100
+[update]: https://github.com/decentraland/sdk7-test-scenes/blob/122a3ff2e87b7e89a6c6ea415eb140dd51716125/scenes/96,-11-htn-planner/src/htn-planner/README.md#L162
+[version]: https://github.com/decentraland/sdk7-test-scenes/blob/122a3ff2e87b7e89a6c6ea415eb140dd51716125/scenes/96,-11-htn-planner/src/htn-planner/README.md#L177
+[licenses]: https://github.com/decentraland/sdk7-test-scenes/blob/122a3ff2e87b7e89a6c6ea415eb140dd51716125/scenes/96,-11-htn-planner/src/htn-planner/README.md#L210
+[notices]: https://github.com/decentraland/sdk7-test-scenes/blob/122a3ff2e87b7e89a6c6ea415eb140dd51716125/scenes/96,-11-htn-planner/tools/htn-authoring/notices.mjs#L13
+[install-tests]: https://github.com/decentraland/sdk7-test-scenes/blob/122a3ff2e87b7e89a6c6ea415eb140dd51716125/scenes/96,-11-htn-planner/test/tools/install.test.ts#L68
+[consumer-tests]: https://github.com/decentraland/sdk7-test-scenes/blob/122a3ff2e87b7e89a6c6ea415eb140dd51716125/scenes/96,-11-htn-planner/test/tools/consumer-check.test.ts#L22
 [sdk-scene-files]: https://docs.decentraland.org/creator/scenes-sdk7/kinds-of-projects/scene-files#the-dclignore-file
 [navcat]: https://github.com/isaac-mason/navcat/blob/main/package.json
 [mathcat]: https://github.com/isaac-mason/mathcat
-[navcat-entry]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/node_modules/navcat/dist/index.js:1>
-[navcat-blocks]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/node_modules/navcat/dist/blocks.js:1>
-[lab-navcat]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/src/recipes/recipe-engine-navcat.ts:1>
-[detour-raw]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/recast-navigation-js-wall-segments/packages/recast-navigation-core/src/raw.ts:173>
-[detour-cmake]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/recast-navigation-js-wall-segments/packages/recast-navigation-wasm/CMakeLists.txt:51>
+[navcat-entry]: https://cdn.jsdelivr.net/npm/navcat@0.4.1/dist/index.js
+[navcat-blocks]: https://cdn.jsdelivr.net/npm/navcat@0.4.1/dist/blocks.js
+[lab-navcat]: ../../../src/recipes/recipe-engine-navcat.ts
+[detour-raw]: https://github.com/isaac-mason/recast-navigation-js/blob/8a2ece9f8b4947fcb328e17c7ac76c41744021b3/packages/recast-navigation-core/src/raw.ts
+[detour-cmake]: https://github.com/isaac-mason/recast-navigation-js/blob/8a2ece9f8b4947fcb328e17c7ac76c41744021b3/packages/recast-navigation-wasm/CMakeLists.txt
 [detour-license]: https://github.com/recastnavigation/recastnavigation/blob/main/License.txt
-[lab-probe]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/scripts/prepare-detour-sdk-probe.ts:12>
-[lab-bake]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/scripts/bake.ts:1>
-[lab-package]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/package.json:6>
-[lab-lock]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/pnpm-lock.yaml:3455>
-[lab-notices]: <<historical workspace>/Documents/ChatGPT/JS Game Systems/sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/third-party-notices.txt>
+[lab-probe]: ../../../scripts/prepare-detour-sdk-probe.ts
+[lab-bake]: ../../../scripts/bake.ts
+[lab-package]: ../../../package.json
+[lab-lock]: ../../../pnpm-lock.yaml
+[lab-notices]: ../../../third-party-notices.txt

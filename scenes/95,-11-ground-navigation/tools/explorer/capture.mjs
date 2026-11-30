@@ -65,18 +65,30 @@ function selected(event, selectors) {
   })
 }
 
-const privateKey = /^(?:address|wallet(?:Address)?|ethereumAddress|user(?:Id|Address|Name)|player(?:Id|Address|Name)|authorization|authChain|(?:access|refresh|auth)Token|privateKey|mnemonic|password|email)$/i
-const privateValue = /\b0x[0-9a-f]{40,64}\b|\b(?:gh[pousr]_|github_pat_|sk-proj-)[a-z0-9_]+|[?&](?:token|auth|x-amz-signature)=\S+|[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9.-]+\.[a-z]{2,}|[a-z]:[/\\]+Users[/\\]+|\/(?:home|Users)\/[^/\s]+\//i
+const identityField = /^(?:address|wallet(?:address)?|ethereumaddress|(?:user|player|account|avatar)(?:id|address|name)|displayname|email(?:address)?|phone(?:number)?|hostname|(?:machine|device)(?:id|name)|sessionid)$/i
+const credentialField = /^(?:auth(?:orization|chain)|(?:access|refresh|auth|authorization|bearer|session|api)?token|(?:client)?secret|(?:session)?cookie|credentials?|apikey|(?:private|public)key|mnemonic|password)$/i
+const privateValue = /\b0x[0-9a-f]{40,64}\b|[a-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@[a-z0-9.-]{1,253}\.[a-z]{2,}/i
+const workstationPath = /(?:^|[\s"'(<:=])(?:file:\/\/|[a-z]:[/\\]|\\\\[\w.-]+\\|\/(?:home|Users|work|workspaces?|data|mnt|tmp|root|opt|srv|usr\/local|private\/(?:tmp|var)|var\/(?:tmp|folders|lib))\/)/i
+const credentialInText = /\b(?:Bearer|Basic)[ \t]+[a-z0-9._~+/=-]{12,}|\b(?:cookie|set-cookie|x-api-key):[ \t]*[^\s]+|\beyJ[a-z0-9_-]+\.[a-z0-9_-]+\.[a-z0-9_-]+\b|\b(?:gh[pousr]_|github_pat_|sk-proj-)[a-z0-9_]+|[?&](?:token|access_token|api_key|auth|signature|x-amz-signature|x-goog-signature)=[^\s&]+|-----BEGIN (?:[a-z0-9]+ )*PRIVATE KEY-----/i
+
+function decodeEscapes(value) {
+  return value.replace(/%([a-f0-9]{2})/gi, (_, code) => String.fromCharCode(Number.parseInt(code, 16)))
+}
 
 function checkPrivate(value) {
-  if (typeof value === 'string' && privateValue.test(value)) {
-    throw new Error('Structured evidence contains a private-looking value. Review and redact it before exporting.')
+  if (typeof value === 'string') {
+    const decoded = decodeEscapes(value)
+    const outsideWebUrls = value.replace(/\bhttps?:\/\/[^\s"'<>]+/gi, '')
+    if (privateValue.test(decoded) || credentialInText.test(decoded) || workstationPath.test(decodeEscapes(outsideWebUrls))) {
+      throw new Error('Structured evidence contains a private-looking value. Review and redact it before exporting.')
+    }
   }
   if (Array.isArray(value)) {
     for (const item of value) checkPrivate(item)
   } else if (isObject(value)) {
     for (const [key, item] of Object.entries(value)) {
-      if (privateKey.test(key)) {
+      const normalized = key.replace(/[-_]/g, '')
+      if (identityField.test(normalized) || credentialField.test(normalized)) {
         throw new Error('Structured evidence contains a private-looking field. Review and redact it before exporting.')
       }
       checkPrivate(item)

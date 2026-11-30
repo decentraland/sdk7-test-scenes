@@ -7,7 +7,7 @@ $uri="http://127.0.0.1:$mcp/unity-explorer-mcp"
 $headers=@{Accept='application/json, text/event-stream'}
 $node=(Get-Command node.exe).Source
 $cli=(Resolve-Path 'node_modules/@dcl/sdk-commands/dist/index.js').Path
-$clientDir='<user profile>/AppData/Local/DecentralandLauncherLight/latest'
+$clientDir='<Explorer installation>'
 $clientExe=Join-Path $clientDir 'Decentraland.exe'
 $out=(Resolve-Path .comparison).Path
 $pref=Join-Path $out 'procedural-local'

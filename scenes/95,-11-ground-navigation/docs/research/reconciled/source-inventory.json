@@ -448,7 +448,7 @@
     },
     {
       "kind": "working-draft",
-      "source": "review-keet-2026-11-23.md",
+      "source": "ground-catalogue-review-2026-11-23.md",
       "sourceSha256": "ffb4627a5c34c235877587f40de7064444969ef526ce0350e170cb2bb23820c1",
       "disposition": "retained-discussion-copy",
       "paths": [
@@ -457,7 +457,7 @@
     },
     {
       "kind": "working-draft",
-      "source": "keet-acceptance-0.md",
+      "source": "ground-catalogue-acceptance-0.md",
       "sourceSha256": "89f54c9ff691bf2ca10c1f2fb02bbea06ba8e88271e02bec117b915af3c7b97b",
       "disposition": "retained-discussion-copy",
       "paths": [
@@ -466,7 +466,7 @@
     },
     {
       "kind": "working-draft",
-      "source": "keet-acceptance-1.md",
+      "source": "ground-catalogue-acceptance-1.md",
       "sourceSha256": "801700c433605f2743d2f2b2bcf5a0e7b857ba9998ba8b14f5d806a287275340",
       "disposition": "retained-discussion-copy",
       "paths": [
@@ -475,7 +475,7 @@
     },
     {
       "kind": "working-draft",
-      "source": "keet-acceptance-2.md",
+      "source": "ground-catalogue-acceptance-2.md",
       "sourceSha256": "ff924df882554b2adf904e36ba17f9b393c3d153228143ad4f29414508a47c90",
       "disposition": "retained-discussion-copy",
       "paths": [
@@ -543,7 +543,7 @@
     },
     {
       "kind": "tracker-discussion",
-      "source": "STATUS: JS Game Systems porting — направления и точка продолжения",
+      "source": "STATUS: Ground Navigation Lab — направления и точка продолжения",
       "comments": 11,
       "disposition": "navigation-section-reconciled",
       "paths": [
@@ -934,7 +934,7 @@
     },
     {
       "kind": "tracker-discussion",
-      "source": "MEMORY: Хранить полные исследования и замеры навигации в Kata",
+      "source": "MEMORY: Хранить полные исследования и замеры навигации в исследовательском архиве",
       "comments": 1,
       "disposition": "workflow-record",
       "paths": [

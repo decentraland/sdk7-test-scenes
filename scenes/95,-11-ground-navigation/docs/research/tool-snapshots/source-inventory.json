@@ -91,15 +91,15 @@
     "sha256": "588b16863034c9301fd1ce74cb1af966cd4e2799441a39e5339710ef351c0d9f"
   },
   {
-    "source": "keet-actions-focused.ts",
-    "path": "docs/research/tool-snapshots/node-and-native/keet-actions-focused.ts.txt",
+    "source": "catalogue-actions-focused.ts",
+    "path": "docs/research/tool-snapshots/node-and-native/catalogue-actions-focused.ts.txt",
     "disposition": "historical-source",
     "sourceSha256": "c03ceaa83a5dfd1448257fb122b67d6528f2f02bd142b09e0592c4b03fbd80d2",
     "sha256": "c03ceaa83a5dfd1448257fb122b67d6528f2f02bd142b09e0592c4b03fbd80d2"
   },
   {
-    "source": "keet-ground-targets.ts",
-    "path": "docs/research/tool-snapshots/node-and-native/keet-ground-targets.ts.txt",
+    "source": "catalogue-ground-targets.ts",
+    "path": "docs/research/tool-snapshots/node-and-native/catalogue-ground-targets.ts.txt",
     "disposition": "historical-source",
     "sourceSha256": "eab329db8d407cb3605501cd332c0364a5c2020e2374627d8e8d393fd0510adc",
     "sha256": "507ec42df394ff55d3f166c0168d80f436208a01db7d40386d958d9a92e7f665"
@@ -157,147 +157,147 @@
     "path": "docs/research/tool-snapshots/explorer-capture/retry-procedural-retained-references.ps1.txt",
     "disposition": "historical-source",
     "sourceSha256": "80e7eeaf402ea8b944e6d559e69b0d8438013e119954143f684cdef2a98b5ed7",
-    "sha256": "6423b97919c37920f8ee0115aa68ce00194e6be0ed817cc2f6150c7dd418d53c"
+    "sha256": "9f1147e9e54b501df95bfb3335f68b773a6b8fd54f10bdccb23a81cca9f2b2ce"
   },
   {
     "source": "run-coupled-floors-explorer.ps1",
     "path": "docs/research/tool-snapshots/explorer-capture/run-coupled-floors-explorer.ps1.txt",
     "disposition": "historical-source",
     "sourceSha256": "ac7f5d230ba07ad1baf3212ecbb8e2e6d625fe7aa3714209a83410445494259b",
-    "sha256": "8152d0ce6d0c0beaf9f94f0e5d24b04407f4c327f59c372fa2083335acfd5486"
+    "sha256": "b295792dd44340f9325e35a681c81071f77d13270274ca688500580131d5a1b5"
   },
   {
     "source": "run-creator-recipes-explorer.ps1",
     "path": "docs/research/tool-snapshots/explorer-capture/run-creator-recipes-explorer.ps1.txt",
     "disposition": "historical-source",
     "sourceSha256": "0a0ac8c52d051f07215ce0343b4d4403ff9b89271993dc3be74e188f9f8da212",
-    "sha256": "401896f8ea5e20e720a3708bc1819b3897b4d5c69e05837ae39930d580cb429d"
+    "sha256": "2d0cacd7743ee02ae4c62524c78acfcfc6350452b7680221a1aa8a25c2244ddf"
   },
   {
     "source": "run-d3d12-glb-creator-kits-explorer.ps1",
     "path": "docs/research/tool-snapshots/explorer-capture/run-d3d12-glb-creator-kits-explorer.ps1.txt",
     "disposition": "historical-source",
     "sourceSha256": "a9aa4468cbbc6952fa8db744a8ac17253a99faa7e67a41e6a4859c88da948d30",
-    "sha256": "a41cd2a1b01346639a3dd798fbbfd82dd61decb2280a61369acbcbded27e0921"
+    "sha256": "48f84288d011b722affb08ac1ba26d02210c35144ed117b92530fd4d65d92d8d"
   },
   {
     "source": "run-destructible-bridge-explorer.ps1",
     "path": "docs/research/tool-snapshots/explorer-capture/run-destructible-bridge-explorer.ps1.txt",
     "disposition": "historical-source",
     "sourceSha256": "998798c7d643b277caa1376360a726332989ad083e7c8e64c51ac5a62ef2ca3e",
-    "sha256": "74d39871917600b063493545521e677cacf12d130ba939eee9649e37f8c2f906"
+    "sha256": "d8f820b34e3884b0de78ee2eb4940e44bb7c4f0b70f0d60631290eabae9bda6e"
   },
   {
     "source": "run-expanded-detour-live.ps1",
     "path": "docs/research/tool-snapshots/explorer-capture/run-expanded-detour-live.ps1.txt",
     "disposition": "historical-source",
     "sourceSha256": "c19c181acc93615d283c33d3034c052060ed48481d87d27c475208f0b5ece3c9",
-    "sha256": "0462f240b5e87f86807af9a4982a869f7a51b3f7a524df7abaedf77c3343c53f"
+    "sha256": "147c7e15e456fe5e1e3821d5b75355c87342c500fc5a09a5a259248576d392bd"
   },
   {
     "source": "run-final-glb-creator-kits-explorer.ps1",
     "path": "docs/research/tool-snapshots/explorer-capture/run-final-glb-creator-kits-explorer.ps1.txt",
     "disposition": "historical-source",
     "sourceSha256": "d9567f6b76716e7a40c150e1dad7d7ee2c05a2e85dbab071a29f0d1417d0b62e",
-    "sha256": "b0fe9969835e58b9a03a9c6b48f9a8ad2af05bf0f1e248e6bc0f78d97597d1d8"
+    "sha256": "4f6e76cf2138295a751de6d9f7b138e05e932a50a6d987e16f751f9fdeca87d0"
   },
   {
     "source": "run-glb-creator-kits-explorer.ps1",
     "path": "docs/research/tool-snapshots/explorer-capture/run-glb-creator-kits-explorer.ps1.txt",
     "disposition": "historical-source",
     "sourceSha256": "5db37cf8faea0cb1dcbcdf76bf0909dd87afcda5ea6585a21eef08c484ef7a77",
-    "sha256": "213bbf6564bed5849ee0ce46ebee7e2dfc9c7c09260070a39cb92f14557b853d"
+    "sha256": "7600a8cac33599180b01202e4277a49a46c5e32c566f09bfb6de8135f067883e"
   },
   {
     "source": "run-htn-delivery-explorer.ps1",
     "path": "docs/research/tool-snapshots/explorer-capture/run-htn-delivery-explorer.ps1.txt",
     "disposition": "historical-source",
     "sourceSha256": "1f16dc2bb7af30611a76216714c2ec178ed971662f83d31a774dd567d2dabfea",
-    "sha256": "43da05bf45d98f2b4857d17ff1005ea50d818b89ed442f5e06f392576bffa1d9"
+    "sha256": "931a670f17e48c69dc4a6fccdc8bfda14488245dec1959e298fc80ce7e629ae4"
   },
   {
     "source": "run-htn-delivery-profile-explorer.ps1",
     "path": "docs/research/tool-snapshots/explorer-capture/run-htn-delivery-profile-explorer.ps1.txt",
     "disposition": "historical-source",
     "sourceSha256": "a71cec0b92f8317307a0ba4d6cadf952d6794e3f54af40da00e31662cc6a3b23",
-    "sha256": "bc8dd5da802b71754cdb5da3dccab343b8e9c09e34331ec727ac537cffc44cf6"
+    "sha256": "bbca3c3e41793bba92900ee907a148395dff4f79cb35842597b3a545923bca8e"
   },
   {
     "source": "run-lift-transfer-explorer.ps1",
     "path": "docs/research/tool-snapshots/explorer-capture/run-lift-transfer-explorer.ps1.txt",
     "disposition": "historical-source",
     "sourceSha256": "50eec9c627816a2f1040699b2e67c40ddf92e813ff2a3ca72440c796d42202aa",
-    "sha256": "394ea80c578dbd56d2ef9114b413fc5b19bd042bc8587b64338d658f19523140"
+    "sha256": "8ddaa11600fd7fe7b55c58dc6cfab11d26c52368f5bf3e8af773d52b7b18bb86"
   },
   {
     "source": "run-navigation-preview.ps1",
     "path": "docs/research/tool-snapshots/explorer-capture/run-navigation-preview.ps1.txt",
     "disposition": "historical-source",
     "sourceSha256": "01cd0b83364650c3713adeb609202a4fa74ef1f6a0465cad099c29b2d3297038",
-    "sha256": "da72aa713fb11f104a062eec86cd98601c8d12ee68ebd235029e20e29d469c21"
+    "sha256": "e81dec5ba1614f0229946875201d3efc1adb9338956c135c561c2b61d6d2f8ef"
   },
   {
     "source": "run-navmesh-kits-explorer.ps1",
     "path": "docs/research/tool-snapshots/explorer-capture/run-navmesh-kits-explorer.ps1.txt",
     "disposition": "historical-source",
     "sourceSha256": "12062cf0c91821d410e47f9355a59e50f5401ae6e37e52d174120f99f0a5ffe0",
-    "sha256": "22e1f56bf4baa853a71e56e1d7532080101da607b6dc4a7386072eac5e24ddfd"
+    "sha256": "bcd3d1d174899b897ab71c7ab99d35e48a647f790962b3ccc34ffba84888d4f2"
   },
   {
     "source": "run-patched-folder-explorer.ps1",
     "path": "docs/research/tool-snapshots/explorer-capture/run-patched-folder-explorer.ps1.txt",
     "disposition": "historical-source",
     "sourceSha256": "a9ff0299eaa8863dbc2e84f62e5aa1c0ebe4e03fb4da2d5b3b916999714e6ed3",
-    "sha256": "f814460b8eedca237ad855104df2a5ada471317a9de32829948c912fc8867cf4"
+    "sha256": "9d47305b0b6ccedae90f046dcd1fc7dc3693a6b07b4f1186e0b3ac39add96b44"
   },
   {
     "source": "run-planar-width-explorer.ps1",
     "path": "docs/research/tool-snapshots/explorer-capture/run-planar-width-explorer.ps1.txt",
     "disposition": "historical-source",
     "sourceSha256": "c6d4bd45a558e66fd0f7cb980edb976d87342f5d54a430290879c31bdeccd8cd",
-    "sha256": "836e8ec73d331ada6422c5e511063ca04b1a16726fab7a06fb4d355cdece67f6"
+    "sha256": "24e0678202e0617b7308f43bc016ff41d8825cc1e3107b3054ecda87b6b103d5"
   },
   {
     "source": "run-procedural-local.ps1",
     "path": "docs/research/tool-snapshots/explorer-capture/run-procedural-local.ps1.txt",
     "disposition": "historical-source",
     "sourceSha256": "07ed9d0a45178b9574a95e94f5155bdf2b916de768a0824eb3b15edb66a8ef1f",
-    "sha256": "39c0a32d2d291f0658eddd121a935e494c02b9fd527663df5ee804ad8b98243b"
+    "sha256": "a19f8bf0267a99f54b39e454130fe89ca0fabe006f30bad6bd7400ac43256806"
   },
   {
     "source": "run-procedural-retained-references.ps1",
     "path": "docs/research/tool-snapshots/explorer-capture/run-procedural-retained-references.ps1.txt",
     "disposition": "historical-source",
     "sourceSha256": "17647ecb2821b21fcdbb3b3eadca0a10f06f63588e27db4a9161883467026687",
-    "sha256": "02b46de67b0af218f608cd31b4c4fc343b59a3aefbc38e0b24df53f7d3f6e09a"
+    "sha256": "6c1f68ee8a1354c9be5ae6cc8d9250ce6a260400b4e73fcf034906a8870ceb48"
   },
   {
     "source": "run-random-bridge-explorer.ps1",
     "path": "docs/research/tool-snapshots/explorer-capture/run-random-bridge-explorer.ps1.txt",
     "disposition": "historical-source",
     "sourceSha256": "9d92c670edb94277c019db126ddc217621aa5c424e93f2d1fc3300c986e8eeed",
-    "sha256": "dc120da9238580c7ba667779dc1611f146469b4da340c705bd27c3e260f94288"
+    "sha256": "7c5b9f8a4eda0ab381180d416066a87c43c7bf4b7e2ad83714c5836970ed9c45"
   },
   {
     "source": "run-sdk-avatar-explorers.ps1",
     "path": "docs/research/tool-snapshots/explorer-capture/run-sdk-avatar-explorers.ps1.txt",
     "disposition": "historical-source",
     "sourceSha256": "d7d80b4eca24567b0b3e6ccbebca89130ae8fd628d54e72253a9fa0095251601",
-    "sha256": "d673a05f2a16f64a2a075d7c20394144c59914257d6e7eebb989b82a7cf2f720"
+    "sha256": "3472e5d6e898189f14291a7a20c9436a475dce96e9daf4dd253facef7d68c5fd"
   },
   {
     "source": "run-wall-segments-live.ps1",
     "path": "docs/research/tool-snapshots/explorer-capture/run-wall-segments-live.ps1.txt",
     "disposition": "historical-source",
     "sourceSha256": "1ad23a98d9c2deae3c7036c2185edae818a20f69b015170c82365098ea924149",
-    "sha256": "ee3bbf0c90e304b7fc9e9493b248f26e752a58443f389dd5be9e4505c0847fe5"
+    "sha256": "f38dfb5ea744331c0a17f6292f8db0447dd2ed28856314b6c5ce16204bf1cce1"
   },
   {
-    "source": "save-s0yh-evidence.ps1",
-    "path": "docs/research/tool-snapshots/explorer-capture/save-s0yh-evidence.ps1.txt",
+    "source": "save-catalogue-evidence.ps1",
+    "path": "docs/research/tool-snapshots/explorer-capture/save-catalogue-evidence.ps1.txt",
     "disposition": "historical-source",
     "sourceSha256": "7c2e6a6f3bc6d90da939ac24384a6aa7bf5051fedc4911e5a4c5a12e17ee1d03",
-    "sha256": "fd140408028e44326410c6d4151bb9cc8db0f4cae45b4e3a25ff1b20ebed3f9a"
+    "sha256": "d0c2b9937e791e01c70484ebec1fe700b17cc576aa5b82a9ed4129dfc570f607"
   },
   {
     "source": "stairs-debug.mts",

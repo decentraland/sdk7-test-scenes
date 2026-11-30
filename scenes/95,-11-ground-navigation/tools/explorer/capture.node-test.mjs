@@ -172,9 +172,27 @@ test('failed checks remain in the evidence report and identified private fields 
     assert.equal(capture.issues.length, 1)
     assert.equal(capture.events[0].data.detail, 'Missing binding')
     await rm(out)
-    await writeFile(input, '[detour-wall-segments] {"verdict":"error","playerName":"test-participant"}\n')
-    await assert.rejects(() => main(args, quiet), /private-looking field/)
-    await assert.rejects(() => readFile(out), { code: 'ENOENT' })
+    for (const data of [
+      { playerName: 'test-participant' },
+      { account_id: 'example-account' },
+      { displayName: 'Test Name' },
+      { refresh_token: 'synthetic-token' },
+      { client_secret: 'synthetic-secret' },
+      { session_cookie: 'synthetic-session' },
+      { detail: 'Missing D:/Fixture/project/mesh.json' },
+      { detail: 'file:///opt/fixture/mesh.json' },
+      { detail: 'Missing /tmp/fixture/mesh.json' },
+      { detail: 'Unexpected authorization: Bearer synthetic-test-token' },
+      { detail: 'Unexpected cookie: example=synthetic' },
+      { detail: 'Open input=D%3A%2FFixture%2Fproject%2Fmesh.json' },
+      { detail: 'https://example.com/fixture?X-Goog-Signature=synthetic-signature' },
+    ]) {
+      await writeFile(input, '[detour-wall-segments] ' + JSON.stringify({ verdict: 'error', ...data }) + '\n')
+      await assert.rejects(() => main(args, quiet), /private-looking (?:field|value)/)
+      await assert.rejects(() => readFile(out), { code: 'ENOENT' })
+    }
+    await writeFile(input, '[detour-wall-segments] {"backend":"detour","variant":"plain","verdict":"pass","detail":"https://example.com/home/guide"}\n')
+    assert.equal(await main(args, quiet), 0)
   } finally {
     await rm(out, { force: true })
     await rm(input, { force: true })

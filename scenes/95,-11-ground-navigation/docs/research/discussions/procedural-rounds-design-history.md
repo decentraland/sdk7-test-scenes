@@ -2,7 +2,7 @@
 
 This is a dated record of the experiment. See the current [coverage audit](../../coverage-audit.md) and [reproduction guide](../../reproduce-catalogue.md) for what is implemented and how to rerun it.
 
-Source notes from Kata **hetk EPIC: Сравнить подходы к навигации на процедурных и меняющихся SDK7-картах**.
+Historical source notes **EPIC: Сравнить подходы к навигации на процедурных и меняющихся SDK7-картах**.
 
 ## Какие подходы показать в Ground Navigation Lab
 
@@ -34,7 +34,7 @@ Source notes from Kata **hetk EPIC: Сравнить подходы к нави�
 
 ## Многоэтажные процедурные раунды и гибриды для Ground Navigation Lab
 
-27 ноября 2026. Три независимые линзы: поиск и качество маршрута, перестройка геометрии, генерация и сборка этажей. Сопоставлены исследования **yp9x RESEARCH: Pathfinding для Decentraland SDK — библиотеки и JS/TS-порты** и **44s3 RESEARCH: Pathfinding для Decentraland SDK — второй проход по open-source портам** с кодом лаборатории и первичными источниками. Здесь предложения для сравнения. Новых запусков и замеров не было.
+27 ноября 2026. Три независимые линзы: поиск и качество маршрута, перестройка геометрии, генерация и сборка этажей. Сопоставлены исследования **RESEARCH: Pathfinding для Decentraland SDK — библиотеки и JS/TS-порты** и **RESEARCH: Pathfinding для Decentraland SDK — второй проход по open-source портам** с кодом лаборатории и первичными источниками. Здесь предложения для сравнения. Новых запусков и замеров не было.
 
 ## Сценарий
 

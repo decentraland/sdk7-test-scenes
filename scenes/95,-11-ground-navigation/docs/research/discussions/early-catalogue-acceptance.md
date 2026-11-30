@@ -2,7 +2,7 @@
 
 This is a dated record of the experiment. See the current [coverage audit](../../coverage-audit.md) and [reproduction guide](../../reproduce-catalogue.md) for what is implemented and how to rerun it.
 
-Source notes from Kata **keet TASK: Создать широкое сценарное покрытие наземной навигации в SDK7**.
+Historical source notes **TASK: Создать широкое сценарное покрытие наземной навигации в SDK7**.
 
 ## Прогон обоих каталогов
 

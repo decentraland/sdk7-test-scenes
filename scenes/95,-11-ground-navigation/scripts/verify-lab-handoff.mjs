@@ -10,7 +10,7 @@ const failures = []
 
 function localFile(from, reference, context) {
   if (typeof reference !== 'string' || !reference || path.isAbsolute(reference) || reference.includes('\\')) {
-    failures.push(`${context}: invalid local path ${reference}`)
+    failures.push(`${context}: invalid local path`)
     return
   }
   const target = path.resolve(root, from, reference)
@@ -46,12 +46,13 @@ function verifyFiles(base, records) {
 
 function verifyLinks(file) {
   const source = readFileSync(path.join(root, file), 'utf8')
-  const links = /\[[^\]\r\n]+\]\(\s*(<[^>\r\n]+>|[^\s)\r\n]+)\s*\)/g
-  for (const [, value] of source.matchAll(links)) {
+  const inlineLinks = /\[[^\]\r\n]+\]\(\s*(<[^>\r\n]+>|[^\s)\r\n]+)\s*\)/g
+  const referenceLinks = /^ {0,3}\[[^\]\r\n]+\]:[ \t]+(<[^>\r\n]+>|[^\s\r\n]+)/gm
+  for (const [, value] of [...source.matchAll(inlineLinks), ...source.matchAll(referenceLinks)]) {
     const reference = value.replace(/^<|>$/g, '').split('#', 1)[0]
     if (!reference) continue
     if (/^(?:file:|[a-z]:[\\/])/i.test(reference)) {
-      failures.push(`${file}: workstation-only link ${reference}`)
+      failures.push(`${file}: workstation-only link`)
       continue
     }
     if (/^[a-z][a-z0-9+.-]*:/i.test(reference)) continue

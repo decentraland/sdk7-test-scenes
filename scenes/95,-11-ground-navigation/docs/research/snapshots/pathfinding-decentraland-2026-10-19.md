@@ -1,7 +1,6 @@
 # RESEARCH: Open-source pathfinding для Decentraland SDK — использование и JS/TS-порты
 
 Дата проверки: 19 октября 2026 года.
-Проект Kata: JS Game Systems porting.
 Теги: research, pathfinding, navigation, decentraland, js-ts, porting.
 
 ## Запрос и границы

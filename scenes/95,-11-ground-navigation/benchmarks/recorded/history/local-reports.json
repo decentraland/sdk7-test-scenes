@@ -587,7 +587,7 @@
       "path": "experiments/delivery/htn-delivery-original-node.json",
       "byteLength": 2444999,
       "sha256": "6c1d76739512fc0d8d9196243837d79b43ec5df8782ed326127dad4d796ac5b6",
-      "origin": "Kata 1gbf TASK: Показать HTN, HFSM и navmesh в одном игровом SDK7-рецепте",
+      "origin": "TASK: Показать HTN, HFSM и navmesh в одном игровом SDK7-рецепте",
       "sourceSha256": "6c1d76739512fc0d8d9196243837d79b43ec5df8782ed326127dad4d796ac5b6"
     },
     {
@@ -596,7 +596,7 @@
       "path": "experiments/delivery/htn-delivery-profile-node.json",
       "byteLength": 3086177,
       "sha256": "8a5a009676b0086d77ff20d45cd85401eb45674a1a0dc73d9323f1881ad4b4e4",
-      "origin": "Kata dxj1 TASK: Связать рецепты навигации SDK7 с HTN Planner",
+      "origin": "TASK: Связать рецепты навигации SDK7 с HTN Planner",
       "sourceSha256": "8a5a009676b0086d77ff20d45cd85401eb45674a1a0dc73d9323f1881ad4b4e4"
     }
   ],

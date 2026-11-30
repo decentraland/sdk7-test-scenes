@@ -1,6 +1,6 @@
 # Ретроспектива Ground Navigation Lab
 
-25 ноября 2026. Ретро по текущей сессии, от исследования движков и сценариев до копируемых комплектов и README. Основания: переписка, текущая ветка `feat/sdk7-navmesh-port`, сценарии и CI, предыдущие отчёты в Kata и артефакты проверок. Состояние README проверено на локальном коммите **3665244 docs: guide SDK7 creators through ground navigation**.
+25 ноября 2026. Ретро по текущей сессии, от исследования движков и сценариев до копируемых комплектов и README. Основания: переписка, текущая ветка `feat/sdk7-navmesh-port`, сценарии и CI, предыдущие отчёты в и артефакты проверок. Состояние README проверено на локальном коммите **3665244 docs: guide SDK7 creators through ground navigation**.
 
 ## P1. Обязательная проверка навигации и комплектов в CI
 
@@ -22,7 +22,7 @@
 
 Сейчас ZIP даёт работающие два этажа с подготовленной сеткой. Отдельный baker потребляет готовые `surfaces.json`. Извлечение collision triangles из своего GLB, композиция трансформов, корректировка winding зеркала и подключение результата к своему NPC показаны отдельными частями в лабораторных фикстурах. Парсеры стеклянной стены и зеркальной рампы читают свои тестовые форматы. В копируемом runtime публичный контракт ограничен `openNavigation`, `route` и `dispose`. Специальные действия, crowd, динамические тайлы и фильтры в большом каталоге требуют своей интеграции.
 
-Следующий пример стоит сделать из существующей зеркальной рампы и двух этажей. Дать входной GLB, явный выбор физических узлов, преобразование в scene-local XYZ, полученный `surfaces.json`, команду bake, небольшой follower и два контроля. NPC проходит наверх по опоре, а цель на изолированной площадке отклоняется. Поддержать одинаковый сценарий обоими ZIP. Рядом добавить компактную таблицу возможностей «в комплекте», «пример или отдельный модуль», «требует custom Detour» со ссылками на проверяемый кейс. Поддержку дополнительных GLB-форматов и HTN можно развивать отдельно. **dxj1 TASK: Связать рецепты навигации SDK7 с HTN Planner** уже открыт.
+Следующий пример стоит сделать из существующей зеркальной рампы и двух этажей. Дать входной GLB, явный выбор физических узлов, преобразование в scene-local XYZ, полученный `surfaces.json`, команду bake, небольшой follower и два контроля. NPC проходит наверх по опоре, а цель на изолированной площадке отклоняется. Поддержать одинаковый сценарий обоими ZIP. Рядом добавить компактную таблицу возможностей «в комплекте», «пример или отдельный модуль», «требует custom Detour» со ссылками на проверяемый кейс. Поддержку дополнительных GLB-форматов и HTN можно развивать отдельно. **TASK: Связать рецепты навигации SDK7 с HTN Planner** уже открыт.
 
 Приёмка: креатор подменяет модель и координаты без поиска кода в лаборатории, повторяет route и failure control в своём SDK7-проекте. [Контракт runtime][types] · [Baker][bake] · [GLB-фикстура][glb] · [Банк рецептов][recipes]
 
@@ -32,33 +32,33 @@ README подходит креатору. У сопровождающего до
 
 Добавить из `docs/lab.md` короткий раздел сопровождения. Таблица «что меняю → источник → самый дешёвый достаточный чек → куда смотреть при провале» должна покрыть рецепт, пакет, отчёт и живую SDK-проверку. Дать порядок регистрации нового рецепта с негативным контролем, уровни Node / SDK build / Desktop Explorer / hosted multiplayer, ожидаемые префиксы логов и рецепт экспорта verdict. В ходе публикации отличать завершившийся Deploy от комментария PR. В root steering при необходимости достаточно одной строки-ссылки по триггеру «меняю navigation recipe / kit / benchmark». Механическое соответствие лучше проверять в CI. Оснований для отдельного большого `CODING_STANDARDS.md` по этой сессии нет.
 
-Укажем, где читать полные источники. Код, команды и критерии живут рядом со сценой. Kata хранит полные исследования и решения. Исторические локальные отчёты отражают состояние на свою дату. Для проверки статусов достаточно читать заголовки, а тела и комментарии — только по найденной записи. [Лаборатория][lab] · [Manifest][manifest] · [Индекс для агентов][index] · [Приёмка README][accept]
+Укажем, где читать полные источники. Код, команды и критерии живут рядом со сценой. Архив содержит полные исследования и решения. Исторические локальные отчёты отражают состояние на свою дату. Для проверки статусов достаточно читать заголовки, а тела и комментарии — только по найденной записи. [Лаборатория][lab] · [Manifest][manifest] · [Индекс для агентов][index] · [Приёмка README][accept]
 
 ## P2. Найти сцену без ссылки из чата
 
 Корневой README описывает репозиторий и окружение `.zone`, но в нём нет ссылки на Ground Navigation Lab. В списке назначения Teleport Hub для `95,-11` записи тоже нет. Сам README сцены уже содержит рабочий вход к демо, выбор комплекта и банк рецептов.
 
-Добавить одну карточку с коротким описанием, ссылками на README и демо в поддерживаемый каталог и, если нужен внутриигровой вход, запись в Teleport Hub. Корневую страницу держать короткой. Сверить публичный путь в рамках существующей **59n2 TASK: Опубликовать сцену и библиотеку рецептов наземной навигации SDK7**. [Корневой README][root] · [Назначения Teleport Hub][hub] · [README сцены][creator]
+Добавить одну карточку с коротким описанием, ссылками на README и демо в поддерживаемый каталог и, если нужен внутриигровой вход, запись в Teleport Hub. Корневую страницу держать короткой. Сверить публичный путь в рамках существующей **TASK: Опубликовать сцену и библиотеку рецептов наземной навигации SDK7**. [Корневой README][root] · [Назначения Teleport Hub][hub] · [README сцены][creator]
 
 ## Уже закрыто в этой сессии
 
-У сцены уже есть копируемые пакеты с закреплёнными версиями и лицензиями, одинаковый двухэтажный starter, решение разделение stock и patched, 29 рецептов, базовые практики SDK7 и 164 строки полного исторического отчёта. Живой кейс двух гостей закрыт в **ee7y TASK: Проверить две удалённые посадки в живом Explorer**. Работа по README закрыта в **cj0y TASK: Сделать README и справочники навигации SDK7 для креатора**. Повторное написание README или расширение списка тестов само по себе не решит пробелы выше.
+У сцены уже есть копируемые пакеты с закреплёнными версиями и лицензиями, одинаковый двухэтажный starter, решение разделение stock и patched, 29 рецептов, базовые практики SDK7 и 164 строки полного исторического отчёта. Живой кейс двух гостей закрыт в **TASK: Проверить две удалённые посадки в живом Explorer**. Работа по README закрыта в **TASK: Сделать README и справочники навигации SDK7 для креатора**. Повторное написание README или расширение списка тестов само по себе не решит пробелы выше.
 
-[package]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/package.json>
-[htn-ci]: <../sdk7-test-scenes-navigation/.github/workflows/htn-planner-tests.yml>
-[deploy]: <../sdk7-test-scenes-navigation/.github/workflows/deploy-worlds.yml>
-[coverage]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/scripts/verify-catalog-coverage.ts>
-[performance]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/docs/performance.md#per-case-performance>
+[package]: ../../../package.json
+[htn-ci]: https://github.com/decentraland/sdk7-test-scenes/blob/main/.github/workflows/htn-planner-tests.yml
+[deploy]: https://github.com/decentraland/sdk7-test-scenes/blob/main/.github/workflows/deploy-worlds.yml
+[coverage]: ../../../scripts/verify-catalog-coverage.ts
+[performance]: ../../performance.md#per-case-performance
 [multiplayer]: <navmesh-multiplayer-zone-pass-2026-11-25.md>
 [patch]: <navmesh-detour-wall-segments-2026-11-24.md>
-[types]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/src/navmesh/types.ts>
-[bake]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/tools/navmesh/bake-readme.md>
-[glb]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/scripts/recipe-creator-geometry-model.ts>
-[recipes]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/docs/recipes.md>
-[lab]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/docs/lab.md>
-[manifest]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/tools/catalog/manifest.json>
-[index]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/tools/catalog/creator-recipes.json>
+[types]: ../../../src/navmesh/types.ts
+[bake]: ../../../tools/navmesh/bake-readme.md
+[glb]: ../../../scripts/recipe-creator-geometry-model.ts
+[recipes]: ../../recipes.md
+[lab]: ../../lab.md
+[manifest]: ../../../tools/catalog/manifest.json
+[index]: ../../../tools/catalog/creator-recipes.json
 [accept]: <navmesh-readme-acceptance-2026-11-25.md>
-[root]: <../sdk7-test-scenes-navigation/README.md>
-[hub]: <../sdk7-test-scenes-navigation/scenes/1,2-teleport-hub/src/destinations.ts>
-[creator]: <../sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/README.md>
+[root]: https://github.com/decentraland/sdk7-test-scenes/blob/main/README.md
+[hub]: https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/1,2-teleport-hub/src/destinations.ts
+[creator]: ../../../README.md

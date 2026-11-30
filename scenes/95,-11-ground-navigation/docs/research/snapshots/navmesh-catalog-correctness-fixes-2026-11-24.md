@@ -45,4 +45,4 @@
 - E14 Цена области при any-angle (detour). Pinned Detour JS bindings expose a cost-aware raycast but no sliced any-angle search.
 - E15 Полигон с внутренней ссылкой 0 (detour). Reference 0 denotes no polygon in Detour, so the navcat numeric-zero regression does not apply.
 
-JSON прогона сохранён в `sdk7-test-scenes-navigation/scenes/95,-11-ground-navigation/.comparison/catalog-verification.json`.
+JSON прогона сохранён в `scenes/95,-11-ground-navigation/.comparison/catalog-verification.json`.

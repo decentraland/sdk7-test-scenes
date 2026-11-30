@@ -553,7 +553,7 @@
       },
       "revision": null,
       "capturedAt": null,
-      "notes": "Kata confirms the measured JSON digest. The exact tested worktree revision was not recorded."
+      "notes": "The archived evidence confirms the measured JSON digest. The exact tested worktree revision was not recorded."
     },
     "experiments/crowd/crowd-load-windowed.json": {
       "method": "crowd-explorer",
@@ -632,7 +632,7 @@
       },
       "revision": null,
       "capturedAt": null,
-      "notes": "Third distinct, local measure. Its digest differs from the two original published-to-Kata runs. The source revision was not embedded."
+      "notes": "Third distinct, local measure. Its digest differs from the two original attached historical runs. The source revision was not embedded."
     },
     "experiments/detour-ab/detour-runtime-ab-mesh.json": {
       "method": "detour-ab-input",

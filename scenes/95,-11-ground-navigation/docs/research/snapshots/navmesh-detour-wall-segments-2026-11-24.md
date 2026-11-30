@@ -1,6 +1,6 @@
 # Detour getPolyWallSegments в SDK7
 
-Расширение для **ns0j TASK: Открыть getPolyWallSegments в Detour JS/WASM для SDK7**. Рецепт **RECIPE-PORTAL-WALL Classify a portal as a wall per NPC** использует один и тот же навмеш и два фильтра доступа. Разрешённый сегмент содержит ссылку соседа. При запрете тот же край возвращается как стена. Режим walls-only запрашивает у C++ только стены. Статус сохраняет признак обрезки при заполнении буфера.
+Расширение для **TASK: Открыть getPolyWallSegments в Detour JS/WASM для SDK7**. Рецепт **RECIPE-PORTAL-WALL Classify a portal as a wall per NPC** использует один и тот же навмеш и два фильтра доступа. Разрешённый сегмент содержит ссылку соседа. При запрете тот же край возвращается как стена. Режим walls-only запрашивает у C++ только стены. Статус сохраняет признак обрезки при заполнении буфера.
 
 Патч включает C++ wrapper, WebIDL, реализованный на типизированном JS вызов и тест API. Это экспорт готовой функции Detour. SDK7 лаборатория может подменять фабрику WASM через `init(factory)` и пользоваться своим текущим JS-пакетом 0.44.0. Так запрос, mesh и filter используют один модуль. Репозиторий сцены оставляет обычную зависимость установленной из реестра. [Контракт Detour](https://recastnav.com/classdtNavMeshQuery.html) · [Сборка upstream](https://github.com/isaac-mason/recast-navigation-js/blob/main/DEVELOPMENT.md)
 
