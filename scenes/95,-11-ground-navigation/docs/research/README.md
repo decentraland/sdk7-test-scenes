@@ -13,9 +13,9 @@ Start with the [cookbook](../recipes.md) to choose a working pattern. Use [cover
 | Multi-agent job scheduling | Route individual agents on the mesh. Reserve timed resources using the lift or HTN/HFSM controller. [Safe Interval Path Planning](https://publications.ri.cmu.edu/sipp-safe-interval-path-planning-for-dynamic-environments) is a candidate for larger schedules. | Report deadlock and starvation as well as collisions. Retain the blocked-lift, failed-reservation and partial-route controls. [Timed lifts](../procedural.md#timed-transfer-between-two-lifts) · [Helper delivery](../htn-delivery.md) |
 | Regular grids or any-angle paths | Start with the cell-graph control in [procedural floors](../procedural.md). Compare with [Lazy Theta*](https://ojs.aaai.org/index.php/AAAI/article/download/7566/7427) for shortcut costs. | Sweep clearance and support between endpoints. Explicitly model floor transitions and avoid equating line of sight with walkability. |
 
-## Detour upstream handoff
+## Detour build
 
-The [wall-segment patch](../../tools/catalog/upstream-patches/detour-wall-segments-upstream.patch) and [sliced-search patch](../../tools/catalog/upstream-patches/detour-sdk7-sliced-query-upstream.patch) contain upstream regression tests. The scene uses the [combined shipping patch](../../tools/catalog/patched-detour.patch) and the [pinned build procedure](../reproduce-catalogue.md#rebuild-the-patched-detour-factory).
+The [shipped Detour factory](../../creator/detour/src/navmesh/detour-wasm.mjs) can be rebuilt with the [combined patch](../../tools/catalog/patched-detour.patch) and the [pinned build procedure](../reproduce-catalogue.md#rebuild-the-patched-detour-factory).
 
 For debugging, use the [production practices](../practices.md) and [maintainer runbook](maintenance.md). Keep a tested version, input, failure control and reproduction command with each new result.
 

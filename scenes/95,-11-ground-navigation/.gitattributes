@@ -6,4 +6,3 @@ benchmarks/recorded/fixtures/manifest.json text eol=lf
 docs/research/** text eol=lf
 scripts/compare-detour-runtime-ab.ts text eol=lf
 scripts/navigation-diagnostics/*.mts text eol=lf
-tools/catalog/upstream-patches/*.patch -text whitespace=-blank-at-eol
