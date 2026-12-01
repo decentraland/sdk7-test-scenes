@@ -1,0 +1,42 @@
+name: Ground navigation scene tests
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'scenes/95,-11-ground-navigation/**'
+      - 'scenes/96,-11-htn-planner/**'
+      - '.github/workflows/ground-navigation-tests.yml'
+  pull_request:
+    paths:
+      - 'scenes/95,-11-ground-navigation/**'
+      - 'scenes/96,-11-htn-planner/**'
+      - '.github/workflows/ground-navigation-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test scenes/95,-11-ground-navigation
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./scenes/95,-11-ground-navigation
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install locked dependencies
+        run: corepack pnpm install --frozen-lockfile
+
+      - name: Type-check ground navigation
+        run: corepack pnpm run types
+
+      - name: Test ground navigation
+        run: corepack pnpm test

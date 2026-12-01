@@ -1,8 +1,10 @@
-import { describe, expect, it } from 'vitest'
-import { BRIDGE_METHODS, openBridge } from '../src/procedural/destructible-bridge'
-import { BRIDGE_BOUNDS, BRIDGE_FROM, BRIDGE_GOAL, BRIDGE_RADIUS, rectHole } from '../src/procedural/destructible-layout'
+import { describe, expect, it, vi } from 'vitest'
+import { BRIDGE_METHODS, geometryHoles, openBridge } from '../src/procedural/destructible-bridge'
+import {
+  BRIDGE_BOUNDS, BRIDGE_FROM, BRIDGE_GOAL, BRIDGE_PROFILES, BRIDGE_RADIUS, supportedBridgeStep
+} from '../src/procedural/destructible-layout'
 import { createRandomBridge, runtimeBridgeRectangles, safeRandomBridgeRoute } from '../src/procedural/random-bridge'
-import type { Point } from '../src/navmesh/types'
+import type { Route } from '../src/navmesh/types'
 
 describe('random bridge damage', () => {
   it('rolls damage at edit time and replays position, size, and repair', () => {
@@ -28,15 +30,51 @@ describe('random bridge damage', () => {
     expect(runtimeBridgeRectangles(state.holes).some(coversCenter)).toBe(true)
   })
 
-  it('rejects a stale segment and rejects unsupported anchors before querying', () => {
-    const hole = rectHole([6, 6, 10, 10])
-    const stale = () => ({ status: 'complete' as const, points: [BRIDGE_FROM, BRIDGE_GOAL] })
-    expect(safeRandomBridgeRoute(stale, BRIDGE_FROM, BRIDGE_GOAL, BRIDGE_RADIUS.scout, [hole])).toMatchObject({
-      outcome: 'rejected-unsafe', points: []
-    })
-    const missing: Point = [8, 0, 8]
-    expect(safeRandomBridgeRoute(() => { throw new Error('Unexpected query') }, missing, BRIDGE_GOAL, BRIDGE_RADIUS.scout, [hole]))
-      .toMatchObject({ outcome: 'support-lost', points: [] })
+  it.each([
+    { seed: 1976, anchor: 'start', point: BRIDGE_FROM },
+    { seed: 1481, anchor: 'goal', point: BRIDGE_GOAL }
+  ])('skips the planner when generated damage removes support at the $anchor', ({ seed, point }) => {
+    const state = createRandomBridge(seed)
+    expect(state.breakNext()).toBeDefined()
+    const radius = BRIDGE_RADIUS.scout
+    const other = point === BRIDGE_FROM ? BRIDGE_GOAL : BRIDGE_FROM
+    expect(supportedBridgeStep(point, point, radius, state.holes)).toBe(false)
+    expect(supportedBridgeStep(other, other, radius, state.holes)).toBe(true)
+    const query = vi.fn(() => ({ status: 'complete' as const, points: [BRIDGE_FROM, BRIDGE_GOAL] }))
+    const checked = () => safeRandomBridgeRoute(query, BRIDGE_FROM, BRIDGE_GOAL, radius, state.holes)
+    expect(checked()).toMatchObject({ outcome: 'support-lost', points: [] })
+    expect(query).not.toHaveBeenCalled()
+    expect(state.repairLast()).toBeDefined()
+    expect(checked().outcome).toBe('complete')
+    expect(query).toHaveBeenCalledOnce()
+  })
+
+  it.each(BRIDGE_METHODS)('$id rejects a cached complete route after a break and accepts the fresh detour', async (method) => {
+    const state = createRandomBridge(849769)
+    const nav = await openBridge(method, state)
+    try {
+      const before = BRIDGE_PROFILES.map((profile) => nav.route(profile, BRIDGE_FROM, BRIDGE_GOAL))
+      expect(before.map(({ status }) => status)).toEqual(['complete', 'complete'])
+      expect(state.breakNext()).toBeDefined()
+      const holes = geometryHoles(state, method.geometry)
+      nav.update(state)
+      for (const [i, profile] of BRIDGE_PROFILES.entries()) {
+        const radius = BRIDGE_RADIUS[profile]
+        expect(supportedBridgeStep(BRIDGE_FROM, BRIDGE_GOAL, radius, holes)).toBe(false)
+        const checked = (query: () => Route) =>
+          safeRandomBridgeRoute(query, BRIDGE_FROM, BRIDGE_GOAL, radius, holes)
+        expect(checked(() => before[i])).toMatchObject({ outcome: 'rejected-unsafe', points: [] })
+        const fresh = checked(() => nav.route(profile, BRIDGE_FROM, BRIDGE_GOAL))
+        expect(fresh.outcome).toBe('complete')
+        expect(fresh.points[0]).toEqual(BRIDGE_FROM)
+        expect(fresh.points[fresh.points.length - 1]).toEqual(BRIDGE_GOAL)
+        for (let j = 1; j < fresh.points.length; j++) {
+          expect(supportedBridgeStep(fresh.points[j - 1], fresh.points[j], radius, holes)).toBe(true)
+        }
+      }
+    } finally {
+      nav.dispose()
+    }
   })
 
   it.each(BRIDGE_METHODS.filter(({ id }) => id.endsWith('-dirty')))('$id updates from a mutable stream and repairs', async (method) => {

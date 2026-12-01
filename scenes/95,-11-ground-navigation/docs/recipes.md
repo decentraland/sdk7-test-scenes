@@ -39,6 +39,21 @@ The opening arena's **Switch engine** includes saved Detour, Godot and landmass 
 | Node catalogue | Run positive and adverse cases for navcat and Detour where supported. Use the JSON report for per-backend status and details. A reported pass is for the fixture and the layer named in the report. |
 | Native reference and replay | Inspect the exact paths calculated by the native tools on fixed fixture inputs. The scene displays those recordings. Re-run the original tools when changing their input mesh or benchmarking the algorithm. |
 
+### Test the transition, then the destination
+
+Give each regression a fixture that proves the trigger occurred, then assert the chosen action, when it may start, and what the actor can safely do next. Change one input at a time. Include a case where two different actions can reach the same destination so that an arrival check alone would miss a wrong decision.
+
+| Fixture | What the test asserts |
+| --- | --- |
+| [Two timed lifts](../test/lift-transfer.test.ts) | A rider one tick late misses the first departure and can still arrive at the same time. With navcat and Detour, the test checks the order of boarding, riding, exiting and transferring, the rider's position inside each moving cabin, and which rider waits on the landing. A blocked landing selects either the ramp or a stationary safe stop. |
+| [Random bridge damage](../test/random-bridge.test.ts) | A generated hole cuts an intact route. All six bridge methods must reject their cached route and accept a supported detour for both actor sizes. Seeds that remove support at only the start or goal must skip the query, and repair must allow it again. |
+
+```sh
+pnpm test test/lift-transfer.test.ts test/random-bridge.test.ts
+```
+
+These Node tests exercise the same frame and route checks used by the scene. The live recipes cover client behavior such as SDK collider updates and raycasts.
+
 ## Adapt a recipe to your scene
 
 1. **Locate the failing layer.** A valid destination and polygon corridor are the planner's job. Walking the corridor, sweeping the body, reserving a ladder and confirming landing belong to the movement controller. Doors, capabilities and goals are supplied by gameplay. Keep that split when comparing engines.
