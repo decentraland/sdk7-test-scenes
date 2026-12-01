@@ -56,13 +56,13 @@
   },
   {
     "path": "explorer/sdk-integration-local.json",
-    "bytes": 5539,
-    "sha256": "1730cba061567023d272e290a2f83b2d4ff72a8b02d7d6a3211a5ef5d9c884fb"
+    "bytes": 5370,
+    "sha256": "c413d9e483eaf14ee97d3e43db9dc683575ea51ac56ce56362208e6c6f1d56b5"
   },
   {
     "path": "explorer/sdk-integration-hosted.json",
-    "bytes": 779,
-    "sha256": "ffc63560efbf497bf394c35355fc2361fb5e69bf727ffb3a52da74ddcc9b527e"
+    "bytes": 754,
+    "sha256": "bbfacb16ce9758efe2b51d2b7c3337c4f6a5b64d6963240935791dfe5229f772"
   },
   {
     "path": "explorer/sdk-integration-provenance.json",

@@ -83,7 +83,7 @@ The registry loads pure TypeScript fixtures from `src/traversal/fixtures`. The v
 
 ### Remote landing pads
 
-For **SDK-T03 Два игрока на посадке без уникальных ID луча**, join the same realm with three distinct players at parcel `95,-11`. Each player opens **Traversal tests → Remote landing pads** to display the same pads.
+For **SDK-T03 Two players on landing pads without unique raycast IDs**, join the same realm with three distinct players at parcel `95,-11`. Each player opens **Traversal tests → Remote landing pads** to display the same pads.
 
 1. The two guests enter `/goto-local landing-left` and `/goto-local landing-right` respectively. The pad centres are local XZ `(5, 8)` and `(11, 8)`.
 2. The third player stays off the pads and clicks **Start observation**. Wait until the scene asks the left guest to move.
@@ -170,7 +170,7 @@ Run `pnpm navmesh:bindings --verify` to verify the local Detour JS bindings and 
 
 `RECIPE-PORTAL-WALL` **Classify a portal as a wall per NPC** uses the bundled binding for `dtNavMeshQuery::getPolyWallSegments`. The check uses the same Detour mesh and changes the query filter for each NPC. The [creator folder](../creator/detour/) exposes the same binding through `getPatchedDetour`.
 
-The same patched module exposes `initSlicedFindPath`, `updateSlicedFindPath` and `finalizeSlicedFindPath`. Use `pnpm compare:catalog --verify-only --case=E14` for **Цена области при any-angle**. The test checks the route after smoothing, one-iteration updates, a truncated buffer, a total iteration budget, an invalid reference and a disconnected upper floor. The local SDK7 probe logs this result as `[detour-sliced-search]`.
+The same patched module exposes `initSlicedFindPath`, `updateSlicedFindPath` and `finalizeSlicedFindPath`. Use `pnpm compare:catalog --verify-only --case=E14` for **Area cost in any-angle search**. The test checks the route after smoothing, one-iteration updates, a truncated buffer, a total iteration budget, an invalid reference and a disconnected upper floor. The local SDK7 probe logs this result as `[detour-sliced-search]`.
 
 ```sh
 pnpm exec tsx scripts/check-detour-wall-segments.ts creator/detour/src/navmesh/detour-wasm.mjs

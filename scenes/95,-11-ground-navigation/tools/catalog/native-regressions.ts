@@ -111,7 +111,7 @@ const anyAngleCosts: CatalogCase['run'] = (backend) => {
 }
 
 const zeroPolygon: CatalogCase['run'] = (backend) => {
-  if (backend === 'detour') return notApplicable('Reference 0 denotes no polygon in Detour. Invalid and stale references are checked in Недействительная ссылка после замены тайла.')
+  if (backend === 'detour') return notApplicable('Reference 0 denotes no polygon in Detour. Invalid and stale references are checked in Invalid reference after tile replacement.')
   const mesh = navcatTiles([floor(0, 6, 0, 1.8)])
   const from: Point = [1, 0, 0.9]
   const to: Point = [5, 0, 0.9]

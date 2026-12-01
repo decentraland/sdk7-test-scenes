@@ -7,7 +7,7 @@ const v = Vector3.create
 const teal = Color4.create(0.18, 0.65, 0.54, 1)
 const amber = Color4.create(1, 0.76, 0.25, 1)
 const id = 'SDK-T03'
-const title = 'Два игрока на посадке без уникальных ID луча'
+const title = 'Two players on landing pads without unique raycast IDs'
 export const logIntegration = (value: unknown) => console.log('[sdk-navigation-integration] ' + JSON.stringify(value))
 export class MissingParticipants extends Error {}
 

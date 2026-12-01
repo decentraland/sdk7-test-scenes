@@ -112,7 +112,7 @@ The [full cookbook](docs/recipes.md) covers 29 recipes, including 28 Explorer me
 
 - If you already have a scene, follow [the adaptation workflow](docs/recipes.md#adapt-a-recipe-to-your-scene) to connect your geometry, planner and movement controller.
 - If a menu example falls short, search [the 164-case catalogue](docs/recipes.md#find-more-cases-beyond-the-menu) for a smaller regression and build on its inputs and assertions. See [how to extend coverage](docs/recipes.md#if-your-combination-is-missing).
-- If you work with a coding agent, share the exact menu path or case name and [the handoff brief](docs/recipes.md#give-your-coding-agent-a-concrete-task). The [machine-readable English and Russian index](tools/catalog/creator-recipes.json) links recipe symptoms to source and expected results.
+- If you work with a coding agent, share the exact menu path or case name and [the handoff brief](docs/recipes.md#give-your-coding-agent-a-concrete-task). The [machine-readable recipe index](tools/catalog/creator-recipes.json) links recipe symptoms to source and expected results.
 
 ## Per-case performance
 

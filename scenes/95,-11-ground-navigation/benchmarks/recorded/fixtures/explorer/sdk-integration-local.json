@@ -6,7 +6,7 @@
   {
     "stage": "result",
     "id": "E22",
-    "title": "Дверь закрылась за один тик до подхода",
+    "title": "Door closes one tick before arrival",
     "verdict": "pass",
     "detail": [
       {
@@ -60,7 +60,7 @@
   {
     "stage": "result",
     "id": "E25",
-    "title": "Выбили агента из коридора",
+    "title": "Agent knocked out of the corridor",
     "verdict": "pass",
     "detail": [
       {
@@ -78,7 +78,7 @@
   {
     "stage": "result",
     "id": "SDK-T01",
-    "title": "Подтверждение перехвата пришло через тик",
+    "title": "Takeover confirmation arrives one tick later",
     "verdict": "pass",
     "detail": {
       "oldResultTick": 19,
@@ -90,7 +90,7 @@
   {
     "stage": "result",
     "id": "SDK-T02",
-    "title": "Запечённая точка посадки ещё без коллайдера",
+    "title": "Baked landing point has no collider yet",
     "verdict": "pass",
     "detail": [
       {
@@ -119,7 +119,7 @@
   {
     "stage": "result",
     "id": "SDK-T04",
-    "title": "Переход между пространствами координат на поручне",
+    "title": "Coordinate-space handoff on a rotating handhold",
     "verdict": "pass",
     "detail": {
       "maxPositionDeltaM": 0,

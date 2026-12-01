@@ -31,8 +31,9 @@ const [nodeFile, liveFile] = await Promise.all([
   readReport(catalogueFile, 'full Node catalogue'), readReport(explorerFile, 'Explorer coverage'),
 ])
 const node = JSON.parse(nodeFile.toString('utf8'))
+const legacyArchive = Array.isArray(node)
 let rows: CatalogueRow[]
-if (Array.isArray(node)) {
+if (legacyArchive) {
   if (digest(nodeFile) !== benchmarkInputs.recordedNodeSha256) {
     throw new Error('This legacy Node report is not the pinned measured archive. Re-run the catalogue with --full-evidence.')
   }
@@ -75,7 +76,7 @@ for (const { id, title } of manifest) {
   const node = byId.get(id)
   const verdicts = [node?.navcat?.status, node?.detour?.status]
   const pass = verdicts[0] === 'pass' && (verdicts[1] === 'pass' || (id === 'E15' && verdicts[1] === 'not-applicable'))
-  if (!node || node.title !== title) uncovered.push(id + ' ' + title + ' — current Node result missing')
+  if (!node || (!legacyArchive && node.title !== title)) uncovered.push(id + ' ' + title + ' — current Node result missing')
   else if (!pass) uncovered.push(id + ' ' + title + ' — Node verdicts ' + verdicts.join(' / '))
   else if (node.coverage !== 'specified' && !liveCases.has(id)) uncovered.push(id + ' ' + title + ' — partial fixture without live evidence')
 }

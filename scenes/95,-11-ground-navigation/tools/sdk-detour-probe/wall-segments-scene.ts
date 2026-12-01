@@ -22,7 +22,7 @@ export async function runWallSegmentsProbe(factory?: Parameters<typeof init>[0])
     }
     const sliced = detourAnyAngleCosts()
     console.log('[detour-sliced-search] ' + JSON.stringify({
-      case: 'E14 Цена области при any-angle', backend: 'detour', verdict: sliced.status, detail: sliced.detail
+      case: 'E14 Area cost in any-angle search', backend: 'detour', verdict: sliced.status, detail: sliced.detail
     }))
   } catch (error) {
     log({ verdict: 'error', detail: String(error) })

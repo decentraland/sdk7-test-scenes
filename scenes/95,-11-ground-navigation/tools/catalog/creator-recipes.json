@@ -5,8 +5,8 @@
     "queries": [
       "NPC walks through a wall in a GLB",
       "clickable glass blocks NPCs",
-      "бот проходит сквозь стену из GLB",
-      "невидимый физический коллайдер"
+      "NPC passes through a wall imported from a GLB",
+      "invisible physics collider"
     ],
     "requirements": [
       "GLB with a visible glass mesh and an invisible *_collider mesh",
@@ -28,7 +28,7 @@
     "queries": [
       "stale bake after editing scene",
       "NPC uses old GLB geometry",
-      "устаревший навмеш после изменения модели"
+      "navmesh still uses the model before my edit"
     ],
     "requirements": [
       "Offline asset import and canonical physical geometry fingerprint"
@@ -48,7 +48,7 @@
     "queries": [
       "NPC picks the wrong floor when I click",
       "same XZ targets different height",
-      "клик сверху ведёт бота на нижний этаж"
+      "a click upstairs sends the bot downstairs"
     ],
     "requirements": [
       "Two stacked floor targets",
@@ -70,7 +70,7 @@
     "queries": [
       "navmesh raycast goes through a balcony",
       "overlapping floor false positive",
-      "бот срезает под балкон вместо подъёма"
+      "bot shortcuts under a balcony instead of climbing"
     ],
     "requirements": [
       "Stacked walkable surfaces with an alternative ramp",
@@ -92,7 +92,7 @@
     "queries": [
       "door hits waiting bot halfway through opening",
       "safe door waiting spot",
-      "дверь задевает бота в точке ожидания"
+      "swinging door clips an NPC at the waiting spot"
     ],
     "requirements": [
       "Swept hinge geometry",
@@ -113,7 +113,7 @@
     "queries": [
       "NPC needs to crouch under a beam",
       "agent stands too early after a tunnel",
-      "бот встаёт под низкой балкой"
+      "NPC stands up under a low beam"
     ],
     "requirements": [
       "Standing and crouching clearance profiles",
@@ -133,7 +133,7 @@
     "goal": "Follow each waypoint in order when an SDK system receives a long delta.",
     "queries": [
       "NPC skips a corner on a slow frame",
-      "бот срезает два поворота при длинном кадре"
+      "bot cuts across two turns in one long frame"
     ],
     "requirements": [
       "Static L-turn corridor with two bends, authored waypoints, fixed speed, injected long delta"
@@ -153,7 +153,7 @@
     "goal": "Intercept a moving NPC by predicting a reachable future position on another floor.",
     "queries": [
       "chase NPC upstairs around a nearer ramp",
-      "перехватить патруль на другом этаже"
+      "intercept a patrol on another floor"
     ],
     "requirements": [
       "Two levels with separate ascents and a known patrol schedule"
@@ -173,7 +173,7 @@
     "goal": "Choose a route whose intermediate positions stay out of an observer's direct line of sight.",
     "queries": [
       "avoid a camera along the whole route",
-      "маршрут под укрытием, видимость только на середине пути"
+      "route uses cover but exposes the NPC midway"
     ],
     "requirements": [
       "Two comparable routes, an observer, an opaque screen and explicit exposure checks"
@@ -193,7 +193,7 @@
     "goal": "Account for conveyor velocity when evaluating movement direction and available paths.",
     "queries": [
       "NPC runs in place against a conveyor",
-      "бот застревает на реверсивном конвейере"
+      "bot gets stuck when a conveyor reverses"
     ],
     "requirements": [
       "A moving surface with known velocity, an agent speed cap and an optional bypass"
@@ -213,7 +213,7 @@
     "goal": "Pick a station where a rectangular NPC can rotate its whole footprint.",
     "queries": [
       "rectangular robot clips the corner while turning",
-      "длинный робот задевает стену при развороте"
+      "long robot hits a wall while turning around"
     ],
     "requirements": [
       "Rectangular footprint, two turning bays and an analytic swept-rotation check"
@@ -233,7 +233,7 @@
     "goal": "Sample reproducible patrol points within an actual radius on a reachable floor.",
     "queries": [
       "patrol picks a point outside its circle or on another floor",
-      "патруль выходит за заданный радиус или уходит на другой этаж"
+      "keep patrol points within the radius and on the same floor"
     ],
     "requirements": [
       "Stacked floors, reachable polygons, isolated room and controlled random seed"
@@ -255,7 +255,7 @@
     "goal": "Extract waypoints for area events and detect a truncated output path.",
     "queries": [
       "waypoint buffer cut off the goal; area crossings missing",
-      "буфер обрезал путь, где граница области"
+      "route buffer truncates the path before an area boundary"
     ],
     "requirements": [
       "A complete corridor with area changes and a same-area portal"
@@ -277,7 +277,7 @@
     "goal": "Mark a runtime cost change on the intended floor without bleeding into the deck above.",
     "queries": [
       "a hazard on the floor affects the balcony too",
-      "пролив на нижнем этаже меняет маршрут по верхнему"
+      "spill downstairs changes the route upstairs"
     ],
     "requirements": [
       "Overlapping upper and lower corridors, floor-specific volume and alternate route"
@@ -299,7 +299,7 @@
     "goal": "Choose the correct traversal action when multiple links share endpoints.",
     "queries": [
       "wrong animation for two links at the same position",
-      "два off-mesh перехода совпадают по координатам, но выбирается не то действие"
+      "overlapping off-mesh links trigger the wrong action"
     ],
     "requirements": [
       "Two same-endpoint links with different flags, keys and compatible NPC profiles"
@@ -321,7 +321,7 @@
     "goal": "Tune the region filter so an essential intermediate landing survives bake.",
     "queries": [
       "a small landing disappeared after baking",
-      "маленькая посадочная площадка исчезла из навмеша"
+      "small landing platform disappears from the baked navmesh"
     ],
     "requirements": [
       "Two outer platforms, an intermediate landing and two authored transitions"
@@ -343,7 +343,7 @@
     "goal": "Temporarily steer a crowd agent by velocity, then give it a new path target.",
     "queries": [
       "temporarily steer a crowd NPC and resume a route",
-      "ручная скорость агента crowd с возвратом к цели"
+      "manually set a crowd agent velocity, then resume its route"
     ],
     "requirements": [
       "One crowd with an active agent, side pocket and two goals"
@@ -365,7 +365,7 @@
     "goal": "Use different access filters for agents moving on the same geometry and in one crowd.",
     "queries": [
       "two agents in one crowd need different access flags",
-      "разные права прохода у NPC в одном crowd"
+      "NPCs in the same crowd need different permissions"
     ],
     "requirements": [
       "Two alternate access lanes, two agents and individual filters"
@@ -387,7 +387,7 @@
     "goal": "Inspect the local border a specific NPC sees through its access filter.",
     "queries": [
       "debug forbidden portal as a wall for one character",
-      "проём виден как стена только конкретному NPC"
+      "a doorway acts as a wall for only one NPC"
     ],
     "requirements": [
       "A shared doorway and two access filters"
@@ -409,7 +409,7 @@
     "goal": "Prune unreachable polygons while preserving all valid spawn regions and directed connections.",
     "queries": [
       "pruning removed my second spawn or kept an unreachable upper island",
-      "отсечение островков потеряло второй спавн"
+      "island pruning loses the second spawn point"
     ],
     "requirements": [
       "Two legal spawn seeds, a decorative island and one-way links"
@@ -431,7 +431,7 @@
     "goal": "Import mirrored nested meshes while preserving walkable ramps.",
     "queries": [
       "mirrored glTF ramp stops routing",
-      "зеркальная вложенная рампа исчезает из навмеша"
+      "nested mirrored ramp disappears from the navmesh"
     ],
     "requirements": [
       "Nested GLB transforms, one and two negative axes, instance poses and a flat reference"
@@ -453,7 +453,7 @@
     "goal": "Resolve patrol points from stable scene entity names and parent-relative transforms.",
     "queries": [
       "named markers stable after reordering",
-      "маршрут по именованным маркерам в Scene Editor"
+      "route through named markers in Scene Editor"
     ],
     "requirements": [
       "Named entities on two floors and author-controlled order"
@@ -473,7 +473,7 @@
     "goal": "Restrict NPC routes to an authored non-rectangular parcel footprint while preserving shared seams.",
     "queries": [
       "NPC shortcuts across missing parcel",
-      "бот срезает через отсутствующий parcel"
+      "bot cuts across an empty parcel outside the scene"
     ],
     "requirements": [
       "Three parcels with a missing quadrant and aligned seams"
@@ -492,7 +492,7 @@
     "goal": "Drive an in-place clip from observed speed while leaving world motion to the follower.",
     "queries": [
       "NPC animation moves the transform twice",
-      "анимация NPC не совпадает с остановкой или скоростью"
+      "NPC animation does not match its stop or movement speed"
     ],
     "requirements": [
       "GltfContainer and Animator on a separate visual entity, visible start/stop route"
@@ -514,7 +514,7 @@
     "goal": "Retain the destination and revalidate navigation when a hidden scene resumes.",
     "queries": [
       "NPC teleports after opening and closing Explorer map",
-      "бот перескакивает закрытую дверь после закрытия карты Explorer"
+      "bot skips past a closed door after the Explorer map closes"
     ],
     "requirements": [
       "ExplorerUi map lifecycle events, changed door revision, bounded catch-up logic"
@@ -534,7 +534,7 @@
     "goal": "Carry a reproducer from an Explorer log into a headless run using stable scene keys.",
     "queries": [
       "replay Explorer NPC navigation bug in CLI",
-      "перенести лог навигационного бага из Explorer в CLI"
+      "replay an Explorer navigation bug from its log in the CLI"
     ],
     "requirements": [
       "Versioned navigation trace, fixture fingerprint, stable actor keys and ordered events"
@@ -555,7 +555,7 @@
     "goal": "Stage validated tiles and publish a complete navigation snapshot atomically.",
     "queries": [
       "partial navmesh import breaks old routes",
-      "при неудачном импорте часть новой карты ломает текущую сцену"
+      "failed import leaves pieces of the new map in the active scene"
     ],
     "requirements": [
       "One active snapshot, a candidate with an invalid tile, and a repaired rebuild"
@@ -576,7 +576,7 @@
     "goal": "Evict tiles and retire references as the navigation window travels repeatedly.",
     "queries": [
       "navmesh streaming memory grows each lap",
-      "при повторных обходах растёт число загруженных тайлов"
+      "loaded tile count grows on every lap"
     ],
     "requirements": [
       "Overlapping loading windows, hundreds of tile transitions and bounded application ownership"
@@ -597,7 +597,7 @@
     "goal": "Prioritize a route invalidated by a changed door within a bounded work queue.",
     "queries": [
       "urgent route starves while many NPCs replan",
-      "срочное перепланирование теряется в фоновой очереди"
+      "urgent replan gets stuck in the background queue"
     ],
     "requirements": [
       "Backlogged queries, an urgent route on a new revision and a deterministic per-tick work quota"

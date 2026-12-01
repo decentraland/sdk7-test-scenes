@@ -15,7 +15,7 @@
   {
     "stage": "result",
     "id": "SDK-T03",
-    "title": "Два игрока на посадке без уникальных ID луча",
+    "title": "Two players on landing pads without unique raycast IDs",
     "verdict": "pass",
     "detail": {
       "initialOccupancy": [

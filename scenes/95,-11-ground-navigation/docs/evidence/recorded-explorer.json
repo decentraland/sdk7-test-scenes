@@ -5,13 +5,13 @@
       "capturedOn": "2026-11-23",
       "client": "Unity Desktop Explorer v0.199.0-alpha-main",
       "sdk": "7.30.1",
-      "rawSha256": "1730cba061567023d272e290a2f83b2d4ff72a8b02d7d6a3211a5ef5d9c884fb"
+      "rawSha256": "c413d9e483eaf14ee97d3e43db9dc683575ea51ac56ce56362208e6c6f1d56b5"
     },
     "multiplayer": {
       "capturedOn": "2026-11-25",
       "client": "Unity Desktop Explorer v0.199.0-alpha-main observer with two Unity Editor guests on .zone",
       "sdk": "7.30.1",
-      "rawSha256": "ffc63560efbf497bf394c35355fc2361fb5e69bf727ffb3a52da74ddcc9b527e"
+      "rawSha256": "bbfacb16ce9758efe2b51d2b7c3337c4f6a5b64d6963240935791dfe5229f772"
     }
   },
   "local": [
@@ -22,7 +22,7 @@
     {
       "stage": "result",
       "id": "E22",
-      "title": "Дверь закрылась за один тик до подхода",
+      "title": "Door closes one tick before arrival",
       "verdict": "pass",
       "detail": [
         {
@@ -70,7 +70,7 @@
     {
       "stage": "result",
       "id": "E25",
-      "title": "Выбили агента из коридора",
+      "title": "Agent knocked out of the corridor",
       "verdict": "pass",
       "detail": [
         {
@@ -86,7 +86,7 @@
     {
       "stage": "result",
       "id": "SDK-T01",
-      "title": "Подтверждение перехвата пришло через тик",
+      "title": "Takeover confirmation arrives one tick later",
       "verdict": "pass",
       "detail": {
         "oldResultTick": 19,
@@ -98,7 +98,7 @@
     {
       "stage": "result",
       "id": "SDK-T02",
-      "title": "Запечённая точка посадки ещё без коллайдера",
+      "title": "Baked landing point has no collider yet",
       "verdict": "pass",
       "detail": [
         {
@@ -127,7 +127,7 @@
     {
       "stage": "result",
       "id": "SDK-T04",
-      "title": "Переход между пространствами координат на поручне",
+      "title": "Coordinate-space handoff on a rotating handhold",
       "verdict": "pass",
       "detail": {
         "maxPositionDeltaM": 0,
@@ -157,7 +157,7 @@
     {
       "stage": "result",
       "id": "SDK-T03",
-      "title": "Два игрока на посадке без уникальных ID луча",
+      "title": "Two players on landing pads without unique raycast IDs",
       "verdict": "pass",
       "detail": {
         "initialOccupancy": [

@@ -2,7 +2,7 @@
 
 [Scene and copy kits](../README.md) · [Procedural floors](procedural.md) · [Navigation practices](practices.md) · [Per-case performance](performance.md#per-case-performance)
 
-Use this cookbook to choose a navigation approach, see its failure controls in the scene and adapt the smallest relevant example to your game. Start with the decision table below. Each recipe gives the menu path, the behavior to reproduce, the assertions and the source files. The [English and Russian search index](../tools/catalog/creator-recipes.json) describes the same recipes in a format tools can read.
+Use this cookbook to choose a navigation approach, see its failure controls in the scene and adapt the smallest relevant example to your game. Start with the decision table below. Each recipe gives the menu path, the behavior to reproduce, the assertions and the source files. The [recipe search index](../tools/catalog/creator-recipes.json) describes the same recipes in a format tools can read.
 
 ## Choose by game problem
 
@@ -505,11 +505,11 @@ The [full case manifest](../tools/catalog/manifest.json) names 164 cases. It inc
 
 ### Search and reproduce
 
-From the lab directory, search the bilingual recipe index and the full manifest for the symptom. Open the surrounding entry to get its title and source paths. A result in the performance table may refer to an engine-specific variant or a custom WASM build, so check the setup above the table.
+From the lab directory, search the recipe index and the full manifest for the symptom. Open the surrounding entry to get its title and source paths. A result in the performance table may refer to an engine-specific variant or a custom WASM build, so check the setup above the table.
 
 ```sh
-rg -in 'stale|устаревш|wrong floor|не тот этаж' tools/catalog/creator-recipes.json tools/catalog/manifest.json
-# E01 Два этажа с одинаковыми XZ
+rg -in 'wrong floor|identical XZ' tools/catalog/creator-recipes.json tools/catalog/manifest.json
+# E01 Two floors with identical XZ coordinates
 pnpm compare:catalog --case=E01
 # RECIPE-CLICK-FLOOR Pick the clicked floor from a ray hit
 pnpm compare:catalog --case=RECIPE-CLICK-FLOOR --verify-only

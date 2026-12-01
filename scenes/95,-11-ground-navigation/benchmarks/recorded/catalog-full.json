@@ -1,7 +1,7 @@
 {
   "format": 1,
   "mode": "full",
-  "manifestSha256": "cdad5bffccb009b677a988a607b534e41761591b8febeb213ff15b3a07dbaa9b",
+  "manifestSha256": "c343e08a1efa68406ab4e2f912e13c86a16908ac8a1d5528c958987ca132310e",
   "movingAiSha256": "6782cc382e35b4c90e877baf33885de295b59f22829ac89c4ee424aff7e1cd25",
   "capturedAt": "2026-11-30T16:04:45.396Z",
   "revision": {
@@ -23,7 +23,7 @@
   "results": [
     {
       "id": "E01",
-      "title": "Два этажа с одинаковыми XZ",
+      "title": "Two floors with identical XZ coordinates",
       "catalog": "ground",
       "layer": "planner",
       "coverage": "specified",
@@ -58,7 +58,7 @@
     },
     {
       "id": "E02",
-      "title": "Узкий вертикальный поиск",
+      "title": "Narrow vertical search range",
       "catalog": "ground",
       "layer": "planner",
       "coverage": "specified",
@@ -93,7 +93,7 @@
     },
     {
       "id": "E03",
-      "title": "Рампа через многослойный тайл",
+      "title": "Ramp across a multilayer tile",
       "catalog": "ground",
       "layer": "planner",
       "coverage": "specified",
@@ -128,7 +128,7 @@
     },
     {
       "id": "E04",
-      "title": "Потолок ровно по высоте агента",
+      "title": "Ceiling at exact agent height",
       "catalog": "ground",
       "layer": "planner",
       "coverage": "specified",
@@ -163,7 +163,7 @@
     },
     {
       "id": "E05",
-      "title": "Размер агента выбирает маршрут",
+      "title": "Agent size determines the route",
       "catalog": "ground",
       "layer": "planner",
       "coverage": "specified",
@@ -198,7 +198,7 @@
     },
     {
       "id": "E06",
-      "title": "Пороги шага и наклона",
+      "title": "Step height and slope thresholds",
       "catalog": "ground",
       "layer": "planner",
       "coverage": "specified",
@@ -233,7 +233,7 @@
     },
     {
       "id": "E07",
-      "title": "Проход через границу тайла",
+      "title": "Passage across a tile border",
       "catalog": "ground",
       "layer": "planner",
       "coverage": "specified",
@@ -268,7 +268,7 @@
     },
     {
       "id": "E08",
-      "title": "Стена на соседнем тайле",
+      "title": "Wall on the neighboring tile",
       "catalog": "ground",
       "layer": "planner",
       "coverage": "specified",
@@ -303,7 +303,7 @@
     },
     {
       "id": "E09",
-      "title": "Вогнутый контур с двумя отверстиями",
+      "title": "Concave outline with two holes",
       "catalog": "ground",
       "layer": "planner",
       "coverage": "specified",
@@ -338,7 +338,7 @@
     },
     {
       "id": "E10",
-      "title": "Вырожденный треугольник на краю",
+      "title": "Degenerate triangle at the edge",
       "catalog": "ground",
       "layer": "planner",
       "coverage": "specified",
@@ -373,7 +373,7 @@
     },
     {
       "id": "E11",
-      "title": "Соседние рёбра и ложный переход",
+      "title": "Adjacent edges create a false link",
       "catalog": "ground",
       "layer": "planner",
       "coverage": "specified",
@@ -408,7 +408,7 @@
     },
     {
       "id": "E12",
-      "title": "Несовпадение шага сетки bake и runtime",
+      "title": "Bake and runtime grid spacing mismatch",
       "catalog": "ground",
       "layer": "integration",
       "coverage": "specified",
@@ -443,7 +443,7 @@
     },
     {
       "id": "E13",
-      "title": "Третий край в одном вокселе",
+      "title": "Third edge within one voxel",
       "catalog": "ground",
       "layer": "planner",
       "coverage": "specified",
@@ -478,7 +478,7 @@
     },
     {
       "id": "E14",
-      "title": "Цена области при any-angle",
+      "title": "Area cost in any-angle search",
       "catalog": "ground",
       "layer": "planner",
       "coverage": "specified",
@@ -513,7 +513,7 @@
     },
     {
       "id": "E15",
-      "title": "Полигон с внутренней ссылкой 0",
+      "title": "Polygon with internal reference 0",
       "catalog": "ground",
       "layer": "planner",
       "coverage": "specified",
@@ -533,12 +533,12 @@
       },
       "detour": {
         "status": "not-applicable",
-        "detail": "Reference 0 denotes no polygon in Detour. Invalid and stale references are checked in Недействительная ссылка после замены тайла."
+        "detail": "Reference 0 denotes no polygon in Detour. Invalid and stale references are checked in Invalid reference after tile replacement."
       }
     },
     {
       "id": "E15B",
-      "title": "Недействительная ссылка после замены тайла",
+      "title": "Invalid reference after tile replacement",
       "catalog": "ground",
       "layer": "planner",
       "coverage": "specified",
@@ -573,7 +573,7 @@
     },
     {
       "id": "E16",
-      "title": "Полный, частичный и ограниченный запросы",
+      "title": "Complete, partial, and bounded queries",
       "catalog": "ground",
       "layer": "planner",
       "coverage": "specified",
@@ -608,7 +608,7 @@
     },
     {
       "id": "E17",
-      "title": "Односторонний спуск",
+      "title": "One-way drop",
       "catalog": "ground",
       "layer": "planner",
       "coverage": "specified",
@@ -643,7 +643,7 @@
     },
     {
       "id": "E18",
-      "title": "Радиус привязки off-mesh на разных этажах",
+      "title": "Off-mesh link snapping radius on different floors",
       "catalog": "ground",
       "layer": "planner",
       "coverage": "specified",
@@ -678,7 +678,7 @@
     },
     {
       "id": "E19",
-      "title": "Локальное движение у off-mesh",
+      "title": "Local movement near an off-mesh link",
       "catalog": "ground",
       "layer": "integration",
       "coverage": "specified",
@@ -713,7 +713,7 @@
     },
     {
       "id": "E20",
-      "title": "Фильтры регионов и off-mesh",
+      "title": "Region and off-mesh link filters",
       "catalog": "ground",
       "layer": "planner",
       "coverage": "specified",
@@ -748,7 +748,7 @@
     },
     {
       "id": "E21",
-      "title": "Сериализация кэша с переходом",
+      "title": "Cache serialization with a traversal link",
       "catalog": "ground",
       "layer": "integration",
       "coverage": "specified",
@@ -783,7 +783,7 @@
     },
     {
       "id": "E22",
-      "title": "Дверь закрылась за один тик до подхода",
+      "title": "Door closes one tick before arrival",
       "catalog": "ground",
       "layer": "integration",
       "coverage": "specified",
@@ -818,7 +818,7 @@
     },
     {
       "id": "E23",
-      "title": "Очередь препятствий под нагрузкой",
+      "title": "Obstacle queue under load",
       "catalog": "ground",
       "layer": "integration",
       "coverage": "specified",
@@ -853,7 +853,7 @@
     },
     {
       "id": "E24",
-      "title": "Заменён тайл под сохранённым коридором",
+      "title": "Tile replacement under a cached corridor",
       "catalog": "ground",
       "layer": "integration",
       "coverage": "specified",
@@ -888,7 +888,7 @@
     },
     {
       "id": "E25",
-      "title": "Выбили агента из коридора",
+      "title": "Agent knocked out of the corridor",
       "catalog": "ground",
       "layer": "planner",
       "coverage": "specified",
@@ -923,7 +923,7 @@
     },
     {
       "id": "E26",
-      "title": "Поворот и разъединение острова",
+      "title": "Island rotation and disconnection",
       "catalog": "ground",
       "layer": "integration",
       "coverage": "specified",
@@ -958,7 +958,7 @@
     },
     {
       "id": "E27",
-      "title": "Разрешённые действия конкретного бота",
+      "title": "Per-agent allowed actions",
       "catalog": "ground",
       "layer": "planner",
       "coverage": "specified",
@@ -2926,7 +2926,7 @@
     },
     {
       "id": "GAME-T01",
-      "title": "Разбег из неподходящей позы",
+      "title": "Run-up from an invalid pose",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -2969,7 +2969,7 @@
     },
     {
       "id": "GAME-T02",
-      "title": "Пролёт через область цели без посадки",
+      "title": "Passing through the goal area without landing",
       "catalog": "advanced-variant",
       "layer": "integration",
       "coverage": "specified",
@@ -3004,7 +3004,7 @@
     },
     {
       "id": "GAME-T03",
-      "title": "Выход из приседа вплотную к рву",
+      "title": "Standing from a crouch at the edge of a gap",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -3047,7 +3047,7 @@
     },
     {
       "id": "GAME-T04",
-      "title": "Касание пусковой платформы по событию",
+      "title": "Event-driven launch pad contact",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -3082,7 +3082,7 @@
     },
     {
       "id": "GAME-T05",
-      "title": "Импульс перескочил промежуточные точки",
+      "title": "Impulse skips intermediate points",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -3117,7 +3117,7 @@
     },
     {
       "id": "GAME-T06",
-      "title": "Боковой сброс и восстановление посадки",
+      "title": "Lateral knock-off and landing recovery",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -3152,7 +3152,7 @@
     },
     {
       "id": "GAME-T07",
-      "title": "Ресурс закончился после поиска",
+      "title": "Traversal resource runs out after planning",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -3187,7 +3187,7 @@
     },
     {
       "id": "GAME-T08",
-      "title": "Перелезание за нужную полку",
+      "title": "Mantling past the intended ledge",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -3230,7 +3230,7 @@
     },
     {
       "id": "GAME-T09",
-      "title": "Зацеп есть, но ставить ноги некуда",
+      "title": "Valid handhold with no foothold",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -3265,7 +3265,7 @@
     },
     {
       "id": "GAME-T10",
-      "title": "Перелезание только с вершины прыжка",
+      "title": "Mantling only at the jump apex",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -3300,7 +3300,7 @@
     },
     {
       "id": "GAME-T11",
-      "title": "Перелезть, проскользить и сразу перепрыгнуть",
+      "title": "Mantle, slide, and immediately jump",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -3335,7 +3335,7 @@
     },
     {
       "id": "GAME-T12",
-      "title": "Боковой контакт со стеной и отскок",
+      "title": "Side contact with a wall and rebound",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -3370,7 +3370,7 @@
     },
     {
       "id": "GAME-T13",
-      "title": "Лестница доступна только с правильной стороны",
+      "title": "Ladder access from the correct side",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -3413,7 +3413,7 @@
     },
     {
       "id": "GAME-T14",
-      "title": "Физика подхватила нисходящую лестницу раньше цели",
+      "title": "Early ladder attachment before the planned descent",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -3448,7 +3448,7 @@
     },
     {
       "id": "GAME-T15",
-      "title": "Верх лестницы ещё не конец перехода",
+      "title": "Reaching the ladder top before traversal ends",
       "catalog": "advanced-variant",
       "layer": "integration",
       "coverage": "specified",
@@ -3491,7 +3491,7 @@
     },
     {
       "id": "GAME-T16",
-      "title": "Локальное исключение после повторных промахов",
+      "title": "Local exclusion after repeated misses",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -3526,7 +3526,7 @@
     },
     {
       "id": "GAME-T17",
-      "title": "Посадка соскользнула, попытка потратила время",
+      "title": "Slip on landing consumes the attempt time",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -3561,7 +3561,7 @@
     },
     {
       "id": "TALK-T01",
-      "title": "Разбег зависит от состояния в точке старта",
+      "title": "Run-up depends on the state at takeoff",
       "catalog": "advanced-variant",
       "layer": "integration",
       "coverage": "specified",
@@ -3604,7 +3604,7 @@
     },
     {
       "id": "TALK-T02",
-      "title": "Та же высота прыжка, разная дальность из-за быстрого падения",
+      "title": "Fast fall changes jump range at the same height",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -3639,7 +3639,7 @@
     },
     {
       "id": "TALK-T03",
-      "title": "Короткий прыжок с риском против длинного надёжного",
+      "title": "Risky short jump versus reliable long jump",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -3674,7 +3674,7 @@
     },
     {
       "id": "TALK-T04",
-      "title": "Два корректных прыжка образуют непроходимую цепочку",
+      "title": "Two valid jumps form an impassable chain",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -3717,7 +3717,7 @@
     },
     {
       "id": "TALK-T05",
-      "title": "Ускоритель и двойной прыжок через этаж",
+      "title": "Boost and double jump to the next floor",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -3752,7 +3752,7 @@
     },
     {
       "id": "TALK-T06",
-      "title": "Генератор 3D-фикстур с доказательством проходимости",
+      "title": "3D fixture generator with reachability proof",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -3787,7 +3787,7 @@
     },
     {
       "id": "TALK-T07",
-      "title": "Свободная траектория vault без опоры для руки",
+      "title": "Clear vault trajectory without a hand support",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -3830,7 +3830,7 @@
     },
     {
       "id": "TALK-T08",
-      "title": "Тонкая полка между пробами",
+      "title": "Thin ledge between probes",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -3865,7 +3865,7 @@
     },
     {
       "id": "TALK-T09",
-      "title": "Mantle перехватывает уже начатый прыжок",
+      "title": "A mantle takes over an active jump",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -3900,7 +3900,7 @@
     },
     {
       "id": "TALK-T10",
-      "title": "Поисковый зонд видит скрытую комнату, капсула не проходит",
+      "title": "Search probe detects a hidden room the capsule cannot enter",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -3943,7 +3943,7 @@
     },
     {
       "id": "TALK-T11",
-      "title": "Цепочка «вис → вис» без возврата на пол",
+      "title": "Hang-to-hang chain without returning to the floor",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -3986,7 +3986,7 @@
     },
     {
       "id": "TALK-T12",
-      "title": "Точка входа валидна только вместе с направлением и клипом",
+      "title": "Entry point requires the right direction and animation clip",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -4021,7 +4021,7 @@
     },
     {
       "id": "TALK-T13",
-      "title": "Автогенерация не раздувает граф и сохраняет необходимые переходы",
+      "title": "Auto-generation preserves required links without bloating the graph",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -4056,7 +4056,7 @@
     },
     {
       "id": "TALK-T14",
-      "title": "Падение после vault сбрасывает переносимый импульс",
+      "title": "Fall after a vault clears carried momentum",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -4091,7 +4091,7 @@
     },
     {
       "id": "TALK-T15",
-      "title": "Поздняя коррекция прыжка за пределом управляемости",
+      "title": "Late jump correction beyond the control limit",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -4126,7 +4126,7 @@
     },
     {
       "id": "EXEC-T01",
-      "title": "Отмена запроса в двух фазах прыжка",
+      "title": "Request cancellation in two jump phases",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -4169,7 +4169,7 @@
     },
     {
       "id": "EXEC-T02",
-      "title": "Позднее завершение отменённого перехода",
+      "title": "Late completion of a canceled traversal",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -4204,7 +4204,7 @@
     },
     {
       "id": "EXEC-T03",
-      "title": "Один источник перемещения и возврат в avoidance",
+      "title": "Single movement owner and return to avoidance",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -4239,7 +4239,7 @@
     },
     {
       "id": "EXEC-T04",
-      "title": "Повторный вход из события waypoint",
+      "title": "Re-entry from a waypoint event",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -4274,7 +4274,7 @@
     },
     {
       "id": "EXEC-T05",
-      "title": "Реверсивный переход и локальные координаты",
+      "title": "Reversible traversal and local coordinates",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -4309,7 +4309,7 @@
     },
     {
       "id": "EXEC-T06",
-      "title": "Широкий переход с несколькими точками приземления",
+      "title": "Wide traversal with multiple landing points",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -4344,7 +4344,7 @@
     },
     {
       "id": "EXEC-T07",
-      "title": "Встречная очередь на однополосной лестнице",
+      "title": "Opposing queues on a single-lane ladder",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -4387,7 +4387,7 @@
     },
     {
       "id": "EXEC-T08",
-      "title": "Лестница свободна, сход занят",
+      "title": "Clear ladder with an occupied exit",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -4430,7 +4430,7 @@
     },
     {
       "id": "EXEC-T09",
-      "title": "Привязка к движущейся опоре при ожидании",
+      "title": "Attachment to moving support while waiting",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -4465,7 +4465,7 @@
     },
     {
       "id": "EXEC-T10",
-      "title": "Прыжок вдоль стены, ложный контакт пола",
+      "title": "False floor contact while jumping alongside a wall",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -4500,7 +4500,7 @@
     },
     {
       "id": "EXEC-T11",
-      "title": "Касание кромки при посадке",
+      "title": "Edge contact on landing",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -4535,7 +4535,7 @@
     },
     {
       "id": "EXEC-T12",
-      "title": "Ложный автоподъём вдоль стены",
+      "title": "False auto-step along a wall",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -4570,7 +4570,7 @@
     },
     {
       "id": "EXEC-T13",
-      "title": "Ступень подходящей высоты с непригодным верхом",
+      "title": "Step at a valid height with an unusable top surface",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -4605,7 +4605,7 @@
     },
     {
       "id": "EXEC-T14",
-      "title": "Исчезнувшая посадочная поверхность после отрыва",
+      "title": "Landing surface disappears after takeoff",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -4648,7 +4648,7 @@
     },
     {
       "id": "EXEC-T15",
-      "title": "Анимация закончилась, корпус не дошёл",
+      "title": "Animation ends before the body reaches its destination",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "specified",
@@ -4683,7 +4683,7 @@
     },
     {
       "id": "EXEC-T16",
-      "title": "Два близких перехода, обязательная промежуточная опора",
+      "title": "Two nearby traversals require intermediate support",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "specified",
@@ -4726,7 +4726,7 @@
     },
     {
       "id": "SDK-T01",
-      "title": "Подтверждение перехвата пришло через тик",
+      "title": "Takeover confirmation arrives one tick later",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "adapted",
@@ -4769,7 +4769,7 @@
     },
     {
       "id": "SDK-T02",
-      "title": "Запечённая точка посадки ещё без коллайдера",
+      "title": "Baked landing point has no collider yet",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "adapted",
@@ -4804,7 +4804,7 @@
     },
     {
       "id": "SDK-T03",
-      "title": "Два игрока на посадке без уникальных ID луча",
+      "title": "Two players on landing pads without unique raycast IDs",
       "catalog": "advanced",
       "layer": "controller",
       "coverage": "adapted",
@@ -4839,7 +4839,7 @@
     },
     {
       "id": "SDK-T04",
-      "title": "Переход между пространствами координат на поручне",
+      "title": "Coordinate-space handoff on a rotating handhold",
       "catalog": "advanced",
       "layer": "integration",
       "coverage": "adapted",

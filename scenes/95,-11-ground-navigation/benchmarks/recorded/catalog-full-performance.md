@@ -8,34 +8,34 @@ Each cell shows median wall time in milliseconds (min–max), then the verdict. 
 
 | Case | Layer / coverage | navcat (Node) | Detour (Node WASM) |
 | --- | --- | ---: | ---: |
-| E01 Два этажа с одинаковыми XZ | planner / specified | 126.47 (108.41–133.92) · pass | 28.34 (25.87–37.03) · pass |
-| E02 Узкий вертикальный поиск | planner / specified | 142.53 (130.36–209.82) · pass | 36.71 (33.51–70.33) · pass |
-| E03 Рампа через многослойный тайл | planner / specified | 55.10 (46.75–75.44) · pass | 17.52 (15.94–18.27) · pass |
-| E04 Потолок ровно по высоте агента | planner / specified | 177.17 (172.16–188.14) · pass | 46.77 (41.70–47.02) · pass |
-| E05 Размер агента выбирает маршрут | planner / specified | 145.72 (138.23–165.83) · pass | 44.76 (36.40–49.80) · pass |
-| E06 Пороги шага и наклона | planner / specified | 47.83 (43.50–63.27) · pass | 15.83 (12.98–21.23) · pass |
-| E07 Проход через границу тайла | planner / specified | 72.13 (66.84–93.78) · pass | 29.67 (22.49–38.03) · pass |
-| E08 Стена на соседнем тайле | planner / specified | 130.04 (114.86–140.38) · pass | 40.62 (38.86–41.73) · pass |
-| E09 Вогнутый контур с двумя отверстиями | planner / specified | 49.57 (46.89–55.32) · pass | 13.09 (11.84–14.19) · pass |
-| E10 Вырожденный треугольник на краю | planner / specified | 25.46 (23.84–30.83) · pass | 10.14 (8.48–14.60) · pass |
-| E11 Соседние рёбра и ложный переход | planner / specified | 73.93 (54.30–78.96) · pass | 24.87 (18.47–27.74) · pass |
-| E12 Несовпадение шага сетки bake и runtime | integration / specified | 11.78 (11.53–12.88) · pass | 5.15 (4.68–5.31) · pass |
-| E13 Третий край в одном вокселе | planner / specified | 21.54 (18.77–22.81) · pass | 7.04 (5.85–7.63) · pass |
-| E14 Цена области при any-angle | planner / specified | 45.26 (39.50–50.20) · pass | 18.74 (15.01–21.34) · pass |
-| E15 Полигон с внутренней ссылкой 0 | planner / specified | 7.52 (6.83–8.14) · pass | not-applicable: Reference 0 denotes no polygon in Detour. Invalid and stale references are checked in Недействительная ссылка после замены тайла. |
-| E15B Недействительная ссылка после замены тайла | planner / specified | 13.69 (13.28–15.47) · pass | 6.15 (4.66–6.50) · pass |
-| E16 Полный, частичный и ограниченный запросы | planner / specified | 55.56 (53.78–57.58) · pass | 38.18 (32.90–42.72) · pass |
-| E17 Односторонний спуск | planner / specified | 186.93 (178.09–199.48) · pass | 81.84 (69.56–97.47) · pass |
-| E18 Радиус привязки off-mesh на разных этажах | planner / specified | 103.33 (97.27–131.92) · pass | 26.62 (26.07–31.00) · pass |
-| E19 Локальное движение у off-mesh | integration / specified | 0.572 (0.538–0.636) · pass | 0.440 (0.366–0.539) · pass |
-| E20 Фильтры регионов и off-mesh | planner / specified | 1.74 (1.54–2.26) · pass | 1.22 (0.918–1.40) · pass |
-| E21 Сериализация кэша с переходом | integration / specified | 17.28 (15.18–20.43) · pass | 7.69 (6.71–8.35) · pass |
-| E22 Дверь закрылась за один тик до подхода | integration / specified | 34.87 (32.98–39.80) · pass | 7.99 (6.73–8.26) · pass |
-| E23 Очередь препятствий под нагрузкой | integration / specified | 797.40 (741.59–863.58) · pass | 229.53 (222.08–269.31) · pass |
-| E24 Заменён тайл под сохранённым коридором | integration / specified | 11.57 (9.30–13.86) · pass | 5.91 (4.23–6.95) · pass |
-| E25 Выбили агента из коридора | planner / specified | 25.53 (20.48–31.17) · pass | 11.26 (9.87–13.84) · pass |
-| E26 Поворот и разъединение острова | integration / specified | 250.68 (224.33–258.16) · pass | 111.62 (109.51–119.08) · pass |
-| E27 Разрешённые действия конкретного бота | planner / specified | 170.64 (157.04–182.93) · pass | 88.48 (84.03–96.51) · pass |
+| E01 Two floors with identical XZ coordinates | planner / specified | 126.47 (108.41–133.92) · pass | 28.34 (25.87–37.03) · pass |
+| E02 Narrow vertical search range | planner / specified | 142.53 (130.36–209.82) · pass | 36.71 (33.51–70.33) · pass |
+| E03 Ramp across a multilayer tile | planner / specified | 55.10 (46.75–75.44) · pass | 17.52 (15.94–18.27) · pass |
+| E04 Ceiling at exact agent height | planner / specified | 177.17 (172.16–188.14) · pass | 46.77 (41.70–47.02) · pass |
+| E05 Agent size determines the route | planner / specified | 145.72 (138.23–165.83) · pass | 44.76 (36.40–49.80) · pass |
+| E06 Step height and slope thresholds | planner / specified | 47.83 (43.50–63.27) · pass | 15.83 (12.98–21.23) · pass |
+| E07 Passage across a tile border | planner / specified | 72.13 (66.84–93.78) · pass | 29.67 (22.49–38.03) · pass |
+| E08 Wall on the neighboring tile | planner / specified | 130.04 (114.86–140.38) · pass | 40.62 (38.86–41.73) · pass |
+| E09 Concave outline with two holes | planner / specified | 49.57 (46.89–55.32) · pass | 13.09 (11.84–14.19) · pass |
+| E10 Degenerate triangle at the edge | planner / specified | 25.46 (23.84–30.83) · pass | 10.14 (8.48–14.60) · pass |
+| E11 Adjacent edges create a false link | planner / specified | 73.93 (54.30–78.96) · pass | 24.87 (18.47–27.74) · pass |
+| E12 Bake and runtime grid spacing mismatch | integration / specified | 11.78 (11.53–12.88) · pass | 5.15 (4.68–5.31) · pass |
+| E13 Third edge within one voxel | planner / specified | 21.54 (18.77–22.81) · pass | 7.04 (5.85–7.63) · pass |
+| E14 Area cost in any-angle search | planner / specified | 45.26 (39.50–50.20) · pass | 18.74 (15.01–21.34) · pass |
+| E15 Polygon with internal reference 0 | planner / specified | 7.52 (6.83–8.14) · pass | not-applicable: Reference 0 denotes no polygon in Detour. Invalid and stale references are checked in Invalid reference after tile replacement. |
+| E15B Invalid reference after tile replacement | planner / specified | 13.69 (13.28–15.47) · pass | 6.15 (4.66–6.50) · pass |
+| E16 Complete, partial, and bounded queries | planner / specified | 55.56 (53.78–57.58) · pass | 38.18 (32.90–42.72) · pass |
+| E17 One-way drop | planner / specified | 186.93 (178.09–199.48) · pass | 81.84 (69.56–97.47) · pass |
+| E18 Off-mesh link snapping radius on different floors | planner / specified | 103.33 (97.27–131.92) · pass | 26.62 (26.07–31.00) · pass |
+| E19 Local movement near an off-mesh link | integration / specified | 0.572 (0.538–0.636) · pass | 0.440 (0.366–0.539) · pass |
+| E20 Region and off-mesh link filters | planner / specified | 1.74 (1.54–2.26) · pass | 1.22 (0.918–1.40) · pass |
+| E21 Cache serialization with a traversal link | integration / specified | 17.28 (15.18–20.43) · pass | 7.69 (6.71–8.35) · pass |
+| E22 Door closes one tick before arrival | integration / specified | 34.87 (32.98–39.80) · pass | 7.99 (6.73–8.26) · pass |
+| E23 Obstacle queue under load | integration / specified | 797.40 (741.59–863.58) · pass | 229.53 (222.08–269.31) · pass |
+| E24 Tile replacement under a cached corridor | integration / specified | 11.57 (9.30–13.86) · pass | 5.91 (4.23–6.95) · pass |
+| E25 Agent knocked out of the corridor | planner / specified | 25.53 (20.48–31.17) · pass | 11.26 (9.87–13.84) · pass |
+| E26 Island rotation and disconnection | integration / specified | 250.68 (224.33–258.16) · pass | 111.62 (109.51–119.08) · pass |
+| E27 Per-agent allowed actions | planner / specified | 170.64 (157.04–182.93) · pass | 88.48 (84.03–96.51) · pass |
 | GAME-01 One-way balcony descent | planner / specified | 23.52 (22.43–23.72) · pass | 13.63 (13.00–14.02) · pass |
 | GAME-02 Off-mesh anchor near stacked floors | planner / specified | 29.90 (29.36–34.75) · pass | 18.41 (16.64–22.41) · pass |
 | GAME-03 Low vent versus stairs by profile | planner / specified | 138.01 (125.57–166.61) · pass | 34.15 (33.63–49.32) · pass |
@@ -91,58 +91,58 @@ Each cell shows median wall time in milliseconds (min–max), then the verdict. 
 | M04 warehouse aisle scale | benchmark / specified | 3703.76 (3651.00–3816.38) · pass | 1469.34 (1405.21–1513.50) · pass |
 | M05 dense antipodal circle and precision | benchmark / specified | 12127.26 (10688.79–13670.59) · pass | 4189.77 (3844.94–4272.67) · pass |
 | M06 crossing flows and gate event | benchmark / specified | 2095.43 (2047.08–2830.53) · pass | 785.10 (762.84–869.59) · pass |
-| GAME-T01 Разбег из неподходящей позы | integration / specified | 37.29 (35.38–43.09) · pass | 15.92 (13.70–17.80) · pass |
-| GAME-T02 Пролёт через область цели без посадки | integration / specified | 2.92 (2.54–4.04) · pass | 2.08 (1.51–2.99) · pass |
-| GAME-T03 Выход из приседа вплотную к рву | integration / specified | 13.75 (11.84–14.80) · pass | 5.00 (4.68–5.33) · pass |
-| GAME-T04 Касание пусковой платформы по событию | controller / specified | 0.122 (0.103–0.197) · pass | 0.323 (0.122–0.479) · pass |
-| GAME-T05 Импульс перескочил промежуточные точки | controller / specified | 0.129 (0.111–2.37) · pass | 0.138 (0.133–0.182) · pass |
-| GAME-T06 Боковой сброс и восстановление посадки | integration / specified | 9.60 (8.46–10.81) · pass | 4.13 (3.92–7.39) · pass |
-| GAME-T07 Ресурс закончился после поиска | controller / specified | 0.276 (0.196–0.588) · pass | 0.309 (0.233–0.419) · pass |
-| GAME-T08 Перелезание за нужную полку | integration / specified | 21.18 (19.17–26.07) · pass | 9.06 (8.32–9.84) · pass |
-| GAME-T09 Зацеп есть, но ставить ноги некуда | controller / specified | 0.025 (0.023–0.028) · pass | 0.025 (0.023–0.045) · pass |
-| GAME-T10 Перелезание только с вершины прыжка | controller / specified | 0.163 (0.112–0.460) · pass | 0.151 (0.100–0.387) · pass |
-| GAME-T11 Перелезть, проскользить и сразу перепрыгнуть | controller / specified | 1.90 (1.29–2.90) · pass | 1.42 (1.34–1.58) · pass |
-| GAME-T12 Боковой контакт со стеной и отскок | integration / specified | 13.91 (13.20–17.26) · pass | 7.00 (6.94–8.66) · pass |
-| GAME-T13 Лестница доступна только с правильной стороны | integration / specified | 93.28 (78.83–106.51) · pass | 27.23 (25.63–32.88) · pass |
-| GAME-T14 Физика подхватила нисходящую лестницу раньше цели | integration / specified | 1.20 (0.825–1.81) · pass | 0.746 (0.654–1.10) · pass |
-| GAME-T15 Верх лестницы ещё не конец перехода | integration / specified | 62.87 (58.47–80.10) · pass | 19.70 (19.31–21.54) · pass |
-| GAME-T16 Локальное исключение после повторных промахов | integration / specified | 16.37 (15.91–18.73) · pass | 9.98 (9.51–10.91) · pass |
-| GAME-T17 Посадка соскользнула, попытка потратила время | controller / specified | 0.708 (0.666–2.40) · pass | 0.800 (0.670–1.14) · pass |
-| TALK-T01 Разбег зависит от состояния в точке старта | integration / specified | 18.20 (17.31–21.79) · pass | 7.16 (6.37–7.63) · pass |
-| TALK-T02 Та же высота прыжка, разная дальность из-за быстрого падения | controller / specified | 0.599 (0.324–0.718) · pass | 0.891 (0.471–1.11) · pass |
-| TALK-T03 Короткий прыжок с риском против длинного надёжного | controller / specified | 2.26 (1.78–2.79) · pass | 2.05 (1.71–2.45) · pass |
-| TALK-T04 Два корректных прыжка образуют непроходимую цепочку | integration / specified | 9.07 (7.99–9.53) · pass | 3.25 (2.78–3.78) · pass |
-| TALK-T05 Ускоритель и двойной прыжок через этаж | controller / specified | 1.80 (1.32–2.00) · pass | 1.51 (1.31–2.13) · pass |
-| TALK-T06 Генератор 3D-фикстур с доказательством проходимости | integration / specified | 7.81 (6.21–9.37) · pass | 5.80 (4.32–6.71) · pass |
-| TALK-T07 Свободная траектория vault без опоры для руки | integration / specified | 56.11 (50.23–67.84) · pass | 29.44 (24.11–36.61) · pass |
-| TALK-T08 Тонкая полка между пробами | controller / specified | 0.045 (0.029–0.057) · pass | 0.133 (0.041–0.375) · pass |
-| TALK-T09 Mantle перехватывает уже начатый прыжок | controller / specified | 0.734 (0.503–1.02) · pass | 0.671 (0.538–0.943) · pass |
-| TALK-T10 Поисковый зонд видит скрытую комнату, капсула не проходит | integration / specified | 9.88 (9.24–10.58) · pass | 3.84 (3.69–4.28) · pass |
-| TALK-T11 Цепочка «вис → вис» без возврата на пол | integration / specified | 11.16 (8.79–12.51) · pass | 5.69 (4.88–8.61) · pass |
-| TALK-T12 Точка входа валидна только вместе с направлением и клипом | controller / specified | 0.049 (0.043–0.084) · pass | 0.053 (0.044–0.100) · pass |
-| TALK-T13 Автогенерация не раздувает граф и сохраняет необходимые переходы | controller / specified | 0.559 (0.372–1.23) · pass | 0.435 (0.303–0.704) · pass |
-| TALK-T14 Падение после vault сбрасывает переносимый импульс | controller / specified | 0.893 (0.670–1.12) · pass | 0.692 (0.570–0.962) · pass |
-| TALK-T15 Поздняя коррекция прыжка за пределом управляемости | controller / specified | 0.835 (0.507–1.44) · pass | 0.901 (0.431–1.11) · pass |
-| EXEC-T01 Отмена запроса в двух фазах прыжка | integration / specified | 29.68 (28.36–37.28) · pass | 11.91 (10.52–16.68) · pass |
-| EXEC-T02 Позднее завершение отменённого перехода | controller / specified | 0.007 (0.005–0.019) · pass | 0.008 (0.005–0.047) · pass |
-| EXEC-T03 Один источник перемещения и возврат в avoidance | controller / specified | 0.200 (0.127–0.273) · pass | 0.323 (0.150–0.637) · pass |
-| EXEC-T04 Повторный вход из события waypoint | integration / specified | 10.32 (8.42–12.62) · pass | 5.91 (5.07–7.53) · pass |
-| EXEC-T05 Реверсивный переход и локальные координаты | integration / specified | 41.79 (38.09–52.17) · pass | 20.28 (19.41–22.48) · pass |
-| EXEC-T06 Широкий переход с несколькими точками приземления | integration / specified | 37.40 (34.46–38.69) · pass | 17.35 (15.33–21.23) · pass |
-| EXEC-T07 Встречная очередь на однополосной лестнице | integration / specified | 276.48 (257.50–321.93) · pass | 97.00 (80.31–100.67) · pass |
-| EXEC-T08 Лестница свободна, сход занят | integration / specified | 65.97 (60.82–78.80) · pass | 21.72 (17.51–22.77) · pass |
-| EXEC-T09 Привязка к движущейся опоре при ожидании | integration / specified | 4.09 (3.61–4.29) · pass | 1.94 (1.86–2.20) · pass |
-| EXEC-T10 Прыжок вдоль стены, ложный контакт пола | controller / specified | 0.108 (0.102–0.131) · pass | 0.105 (0.104–0.186) · pass |
-| EXEC-T11 Касание кромки при посадке | controller / specified | 0.068 (0.063–0.130) · pass | 0.066 (0.063–0.073) · pass |
-| EXEC-T12 Ложный автоподъём вдоль стены | controller / specified | 1.58 (0.959–1.63) · pass | 1.45 (0.839–1.65) · pass |
-| EXEC-T13 Ступень подходящей высоты с непригодным верхом | controller / specified | 0.012 (0.010–0.035) · pass | 0.012 (0.011–0.016) · pass |
-| EXEC-T14 Исчезнувшая посадочная поверхность после отрыва | integration / specified | 40.03 (38.61–53.25) · pass | 12.20 (11.55–19.12) · pass |
-| EXEC-T15 Анимация закончилась, корпус не дошёл | controller / specified | 1.12 (1.08–1.25) · pass | 1.12 (1.08–1.17) · pass |
-| EXEC-T16 Два близких перехода, обязательная промежуточная опора | integration / specified | 30.48 (26.68–33.48) · pass | 10.80 (8.90–12.57) · pass |
-| SDK-T01 Подтверждение перехвата пришло через тик | integration / adapted | 8.00 (6.26–9.29) · pass | 2.90 (2.24–4.00) · pass |
-| SDK-T02 Запечённая точка посадки ещё без коллайдера | integration / adapted | 10.40 (9.39–10.58) · pass | 7.30 (6.86–7.84) · pass |
-| SDK-T03 Два игрока на посадке без уникальных ID луча | controller / adapted | 0.013 (0.007–0.018) · pass | 0.015 (0.011–0.038) · pass |
-| SDK-T04 Переход между пространствами координат на поручне | integration / adapted | 6.57 (5.42–8.81) · pass | 3.71 (3.22–4.58) · pass |
+| GAME-T01 Run-up from an invalid pose | integration / specified | 37.29 (35.38–43.09) · pass | 15.92 (13.70–17.80) · pass |
+| GAME-T02 Passing through the goal area without landing | integration / specified | 2.92 (2.54–4.04) · pass | 2.08 (1.51–2.99) · pass |
+| GAME-T03 Standing from a crouch at the edge of a gap | integration / specified | 13.75 (11.84–14.80) · pass | 5.00 (4.68–5.33) · pass |
+| GAME-T04 Event-driven launch pad contact | controller / specified | 0.122 (0.103–0.197) · pass | 0.323 (0.122–0.479) · pass |
+| GAME-T05 Impulse skips intermediate points | controller / specified | 0.129 (0.111–2.37) · pass | 0.138 (0.133–0.182) · pass |
+| GAME-T06 Lateral knock-off and landing recovery | integration / specified | 9.60 (8.46–10.81) · pass | 4.13 (3.92–7.39) · pass |
+| GAME-T07 Traversal resource runs out after planning | controller / specified | 0.276 (0.196–0.588) · pass | 0.309 (0.233–0.419) · pass |
+| GAME-T08 Mantling past the intended ledge | integration / specified | 21.18 (19.17–26.07) · pass | 9.06 (8.32–9.84) · pass |
+| GAME-T09 Valid handhold with no foothold | controller / specified | 0.025 (0.023–0.028) · pass | 0.025 (0.023–0.045) · pass |
+| GAME-T10 Mantling only at the jump apex | controller / specified | 0.163 (0.112–0.460) · pass | 0.151 (0.100–0.387) · pass |
+| GAME-T11 Mantle, slide, and immediately jump | controller / specified | 1.90 (1.29–2.90) · pass | 1.42 (1.34–1.58) · pass |
+| GAME-T12 Side contact with a wall and rebound | integration / specified | 13.91 (13.20–17.26) · pass | 7.00 (6.94–8.66) · pass |
+| GAME-T13 Ladder access from the correct side | integration / specified | 93.28 (78.83–106.51) · pass | 27.23 (25.63–32.88) · pass |
+| GAME-T14 Early ladder attachment before the planned descent | integration / specified | 1.20 (0.825–1.81) · pass | 0.746 (0.654–1.10) · pass |
+| GAME-T15 Reaching the ladder top before traversal ends | integration / specified | 62.87 (58.47–80.10) · pass | 19.70 (19.31–21.54) · pass |
+| GAME-T16 Local exclusion after repeated misses | integration / specified | 16.37 (15.91–18.73) · pass | 9.98 (9.51–10.91) · pass |
+| GAME-T17 Slip on landing consumes the attempt time | controller / specified | 0.708 (0.666–2.40) · pass | 0.800 (0.670–1.14) · pass |
+| TALK-T01 Run-up depends on the state at takeoff | integration / specified | 18.20 (17.31–21.79) · pass | 7.16 (6.37–7.63) · pass |
+| TALK-T02 Fast fall changes jump range at the same height | controller / specified | 0.599 (0.324–0.718) · pass | 0.891 (0.471–1.11) · pass |
+| TALK-T03 Risky short jump versus reliable long jump | controller / specified | 2.26 (1.78–2.79) · pass | 2.05 (1.71–2.45) · pass |
+| TALK-T04 Two valid jumps form an impassable chain | integration / specified | 9.07 (7.99–9.53) · pass | 3.25 (2.78–3.78) · pass |
+| TALK-T05 Boost and double jump to the next floor | controller / specified | 1.80 (1.32–2.00) · pass | 1.51 (1.31–2.13) · pass |
+| TALK-T06 3D fixture generator with reachability proof | integration / specified | 7.81 (6.21–9.37) · pass | 5.80 (4.32–6.71) · pass |
+| TALK-T07 Clear vault trajectory without a hand support | integration / specified | 56.11 (50.23–67.84) · pass | 29.44 (24.11–36.61) · pass |
+| TALK-T08 Thin ledge between probes | controller / specified | 0.045 (0.029–0.057) · pass | 0.133 (0.041–0.375) · pass |
+| TALK-T09 A mantle takes over an active jump | controller / specified | 0.734 (0.503–1.02) · pass | 0.671 (0.538–0.943) · pass |
+| TALK-T10 Search probe detects a hidden room the capsule cannot enter | integration / specified | 9.88 (9.24–10.58) · pass | 3.84 (3.69–4.28) · pass |
+| TALK-T11 Hang-to-hang chain without returning to the floor | integration / specified | 11.16 (8.79–12.51) · pass | 5.69 (4.88–8.61) · pass |
+| TALK-T12 Entry point requires the right direction and animation clip | controller / specified | 0.049 (0.043–0.084) · pass | 0.053 (0.044–0.100) · pass |
+| TALK-T13 Auto-generation preserves required links without bloating the graph | controller / specified | 0.559 (0.372–1.23) · pass | 0.435 (0.303–0.704) · pass |
+| TALK-T14 Fall after a vault clears carried momentum | controller / specified | 0.893 (0.670–1.12) · pass | 0.692 (0.570–0.962) · pass |
+| TALK-T15 Late jump correction beyond the control limit | controller / specified | 0.835 (0.507–1.44) · pass | 0.901 (0.431–1.11) · pass |
+| EXEC-T01 Request cancellation in two jump phases | integration / specified | 29.68 (28.36–37.28) · pass | 11.91 (10.52–16.68) · pass |
+| EXEC-T02 Late completion of a canceled traversal | controller / specified | 0.007 (0.005–0.019) · pass | 0.008 (0.005–0.047) · pass |
+| EXEC-T03 Single movement owner and return to avoidance | controller / specified | 0.200 (0.127–0.273) · pass | 0.323 (0.150–0.637) · pass |
+| EXEC-T04 Re-entry from a waypoint event | integration / specified | 10.32 (8.42–12.62) · pass | 5.91 (5.07–7.53) · pass |
+| EXEC-T05 Reversible traversal and local coordinates | integration / specified | 41.79 (38.09–52.17) · pass | 20.28 (19.41–22.48) · pass |
+| EXEC-T06 Wide traversal with multiple landing points | integration / specified | 37.40 (34.46–38.69) · pass | 17.35 (15.33–21.23) · pass |
+| EXEC-T07 Opposing queues on a single-lane ladder | integration / specified | 276.48 (257.50–321.93) · pass | 97.00 (80.31–100.67) · pass |
+| EXEC-T08 Clear ladder with an occupied exit | integration / specified | 65.97 (60.82–78.80) · pass | 21.72 (17.51–22.77) · pass |
+| EXEC-T09 Attachment to moving support while waiting | integration / specified | 4.09 (3.61–4.29) · pass | 1.94 (1.86–2.20) · pass |
+| EXEC-T10 False floor contact while jumping alongside a wall | controller / specified | 0.108 (0.102–0.131) · pass | 0.105 (0.104–0.186) · pass |
+| EXEC-T11 Edge contact on landing | controller / specified | 0.068 (0.063–0.130) · pass | 0.066 (0.063–0.073) · pass |
+| EXEC-T12 False auto-step along a wall | controller / specified | 1.58 (0.959–1.63) · pass | 1.45 (0.839–1.65) · pass |
+| EXEC-T13 Step at a valid height with an unusable top surface | controller / specified | 0.012 (0.010–0.035) · pass | 0.012 (0.011–0.016) · pass |
+| EXEC-T14 Landing surface disappears after takeoff | integration / specified | 40.03 (38.61–53.25) · pass | 12.20 (11.55–19.12) · pass |
+| EXEC-T15 Animation ends before the body reaches its destination | controller / specified | 1.12 (1.08–1.25) · pass | 1.12 (1.08–1.17) · pass |
+| EXEC-T16 Two nearby traversals require intermediate support | integration / specified | 30.48 (26.68–33.48) · pass | 10.80 (8.90–12.57) · pass |
+| SDK-T01 Takeover confirmation arrives one tick later | integration / adapted | 8.00 (6.26–9.29) · pass | 2.90 (2.24–4.00) · pass |
+| SDK-T02 Baked landing point has no collider yet | integration / adapted | 10.40 (9.39–10.58) · pass | 7.30 (6.86–7.84) · pass |
+| SDK-T03 Two players on landing pads without unique raycast IDs | controller / adapted | 0.013 (0.007–0.018) · pass | 0.015 (0.011–0.038) · pass |
+| SDK-T04 Coordinate-space handoff on a rotating handhold | integration / adapted | 6.57 (5.42–8.81) · pass | 3.71 (3.22–4.58) · pass |
 | RECIPE-GLB-MASKS Pointer-only glass and a hidden physics wall | integration / specified | 44.24 (40.93–47.40) · pass | 17.17 (15.82–22.61) · pass |
 | RECIPE-BAKE-FRESHNESS Refresh a bake after editing a GLB in place | integration / specified | 38.36 (35.61–56.00) · pass | 16.90 (16.32–18.49) · pass |
 | RECIPE-CLICK-FLOOR Pick the clicked floor from a ray hit | integration / specified | 163.92 (139.39–197.29) · pass | 38.56 (29.52–43.50) · pass |
