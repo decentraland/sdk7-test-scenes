@@ -10,7 +10,7 @@ Start with the relevant entry in the [case manifest](../../tools/catalog/manifes
 | `pnpm exec tsx scripts/navigation-diagnostics/probe-any-angle-corridor.mts` | Compare weighted navcat corridors, check arrival after smoothing and separate native results from the shortcut control. |
 | `pnpm exec tsx scripts/navigation-diagnostics/probe-offmesh-height.mts` | Move link anchors and remove the intended landing floor. Check that the snapped destination stays on the correct deck. |
 
-Keep arrival, clearance and schedule guarantees separate. Reject partial routes and invalid snaps. On an edit, reject responses from retired mesh revisions before replacing the current corridor. Crowds can satisfy clearance while nobody arrives. Measure arrival and stalls alongside overlap. [Navigation practices](../practices.md) · [Coverage and next cases](../coverage-audit.md)
+Keep arrival, clearance and schedule guarantees separate. Reject partial routes and invalid snaps. On an edit, reject responses from retired mesh revisions before replacing the current corridor. Crowds can satisfy clearance while nobody arrives. Measure arrival and stalls alongside overlap. [Navigation practices](../practices.md) · [Coverage audit](../coverage-audit.md) · [Future work](../future-work.md)
 
 ## Capture Explorer evidence
 

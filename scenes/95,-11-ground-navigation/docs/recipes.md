@@ -524,17 +524,17 @@ A measured single-case run writes a JSON and Markdown report under `.comparison/
 2. Find the closest recipe for each layer. For example, a procedural shooter with a narrow vent and a door that changes mid-round can start with prepared rooms, use the crouch controller for the vent and use the door recipe to decide whether the change updates a portal or physical geometry.
 3. Keep the pieces isolated long enough to locate the first failure. Check that the planner selects a valid deck and link, then check that the controller can complete the movement with the current geometry. Add a forbidden endpoint, failed update or interrupted traversal to the same fixture.
 4. Replay the recorded event order under both relevant backends where their APIs permit it. Vary one dimension at a time such as radius, cell size, timestep, door timing or agent count. After the small reproduction is stable, re-run it inside your game and on the target Explorer.
-5. If an engine feature is the blocker, follow the native reference links to the benchmark with matching inputs. For a new live binding, check mesh input, route output, memory ownership and actual SDK7 runtime compatibility before adopting it.
+5. If both backends fail the same check, identify whether the gap is in the search, movement controller or game rules. For example, missed lift departures point to scheduling, while slow repairs for several NPC radii point to the geometry update. Follow the [capability guide](future-work.md#which-approach-to-investigate) to the closest baseline and alternative.
 
 The procedural demo uses four three-floor layouts and one changing passage. Larger generated layouts with many simultaneous edits and agents need their own combined stress test. The bank contains separate fixtures for several of those ingredients. Flight and swimming need their own movement models. [Procedural fixtures and measured limits](procedural.md#layouts-and-search)
 
-For source-backed proposals that combine several mechanisms, see the [coverage audit](coverage-audit.md). It tracks the boundaries of the existing evidence and gives pass criteria for multi-floor edits, timed transfers and the HTN/HFSM integration.
+The [new fixture list](future-work.md#new-gameplay-and-stress-fixtures) gives starting cases and pass criteria for combinations the lab has yet to exercise. The [port matrix](future-work.md#what-runs-today-and-what-to-port) explains what you can run in SDK7, which references you can replay, and which live bindings still need work. Check [current coverage](coverage-audit.md) before treating a comparison as a result on your client.
 
 ### Give your coding agent a concrete task
 
 Share the live menu path or exact case name, the Source links in that recipe, your collider settings, NPC profile and target runtime. Include what should happen when the route is impossible. Here is a starting brief you can adapt.
 
-> Add ground navigation to my SDK7 scene. Start with the cookbook recipe for the symptom below. Use the recipe's linked source and identify which logic belongs to the query, the movement controller and the game rules. Ask me only for missing inputs that change the solution. Verify the supplied start and goal on the intended floor, then run the negative control. Report the backend, case name, target client, route outcome and remaining gap. If no recipe matches, first give me the closest cases and make a small reproducible fixture for the difference.
+> Add ground navigation to my SDK7 scene. Start with the cookbook recipe for the symptom below. Use the recipe's linked source and identify which logic belongs to the query, the movement controller and the game rules. Ask me only for missing inputs that change the solution. Verify the supplied start and goal on the intended floor, then run the negative control. Report the backend, case name, target client, route outcome and remaining gap. If no recipe matches, use the future-work guide to choose the closest baseline and make a small reproducible fixture for the difference before proposing a port.
 
 ## Local acceptance and implementation notes
 

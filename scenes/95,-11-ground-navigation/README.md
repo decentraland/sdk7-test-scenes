@@ -120,4 +120,4 @@ Start with the [164-case Node comparison and 29 recipe phase timings](benchmarks
 
 The [lab reference](docs/lab.md) covers local setup, advanced traversal fixtures, reproducing the four-backend comparison and SDK7 integration. See [Rebuild the copy kits](docs/lab.md#rebuild-the-copy-kits) for packaging and independent build checks.
 
-For extending or porting the lab, use the [porting index](docs/research/README.md) to find candidates and regression controls. Run `pnpm verify:handoff` from the scene folder to check the recipe index, saved report, links and reference fixtures.
+If the cookbook leaves a gap, see [future work](docs/future-work.md) for missing scenarios, port candidates and the tests that would justify each approach. Run `pnpm verify:handoff` from the scene folder to check the recipe index, saved report, links and reference fixtures.
