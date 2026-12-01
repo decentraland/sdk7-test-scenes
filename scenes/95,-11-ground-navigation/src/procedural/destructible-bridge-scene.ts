@@ -5,7 +5,7 @@ import {
 import { Color4, Vector3 } from '@dcl/sdk/math'
 import type { Point, Route } from '../navmesh/types'
 import type { LiveRecipe } from '../recipes/types'
-import { createProbeWorld, fromAbove } from '../../tools/sdk-detour-probe/sdk-collision-probes'
+import { createProbeWorld, fromAbove } from '../sdk-collision-probes'
 import { segmentPose } from './drawing'
 import { BRIDGE_METHODS, geometryHoles, inspectBridgeRoute, observeBridgeBreak, openBridge } from './destructible-bridge'
 import {

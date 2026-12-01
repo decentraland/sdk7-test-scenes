@@ -1,7 +1,7 @@
 import { ColliderLayer, engine, GltfContainer, GltfContainerLoadingState, LoadingState, Name, Transform, type Entity } from '@dcl/sdk/ecs'
 import { Color4, Quaternion, Vector3 } from '@dcl/sdk/math'
 import { getSurfaces, SLABS, type Point } from '../arena'
-import { createProbeWorld, requireCheck, until, type ProbeWorld } from '../../tools/sdk-detour-probe/sdk-collision-probes'
+import { createProbeWorld, requireCheck, until, type ProbeWorld } from '../sdk-collision-probes'
 import { distance, makeNavcatRecipeNavigator, playback, STANDING } from './recipe-runtime-support'
 import {
   markerPath, mirroredRampAsset, mirroredRampCheck, MIRRORED_MODEL, PATROL_GROUP_MOVE, PATROL_MARKERS, rampStations,

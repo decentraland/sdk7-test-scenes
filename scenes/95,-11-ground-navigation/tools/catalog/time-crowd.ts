@@ -3,7 +3,7 @@ import type { Point, Surface } from '../../src/arena'
 import { createNavcatCrowd, type CrowdSettings } from '../../src/crowd'
 import { bakeNavcatMesh, createNavcatNavigatorFromMesh, NAVIGATION_BAKE } from '../../src/navigation'
 import { advance } from '../../src/traversal/fixtures/mantles-support'
-import { bakeDetourMesh, createDetourCrowdFromMesh, createDetourNavigatorFromMesh } from '../../test/detour'
+import { bakeDetourMesh, createDetourCrowdFromMesh, createDetourNavigatorFromMesh } from '../../src/navmesh/detour-adapters'
 import {
   createTraversalNavigator, traversalSurfaces, type AuthoredLink, type TraversalBackend, type TraversalQueryOptions
 } from '../sdk-detour-probe/traversal-routing'

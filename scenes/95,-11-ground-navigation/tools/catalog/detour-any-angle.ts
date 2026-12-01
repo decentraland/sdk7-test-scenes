@@ -1,5 +1,5 @@
 import { Detour, NavMeshQuery, Raw, UnsignedIntArray, statusDetail, statusInProgress, statusSucceed } from 'recast-navigation'
-import { findDetourSlicedPath, supportsDetourSlicedPath } from '../sdk-detour-probe/detour-sliced-path'
+import { findDetourSlicedPath, supportsDetourSlicedPath } from '../../src/navmesh/detour-sliced-path'
 import { crosses, floor, pathLength } from './ground'
 import { detourPoint, detourTiles } from './native-tiles'
 import { check, unsupported } from './types'

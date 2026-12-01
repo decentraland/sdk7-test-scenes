@@ -2,7 +2,7 @@ import { gameplayRecipeDefinitions, makeNavcatGameplayNavigator } from '../../sr
 import type { GameplayNavigatorFactory } from '../../src/recipes/recipe-gameplay-support'
 import { recipeBake } from '../../src/recipes/recipe-runtime-support'
 import { createTraversalSimulation } from '../../src/traversal/simulation'
-import { bakeDetourMesh, createDetourNavigatorFromMesh } from '../../test/detour'
+import { bakeDetourMesh, createDetourNavigatorFromMesh } from '../../src/navmesh/detour-adapters'
 import { check, type CatalogCase } from './types'
 
 const detour: GameplayNavigatorFactory = (surfaces) =>

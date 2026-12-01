@@ -42,13 +42,17 @@ function recipePhases(result: CatalogResult) {
   return phase('.bakeMs', 'recipeBakeMs') + ' / ' + phase('.queryMs', 'recipeQueryMs')
 }
 
-export function renderPerformanceReport(rows: readonly PerformanceRow[], measuredTrials: number, capturedAt: string, detourWasmHash?: string) {
+export function renderPerformanceReport(
+  rows: readonly PerformanceRow[], measuredTrials: number, capturedAt: string, detourWasmHash?: string,
+  revision?: { commit: string | null; sceneDirty: boolean | null }
+) {
   const measured = rows.filter((row) => backends.some((backend) => row[backend].performance)).length
   const pairCount = rows.reduce((count, row) => count + backends.filter((backend) => row[backend].performance).length, 0)
   const detourModule = detourWasmHash ? `custom WASM (SHA-256 ${detourWasmHash})` : 'bundled WASM'
   return [
     PERFORMANCE_BEGIN,
     `Run on ${capturedAt.slice(0, 10)} UTC with Node ${process.versions.node}, ${platform()} ${release()} ${arch()}, ${cpus()[0]?.model ?? 'CPU unreported'}. navcat ${packageInfo.dependencies.navcat}, recast-navigation-js ${packageInfo.dependencies['recast-navigation']} with ${detourModule}. Measured ${measured}/${rows.length} cases, ${pairCount} case/backend pairs.`,
+    ...(revision?.commit ? [`Source checkout \`${revision.commit}\` (${revision.sceneDirty ? 'local scene edits' : 'clean scene'}).`] : []),
     '',
     `Each cell shows median wall time in milliseconds (min–max), then the verdict. One warm-up and ${measuredTrials} measured runs per pair. Timing includes case fixture setup, work and verdict checks, and excludes one-time WASM initialization. Traversal rows sum the required variants within each trial. A published Explorer run, an isolated path query, and a complete test harness have different costs.`,
     '',

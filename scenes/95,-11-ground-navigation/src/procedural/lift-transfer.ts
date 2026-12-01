@@ -3,7 +3,7 @@ import { initializeDetour } from '../navmesh/detour-runtime'
 import { NAVIGATION_BAKE } from '../navmesh/geometry'
 import type { Backend, Navigation, Navigator, Point } from '../navmesh/types'
 import { bakeNavcatMesh, createNavcatNavigatorFromMesh } from '../navigation'
-import { bakeDetourMesh } from '../../tools/navmesh/bake-detour'
+import { bakeDetourMesh } from '../navmesh/bake-detour'
 import { slabSurface, type Slab } from './layout'
 import { distance } from './routes'
 import {

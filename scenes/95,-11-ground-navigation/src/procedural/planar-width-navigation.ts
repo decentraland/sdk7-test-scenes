@@ -5,7 +5,7 @@ import { initializeDetour } from '../navmesh/detour-runtime'
 import { NAVIGATION_BAKE, toRecastGeometry } from '../navmesh/geometry'
 import type { Navigator, Point } from '../navmesh/types'
 import { bakeNavcatMesh, createNavcatNavigatorFromMesh } from '../navigation'
-import { bakeDetourMesh } from '../../tools/navmesh/bake-detour'
+import { bakeDetourMesh } from '../navmesh/bake-detour'
 import { widthLeaf, widthSurfaces } from './planar-width'
 
 export const WIDTH_MODES = ['portal', 'navcat', 'detour', 'tilecache'] as const

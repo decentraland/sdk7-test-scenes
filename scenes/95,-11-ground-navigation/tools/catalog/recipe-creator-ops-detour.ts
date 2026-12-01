@@ -7,7 +7,7 @@ import { toRecastGeometry } from '../../src/navigation'
 import {
   OPS_TILE_BAKE, OPS_TILE_SCHEMA, type OpsBackend, type OpsTile
 } from '../../src/recipes/recipe-creator-ops-tiles'
-import { bakeDetourMesh, createDetourNavigatorFromMesh } from '../../test/detour'
+import { bakeDetourMesh, createDetourNavigatorFromMesh } from '../../src/navmesh/detour-adapters'
 
 const tileKey = ({ x, y, layer }: OpsTile) => x + '/' + y + '/' + layer
 const native = ([x, y, z]: Point) => ({ x, y, z: -z })

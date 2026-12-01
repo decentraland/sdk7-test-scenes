@@ -1,6 +1,6 @@
 import { ColliderLayer, engine, Material, MeshCollider, MeshRenderer, Transform, type Entity } from '@dcl/sdk/ecs'
 import { Color4, Vector3 } from '@dcl/sdk/math'
-import { createProbeWorld, fromAbove } from '../../tools/sdk-detour-probe/sdk-collision-probes'
+import { createProbeWorld, fromAbove } from '../sdk-collision-probes'
 import type { Point } from '../navmesh/types'
 import type { LiveRecipe } from '../recipes/types'
 import { BRIDGE_METHODS, geometryHoles, openBridge } from './destructible-bridge'

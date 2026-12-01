@@ -5,7 +5,7 @@ import {
 import { Color4, Vector3 } from '@dcl/sdk/math'
 import { getSurfaces, type Point } from '../arena'
 import { bakeNavcatMesh, createNavcatNavigatorFromMesh, NAVIGATION_BAKE, type Route } from '../navigation'
-import { createProbeWorld, requireCheck, until, type ProbeWorld } from '../../tools/sdk-detour-probe/sdk-collision-probes'
+import { createProbeWorld, requireCheck, until, type ProbeWorld } from '../sdk-collision-probes'
 import {
   FLOOR_PICK_LOWER, FLOOR_PICK_START, FLOOR_PICK_TARGET_X, FLOOR_PICK_TARGET_Z, FLOOR_PICK_UPPER, GLASS_PANEL_OFFSET,
   GLASS_WALL_CENTER, GLASS_WALL_HALF_DEPTH, GLASS_WALL_HALF_THICKNESS, GLASS_WALL_MODEL, MASK_AGENT_RADIUS,

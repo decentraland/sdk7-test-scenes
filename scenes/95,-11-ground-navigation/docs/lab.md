@@ -46,7 +46,7 @@ The [Explorer evidence guide](reproduce-catalogue.md#explorer-evidence) shows th
 
 ## Run the scene
 
-Use a checkout containing the sibling HTN Planner scene for the full SDK build and test suite. The delivery recipe imports that planner. From an exported navigation folder, use the [standalone handoff check](#trace-the-clicked-floor-recipe) and the [Node catalogue](reproduce-catalogue.md#run-the-full-catalogue-from-the-scene-folder).
+The exported navigation folder contains the full SDK build, tests and HTN delivery recipe. Install dependencies with `pnpm install --frozen-lockfile` from that folder. Run `pnpm test`, `pnpm run test:capture` and `pnpm run build` for the same checks as CI. [Node catalogue](reproduce-catalogue.md#run-the-full-catalogue-from-the-scene-folder)
 
 With Node 24, run the following commands.
 
@@ -156,7 +156,7 @@ Explorer smoke check on SDK 7.30.1: switched through the three reference modes a
 
 ## SDK7 integration
 
-`pnpm bake` produces the open- and closed-gate maps for navcat and Detour. The build, start and deploy scripts generate them automatically. Upstream CI calls `npm run build` and `npm run deploy`, equivalent here to `pnpm build` and `pnpm deploy`.
+`pnpm bake` produces the open- and closed-gate maps for navcat and Detour. The build, start and deploy scripts generate them automatically. The deployment workflow installs this scene's locked dependencies and uses `pnpm run build` and `pnpm run deploy`.
 
 The main scene bundles [navcat](https://github.com/isaac-mason/navcat) and mathcat (MIT), plus [Recast/Detour](https://github.com/recastnavigation/recastnavigation) (Zlib) through [recast-navigation-js](https://github.com/isaac-mason/recast-navigation-js) (MIT). [Godot](https://github.com/godotengine/godot) (MIT) and [landmass](https://github.com/andriyDev/landmass) (MIT OR Apache-2.0) are used by the standalone comparison. A live Godot port would need to extract its query and avoidance code from the engine. A live landmass port would need a Rust-to-JS boundary or a TS port and a movement adapter.
 

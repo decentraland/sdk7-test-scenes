@@ -6,7 +6,7 @@ import { FLOOR_Y, STAFF, WALK } from '../src/recipes/recipe-engine-types'
 import { slab } from '../src/recipes/recipe-runtime-support'
 import { engineRecipeCases } from '../tools/catalog/recipe-engine'
 import { detourPoint, detourTiles } from '../tools/catalog/native-tiles'
-import { readDetourWallSegments, supportsDetourWallSegments } from '../tools/sdk-detour-probe/detour-wall-segments'
+import { readDetourWallSegments, supportsDetourWallSegments } from '../src/navmesh/detour-wall-segments'
 
 const modulePath = process.argv[2]
 if (!modulePath || process.argv.length !== 3) {

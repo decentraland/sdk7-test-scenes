@@ -54,8 +54,6 @@ Start with [Helper door delivery](htn-delivery.md) and keep route selection, mov
 ## Release and reproducibility
 
 - Record live acceptance on Bevy Desktop and Bevy Web for the two creator kits. Keep module identity, SDK and client versions, and the route and adverse-control outcomes with the timings.
-- Make the HTN example dependency available when the scene folder is exported by itself.
-- Run the handoff checker, scene tests and clean creator-kit builds in CI.
 - List the scene in the SDK7 examples catalogue and Teleport Hub.
 
 For any new fixture, first isolate the missing behavior and include a failure control on the same geometry. Check reachability, actual movement and clearance before timing. Use the same inputs and event order across applicable methods. Retain the report, fixture or seed, and client and backend versions. Keep initialization, bake, edit-to-valid-route and query costs separate. [Measurement workflow](performance.md#reproduce-and-retain-measurements)

@@ -45,7 +45,7 @@ Give each regression a fixture that proves the trigger occurred, then assert the
 
 | Fixture | What the test asserts |
 | --- | --- |
-| [Two timed lifts](../test/lift-transfer.test.ts) | A rider one tick late misses the first departure and can still arrive at the same time. With navcat and Detour, the test checks the order of boarding, riding, exiting and transferring, the rider's position inside each moving cabin, and which rider waits on the landing. A blocked landing selects either the ramp or a stationary safe stop. |
+| [Two timed lifts](../test/lift-transfer.test.ts) | A rider one tick late misses the first departure and can still arrive at the same time. With navcat and Detour, the test checks the order of boarding, riding, exiting and transferring, the rider's position at the midpoint of each ride, and which rider waits on the landing. Each sampled frame also checks support and capacity. A blocked landing selects either the ramp or a stationary safe stop. |
 | [Random bridge damage](../test/random-bridge.test.ts) | A generated hole cuts an intact route. All six bridge methods must reject their cached route and accept a supported detour for both actor sizes. Seeds that remove support at only the start or goal must skip the query, and repair must allow it again. |
 
 ```sh

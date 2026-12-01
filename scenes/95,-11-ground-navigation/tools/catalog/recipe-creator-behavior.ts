@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import type { Point, Surface } from '../../src/arena'
 import { bakeNavcatMesh, createNavcatNavigatorFromMesh, type Navigator } from '../../src/navigation'
 import { rootAnimationTravel } from '../../scripts/recipe-creator-behavior-model'
-import { bakeDetourMesh, createDetourNavigatorFromMesh } from '../../test/detour'
+import { bakeDetourMesh, createDetourNavigatorFromMesh } from '../../src/navmesh/detour-adapters'
 import {
   crossesClosedGate, getLocomotionPath, locomotionAsset, locomotionFloor, locomotionGoal, makeLocomotion,
   makeResumeController, resumeGeometry, resumeGoal, resumeStart

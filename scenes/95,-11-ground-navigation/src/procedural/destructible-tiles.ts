@@ -45,6 +45,9 @@ function tileGrid([x0, z0, x1, z1]: Rect) {
 
 function inputsFor(surfaces: readonly Surface[], tiles: readonly Tile[], padding: number): Bake {
   const { positions, indices } = toRecastGeometry(surfaces)
+  for (let y = 1; y < positions.length; y += 3) {
+    if (positions[y] !== 0) throw new RangeError('Destructible tile surfaces must use deck-local y = 0.')
+  }
   const inputs = tiles.map((tile) => ({ tile, indices: [] as number[] }))
   for (let i = 0; i < indices.length; i += 3) {
     const a = indices[i] * 3, b = indices[i + 1] * 3, c = indices[i + 2] * 3

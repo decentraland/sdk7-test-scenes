@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { OPPOSING_GROUPS, SCENARIOS, getSurfaces, type Point, type Scenario } from '../src/arena'
 import { NAVIGATION_BAKE } from '../src/navigation'
-import { bakeDetourMesh } from '../test/detour'
+import { bakeDetourMesh } from '../src/navmesh/bake-detour'
 
 export const REPLAN_START: Point = [12.5, 1.2, 5.4]
 export const REPLAN_GOAL: Point = [8, 3, 11.5]

@@ -243,7 +243,7 @@ const evidence = stockSmoke || fullEvidence ? {
 } : report
 await writeFile('.comparison/' + outputName + '.json', JSON.stringify(evidence, null, 2) + '\n')
 if (!verifyOnly) {
-  const performanceReport = renderPerformanceReport(report, measuredTrials, capturedAt, detourWasmHash)
+  const performanceReport = renderPerformanceReport(report, measuredTrials, capturedAt, detourWasmHash, revision)
   await writeFile('.comparison/' + (fullEvidence ? 'catalog-full-performance' : selectedId === undefined ? 'catalog-performance' : outputName) + '.md', performanceReport + '\n')
 }
 if (stockSmoke) console.log('Stock Node smoke: ' + report.length + '/' + manifest.length + ' cases run; ' +

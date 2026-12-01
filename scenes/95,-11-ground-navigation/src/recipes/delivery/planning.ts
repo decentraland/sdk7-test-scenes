@@ -1,7 +1,7 @@
-import { float, sym } from '../../../../96,-11-htn-planner/src/htn-planner/htn/atom'
-import { HTN_IR_VERSION, type BranchIR, type CondIR, type DomainIR, type ExprIR } from '../../../../96,-11-htn-planner/src/htn-planner/htn/ir'
-import { PlanRunner } from '../../../../96,-11-htn-planner/src/htn-planner/htn/planner'
-import { WorldState } from '../../../../96,-11-htn-planner/src/htn-planner/htn/world-state'
+import { float, sym } from '../../htn-planner/htn/atom'
+import { HTN_IR_VERSION, type BranchIR, type CondIR, type DomainIR, type ExprIR } from '../../htn-planner/htn/ir'
+import { PlanRunner } from '../../htn-planner/htn/planner'
+import { WorldState } from '../../htn-planner/htn/world-state'
 
 export type Method = 'upper-direct' | 'helper-door' | 'ramp-bypass' | 'lower-drop' | 'wait'
 export type Action = '!claim' | '!approach' | '!cross' | '!release' | '!walk-to-drop' | '!deliver' | '!wait'

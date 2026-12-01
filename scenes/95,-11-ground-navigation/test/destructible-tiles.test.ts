@@ -17,6 +17,13 @@ function slabs(rects: Rect[]) {
 }
 
 describe.each(['navcat', 'detour'] as const)('%s destruction tiles', (backend) => {
+  it('rejects surfaces outside the deck plane', async () => {
+    const [x0, z0, x1, z1] = bounds
+    const elevated = slabSurface({ x0, z0, x1, z1, y0: 3, y1: 3 })
+    await expect(openDestructibleRaster(backend, 'dirty', bounds, [elevated], .25))
+      .rejects.toThrow('deck-local y = 0')
+  })
+
   it('patches a local hole, agrees with a fresh bake, empties tiles and restores support', async () => {
     const radius = .25
     const intact = slabs([bounds])

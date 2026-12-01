@@ -4,8 +4,8 @@ import { Crowd, Detour, floodFillPruneNavMesh, getRandomSeed, NavMeshQuery, Raw,
 import { generateTiledNavMesh } from 'recast-navigation/generators'
 import type { Point } from '../../src/arena'
 import { toRecastGeometry } from '../../src/navigation'
-import { bakeDetourMesh } from '../../test/detour'
-import { readDetourWallSegments, supportsDetourWallSegments } from '../sdk-detour-probe/detour-wall-segments'
+import { bakeDetourMesh } from '../../src/navmesh/detour-adapters'
+import { readDetourWallSegments, supportsDetourWallSegments } from '../../src/navmesh/detour-wall-segments'
 import {
   ENGINE_BAKE, SNAP, SPILL_AREA, TILE_EDGE, type EngineFactory, type Policy, type RecipeCrowd
 } from '../../src/recipes/recipe-engine-types'

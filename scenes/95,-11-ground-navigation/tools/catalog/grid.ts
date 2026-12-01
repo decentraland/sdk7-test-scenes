@@ -4,7 +4,7 @@ import { PerformanceObserver } from 'node:perf_hooks'
 import { exportNavMesh, importNavMesh } from 'recast-navigation'
 import type { Point, Surface } from '../../src/arena'
 import { bakeNavcatMesh, createNavcatNavigatorFromMesh, NAVIGATION_BAKE, type Navigator, type Route } from '../../src/navigation'
-import { bakeDetourMesh, createDetourNavigatorFromMesh } from '../../test/detour'
+import { bakeDetourMesh, createDetourNavigatorFromMesh } from '../../src/navmesh/detour-adapters'
 import { CLUTTER_CELL, CLUTTER_GOAL, CLUTTER_RADIUS, CLUTTER_SPEED, CLUTTER_START, clutterMaps, clutterPoint,
   clutterOverlap, clutterTrace, routeThroughClutter } from './clutter'
 import { crosses, floor, outsideRect, pathLength, usingMesh } from './ground'

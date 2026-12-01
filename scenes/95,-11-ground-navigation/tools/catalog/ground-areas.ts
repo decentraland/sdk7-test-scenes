@@ -3,7 +3,7 @@ import { addOffMeshConnection, createDefaultQueryFilter, createFindNearestPolyRe
 import { NavMeshQuery, Raw, statusSucceed } from 'recast-navigation'
 import type { Point, Surface } from '../../src/arena'
 import { bakeNavcatMesh, createNavcatNavigatorFromMesh, type Route } from '../../src/navigation'
-import { bakeDetourMesh, createDetourNavigatorFromMesh } from '../../test/detour'
+import { bakeDetourMesh, createDetourNavigatorFromMesh } from '../../src/navmesh/detour-adapters'
 import type { AuthoredLink, TraversalBackend } from '../sdk-detour-probe/traversal-routing'
 import { crosses, floor, pathLength } from './ground'
 import { groundClearance, groundFollower, pointDistance, type GroundEdge } from './ground-motion'

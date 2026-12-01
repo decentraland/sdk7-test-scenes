@@ -7,7 +7,7 @@ import { exportNavMesh, importNavMesh, NavMeshQuery, Raw, UnsignedCharArray, sta
 import { generateTiledNavMesh as buildDetourTiles } from 'recast-navigation/generators'
 import type { Point, Surface } from '../../src/arena'
 import { createNavcatNavigatorFromMesh, toRecastGeometry, type Navigator } from '../../src/navigation'
-import { createDetourNavigatorFromMesh } from '../../test/detour'
+import { createDetourNavigatorFromMesh } from '../../src/navmesh/detour-adapters'
 import type { AuthoredLink, TraversalBackend } from '../sdk-detour-probe/traversal-routing'
 import { floor } from './ground'
 

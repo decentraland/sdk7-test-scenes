@@ -3,7 +3,7 @@ import { exportNavMesh, importNavMesh } from 'recast-navigation'
 import type { Point, Surface } from '../../src/arena'
 import { bakeNavcatMesh, createNavcatNavigatorFromMesh, NAVIGATION_BAKE, type Navigator } from '../../src/navigation'
 import type { TraversalRouter, TraversalShape, TraversalWalk } from '../../src/traversal/types'
-import { bakeDetourMesh, createDetourNavigatorFromMesh } from '../../test/detour'
+import { bakeDetourMesh, createDetourNavigatorFromMesh } from '../../src/navmesh/detour-adapters'
 
 export type TraversalBackend = 'navcat' | 'detour'
 export type AuthoredLink = { from: Point; to: Point; bidirectional?: boolean; flags?: number; area?: number; radius?: number }

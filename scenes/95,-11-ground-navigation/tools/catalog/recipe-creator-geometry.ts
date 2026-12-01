@@ -4,7 +4,7 @@ import {
   markerCases, mirroredRampCheck, MIRRORED_MODEL, parcelCheck, type GeometryNavigatorFactory
 } from '../../src/recipes/recipe-creator-geometry'
 import { makeNavcatRecipeNavigator, recipeBake } from '../../src/recipes/recipe-runtime-support'
-import { bakeDetourMesh, createDetourNavigatorFromMesh } from '../../test/detour'
+import { bakeDetourMesh, createDetourNavigatorFromMesh } from '../../src/navmesh/detour-adapters'
 import { check, type CatalogCase } from './types'
 
 const definitions = [

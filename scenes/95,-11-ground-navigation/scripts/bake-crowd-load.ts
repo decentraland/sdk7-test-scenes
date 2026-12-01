@@ -1,6 +1,6 @@
 import { exportNavMesh, init } from 'recast-navigation'
 import { bakeNavcatMesh } from '../src/navigation'
-import { bakeDetourMesh } from '../test/detour'
+import { bakeDetourMesh } from '../src/navmesh/bake-detour'
 import { crowdLoadSurfaces } from '../tools/sdk-detour-probe/crowd-load'
 import type { CrowdLoadData } from '../tools/sdk-detour-probe/crowd-load-backends'
 

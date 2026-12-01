@@ -1,6 +1,6 @@
 # Add ground navigation to an SDK7 scene
 
-Copy `src/navmesh` from this folder into your existing scene. The selected engine comes with the files it needs. The project needs its normal SDK7 dependencies. See [offline bake tools](tools/) for your own geometry.
+Copy `src/navmesh` from this folder into your existing scene. The selected engine comes with the files it needs. The project needs its normal SDK7 dependencies. The kit's `tools/README.md` covers baking your own geometry.
 
 To try the example, add the import and call inside your existing entry point.
 
@@ -18,7 +18,7 @@ Open the scene in Explorer. The yellow NPC should reach the marker on the upper 
 
 Copy `models/navmesh-example/` into your scene alongside `src/navmesh/`. Swap the import and call in your existing `main()` for `startGlbNavigationExample` from `./navmesh/examples/glb-starter`. The copy kit ships a mesh for this model, so you can run the example immediately.
 
-To swap in your own level, replace the model, update the `model`, `start`, `goal` and `isolated` fields in `src/navmesh/examples/glb-layout.ts`, then use the matching [offline tools](tools/) to regenerate `src/navmesh/examples/glb-mesh.ts`. The route goal uses the position of the walkable surface under the NPC's feet. Preview both the upper-floor arrival and the unreachable control after each geometry change.
+To swap in your own level, replace the model, update the `model`, `start`, `goal` and `isolated` fields in `src/navmesh/examples/glb-layout.ts`, then use the bake command from the kit's `tools/README.md` to regenerate `src/navmesh/examples/glb-mesh.ts`. The route goal uses the position of the walkable surface under the NPC's feet. Preview both the upper-floor arrival and the unreachable control after each geometry change.
 
 The starter loads `GltfContainer` at scene origin with physics on the invisible `_collider` meshes only. Put level translations, rotations and scales in the GLB hierarchy so the visible model, collision geometry, prepared mesh and NPC all share the same SDK scene frame. If your game already mounts its model with custom physics masks, use that container and connect your NPC to the runtime as shown below. Pass the matching physics node names explicitly when you bake.
 

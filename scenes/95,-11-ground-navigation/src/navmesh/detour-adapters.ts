@@ -1,13 +1,13 @@
 import { Crowd, type NavMesh } from 'recast-navigation'
-import { OPPOSING_GROUPS, type Surface } from '../src/arena'
-import type { CrowdRun, CrowdSettings } from '../src/crowd'
-import type { Navigator } from '../src/navmesh/types'
-import { bakeDetourMesh } from '../tools/navmesh/bake-detour'
+import { OPPOSING_GROUPS, type Surface } from '../arena'
+import type { CrowdRun, CrowdSettings } from '../crowd'
+import type { Navigator } from './types'
+import { bakeDetourMesh } from './bake-detour'
 
-import { createDetourNavigatorFromMesh, fromDetour, toDetour } from '../src/navmesh/detour-query'
-export { bakeDetourMesh } from '../tools/navmesh/bake-detour'
-export { createDetourNavigatorFromMesh } from '../src/navmesh/detour-query'
-export type { DetourQueryLimits } from '../src/navmesh/detour-query'
+import { createDetourNavigatorFromMesh, fromDetour, toDetour } from './detour-query'
+export { bakeDetourMesh } from './bake-detour'
+export { createDetourNavigatorFromMesh } from './detour-query'
+export type { DetourQueryLimits } from './detour-query'
 
 export function createDetourNavigator(surfaces: readonly Surface[]): Navigator & { dispose(): void } {
   return createDetourNavigatorFromMesh(bakeDetourMesh(surfaces))

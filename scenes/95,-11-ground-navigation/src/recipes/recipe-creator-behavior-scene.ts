@@ -6,7 +6,7 @@ import { Color4, Vector3 } from '@dcl/sdk/math'
 import { openExplorerUi, OpenExplorerUiResult } from '~system/RestrictedActions'
 import type { Point } from '../arena'
 import { bakeNavcatMesh, createNavcatNavigatorFromMesh } from '../navigation'
-import { createProbeWorld, requireCheck, until, type ProbeWorld } from '../../tools/sdk-detour-probe/sdk-collision-probes'
+import { createProbeWorld, requireCheck, until, type ProbeWorld } from '../sdk-collision-probes'
 import { distance, recipeBake } from './recipe-runtime-support'
 import {
   getLocomotionPath, locomotionAsset, locomotionFloor, locomotionGoal, locomotionStart, makeLocomotion,

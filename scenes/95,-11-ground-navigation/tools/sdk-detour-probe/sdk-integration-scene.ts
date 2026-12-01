@@ -10,7 +10,7 @@ import { actionableDoor, lateDoor } from '../catalog/ground-door'
 import { followPartial } from '../catalog/ground-partial'
 import manifest from '../catalog/manifest.json'
 import type { CatalogCase, CatalogResult } from '../catalog/types'
-import { awaitSurface, createProbeWorld, fromAbove, requireCheck, surfaceAt, until, type ProbeWorld } from './sdk-collision-probes'
+import { awaitSurface, createProbeWorld, fromAbove, requireCheck, surfaceAt, until, type ProbeWorld } from '../../src/sdk-collision-probes'
 import { createTraversalNavigator } from './traversal-routing'
 
 const teal = Color4.create(0.18, 0.65, 0.54, 1)

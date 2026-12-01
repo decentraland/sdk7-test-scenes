@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path'
 import { getSurfaces, SCENARIOS } from '../src/navmesh/examples/layout.ts'
 import { glbLayout } from '../src/navmesh/examples/glb-layout.ts'
 import { prepareMesh as prepareNavcat } from '../tools/navmesh/bake-navcat.ts'
-import { prepareMesh as prepareDetour } from '../tools/navmesh/bake-detour.ts'
+import { prepareMesh as prepareDetour } from '../src/navmesh/bake-detour.ts'
 import { makeExampleGlb } from '../tools/navmesh/example-glb.mjs'
 import { collectGlbSurfaces } from '../tools/navmesh/glb-surfaces.mjs'
 
@@ -16,6 +16,8 @@ const verify = process.argv.includes('--verify')
 const output = resolve('creator')
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
 const text = async (path) => (await readFile(path, 'utf8')).replace(/\r\n/g, '\n')
+const sceneUrl = 'https://github.com/decentraland/sdk7-test-scenes'
+const scenePath = 'scenes/95,-11-ground-navigation'
 const navcatRoot = await realpath('node_modules/navcat')
 const backends = [
   {
@@ -96,9 +98,10 @@ for (const backend of backends) {
   for (const [file, path] of Object.entries(backend.notices)) notices['licenses/' + file] = await text(path)
   const runtimeExports = name === 'detour' ? 'openNavigation, getPatchedDetour' : 'openNavigation'
   const runtime = await bundle('export { ' + runtimeExports + ' } from "./src/navmesh/' + name + '-runtime.ts"', 'browser', backend)
+  const bakeSource = name === 'detour' ? 'src/navmesh/bake-detour.ts' : 'tools/navmesh/bake-navcat.ts'
   const baker = await bundle(
-    'import { bakeCli } from "./tools/navmesh/bake-cli.ts"; import { prepareMesh } from "./tools/navmesh/bake-' +
-    name + '.ts"; await bakeCli(prepareMesh);',
+    'import { bakeCli } from "./tools/navmesh/bake-cli.ts"; import { prepareMesh } from "./' + bakeSource +
+    '"; await bakeCli(prepareMesh);',
     'node', backend,
   )
   const starter = await backend.prepare(getSurfaces(true))
@@ -134,8 +137,8 @@ for (const backend of backends) {
   }
   const manifest = {
     version: 2, backend: name,
-    source: 'https://github.com/decentraland/sdk7-test-scenes/tree/main/scenes/95,-11-ground-navigation',
-    ...(name === 'detour' && { detourWasmSha256, patch: '../../tools/catalog/patched-detour.patch' }),
+    source: sceneUrl + '/tree/main/' + scenePath,
+    ...(name === 'detour' && { detourWasmSha256, patch: sceneUrl + '/blob/main/' + scenePath + '/tools/catalog/patched-detour.patch' }),
     sources: backend.sources,
     files: Object.fromEntries(Object.entries(files).map(([file, data]) =>
       [file, { bytes: Buffer.byteLength(data), sha256: sha256(data), ...(typeof data === 'string' && { text: true }) }])),

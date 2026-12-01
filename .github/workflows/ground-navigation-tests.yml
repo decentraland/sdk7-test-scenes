@@ -6,12 +6,10 @@ on:
       - main
     paths:
       - 'scenes/95,-11-ground-navigation/**'
-      - 'scenes/96,-11-htn-planner/**'
       - '.github/workflows/ground-navigation-tests.yml'
   pull_request:
     paths:
       - 'scenes/95,-11-ground-navigation/**'
-      - 'scenes/96,-11-htn-planner/**'
       - '.github/workflows/ground-navigation-tests.yml'
   workflow_dispatch:
 
@@ -24,19 +22,41 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ./scenes/95,-11-ground-navigation
+        working-directory: ./.ground-navigation-ci/scenes/95,-11-ground-navigation
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
+
+      - name: Export the standalone scene
+        working-directory: .
+        shell: bash
+        run: |
+          mkdir .ground-navigation-ci
+          git -C . archive HEAD -- scenes/95,-11-ground-navigation | tar -xf - -C .ground-navigation-ci
 
       - name: Install locked dependencies
         run: corepack pnpm install --frozen-lockfile
 
+      - name: Test ground navigation from the clean export
+        run: corepack pnpm test
+
       - name: Type-check ground navigation
         run: corepack pnpm run types
 
-      - name: Test ground navigation
-        run: corepack pnpm test
+      - name: Build the standalone scene
+        run: corepack pnpm run build
+
+      - name: Test capture and evidence handling
+        run: corepack pnpm run test:capture
+
+      - name: Verify the creator documentation and recorded results
+        run: corepack pnpm run verify:handoff
+
+      - name: Build both creator kits
+        run: corepack pnpm run navmesh:check-kits
+
+      - name: Check that the generated kits match the source
+        run: corepack pnpm run navmesh:pack --verify

@@ -5,7 +5,7 @@ import { OPPOSING_GROUPS, getSurfaces, type Point, type Scenario } from '../src/
 import { evaluateArenaRoute } from '../src/arena-route-check'
 import { createCrowdObserver, createNavcatCrowd, type CrowdMetrics, type CrowdRun } from '../src/crowd'
 import { bakeNavcatMesh, createNavcatNavigatorFromMesh, type Navigator, type Route } from '../src/navigation'
-import { createDetourCrowd, createDetourNavigator } from '../test/detour'
+import { createDetourCrowd, createDetourNavigator } from '../src/navmesh/detour-adapters'
 import { COMPARISON_SCENARIOS, writeFixtures } from './fixtures'
 
 type TimedRoute = Route & { id: string; p95Ms: number }

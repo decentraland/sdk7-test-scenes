@@ -54,7 +54,7 @@ const entry = creatorRecipes
     "import type { CrowdLoadData } from '../../../tools/sdk-detour-probe/crowd-load-backends'\n" +
     'const data: CrowdLoadData = ' + JSON.stringify(await (await import('./bake-crowd-load')).bakeCrowdLoad()) + '\n' +
     'export function main() { runCrowdLoadScene(data) }\n'
-  : "import { runProbe } from '../../../tools/sdk-detour-probe/probe'\n" +
+  : "import { runProbe } from '../../../src/navmesh/detour-sdk-probe'\n" +
     'export function main() { runProbe() }\n'
 await writeFile(resolve(folder, 'src/index.ts'), entry)
 if (wallSegments && wasmModule) {

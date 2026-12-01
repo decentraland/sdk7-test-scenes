@@ -71,7 +71,7 @@ Each timed pair has one warm-up and five trials. The case clock includes fixture
 
 ### Refresh the saved benchmark
 
-Run `pnpm compare:catalog --full-evidence` and verify the generated JSON against the Explorer evidence. Copy `.comparison/catalog-full.json` and `.comparison/catalog-full-performance.md` together into [benchmarks/recorded](../benchmarks/recorded/). Run `pnpm verify:handoff` to check that the saved run and table match the case manifest and shipped Detour factory.
+Commit the benchmark inputs and implementation, then run `pnpm compare:catalog --full-evidence` from that clean checkout. Verify the generated JSON against the Explorer evidence. Copy `.comparison/catalog-full.json` and `.comparison/catalog-full-performance.md` together into [benchmarks/recorded](../benchmarks/recorded/) and commit them as measurement evidence. Run `pnpm verify:handoff` to check that the saved run and table agree on the measured source revision and match the case manifest and shipped Detour factory.
 
 ## Explorer evidence
 

@@ -3,7 +3,7 @@
   "backend": "detour",
   "source": "https://github.com/decentraland/sdk7-test-scenes/tree/main/scenes/95,-11-ground-navigation",
   "detourWasmSha256": "6220ab732e1984fcbf728d72384157d6a51512ba9bad3a7d41a5ab2e794610f2",
-  "patch": "../../tools/catalog/patched-detour.patch",
+  "patch": "https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/tools/catalog/patched-detour.patch",
   "sources": [
     {
       "name": "recast-navigation-js",
@@ -25,13 +25,13 @@
   ],
   "files": {
     "README.md": {
-      "bytes": 3882,
-      "sha256": "4750734f3555b6596b90bb64f1d77010e21d9676d1f61bc29ceb4a96103da2c6",
+      "bytes": 3900,
+      "sha256": "bdba0c6eebfc7f881a141500992dd1a1cba836e178d08daf70f2876d3e476334",
       "text": true
     },
     "src/navmesh/runtime.mjs": {
-      "bytes": 25521,
-      "sha256": "944a9e004db14e77810e37be1421a113f569bc7f68cbcfce4503bc5131375e59",
+      "bytes": 25561,
+      "sha256": "6e8cca7eba04b591608559d242b60259664deaad6b98e3a20468bee6a969ba85",
       "text": true
     },
     "src/navmesh/runtime.d.mts": {

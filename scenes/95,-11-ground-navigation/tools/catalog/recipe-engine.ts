@@ -3,7 +3,7 @@ import { buildEngineNavcat } from '../../src/recipes/recipe-engine-navcat'
 import type { EngineFactory } from '../../src/recipes/recipe-engine-types'
 import { type CatalogCase, check, unsupported } from './types'
 import { buildEngineDetour } from './recipe-engine-detour'
-import { supportsDetourWallSegments } from '../sdk-detour-probe/detour-wall-segments'
+import { supportsDetourWallSegments } from '../../src/navmesh/detour-wall-segments'
 
 export const engineRecipeCases: CatalogCase[] = engineRecipeDefinitions.map(({ caseId, variants, run }) => ({
   id: caseId,

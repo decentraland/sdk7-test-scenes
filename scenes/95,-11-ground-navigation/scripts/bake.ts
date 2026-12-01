@@ -2,7 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { exportNavMesh, init } from 'recast-navigation'
 import { getSurfaces } from '../src/arena'
 import { bakeNavcatMesh } from '../src/navigation'
-import { bakeDetourMesh } from '../test/detour'
+import { bakeDetourMesh } from '../src/navmesh/bake-detour'
 import { bakeRoom } from '../tools/navmesh/bake-procedural-room'
 import { writeBridgeModels } from './bake-bridge-models'
 

@@ -93,6 +93,10 @@ if (!performance.includes(report.capturedAt.slice(0, 10)) ||
     !performance.includes(report.environment.detourWasmSha256)) {
   failures.push('The performance table must match the saved catalogue date and Detour factory')
 }
+if (!/^[a-f0-9]{40}$/.test(report.revision?.commit ?? '') || report.revision.sceneDirty !== false ||
+    !performance.includes('Source checkout `' + report.revision.commit + '` (clean scene).')) {
+  failures.push('The saved catalogue and table must name the same clean source checkout')
+}
 for (const { id, title } of manifest.values()) {
   if (rows.get(id)?.title !== title || !performance.includes('| ' + id + ' ' + title.replace(/\|/g, '\\|') + ' |')) {
     failures.push(id + ' ' + title + ': missing in the saved catalogue or its performance table')

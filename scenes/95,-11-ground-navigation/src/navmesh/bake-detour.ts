@@ -1,8 +1,8 @@
 import { exportNavMesh, type OffMeshConnectionParams } from 'recast-navigation'
 import { generateSoloNavMesh } from 'recast-navigation/generators'
-import { initializeDetour } from '../../src/navmesh/detour-runtime'
-import { NAVIGATION_BAKE, toRecastGeometry, type NavigationBake } from '../../src/navmesh/geometry'
-import type { PreparedMesh, Surface } from '../../src/navmesh/types'
+import { initializeDetour } from './detour-runtime'
+import { NAVIGATION_BAKE, toRecastGeometry, type NavigationBake } from './geometry'
+import type { PreparedMesh, Surface } from './types'
 
 export function bakeDetourMesh(
   surfaces: readonly Surface[], bake: NavigationBake = NAVIGATION_BAKE, offMeshConnections?: OffMeshConnectionParams[]

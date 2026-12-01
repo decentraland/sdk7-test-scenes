@@ -2,7 +2,7 @@ import type { NavMesh } from 'navcat'
 import { importNavMesh } from 'recast-navigation'
 import { createNavcatCrowd, type CrowdSettings } from '../../src/crowd'
 import { createNavcatNavigatorFromMesh } from '../../src/navigation'
-import { createDetourCrowdFromMesh, createDetourNavigatorFromMesh } from '../../test/detour'
+import { createDetourCrowdFromMesh, createDetourNavigatorFromMesh } from '../../src/navmesh/detour-adapters'
 
 export type CrowdLoadData = {
   navcat: { open: NavMesh; closed: NavMesh }

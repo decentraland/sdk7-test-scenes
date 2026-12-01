@@ -1,6 +1,6 @@
 import { Detour, importNavMesh, init, NavMeshQuery, Raw, statusDetail, statusSucceed } from 'recast-navigation'
-import { findDetourSlicedPath, supportsDetourSlicedPath } from '../../tools/sdk-detour-probe/detour-sliced-path'
-import { readDetourWallSegments, supportsDetourWallSegments } from '../../tools/sdk-detour-probe/detour-wall-segments'
+import { findDetourSlicedPath, supportsDetourSlicedPath } from './detour-sliced-path'
+import { readDetourWallSegments, supportsDetourWallSegments } from './detour-wall-segments'
 import { createDetourNavigatorFromMesh, findDetourEndpoint, fromDetour } from './detour-query'
 import type { OpenNavigation, Point, PreparedMesh } from './types'
 

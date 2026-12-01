@@ -21,15 +21,24 @@ export function findDetourEndpoint(query: NavMeshQuery, point: Point) {
     : undefined
 }
 
-// Takes ownership of the mesh, including releasing it on dispose().
 export type DetourQueryLimits = { maxNodes?: number; maxPathPolys?: number; maxStraightPathPoints?: number }
 
+// On success the navigator owns the mesh and releases it on dispose().
 export function createDetourNavigatorFromMesh(
   mesh: NavMesh, configure?: (filter: NavMeshQuery['defaultFilter']) => void, limits: DetourQueryLimits = {}
 ): Navigator & { dispose(): void } {
   const query = new NavMeshQuery(mesh, { maxNodes: limits.maxNodes })
+  const releaseQuery = () => {
+    Raw.destroy(query.defaultFilter.raw)
+    query.destroy()
+  }
+  try {
+    configure?.(query.defaultFilter)
+  } catch (error) {
+    releaseQuery()
+    throw error
+  }
   let disposed = false
-  configure?.(query.defaultFilter)
 
   return {
     route(start, goal) {
@@ -76,8 +85,7 @@ export function createDetourNavigatorFromMesh(
     dispose() {
       if (disposed) return
       disposed = true
-      Raw.destroy(query.defaultFilter.raw)
-      query.destroy()
+      releaseQuery()
       mesh.destroy()
     },
   }

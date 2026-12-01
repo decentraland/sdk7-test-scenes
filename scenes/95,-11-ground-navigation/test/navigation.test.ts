@@ -1,12 +1,36 @@
-import { init } from 'recast-navigation'
-import { afterAll, beforeAll, describe, expect, test } from 'vitest'
+import { init, NavMeshQuery, Raw } from 'recast-navigation'
+import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest'
 import { SCENARIOS, getSurfaces, type Point } from '../src/arena'
 import {
   bakeNavcatMesh,
   createNavcatNavigatorFromMesh,
   type Navigator,
 } from '../src/navigation'
-import { createDetourNavigator } from './detour'
+import { createDetourNavigator } from '../src/navmesh/detour-adapters'
+import { bakeDetourMesh } from '../src/navmesh/bake-detour'
+import { createDetourNavigatorFromMesh } from '../src/navmesh/detour-query'
+
+test('Detour releases the query and filter when configuration fails', async () => {
+  await init()
+  const mesh = bakeDetourMesh(getSurfaces(true))
+  const destroyQuery = vi.spyOn(NavMeshQuery.prototype, 'destroy')
+  const destroyFilter = vi.spyOn(Raw, 'destroy')
+  const failure = new Error('Rejected filter configuration')
+  let filter: Parameters<typeof Raw.destroy>[0]
+  try {
+    expect(() => createDetourNavigatorFromMesh(mesh, (queryFilter) => {
+      filter = queryFilter.raw
+      throw failure
+    })).toThrow(failure)
+    expect(destroyFilter).toHaveBeenCalledWith(filter!)
+    expect(destroyQuery).toHaveBeenCalledOnce()
+    expect(mesh.getMaxTiles()).toBeGreaterThan(0)
+  } finally {
+    destroyFilter.mockRestore()
+    destroyQuery.mockRestore()
+    mesh.destroy()
+  }
+})
 
 const backends = [
   {

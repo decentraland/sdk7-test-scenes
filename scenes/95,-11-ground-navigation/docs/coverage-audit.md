@@ -34,6 +34,6 @@ The [future fixture list](future-work.md#new-gameplay-and-stress-fixtures) recor
 
 ## HTN and HFSM integration
 
-The lab's **Helper door delivery** recipe uses the sibling HTN runtime to choose a method and goal. The HFSM owns approaching, claiming, waiting, crossing, releasing and recovering. An action activation can consume one complete route for its current goal and snapshot. The delivery checks goal XYZ and deck at arrival. [Delivery controller](htn-delivery.md) · [Sibling HTN examples](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/96,-11-htn-planner/docs/htn-examples-catalog.md)
+The lab's **Helper door delivery** recipe uses the bundled HTN runtime to choose a method and goal. The HFSM owns approaching, claiming, waiting, crossing, releasing and recovering. An action activation can consume one complete route for its current goal and snapshot. The delivery checks goal XYZ and deck at arrival. [Delivery controller](htn-delivery.md) · [HTN examples](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/96,-11-htn-planner/docs/htn-examples-catalog.md)
 
 See [HTN and HFSM extensions](future-work.md#htn-and-hfsm-extensions) for extra controls for safe resumption, stale results and claim cleanup. [HTN host lifecycle](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/96,-11-htn-planner/src/htn-planner/npc/README.md)

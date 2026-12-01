@@ -18,8 +18,8 @@
   ],
   "files": {
     "README.md": {
-      "bytes": 2822,
-      "sha256": "f92c2ed7d6faeb7300d938658476b64a473b93e920a6e67d6ab7785f03ff66a3",
+      "bytes": 2840,
+      "sha256": "8fbabab6f0b36949ed2ce7693008702a6cb422d99f7c0c920f728e233acf75d8",
       "text": true
     },
     "src/navmesh/runtime.mjs": {

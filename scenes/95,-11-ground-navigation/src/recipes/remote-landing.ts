@@ -1,6 +1,6 @@
 import { ColliderLayer, engine, PlayerIdentityData, TextShape, Transform } from '@dcl/sdk/ecs'
 import { Color4, Vector3 } from '@dcl/sdk/math'
-import { createProbeWorld, fromAbove, requireCheck, type ProbeWorld } from '../../tools/sdk-detour-probe/sdk-collision-probes'
+import { createProbeWorld, fromAbove, requireCheck, type ProbeWorld } from '../sdk-collision-probes'
 import type { LiveRecipe } from './types'
 
 const v = Vector3.create

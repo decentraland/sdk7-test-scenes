@@ -268,7 +268,7 @@ export function mountGroundLab() {
     if (probeRunning) return
     probeRunning = true
     TextShape.getMutable(probeBoard).text = 'Loading Detour WASM…'
-    void import('../tools/sdk-detour-probe/probe')
+    void import('./navmesh/detour-sdk-probe')
       .then(({ runProbe }) => {
         if (disposed) return
         cancelProbe = runProbe(({ message, finished }) => {

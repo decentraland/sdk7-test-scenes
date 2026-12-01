@@ -17,7 +17,7 @@ Open **Traversal tests → Helper door delivery**. Choose **navcat** or **detour
 
 | Layer | Takes | Returns |
 | --- | --- | --- |
-| HTN | Reachable alternatives, route costs and helper availability. The door estimate includes the helper's dispatch and approach. | A method and a sequence of primitives. The sibling SDK7 HTN library's `PlanRunner` decomposes the domain. |
+| HTN | Reachable alternatives, route costs and helper availability. The door estimate includes the helper's dispatch and approach. | A method and a sequence of primitives. The bundled HTN runtime's `PlanRunner` decomposes the domain. |
 | HFSM | The active primitive, movement results, reservations and cancellation. | A nested movement, transfer, recovery or terminal state. It defines when movement and the door reservation can be handed off. |
 | Navmesh | Current floor, origin, XYZ target, and the clear or obstructed floor snapshot. | A complete floor route with cost, a partial prefix with its reached length and reason, or an unreachable result with a reason. The authored crossing owns the transition between floors. |
 
@@ -33,9 +33,9 @@ The delivery executor requires a complete route to start moving. The compact car
 
 ## Adapt the recipe
 
-Start with the [navmesh creator kits](../README.md#choose-and-copy-a-navigation-kit) and the [HTN copy instructions](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/96,-11-htn-planner/src/htn-planner/README.md). Copy the `src/recipes/delivery` folder and mount `helperDeliveryTest` in your own menu, or copy `planning.ts` and `run.ts` and supply your own map and visual adapter. In a standalone project, point the imports in `planning.ts` at your local `src/htn-planner/htn` directory. Keep the planner's license notices with the bundled scene. The lab bundles the pure planner directly from the sibling source in the repository.
+Copy `src/htn-planner` with its two notices and `src/recipes/delivery` into the same paths in your project. Mount `helperDeliveryTest` in your menu, or adapt `planning.ts` and `run.ts` to your own map and visuals. Use the full HTN example when you need its compiler, domain authoring or debugger. [Bundled HTN runtime and source revision](../src/htn-planner/README.md) · [HTN authoring kit](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/96,-11-htn-planner/src/htn-planner/README.md)
 
-To keep the example map and visuals, retain the imported support files. The example uses `src/recipes/types.ts`, `src/navigation.ts`, the navmesh runtime, the Detour baker in `tools/navmesh/bake-detour.ts`, and the slab, clearance and follower helpers in `src/procedural`. To use a map you already have, supply the same floor-local `route` contract and replace the fixture's portal data.
+To keep the example map and visuals, retain the imported support files. The example uses `src/recipes/types.ts`, `src/navigation.ts`, the navmesh runtime and baker, and the slab, clearance and follower helpers in `src/procedural`. To use a map you already have, supply the same floor-local `route` contract and replace the fixture's portal data. [Navigation creator kits](../README.md#choose-and-copy-a-navigation-kit) · [Detour baker](../src/navmesh/bake-detour.ts)
 
 Replace the two floor snapshots, portal waypoints, switch and drop locations in `map.ts`. Keep the floor in the address of each goal. Use the box change as the template for replacing a corridor. Use the helper change as the template for updating an availability fact and replacing a plan. [Changing passages](procedural.md#use-these-recipes-in-your-generator) · [Timed transitions](procedural.md#timed-transfer-between-two-lifts)
 

@@ -3,7 +3,7 @@ import { expect, test } from 'vitest'
 import { getSurfaces, OPPOSING_GROUPS } from '../src/arena'
 import { createCrowdObserver, createNavcatCrowd, type CrowdRun } from '../src/crowd'
 import { bakeNavcatMesh } from '../src/navigation'
-import { createDetourCrowd } from './detour'
+import { createDetourCrowd } from '../src/navmesh/detour-adapters'
 
 test.each(['navcat', 'detour'])('%s resolves six opposing agents on the upper deck', async (backend) => {
   const surfaces = getSurfaces(true)

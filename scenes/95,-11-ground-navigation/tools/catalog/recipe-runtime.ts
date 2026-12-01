@@ -3,7 +3,7 @@ import { withinSnap } from '../../src/navigation'
 import { recipeRuntimeDefinitions } from '../../src/recipes/recipe-runtime'
 import { makeNavcatRecipeNavigator, recipeBake, type RecipeNavigatorFactory } from '../../src/recipes/recipe-runtime-support'
 import { createTraversalSimulation } from '../../src/traversal/simulation'
-import { bakeDetourMesh, createDetourNavigatorFromMesh } from '../../test/detour'
+import { bakeDetourMesh, createDetourNavigatorFromMesh } from '../../src/navmesh/detour-adapters'
 import { detourPoint } from './native-tiles'
 import { check, type CatalogCase } from './types'
 
