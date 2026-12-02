@@ -47,13 +47,16 @@ export const glbRoundTest: LiveRecipe = {
       root = undefined
     }
 
-    function addPlaced({ translation, rotation, scale }: Placement, parent?: Entity) {
+    function addPlaced(
+      { translation = [0, 0, 0], rotation = [0, 0, 0, 1], scale = [1, 1, 1] }: Placement,
+      parent = engine.RootEntity
+    ) {
       const entity = engine.addEntity()
       Transform.create(entity, {
         parent,
-        position: translation && vec(translation),
-        rotation: rotation && Quaternion.create(...rotation),
-        scale: scale && vec(scale)
+        position: vec(translation),
+        rotation: Quaternion.create(...rotation),
+        scale: vec(scale)
       })
       return entity
     }
