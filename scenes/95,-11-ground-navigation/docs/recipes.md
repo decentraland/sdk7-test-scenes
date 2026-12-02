@@ -479,7 +479,7 @@ Tag queued work with goal and mesh revisions, give urgent requests a bounded quo
 
 #### Bake navigation from a box blockout
 
-Start with the copy kit's synthetic floor, doorway, rail and thin wall. Bake the same boxes your controller uses, check the routes with the kit CLI, then verify the swept NPC body while following them on your server. [Box blockout and authoritative movement recipe](blockout-navigation.md)
+Start with the copy kit's synthetic floor, doorway, rail and thin wall. Bake the same boxes your controller uses and check the routes with the kit CLI. Run the Multiplayer Server recipe to see a swept NPC body reject a closing door and report the failure to HTN. [Box blockout](blockout-navigation.md) · [Multiplayer Server recipe](authoritative-navigation.md)
 
 <a id="recipe-bake-freshness"></a>
 #### RECIPE-BAKE-FRESHNESS Refresh a bake after editing a GLB in place

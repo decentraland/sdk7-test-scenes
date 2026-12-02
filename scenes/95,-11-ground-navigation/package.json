@@ -15,6 +15,8 @@
     "navmesh:check-kits": "node scripts/check-navmesh-kits.mjs",
     "compare:fixtures": "tsx scripts/export-fixtures.ts",
     "compare:blockout": "node scripts/compare-blockout.mjs",
+    "demo:authoritative": "tsx scripts/demo-authoritative-navigation.ts",
+    "preview:prepare-authoritative": "tsx scripts/prepare-authoritative-navigation.ts",
     "compare:procedural": "tsx scripts/compare-procedural.ts",
     "compare:procedural-native": "tsx scripts/compare-procedural-native.ts",
     "compare:planar-width": "tsx scripts/compare-planar-width.ts",

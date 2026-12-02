@@ -82,4 +82,4 @@ The copied kits ran the same five queries on Node 24.22.1, Windows x64, Intel Co
 3. Advance the authoritative NPC with the same collider rules used during the bake. Sweep each movement step, check floor support, and confirm the intended arrival before reporting success. Discard a route if the goal or geometry changes. Replicate the accepted position and state to clients.
 4. Log raw start and goal XYZ, route status and final waypoint, the blocking reason or floor match, and actual arrival. Replay the doorway, rail, wall-tip and raised-goal controls in the server with the real controller before repeating them on the target Explorer build.
 
-The creator-supplied evidence covers the navcat kit in offline bakes and headless authoritative-server logs. The server implementation and live Explorer behavior require separate verification.
+The [runnable Multiplayer Server recipe](authoritative-navigation.md) uses this synthetic blockout to connect `!move_to`, the navcat kit, a swept body and HTN recovery. Adapt the sweep to your game's controller and verify synchronization on the target Explorer build.
