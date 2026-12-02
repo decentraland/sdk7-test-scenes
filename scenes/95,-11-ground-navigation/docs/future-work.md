@@ -29,6 +29,8 @@ Use the [recorded fixtures](../benchmarks/recorded/fixtures/) to check a native 
 
 These are proposed extensions. Each starts from a fixture already in the lab and identifies the additional behavior to verify.
 
+Use the [creator scenarios](creator-scenarios.md) for the implemented shelter, role stability and seeded arrival checks.
+
 | New fixture | Where to start and what to prove |
 | --- | --- |
 | Generated maps with 16, 64 and 256 rooms | Extend [procedural floors](procedural.md#layouts-and-search) with mixed templates and simultaneous edits across floors. Include a cheaper shortcut opening off the current route and a closure on it. Match a current-cost Dijkstra oracle and report query p95, visited nodes, edit spikes and retained bytes. |

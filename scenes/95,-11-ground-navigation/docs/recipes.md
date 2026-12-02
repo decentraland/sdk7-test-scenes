@@ -287,6 +287,8 @@ Use the planner to propose walkable alternatives, then apply an exposure rule al
 
 **Reproduce.** `pnpm compare:catalog --case=RECIPE-CONCEALED`. Compare covered, unobserved and no-cover variants. The controller evaluates geometric visibility along the candidate paths.
 
+For choosing the destination itself, run **Choose a reachable shelter** under **Traversal tests**. It compares nearest-point selection with complete-route checks, exclusive claims and revalidation after a shelter closes. [Shelter walkthrough and measurements](creator-scenarios.md#choose-a-reachable-shelter)
+
 **Source.** [recipe-gameplay.ts](../src/recipes/recipe-gameplay.ts) · [recipe-gameplay-routes.ts](../src/recipes/recipe-gameplay-routes.ts) · [recipe-gameplay.ts](../tools/catalog/recipe-gameplay.ts)
 
 <a id="recipe-conveyor"></a>

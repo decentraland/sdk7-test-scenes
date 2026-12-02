@@ -1,7 +1,7 @@
 import createGraph from 'ngraph.graph'
 import { aStar } from 'ngraph.path'
 import type { Point } from '../../navmesh/types'
-import { blocksBody, canSweep, horizontalDistance, type Blockout, type Box } from './movement'
+import { blocksBody, boxBounds, canSweep, horizontalDistance, type Blockout, type Box } from './movement'
 
 const cellSize = 0.25
 const margin = 1.5
@@ -19,9 +19,11 @@ export function findGridRepair(layout: Blockout, obstacles: readonly Box[], from
   const highX = Math.min(floor.max[0] - radius, Math.max(from[0], goal[0]) + margin)
   const lowZ = Math.max(floor.min[1] + radius, Math.min(from[2], goal[2]) - margin)
   const highZ = Math.min(floor.max[1] - radius, Math.max(from[2], goal[2]) + margin)
-  const boxes = obstacles.filter((box) => blocksBody(layout, box) &&
-    box.min[0] - radius <= highX && box.max[0] + radius >= lowX &&
-    box.min[2] - radius <= highZ && box.max[2] + radius >= lowZ)
+  const boxes = obstacles.filter((box) => {
+    if (!blocksBody(layout, box)) return false
+    const [x0, z0, x1, z1] = boxBounds(box)
+    return x0 - radius <= highX && x1 + radius >= lowX && z0 - radius <= highZ && z1 + radius >= lowZ
+  })
   if (boxes.length > maxBoxes) return
 
   const graph = createGraph<Point, number>()

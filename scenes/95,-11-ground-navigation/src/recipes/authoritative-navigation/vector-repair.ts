@@ -1,5 +1,5 @@
 import type { Point } from '../../navmesh/types'
-import { blocksBody, canSweep, horizontalDistance, type Blockout, type Box } from './movement'
+import { blocksBody, boxBounds, canSweep, horizontalDistance, rotateAboutBox, type Blockout, type Box } from './movement'
 
 const maxDistance = 8
 const detourMargin = 2
@@ -45,9 +45,10 @@ export function findVectorRepair(layout: Blockout, obstacles: readonly Box[], fr
   const padding = radius + 0.001
   const local: { footprint: Footprint; box: Box }[] = []
   for (const box of obstacles) {
+    const [x0, z0, x1, z1] = boxBounds(box)
     const footprint = { minX: box.min[0], minZ: box.min[2], maxX: box.max[0], maxZ: box.max[2] }
-    if (footprint.minX > maxX + padding || footprint.maxX < minX - padding ||
-        footprint.minZ > maxZ + padding || footprint.maxZ < minZ - padding || !blocksBody(layout, box)) continue
+    if (x0 > maxX + padding || x1 < minX - padding || z0 > maxZ + padding || z1 < minZ - padding ||
+        !blocksBody(layout, box)) continue
     local.push({ footprint, box })
     if (local.length > maxLocalBoxes) return
   }
@@ -61,7 +62,11 @@ export function findVectorRepair(layout: Blockout, obstacles: readonly Box[], fr
   const seen = new Set(points.map((point) => point.join(',')))
   const candidates: Point[] = [[minX, floor.y, minZ], [minX, floor.y, maxZ],
     [maxX, floor.y, minZ], [maxX, floor.y, maxZ]]
-  for (const { footprint } of local) candidates.push(...cornerCandidates(footprint, floor.y, padding))
+  for (const { footprint, box } of local) {
+    const corners = cornerCandidates(footprint, floor.y, padding)
+    const yaw = box.yaw
+    candidates.push(...(yaw ? corners.map((corner) => rotateAboutBox(corner, box, yaw)) : corners))
+  }
   for (const point of candidates) {
     const key = point.join(',')
     if (!seen.has(key) && inside(point) && visible(point, point)) {

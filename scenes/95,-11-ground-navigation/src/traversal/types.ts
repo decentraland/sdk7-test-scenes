@@ -4,6 +4,7 @@ export type TraversalShape = {
   id: string
   center: Point
   size: Point
+  yawDegrees?: number
   kind: 'surface' | 'obstacle' | 'target' | 'guide'
 }
 

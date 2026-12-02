@@ -1,8 +1,11 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { exportNavMesh, init } from 'recast-navigation'
 import { getSurfaces } from '../src/arena'
-import { bakeNavcatMesh } from '../src/navigation'
+import { bakeNavcatMesh, NAVIGATION_BAKE } from '../src/navigation'
 import { bakeDetourMesh } from '../src/navmesh/bake-detour'
+import { sweepLayout } from '../src/recipes/authoritative-navigation/route-sweep'
+import blockout from '../tools/navmesh/blockout.json'
+import { collectBlockoutSurfaces } from '../tools/navmesh/blockout-surfaces.mjs'
 import { bakeRoom } from '../tools/navmesh/bake-procedural-room'
 import { writeBridgeModels } from './bake-bridge-models'
 
@@ -26,6 +29,13 @@ async function main() {
     "const meshes: { open: NavMesh; closed: NavMesh } = " + JSON.stringify(meshes) +
     '\n\nexport default meshes\n'
   await writeFile(new URL('meshes.ts', output), source)
+  const scenarios = { blockout, sweep: sweepLayout }
+  const creatorMeshes = Object.fromEntries(Object.entries(scenarios).map(([name, layout]) => {
+    const { surfaces, settings } = collectBlockoutSurfaces(layout)
+    return [name, bakeNavcatMesh(surfaces, { ...NAVIGATION_BAKE, ...settings })]
+  }))
+  await writeFile(new URL('creator-scenario-meshes.ts', output), "import type { NavMesh } from 'navcat'\n\n" +
+    'const meshes: Record<\'blockout\' | \'sweep\', NavMesh> = ' + JSON.stringify(creatorMeshes) + '\nexport default meshes\n')
   const rooms = { scout: bakeRoom('scout'), heavy: bakeRoom('heavy') }
   await writeFile(new URL('procedural-rooms.ts', output), "import type { PreparedRooms } from '../procedural/navigation'\n\n" +
     'const rooms: PreparedRooms = ' + JSON.stringify(rooms) + '\n\nexport default rooms\n')

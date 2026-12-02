@@ -12,6 +12,7 @@ import { creatorBehaviorLiveRecipes } from './recipes/recipe-creator-behavior-sc
 import { creatorGeometryRecipes } from './recipes/recipe-creator-geometry'
 import { creatorGeometryLiveRecipes } from './recipes/recipe-creator-geometry-scene'
 import { creatorOpsRecipes } from './recipes/recipe-creator-ops'
+import { creatorScenarioReplays } from './recipes/creator-scenario-replays'
 import { engineRecipeScenarios } from './recipes/recipe-engine'
 import { gameplayRecipeScenarios } from './recipes/recipe-gameplay'
 import { recipeRuntimeScenarios } from './recipes/recipe-runtime'
@@ -21,7 +22,7 @@ import { mountTraversalPlayground } from './traversal/playground'
 import { TRAVERSAL_SCENARIOS } from './traversal/registry'
 
 export function mountNavigationLab(playbackRate = 1) {
-  return mountTraversalPlayground(TRAVERSAL_SCENARIOS, mountGroundLab, [
+  return mountTraversalPlayground([...creatorScenarioReplays, ...TRAVERSAL_SCENARIOS], mountGroundLab, [
     {
       id: 'authoring', label: 'SDK7 authoring', simulations: creatorGeometryRecipes,
       live: [...authoringLiveRecipes, ...creatorGeometryLiveRecipes, ...creatorBehaviorLiveRecipes]
