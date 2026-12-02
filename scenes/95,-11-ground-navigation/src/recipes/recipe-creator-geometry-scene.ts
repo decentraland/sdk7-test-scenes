@@ -5,8 +5,9 @@ import { createProbeWorld, requireCheck, until, type ProbeWorld } from '../sdk-c
 import { distance, makeNavcatRecipeNavigator, playback, STANDING } from './recipe-runtime-support'
 import {
   markerPath, mirroredRampAsset, mirroredRampCheck, MIRRORED_MODEL, PATROL_GROUP_MOVE, PATROL_MARKERS, rampStations,
-  RAMP_PARENT, RAMP_YAW, transformPosition
+  RAMP_PARENT, RAMP_YAW
 } from './recipe-creator-geometry'
+import { transformPosition } from '../navmesh/surface-transform'
 import type { LiveRecipe, LiveRecipeResult } from './types'
 
 type SceneProbe = (world: ProbeWorld) => Generator<void, LiveRecipeResult>

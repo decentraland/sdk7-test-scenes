@@ -1,14 +1,13 @@
 import { getSurfaces, type Point, type Surface } from '../arena'
 import type { Navigator } from '../navigation'
+import { transformPosition, type Placement } from '../navmesh/surface-transform'
 import type { TraversalScenario, TraversalShape } from '../traversal/types'
 import { FLOOR, RADIUS, STANDING, distance, makeNavcatRecipeNavigator, marker, playback, slab } from './recipe-runtime-support'
 
 export const MIRRORED_MODEL = 'models/recipe-creator-geometry/mirrored-ramp.glb'
 export const RAMP_PARENT: Point = [6, 0.2, 10]
 export const RAMP_YAW = 90
-type Rotation = readonly [number, number, number, number]
-type Transform = { translation?: Point; rotation?: Rotation; scale?: Point }
-export type RampNode = Transform & { children?: readonly number[]; mesh?: number }
+export type RampNode = Placement & { children?: readonly number[]; mesh?: number }
 type RampAsset = { geometry: Surface; nodes: readonly RampNode[]; roots: readonly number[] }
 export type GeometryNavigator = Navigator & { dispose?(): void }
 export type GeometryNavigatorFactory = (surfaces: readonly Surface[]) => GeometryNavigator
@@ -24,19 +23,6 @@ export const mirroredRampAsset: RampAsset = {
     { translation: [-4, 0, 1], scale: [-1, 1, 1], mesh: 0 },
     { translation: [4.5, 0.25, -1], scale: [-1, 1, -1], mesh: 0 }
   ]
-}
-
-function rotate([x, y, z]: Point, [qx, qy, qz, qw]: Rotation): Point {
-  const tx = 2 * (qy * z - qz * y)
-  const ty = 2 * (qz * x - qx * z)
-  const tz = 2 * (qx * y - qy * x)
-  return [x + qw * tx + qy * tz - qz * ty, y + qw * ty + qz * tx - qx * tz, z + qw * tz + qx * ty - qy * tx]
-}
-
-export function transformPosition(point: Point, transform: Transform): Point {
-  const { scale = [1, 1, 1], translation = [0, 0, 0], rotation = [0, 0, 0, 1] } = transform
-  const [x, y, z] = rotate([point[0] * scale[0], point[1] * scale[1], point[2] * scale[2]], rotation)
-  return [x + translation[0], y + translation[1], z + translation[2]]
 }
 
 function mirroredSurfaces(asset: RampAsset, winding: 'correct' | 'ignore-reflection' | 'always-reflect') {

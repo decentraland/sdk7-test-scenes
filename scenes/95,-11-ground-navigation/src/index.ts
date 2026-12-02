@@ -1,6 +1,7 @@
 import { mountGroundLab } from './ground-lab'
 import { twoFloorTests } from './navmesh/examples/live-comparison'
 import { proceduralRoundTest } from './procedural/scene'
+import { glbRoundTest } from './procedural/glb-round-scene'
 import { planarWidthTest } from './procedural/planar-width-scene'
 import { coupledTopologyTest } from './procedural/coupled-scene'
 import { liftTransferTest } from './procedural/lift-transfer-scene'
@@ -30,7 +31,7 @@ export function mountNavigationLab(playbackRate = 1) {
     { id: 'gameplay', label: 'Gameplay', simulations: [...recipeRuntimeScenarios, ...gameplayRecipeScenarios] },
     { id: 'navigation-apis', label: 'Navigation APIs', simulations: engineRecipeScenarios },
     { id: 'runtime-operations', label: 'Runtime operations', simulations: creatorOpsRecipes }
-  ], playbackRate, [proceduralRoundTest, remoteLandingTest, helperDeliveryTest, ...twoFloorTests, nativeReferenceTest, planarWidthTest, coupledTopologyTest, liftTransferTest, destructibleBridgeTest, randomBridgeTest])
+  ], playbackRate, [proceduralRoundTest, glbRoundTest, remoteLandingTest, helperDeliveryTest, ...twoFloorTests, nativeReferenceTest, planarWidthTest, coupledTopologyTest, liftTransferTest, destructibleBridgeTest, randomBridgeTest])
 }
 
 export function main() {

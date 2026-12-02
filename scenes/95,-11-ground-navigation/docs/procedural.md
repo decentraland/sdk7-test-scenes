@@ -42,6 +42,47 @@ The fixture uses four fixed layouts built from one room template and applies one
 | Cached navcat tile columns | Keep static heightfields for columns covering known edits. Rebuild edits from the retained fields and publish the completed column batch together. | A second edit supersedes a pending one. One floor disappears and another stays walkable. Initial cache construction and peak publish cost are both measured. [Retained tile implementation](../src/procedural/retained-tiles.ts) |
 | Cell graph | Build passable cells per floor with conservative clearance and explicit transitions. Rebuild connectivity when blocked cells change. | No diagonal corner cuts, valid floor ID and an alternate route through a narrow corridor. [Cell graph and portal routing](../src/procedural/routes.ts) |
 
+## Spawn, move or remove GLBs at runtime
+
+Creating a `GltfContainer` loads a model and its configured colliders in Explorer. The navigation bake gets its geometry from the scene's own input data. Pass updated geometry or obstacle state to navigation when a placement changes where an NPC can walk. For example, a chair at `(10, 0, 10)` needs its blocker at that location. Baking the chair's model-local triangles by themselves places the blocker near the model origin. [SDK7 model and transform components](https://docs.decentraland.org/contributor/scene-runtime/basic-components)
+
+For a round that puts known buildings in different places:
+
+1. Extract the relevant collider triangles once per asset with `glb-surfaces.mjs` from either kit. Keep them as a model-local template in SDK axes. Include floors, stairs and ramps that NPCs should walk on, as well as walls that should block them.
+2. Generate one layout containing each asset and its position, rotation and scale. Use it to spawn the SDK entities and to place copies of their navigation templates. Compose the SDK parent and entity transforms into a scene-local matrix. The extractor already applies the transforms inside the GLB and converts to SDK axes. Reverse triangle winding if the additional SDK placement has a negative determinant. [Mirrored ramp check](recipes.md#recipe-mirrored-glb)
+3. Combine the placed triangles with static ground and bake once before releasing NPCs. Validate a route between required points, such as a spawn and an objective, and a route to a disconnected control. For reusable room shapes with rigid placement and fixed entrances, pre-bake per NPC profile and build the portal graph from the generated layout. If a placement changes room scale, validate a scale-specific bake or bake the transformed triangles so that NPC clearance stays in scene units.
+
+| What changed | Update to use |
+| --- | --- |
+| Decorative object | Keep the current mesh when walkable support and clearance are unchanged. |
+| Moving actor or transient prop | Use local avoidance or a collision check appropriate to the NPC's footprint. Replan globally when a persistent block invalidates the route. |
+| Door at an authored entrance | Open or close its portal or change its routing filter. The follower checks that the physical door is passable before crossing. |
+| Box or cylinder blocks existing walkable ground | Queue a Detour TileCache obstacle for its existing layers. Drain the update before routing through the changed area. [Detour TileCache API](https://recastnav.com/classdtTileCache.html) |
+| A floor, wall or ramp changes the underlying geometry | Update the triangle inputs and bake again. For local tile rebuilds, include the old and new bounds with the bake border. Hold affected followers at safe positions during the update, publish the complete revision, then replan from their current positions. |
+
+This lab's cached-column example uses lower-level navcat operations to spread a local edit across updates. The `generateTiledNavMesh` preset builds the whole tiled mesh in one call. Measure round preparation and peak update cost on the target client before choosing how much work to schedule per tick. [navcat tiled generator](https://navcat.dev/docs/functions/navcat_blocks.generateTiledNavMesh.html) · [Recorded results](#recorded-results)
+
+For a runtime-only asset, `GltfContainer` does not expose the Explorer collider triangles to scene code. Supply collision proxies or triangle data alongside the asset. A scene that can access the raw asset bytes could supply triangles through its own compatible decoder. The kit's extractor is an offline Node tool. Raycasts can validate an actual wall, support surface or route segment against the loaded colliders. Each ray returns hits along a line. To test clearance, account for the NPC's size. [SDK7 raycasting](https://docs.decentraland.org/creator/scenes-sdk7/interactivity/raycasting)
+
+### Procedural GLB buildings
+
+Open **Traversal tests → Procedural GLB buildings**. The yellow NPC detours around a wall and the cyan NPC climbs the ramp. Choose **Remove wall and replan** to open the direct ground route. Choose **Remove ramp and replan** to disconnect the upper deck. The cyan NPC then waits at its start. The deck still supports local routes, and a separate shelf stays unreachable from the ground in every phase. **Next seed** changes the parent translation and rotation and the positions of both the wall and ramp. Two of the four seeds mirror the asymmetric ramp.
+
+The bake step generates the sample GLBs and feeds them through the kit's offline extractor. The layout applies each child placement and its SDK parent to both the rendered model and the extracted surface. In Explorer the recipe waits for loading, then checks the world-space colliders with raycasts before releasing either NPC. Each button runs a fresh route trial from the same start positions so the path changes are visible. For NPCs already moving in your game, hold them on confirmed support during the update and replan from their current positions. [Asset bake and extraction](../scripts/bake-glb-round.ts) · [Layout and mesh inputs](../src/procedural/glb-round-layout.ts) · [SDK recipe](../src/procedural/glb-round-scene.ts) · [Route checks](../src/procedural/glb-round-navigation.ts)
+
+To adapt the recipe to your own models, replace the fixture generation step with extraction from your GLB colliders. Keep each exported template at its model origin. Extend the layout with your own asset IDs, placements and route controls, then feed the placed triangles to the runtime bake. Export collision surfaces for the same floors, walls and ramps that Explorer uses. Try a rotated instance and verify a deliberately isolated surface before testing a large layout.
+
+Run `pnpm compare:glb-rounds` for the Node comparison. It writes one row per seed, phase and backend to `.comparison/procedural-glb.json`. Run `pnpm run bake` then `pnpm test test/procedural-glb.test.ts` for the placement, negative controls and route assertions. The [recorded samples](../benchmarks/recorded/procedural-glb.json) use Node 24.22.1 on Windows, with 25 measured runs per seed and phase after five warmups. Each phase below combines 100 runs across four seeds. Bake includes placing triangles and opening the navigator. Ready time includes five route queries. It excludes GLB loading, collider readiness and NPC movement. The Explorer recipe logs elapsed collider readiness and navigation preparation separately under `[ground-procedural-glb]`.
+
+| Backend | Phase | Bake p95 (ms) | Routes ready p95 (ms) | Peak routes ready (ms) |
+| --- | --- | ---: | ---: | ---: |
+| navcat | Buildings placed | 19.32 | 19.82 | 23.76 |
+| navcat | Wall removed | 18.64 | 18.84 | 25.10 |
+| navcat | Ramp removed | 15.23 | 15.39 | 16.93 |
+| Patched Detour | Buildings placed | 5.61 | 6.08 | 8.89 |
+| Patched Detour | Wall removed | 5.84 | 6.09 | 6.70 |
+| Patched Detour | Ramp removed | 5.04 | 5.30 | 5.84 |
+
 ## Reproduce the measurements
 
 ```sh

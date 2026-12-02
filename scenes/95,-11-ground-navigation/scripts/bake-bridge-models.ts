@@ -2,7 +2,9 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import type { Surface } from '../src/navmesh/types'
 import { BRIDGE_PHASES, bridgeCellMask, bridgeModel, bridgeSurfaces } from '../src/procedural/destructible-layout'
 
-export function encodeBridgeModel(surfaces: readonly Surface[]) {
+export function encodeSurfaceModel(surfaces: readonly Surface[], {
+  generator = 'SDK7 destructible floor fixture', name = 'bridge', color = [.27, .40, .50, 1]
+} = {}) {
   // Match the Explorer importer convention used by the existing authoring fixtures.
   const positions: number[] = [], indices: number[] = []
   for (const { vertices, triangles } of surfaces) {
@@ -17,10 +19,10 @@ export function encodeBridgeModel(surfaces: readonly Surface[]) {
   positions.forEach((value, i) => binary.writeFloatLE(value, i * 4))
   indices.forEach((value, i) => binary.writeUInt32LE(value, indexOffset + i * 4))
   const object = {
-    asset: { version: '2.0', generator: 'SDK7 destructible floor fixture' },
-    scene: 0, scenes: [{ nodes: [0] }], nodes: [{ mesh: 0, name: 'bridge' }],
+    asset: { version: '2.0', generator },
+    scene: 0, scenes: [{ nodes: [0] }], nodes: [{ mesh: 0, name }],
     meshes: [{ primitives: [{ attributes: { POSITION: 0 }, indices: 1, material: 0 }] }],
-    materials: [{ doubleSided: true, pbrMetallicRoughness: { baseColorFactor: [.27, .40, .50, 1], metallicFactor: 0 } }],
+    materials: [{ doubleSided: true, pbrMetallicRoughness: { baseColorFactor: color, metallicFactor: 0 } }],
     buffers: [{ byteLength: binary.length }],
     bufferViews: [
       { buffer: 0, byteLength: indexOffset, target: 34962 },
@@ -50,6 +52,8 @@ export function encodeBridgeModel(surfaces: readonly Surface[]) {
   binary.copy(file, 28 + json.length)
   return file
 }
+
+export const encodeBridgeModel = encodeSurfaceModel
 
 export async function writeBridgeModels() {
   await mkdir(new URL('../models/destructible-bridge/', import.meta.url), { recursive: true })

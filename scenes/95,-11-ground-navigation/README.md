@@ -12,6 +12,7 @@ This cookbook helps you choose and implement ground navigation for NPCs in an SD
 | Bots walk through a GLB wall or ignore a ramp | **Creator recipes → SDK7 authoring**. Try **GLB collision masks** and **Mirrored GLB ramp**. [Model and collider recipes](docs/recipes.md#sdk7-authoring) |
 | An authoritative server uses box colliders or bots snag in a doorway | [Bake and measure the box blockout](docs/blockout-navigation.md), then [run the server NPC](docs/authoritative-navigation.md) to compare same-goal repairs around a thin wall and see how HTN handles a sealed door. |
 | Rooms or walkable geometry change each round | **Procedural floors**. Switch prepared rooms, runtime bake or cell graph on the same layout. [Procedural recipes by edit type](#procedural-floors) |
+| The round generator places GLB buildings at new transforms | **Procedural GLB buildings**. The same layout drives SDK colliders and navmesh input. [Steps, source and bake timings](docs/procedural.md#procedural-glb-buildings) |
 | Doors, hazards, debris or missing floor change a route in play | **Procedural floors** and **Creator recipes → Gameplay → Door sweeps the waiting point**. [Door checks and recovery](docs/recipes.md#recipe-swing-door) |
 | A scout fits somewhere a heavy NPC cannot | **Changing passage width**, then **Stand, crouch, stand** for a height change or **Crowd access policies** for permissions. [Width, stance and access choices](docs/recipes.md#choose-by-game-problem) |
 | NPCs jump across gaps, climb, vault or board a lift | Open the traversal fixture directly under **Traversal tests** and try a blocked variant after the default. [Traversal and recovery cookbook](docs/recipes.md#traversal-and-recovery) |
@@ -63,6 +64,8 @@ Copy `models/navmesh-example/` along with `src/navmesh/` from the engine folder.
 
 To adapt it, replace the GLB and edit `src/navmesh/examples/glb-layout.ts`. Run `glb-surfaces.mjs` from the matching tools folder to extract the physical meshes, then run `bake.mjs` to regenerate `glb-mesh.ts`. Update `glb-routes.json` and measure both engines on the same endpoints. [Full copy and bake walkthrough](creator/detour/tools/) · [Reading the measurements](docs/performance.md#glb-copy-kit)
 
+If your scene spawns or moves GLBs between rounds or during play, choose how to update navigation from the same layout that places those models. [Runtime GLB placement and updates](docs/procedural.md#spawn-move-or-remove-glbs-at-runtime)
+
 | Capability | Where to get it | Case to try |
 | --- | --- | --- |
 | Load a prepared mesh, route across floors and reject a disconnected goal | Both creator folders expose `openNavigation`, `route` and `dispose`. Their tools extract and bake GLB colliders. | **GLB two-floor starter**. The upper deck is reachable. The isolated platform is unreachable unless the decorative bridge is deliberately included in the bake. |
@@ -78,6 +81,8 @@ If you use a coding agent, give it this README and the recipe closest to your me
 ## Procedural floors
 
 In **Traversal tests → Procedural floors**, pick a three-floor layout, NPC profile and navigation method. **Run round** closes the first stair route while the NPC is moving. **Run connector** shows a scout-only ladder, a lift with a wait, or a one-way drop, depending on the layout. [Controls, source and measured comparisons](docs/procedural.md)
+
+**Procedural GLB buildings** spawns a rotated layout with a removable wall and an upper deck reached by a removable ramp. The fresh routes are ready at p95 in **15.39–19.82 ms with navcat** and **5.30–6.09 ms with patched Detour** across the three phases in Node. [Try the recipe, reproduce the measurements and inspect the raw samples](docs/procedural.md#procedural-glb-buildings)
 
 **Coupled floor edits** shows what happens when a lower bridge disappears while an upper bridge opens at the same XZ, and a second change overtakes an unfinished bake. [Scene walkthrough](docs/procedural.md#coupled-floor-edits) · [Dirty-tile worker comparison in Node](docs/procedural.md#node-worker-tile-comparison)
 

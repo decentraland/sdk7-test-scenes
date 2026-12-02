@@ -3,4 +3,5 @@ bin/
 main.crdt
 src/generated/
 models/destructible-bridge/
+models/procedural-glb/
 .comparison/
