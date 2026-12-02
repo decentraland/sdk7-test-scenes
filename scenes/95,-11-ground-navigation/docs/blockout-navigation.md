@@ -57,6 +57,24 @@ Use the controller's real cylinder or capsule for segment sweeps, including any 
 
 From the lab directory, `pnpm compare:blockout` runs the lab's synthetic comparison. From a copied kit, use the three commands above.
 
+## Measured kit results
+
+The copied kits ran the same five queries on Node 24.22.1, Windows x64, Intel Core Ultra 9 275HX on December 2, 2026. A query value is the median of five batches of 128 queries divided by 128. Bake is the median of five offline CLI runs, including Node startup and mesh file output. Open is one sample in a fresh process for each configuration, with WASM initialization included for Detour. These figures measure the synthetic fixture in Node. [Raw inputs, source revision and samples](../benchmarks/recorded/blockout.json)
+
+| Route control | Verdict on both engines | navcat ms/query | Detour ms/query |
+| --- | --- | ---: | ---: |
+| Cross the doorway and low rail | Complete | 0.050 | 0.048 |
+| Route around the thin wall tip | Complete | 0.035 | 0.024 |
+| Ask for the raised goal | Unreachable | 0.004 | 0.004 |
+| Re-bake the doorway with 0.20 m cells | Unreachable | 0.033 | 0.031 |
+| Keep the low rail as blocking geometry | Unreachable | 0.036 | 0.038 |
+
+| Configuration | navcat bake / first open (ms) | Detour bake / first open (ms) |
+| --- | ---: | ---: |
+| Sample with 0.15 m cells | 303.2 / 0.19 | 298.2 / 62.20 |
+| Coarser cells close the doorway | 272.0 / 0.87 | 311.6 / 58.33 |
+| Solid rail cuts the floor | 313.8 / 0.27 | 296.9 / 64.11 |
+
 ## Use the mesh on the authoritative server
 
 1. Bake during asset preparation. Load the prepared mesh with `openNavigation(mesh)` on the server when the level initializes, then reuse the navigator. Dispose it when the level ends or the mesh is replaced.
