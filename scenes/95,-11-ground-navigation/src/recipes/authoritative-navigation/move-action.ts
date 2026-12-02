@@ -111,13 +111,13 @@ type ActionStep = {
 }
 
 function repairTarget(from: Point, goal: Point, remaining: readonly Point[]): { target: Point; suffix: Point[] } {
-  if (horizontalDistance(from, goal) <= rejoinDistance) return { target: goal, suffix: [] }
-
+  // A nearby goal can be across a barrier. Keep the corridor until its remaining
+  // length fits the local repair horizon.
   let previous = from
   let left = rejoinDistance
   for (const [index, point] of remaining.entries()) {
     const distance = horizontalDistance(previous, point)
-    if (distance >= left) {
+    if (distance > left) {
       const fraction = left / distance
       const target: Point = [previous[0] + (point[0] - previous[0]) * fraction, previous[1],
         previous[2] + (point[2] - previous[2]) * fraction]

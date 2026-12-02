@@ -74,15 +74,18 @@ export const creatorScenarioReplays: readonly TraversalScenario[] = [
   {
     id: 'seeded-route-sample', label: 'Inspect a seeded route trial', cases: [],
     variants: [{ id: 'queued-grid', label: 'Angled blocker · queued repair' }, { id: 'navmesh', label: 'Angled blocker · navcat only' },
-      { id: 'checked-direct', label: 'Angled blocker · straight sweep' }, { id: 'disconnected', label: 'Disconnected goal' }],
+      { id: 'checked-direct', label: 'Angled blocker · straight sweep' },
+      { id: 'long-corridor', label: 'Nearby goal · long corridor' }, { id: 'disconnected', label: 'Disconnected goal' }],
     create(variant) {
       const disconnected = variant === 'disconnected'
       const mode: SweepMode = variant === 'checked-direct' || variant === 'navmesh' ? variant : 'queued-grid'
-      const run = runRouteSample(createNavcatNavigatorFromMesh(creatorMeshes.sweep), disconnected ? 0 : 30, mode)
+      const pair = disconnected ? 0 : variant === 'long-corridor' ? 29 : 30
+      const run = runRouteSample(createNavcatNavigatorFromMesh(creatorMeshes.sweep), pair, mode)
       const expected = !disconnected && mode === 'queued-grid' ? 'arrived' : 'blocked'
       return showRun(run.positions.length * tickSeconds, expected === run.result,
         `Pair ${run.pair.id} · ${run.result}${run.reason ? ' · ' + run.reason : ''}`, {}, (time) => ({
-          phase: disconnected ? 'Disconnected goal' : 'Testing movement past the angled box',
+          phase: disconnected ? 'Disconnected goal' : pair === 29 ? 'Rejoining the route around the wall' :
+            'Testing movement past the angled box',
           bots: bots([run.positions[replayTick(time, run.positions.length)]], sweepLayout.settings.radius),
           shapes: [floor, ...sweepLayout.boxes.map((box, index) => boxShape('wall-' + index, box)),
             boxShape('angled-box', angledBlocker), marker('goal', run.pair.goal, true)]

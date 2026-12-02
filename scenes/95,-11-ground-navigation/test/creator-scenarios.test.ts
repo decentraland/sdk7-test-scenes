@@ -65,6 +65,7 @@ test('uses the same seeded pairs and records actual arrival separately from comp
   const [direct, navmesh, repaired] = run.results
   expect(navmesh.arrived).toBeGreaterThan(direct.arrived)
   expect(repaired.arrived).toBeGreaterThan(navmesh.arrived)
+  expect(repaired.arrived).toBe(run.count - run.disconnected)
   expect(navmesh.completeQueries).toBeGreaterThan(navmesh.arrived)
   for (const result of run.results) {
     expect(result.falseArrivals).toBe(0)
@@ -75,6 +76,12 @@ test('uses the same seeded pairs and records actual arrival separately from comp
   expect(runRouteSample(sweepNav, 30, 'checked-direct').result).toBe('blocked')
   expect(runRouteSample(sweepNav, 30, 'queued-grid').result).toBe('arrived')
   expect(runRouteSample(sweepNav, 0, 'queued-grid').result).toBe('blocked')
+})
+
+test('repairs seeded pair 29 and reaches its original goal', () => {
+  const run = runRouteSample(sweepNav, 29, 'queued-grid')
+  expect(run.result).toBe('arrived')
+  expect(run.positions[run.positions.length - 1]).toEqual(run.pair.goal)
 })
 
 test('checks the actual rotated rectangle rather than the unrotated or enclosing box', () => {
