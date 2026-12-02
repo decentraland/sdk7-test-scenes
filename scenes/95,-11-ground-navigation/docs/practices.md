@@ -21,6 +21,7 @@ A horizontal shortcut under an upstairs goal can look clear. **RECIPE-RAYCAST Re
 | What changed | Start with | Verify in your scene |
 | --- | --- | --- |
 | An avatar or NPC crossed the route | Local avoidance and progress checks | Clearance, sustained stalls and how many agents arrive |
+| Several NPCs need route repair at once | Check progress each movement tick and dispatch repairs from one shared queue | Peak dispatch time, time spent waiting, expirations and arrival on the original floor. [Server reference and budget defaults](authoritative-navigation.md#schedule-repairs-across-server-ticks) |
 | A door changed state | An access filter or an authored door action | Per-agent permissions, the latest state at entry and the full door sweep |
 | A planned geometry state changed | Swap a prepared mesh with a new revision | First usable route, invalidated old corridors and cost of holding both meshes |
 | Walkable surfaces changed independently | Replace affected tiles or use a supported TileCache configuration | Valid seams, retained links and queue-to-route delay |

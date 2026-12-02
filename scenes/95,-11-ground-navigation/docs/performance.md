@@ -23,6 +23,7 @@ Run each comparison from the scene root. Keep the raw JSON and the revision and 
 | Four-backend arena | `pnpm compare` with native adapters. See [fixture and toolchain setup](lab.md#reproduce-the-comparison). | `.comparison/results.json` |
 | Traversal controller and link variants | `pnpm compare:traversal`. The [live SDK preview](lab.md#compare-traversal-planners) records its own verdicts. | `.comparison/traversal-node.json` and the structured SDK verdicts |
 | Crowd load | `pnpm compare:crowd-load` and the [Explorer crowd probe](#crowd-load-comparison). | `.comparison/crowd-load-node.json` and the structured Explorer crowd result |
+| Authoritative navigation and repair bursts | `pnpm demo:authoritative`. [Scenario timings, watchdog cost and simultaneous repairs](authoritative-navigation.md#what-it-costs-in-the-node-replay) | JSON on stdout and the [recorded run](../benchmarks/recorded/authoritative-navigation.json) |
 | Procedural rounds | `pnpm compare:procedural` for layouts, profiles and edits. | `.comparison/procedural-rounds.json` |
 | Coupled floor edits | `pnpm compare:coupled-floors` compares per-floor publication against a monolithic reference. | `.comparison/coupled-floors.json` and the Explorer `coupled-floor-topology` verdict |
 | Coupled floor worker tiles | `pnpm compare:coupled-workers` measures real dirty-tile builds and atomic publication in Node. [Method and results](procedural.md#node-worker-tile-comparison) | `.comparison/coupled-workers.json` |

@@ -8,6 +8,10 @@
     "build": "sdk-commands build",
     "types": "tsc --noEmit"
   },
+  "dependencies": {
+    "ngraph.graph": "20.1.2",
+    "ngraph.path": "1.6.1"
+  },
   "devDependencies": {
     "@dcl/js-runtime": "7.34.1-45870774320.commit-456d0c1",
     "@dcl/sdk": "7.34.1-45870774320.commit-456d0c1",

@@ -9,13 +9,20 @@ export type Blockout = {
   settings: { radius: number; height?: number }
 }
 
-export type BlockReason = 'goal-floor' | 'unreachable' | 'goal-snap' | 'unsafe-step'
+export type BlockReason = 'goal-floor' | 'unreachable' | 'goal-snap' | 'unsafe-step' | 'no-progress' |
+  'repair-queue-full' | 'repair-timeout' | 'repair-error' | 'cancelled'
 export type MoveResult = { status: 'moving' } | { status: 'arrived' } | { status: 'blocked'; reason: BlockReason }
 
 const speed = 3
 const arrivalTolerance = 0.15
 const floorTolerance = 0.001
 export const defaultBodyHeight = 1.6
+
+export function blocksBody(layout: Blockout, { min, max }: Box) {
+  const feet = layout.floor.y
+  const head = feet + (layout.settings.height ?? defaultBodyHeight)
+  return min[1] < head && max[1] > feet && max[1] >= feet + (layout.ignoreBelow ?? 0)
+}
 
 // For this flat blockout, the body is a vertical cylinder and its swept footprint is a capsule.
 // The step-over threshold must agree with the policy used when cutting the bake.
@@ -25,14 +32,11 @@ export function canSweep(layout: Blockout, obstacles: readonly Box[], from: Poin
       y !== floor.y || x < floor.min[0] + radius || x > floor.max[0] - radius ||
       z < floor.min[1] + radius || z > floor.max[1] - radius)) return false
 
-  const feet = floor.y
-  const head = feet + (layout.settings.height ?? defaultBodyHeight)
-  return !obstacles.some(({ min, max }) => min[1] < head && max[1] > feet &&
-    max[1] >= feet + (layout.ignoreBelow ?? 0) &&
-    rectDistance(from, to, [min[0], min[2], max[0], max[2]]) < radius)
+  return !obstacles.some((box) => blocksBody(layout, box) &&
+    rectDistance(from, to, [box.min[0], box.min[2], box.max[0], box.max[2]]) < radius)
 }
 
-function horizontalDistance(a: Point, b: Point) {
+export function horizontalDistance(a: Point, b: Point) {
   return Math.hypot(a[0] - b[0], a[2] - b[2])
 }
 
@@ -50,11 +54,14 @@ export function requestRoute(navigation: Navigator, floor: Blockout['floor'], fr
   return { points: route.points.map(([x, , z]) => [x, floor.y, z]) }
 }
 
+export type AcceptMove = (from: Point, to: Point) => boolean
+
 export function followRoute(layout: Blockout, points: readonly Point[], start: Point) {
   let position = start
   let waypoint = 0
   return {
-    advance(dt: number, obstacles: readonly Box[]): { position: Point; result: MoveResult } {
+    remaining: () => points.slice(waypoint),
+    advance(dt: number, obstacles: readonly Box[], acceptMove?: AcceptMove): { position: Point; result: MoveResult } {
       if (!Number.isFinite(dt) || dt <= 0) throw new RangeError('Movement requires a positive finite tick.')
       let budget = speed * dt
       while (waypoint < points.length && budget > 0) {
@@ -62,13 +69,14 @@ export function followRoute(layout: Blockout, points: readonly Point[], start: P
         const distance = horizontalDistance(position, target)
         const step = Math.min(budget, distance)
         const fraction = distance ? step / distance : 1
-        const next: Point = [
+        const next: Point = step === distance ? target : [
           position[0] + (target[0] - position[0]) * fraction, layout.floor.y,
           position[2] + (target[2] - position[2]) * fraction
         ]
         if (!canSweep(layout, obstacles, position, next)) {
           return { position, result: { status: 'blocked', reason: 'unsafe-step' } }
         }
+        if (step > 0 && acceptMove && !acceptMove(position, next)) return { position, result: { status: 'moving' } }
         position = next
         budget -= step
         if (step === distance) waypoint++

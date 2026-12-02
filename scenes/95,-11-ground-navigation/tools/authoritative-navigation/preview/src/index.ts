@@ -6,13 +6,15 @@ import { isServer } from '~system/EngineApi'
 import fixture from './blockout.json'
 import mesh from './mesh'
 import { openNavigation } from './navmesh/runtime.mjs'
-import { backupBlocker, createNavigationDemo, door, scenarios, tickSeconds } from './recipes/authoritative-navigation/demo'
+import { backupBlocker, createNavigationDemo, demoRuns, door, repairForMode, thinWall, tickSeconds } from './recipes/authoritative-navigation/demo'
 import { defaultBodyHeight, type Blockout, type Box } from './recipes/authoritative-navigation/movement'
+import { createRepairQueue } from './recipes/authoritative-navigation/repair-queue'
 
 const blockout: Blockout = fixture
 
 const BotState = engine.defineComponent('NavigationDemoBot', {
-  scenario: Schemas.String, outcome: Schemas.String, action: Schemas.String, gateClosed: Schemas.Boolean
+  scenario: Schemas.String, mode: Schemas.String, outcome: Schemas.String, action: Schemas.String,
+  gateClosed: Schemas.Boolean, wallAdded: Schemas.Boolean
 })
 
 function box({ min, max }: Box, color: Color4) {
@@ -30,6 +32,7 @@ function drawPreview() {
   blockout.boxes.forEach((shape) => box(shape, Color4.Gray()))
   const gate = box(door, Color4.Red())
   const backup = box(backupBlocker, Color4.Red())
+  const wall = box(thinWall, Color4.Red())
   let bot: ReturnType<typeof engine.addEntity> | undefined
   let label: ReturnType<typeof engine.addEntity> | undefined
   let text = ''
@@ -47,7 +50,7 @@ function drawPreview() {
       Transform.create(label, { parent: synced[0], position: Vector3.create(0, 2.3, 0) })
       TextShape.create(label, { text: '' })
     }
-    const next = state ? `${state.scenario}: ${state.action}` : ''
+    const next = state ? `${state.scenario} (${state.mode}): ${state.action}` : ''
     if (label !== undefined && next !== text) {
       text = next
       TextShape.getMutable(label).text = next
@@ -58,7 +61,9 @@ function drawPreview() {
     }
     const showGate = state?.gateClosed ?? false
     const showBackup = showGate && state?.scenario === 'both-blocked'
-    for (const [entity, visible, shape] of [[gate, showGate, door], [backup, showBackup, backupBlocker]] as const) {
+    const showWall = state?.wallAdded ?? false
+    for (const [entity, visible, shape] of [[gate, showGate, door], [backup, showBackup, backupBlocker],
+      [wall, showWall, thinWall]] as const) {
       const y = visible ? (shape.min[1] + shape.max[1]) / 2 : -2
       if (Transform.get(entity).position.y !== y) Transform.getMutable(entity).position.y = y
     }
@@ -72,8 +77,12 @@ export async function main() {
     return
   }
   const navigation = await openNavigation(mesh)
-  let scenario = 0
-  let demo = createNavigationDemo(navigation, blockout, scenarios[scenario])
+  const repairs = createRepairQueue()
+  let runIndex = 0
+  const createRun = ({ scenario, mode }: typeof demoRuns[number]) =>
+    createNavigationDemo(navigation, blockout, scenario, repairs, repairForMode(mode))
+  let run = demoRuns[runIndex]
+  let demo = createRun(run)
   let action = 'starting'
   const mover = engine.addEntity()
   const serverWrite = ({ senderAddress }: { senderAddress: string }) =>
@@ -81,19 +90,22 @@ export async function main() {
   BotState.validateBeforeChange(serverWrite)
   Transform.validateBeforeChange(mover, serverWrite)
   Transform.create(mover, { position: Vector3.create(...demo.state().position) })
-  BotState.create(mover, { scenario: scenarios[scenario], outcome: 'working', action, gateClosed: false })
+  BotState.create(mover, { ...run, outcome: 'working', action, gateClosed: false, wallAdded: false })
   syncEntity(mover, [Transform.componentId, BotState.componentId])
 
   let accumulator = 0
   let rest = 0
   engine.addSystem((dt) => {
     accumulator = Math.min(accumulator + dt, 0.25)
+    if (accumulator < tickSeconds) return
     while (accumulator >= tickSeconds) {
       accumulator -= tickSeconds
       for (const event of demo.tick()) {
-        action = event.kind === 'stop' ? 'safe stop' :
-          `${event.kind} ${event.target}${event.kind === 'blocked' ? ` (${event.reason})` : ''}`
-        console.log(`[navigation-demo] ${scenarios[scenario]} ${action}`)
+        if (event.kind === 'stop') action = 'safe stop'
+        else if (event.kind === 'repair') action = `repair ${event.target} via ${event.method} (${event.reason})`
+        else if (event.kind === 'repair-queued') action = `waiting to repair ${event.target} (${event.reason})`
+        else action = `${event.kind} ${event.target}${event.kind === 'blocked' ? ` (${event.reason})` : ''}`
+        console.log(`[navigation-demo] ${run.scenario} (${run.mode}) ${action}`)
       }
       const state = demo.state()
       const [x, y, z] = state.position
@@ -102,18 +114,21 @@ export async function main() {
         Transform.getMutable(mover).position = Vector3.create(x, y, z)
       }
       const previous = BotState.get(mover)
-      if (previous.scenario !== scenarios[scenario] || previous.outcome !== state.outcome ||
-          previous.action !== action || previous.gateClosed !== state.gateClosed) {
-        BotState.createOrReplace(mover, { scenario: scenarios[scenario], outcome: state.outcome, action, gateClosed: state.gateClosed })
+      if (previous.scenario !== run.scenario || previous.mode !== run.mode || previous.outcome !== state.outcome ||
+          previous.action !== action || previous.gateClosed !== state.gateClosed || previous.wallAdded !== state.wallAdded) {
+        BotState.createOrReplace(mover, { ...run, outcome: state.outcome, action, gateClosed: state.gateClosed, wallAdded: state.wallAdded })
       }
       if (state.outcome !== 'working') {
         rest += tickSeconds
         if (rest < 2) continue
-        scenario = (scenario + 1) % scenarios.length
-        demo = createNavigationDemo(navigation, blockout, scenarios[scenario])
+        runIndex = (runIndex + 1) % demoRuns.length
+        run = demoRuns[runIndex]
+        demo = createRun(run)
         rest = 0
         action = 'starting'
       }
     }
+    // Catch-up movement steps still share one repair dispatch budget per server update.
+    if (repairs.pending) repairs.drain()
   })
 }

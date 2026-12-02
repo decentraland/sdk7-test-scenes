@@ -83,3 +83,5 @@ The copied kits ran the same five queries on Node 24.22.1, Windows x64, Intel Co
 4. Log raw start and goal XYZ, route status and final waypoint, the blocking reason or floor match, and actual arrival. Replay the doorway, rail, wall-tip and raised-goal controls in the server with the real controller before repeating them on the target Explorer build.
 
 The [runnable Multiplayer Server recipe](authoritative-navigation.md) uses this synthetic blockout to connect `!move_to`, the navcat kit, a swept body and HTN recovery. Adapt the sweep to your game's controller and verify synchronization on the target Explorer build.
+
+If a bot stalls at a corner, record the colliding segment, requested and projected goal, and how far the body actually moved. The server recipe shows when to try a checked same-goal segment or a local detour, and how to bound retries if the body keeps stalling. [Choose a repair method](authoritative-navigation.md#choose-how-to-repair-a-route)
