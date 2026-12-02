@@ -26,6 +26,8 @@ The starter loads `GltfContainer` at scene origin with physics on the invisible 
 
 Copy only the runtime files and `types.ts` if you already have your own controller. Open the prepared mesh once, reuse the navigator to query XYZ scene-local coordinates, then dispose it before discarding it.
 
+If a destination near a wall is outside the default projection window, pass an explicit X/Z half-extent in metres, for example `openNavigation(mesh, { snapHorizontal: 0.75 })`. It applies to both endpoints and accepts values from 0 to 16 m. The default is 0.55 m per horizontal axis and vertical validation stays at 0.35 m. Use the final route point as the projected goal and check its clearance in your movement controller.
+
 ```ts
 import { openNavigation } from './navmesh/runtime.mjs'
 import mesh from './navmesh/examples/mesh'

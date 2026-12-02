@@ -25,13 +25,13 @@
   ],
   "files": {
     "README.md": {
-      "bytes": 3900,
-      "sha256": "bdba0c6eebfc7f881a141500992dd1a1cba836e178d08daf70f2876d3e476334",
+      "bytes": 4326,
+      "sha256": "7f94f018d990a58d2f022ad4e69cea56b8da9a0cc095251203113b8fa056fd56",
       "text": true
     },
     "src/navmesh/runtime.mjs": {
-      "bytes": 25561,
-      "sha256": "6e8cca7eba04b591608559d242b60259664deaad6b98e3a20468bee6a969ba85",
+      "bytes": 26111,
+      "sha256": "93a32cec4a43094ebb77ab706bc4854064f3c93ac885c2097f75dd1b2d772d2c",
       "text": true
     },
     "src/navmesh/runtime.d.mts": {
@@ -40,8 +40,8 @@
       "text": true
     },
     "src/navmesh/types.ts": {
-      "bytes": 532,
-      "sha256": "ec04574c6ad3b08310f6b3983b8799df8a08a5f490833a9f83f8abea31e62f52",
+      "bytes": 734,
+      "sha256": "97bba1d08b190ecb13ce487ddf25ee111cf347963515c0ee2723a25f86fd36b0",
       "text": true
     },
     "src/navmesh/examples/layout.ts": {
@@ -84,18 +84,33 @@
       "text": true
     },
     "tools/README.md": {
-      "bytes": 4190,
-      "sha256": "6f08445e0c003b176eb008055c108932748efae8a5f4845294e78f6204d45aee",
+      "bytes": 5585,
+      "sha256": "56aaed03bc3cda5927c055f6bf695990f02bdbf2f4b0667d32912cfa0df5b3e9",
       "text": true
     },
     "tools/bake.mjs": {
-      "bytes": 29724,
-      "sha256": "97a0627612a127a43944b00a5f7f34e99bee28f997c35347cb14bd0fbe7b1d16",
+      "bytes": 29676,
+      "sha256": "2a02c81180ff71df40f859b7eeb2f18a5a6329eef39b6cfed54644c321b44547",
       "text": true
     },
     "tools/glb-surfaces.mjs": {
       "bytes": 7584,
       "sha256": "6e00cf74e8f5d957b0f501b7af6145d548246a8a39324e67c43842a308b45be0",
+      "text": true
+    },
+    "tools/blockout-surfaces.mjs": {
+      "bytes": 6733,
+      "sha256": "5e5f32dfb40f7fbb1a18789f3e81bbbe970ae85304d56faf58100c063cbac8ba",
+      "text": true
+    },
+    "tools/blockout.json": {
+      "bytes": 454,
+      "sha256": "9bdb27294cb0798afab22a9d68399886384cda46dd8d20c833c76867017440e1",
+      "text": true
+    },
+    "tools/blockout-routes.json": {
+      "bytes": 326,
+      "sha256": "c978a2aea15c28906f822ceeef827dc097b52943e334a1fd6aa5ffd7cc4f9c17",
       "text": true
     },
     "tools/measure.mjs": {

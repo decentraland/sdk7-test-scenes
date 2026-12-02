@@ -1,6 +1,22 @@
-# Bake walkable surfaces from a model
+# Bake walkable surfaces
 
 Use Node 24. The optional bake tool only runs while preparing assets. Copy the resulting TypeScript data file to your scene and pass it to the SDK7 kit for the same backend.
+
+## Start with a box blockout
+
+Run these commands from this kit's `tools/` folder. Keep `src/` beside `tools/` so the checker can open the matching runtime.
+
+```sh
+node blockout-surfaces.mjs blockout.json blockout-surfaces.json
+node bake.mjs blockout-surfaces.json blockout-mesh.ts
+node measure.mjs ../src/navmesh/runtime.mjs blockout-mesh.ts blockout-routes.json
+```
+
+Use `floor.min` and `floor.max` for the two `[x, z]` corners of one flat rectangle and `floor.y` for its height. Each box gives `min` and `max` corners as `[x, y, z]`. All coordinates are scene-local metres. Included boxes must stand on the floor plane and contribute blocked footprints on that plane. Use indexed surfaces or a GLB for ramps, stacked floors, rotated obstacles or walkable box tops.
+
+`ignoreBelow` omits boxes whose height above the floor is strictly below the threshold. A box at the threshold stays in the bake. Set it only when the NPC's collision and movement controller explicitly allow crossing those boxes. `settings` passes through to the baker so you can set values such as `radius`, `cellSize`, `height` and `climb`.
+
+The route list checks a doorway and low rail, a detour around a thin wall tip and rejection of a raised target. Match those checks to your own actor and layout after you replace the sample. `measure.mjs` verifies query status. Check the swept body and final arrival in your movement controller.
 
 ## Start with a GLB
 

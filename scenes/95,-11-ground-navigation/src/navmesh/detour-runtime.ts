@@ -2,6 +2,7 @@ import { Detour, importNavMesh, init, NavMeshQuery, Raw, statusDetail, statusSuc
 import { findDetourSlicedPath, supportsDetourSlicedPath } from './detour-sliced-path'
 import { readDetourWallSegments, supportsDetourWallSegments } from './detour-wall-segments'
 import { createDetourNavigatorFromMesh, findDetourEndpoint, fromDetour } from './detour-query'
+import { resolveSnapExtents } from './geometry'
 import type { OpenNavigation, Point, PreparedMesh } from './types'
 
 let initialization: Promise<void> | undefined
@@ -29,10 +30,11 @@ async function importDetourMesh(data: PreparedMesh) {
   return navMesh
 }
 
-export const openNavigation: OpenNavigation = async (data) => {
+export const openNavigation: OpenNavigation = async (data, options) => {
+  const snapExtents = resolveSnapExtents(options)
   const navMesh = await importDetourMesh(data)
   try {
-    return createDetourNavigatorFromMesh(navMesh)
+    return createDetourNavigatorFromMesh(navMesh, undefined, undefined, snapExtents)
   } catch (error) {
     navMesh.destroy()
     throw error

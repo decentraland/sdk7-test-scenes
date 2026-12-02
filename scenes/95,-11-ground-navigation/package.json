@@ -14,6 +14,7 @@
     "navmesh:bindings": "node scripts/generate-detour-bindings.mjs",
     "navmesh:check-kits": "node scripts/check-navmesh-kits.mjs",
     "compare:fixtures": "tsx scripts/export-fixtures.ts",
+    "compare:blockout": "node scripts/compare-blockout.mjs",
     "compare:procedural": "tsx scripts/compare-procedural.ts",
     "compare:procedural-native": "tsx scripts/compare-procedural-native.ts",
     "compare:planar-width": "tsx scripts/compare-planar-width.ts",

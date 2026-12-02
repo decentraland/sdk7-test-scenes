@@ -1,6 +1,7 @@
 import {
   DEFAULT_QUERY_FILTER,
   FindStraightPathOptions,
+  FindStraightPathResultFlags,
   createFindNearestPolyResult,
   findNearestPoly,
   findNodePath,
@@ -40,16 +41,20 @@ export function bakeNavcatMesh(surfaces: readonly Surface[], bake: NavigationBak
   return navMesh
 }
 
-export function createNavcatNavigatorFromMesh(navMesh: NavMesh, filter: QueryFilter = DEFAULT_QUERY_FILTER): Navigator {
+export function createNavcatNavigatorFromMesh(
+  navMesh: NavMesh,
+  filter: QueryFilter = DEFAULT_QUERY_FILTER,
+  snapExtents: Vec3 = SNAP_EXTENTS,
+): Navigator {
   const findEndpoint = (point: Vec3) => {
     const nearest = findNearestPoly(
       createFindNearestPolyResult(),
       navMesh,
       point,
-      SNAP_EXTENTS,
+      snapExtents,
       filter,
     )
-    return nearest.success && withinSnap(nearest.position, point) ? nearest : undefined
+    return nearest.success && withinSnap(nearest.position, point, snapExtents) ? nearest : undefined
   }
 
   return {
@@ -81,7 +86,8 @@ export function createNavcatNavigatorFromMesh(navMesh: NavMesh, filter: QueryFil
       )
       const points = straight.path.map(({ position }) => reflectZ(position))
       const end = points[points.length - 1]
-      if (!straight.success || !end || !withinSnap(end, goal)) {
+      if (!straight.success || (straight.flags & FindStraightPathResultFlags.PARTIAL_PATH) ||
+          !end || !withinSnap(end, goal, snapExtents)) {
         return { status: 'unreachable', points: [] }
       }
       return { status: 'complete', points }

@@ -10,6 +10,7 @@ This cookbook helps you choose and implement ground navigation for NPCs in an SD
 | --- | --- |
 | A shooter or dungeon has several floors, stairs and balconies | **Two floors** for baseline movement. **Creator recipes → SDK7 authoring → Click destination on stacked floors** for target selection. [Wrong-floor shortcut and floor targeting](docs/recipes.md#recipe-click-floor) |
 | Bots walk through a GLB wall or ignore a ramp | **Creator recipes → SDK7 authoring**. Try **GLB collision masks** and **Mirrored GLB ramp**. [Model and collider recipes](docs/recipes.md#sdk7-authoring) |
+| An authoritative server uses box colliders or bots snag in a doorway | Bake the same flat-floor blockout for navcat and Detour. Check the rail, doorway, wall tip and raised target. [Box blockout recipe and measurements](docs/blockout-navigation.md) |
 | Rooms or walkable geometry change each round | **Procedural floors**. Switch prepared rooms, runtime bake or cell graph on the same layout. [Procedural recipes by edit type](#procedural-floors) |
 | Doors, hazards, debris or missing floor change a route in play | **Procedural floors** and **Creator recipes → Gameplay → Door sweeps the waiting point**. [Door checks and recovery](docs/recipes.md#recipe-swing-door) |
 | A scout fits somewhere a heavy NPC cannot | **Changing passage width**, then **Stand, crouch, stand** for a height change or **Crowd access policies** for permissions. [Width, stance and access choices](docs/recipes.md#choose-by-game-problem) |
@@ -25,6 +26,7 @@ In **Traversal tests → Creator recipes**, pick a group and the named example. 
 | Your scene | Start with | What to check |
 | --- | --- | --- |
 | A few NPCs on baked floors, ramps or patrols | **navcat**. Its JavaScript kit has the smaller download and SDK7 bundle. | Correct floor, endpoint and clearance on the agent's tightest route. |
+| Ground NPCs on a headless multiplayer server | **navcat** for a JavaScript-only first integration. | First-open time, route queries and the server's swept collision on your own level. [Authoritative movement recipe](docs/blockout-navigation.md) |
 | An existing Recast/Detour pipeline or a feature specific to Detour | **Detour**. Use the matching bake kit or validate your prepared mesh against its runtime version. | WASM startup on the target client and availability of the exact query API. |
 | Frequent route requests | **Both on the same baked surfaces and route list**. | First-open time, query latency and complete routes. See the [measurement guide](docs/performance.md#choose-what-to-measure). |
 | Many NPCs meeting at chokepoints | **Both on your workload**. Use the same agent sizes, starting positions and goals. | Arrivals, stalls, spacing and update cost together. See the [crowd comparison](docs/performance.md#crowd-load-comparison). |

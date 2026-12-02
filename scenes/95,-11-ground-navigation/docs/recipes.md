@@ -9,6 +9,7 @@ Use this cookbook to choose a navigation approach, see its failure controls in t
 | What you are building or debugging | Open this first | Then inspect |
 | --- | --- | --- |
 | Baked floors, ramps and standard NPC movement | **Two floors · navcat live** and **Two floors · Detour live** | [Copy the kit and route a new NPC](#adapt-a-recipe-to-your-scene) |
+| Box colliders on one flat floor, with server-owned NPC movement | [Bake navigation from a box blockout](blockout-navigation.md) | [Test doorway clearance, a low rail, a wall tip and a raised goal](blockout-navigation.md#check-routes-and-movement) |
 | Upper and lower targets have the same XZ | [Pick the clicked floor](#recipe-click-floor) | [Reject a shortcut to the wrong floor](#recipe-raycast) and [underpass and isolated targets](lab.md#run-the-scene) |
 | NPC crosses imported walls, models moved or a ramp is mirrored | [GLB collision masks](#recipe-glb-masks) | [Mirrored GLB ramp](#recipe-mirrored-glb) and [bake freshness](#recipe-bake-freshness) |
 | Layout changes at the start of each round | [Procedural floors](procedural.md) | Compare prepared modules, full bake, direct polygons and a cell graph on the same three floors. |
@@ -475,6 +476,10 @@ Tag queued work with goal and mesh revisions, give urgent requests a bounded quo
 **Source.** [recipe-creator-ops.ts](../src/recipes/recipe-creator-ops.ts) · [recipe-creator-ops.ts](../tools/catalog/recipe-creator-ops.ts)
 
 ### Offline
+
+#### Bake navigation from a box blockout
+
+Start with the copy kit's synthetic floor, doorway, rail and thin wall. Bake the same boxes your controller uses, check the routes with the kit CLI, then verify the swept NPC body while following them on your server. [Box blockout and authoritative movement recipe](blockout-navigation.md)
 
 <a id="recipe-bake-freshness"></a>
 #### RECIPE-BAKE-FRESHNESS Refresh a bake after editing a GLB in place

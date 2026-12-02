@@ -1,4 +1,4 @@
-import type { Point, Surface } from './types'
+import type { NavigationOptions, Point, Surface } from './types'
 export type { Navigator, Route } from './types'
 
 export const NAVIGATION_BAKE = {
@@ -19,12 +19,24 @@ export const NAVIGATION_BAKE = {
 export type NavigationBake = typeof NAVIGATION_BAKE
 
 export const SNAP_EXTENTS: [number, number, number] = [0.55, 0.35, 0.55]
+const MAX_SNAP_HORIZONTAL = 16
 
-export function withinSnap(point: Point, requested: Point): boolean {
+export function resolveSnapExtents(options?: NavigationOptions): [number, number, number] {
+  if (options !== undefined && (options === null || typeof options !== 'object' || Array.isArray(options))) {
+    throw new TypeError('Navigation options must be an object.')
+  }
+  const { snapHorizontal = SNAP_EXTENTS[0] } = options ?? {}
+  if (!Number.isFinite(snapHorizontal) || snapHorizontal < 0 || snapHorizontal > MAX_SNAP_HORIZONTAL) {
+    throw new RangeError(`snapHorizontal must be between 0 and ${MAX_SNAP_HORIZONTAL} metres.`)
+  }
+  return [snapHorizontal, SNAP_EXTENTS[1], snapHorizontal]
+}
+
+export function withinSnap(point: Point, requested: Point, extents: Point = SNAP_EXTENTS): boolean {
   return (
-    Math.abs(point[0] - requested[0]) <= SNAP_EXTENTS[0] &&
-    Math.abs(point[1] - requested[1]) <= SNAP_EXTENTS[1] &&
-    Math.abs(point[2] - requested[2]) <= SNAP_EXTENTS[2]
+    Math.abs(point[0] - requested[0]) <= extents[0] &&
+    Math.abs(point[1] - requested[1]) <= extents[1] &&
+    Math.abs(point[2] - requested[2]) <= extents[2]
   )
 }
 

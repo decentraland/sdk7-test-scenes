@@ -86,8 +86,21 @@ const isolated = nav.route([8, 0, 7], [7.5, 3, 3])
 if (upper.status !== 'complete' || Math.abs(upper.points.at(-1)[1] - 3) > .35 || isolated.status !== 'unreachable') {
   throw new Error('The copied runtime did not reproduce the example routes.')
 }
+const start = [8, 0, 7]
+const outside = [8, 0, 14.4]
+if (nav.route(start, outside).status !== 'unreachable') throw new Error('The default snap window changed.')
 nav.dispose()
 nav.dispose()
+const wider = await openNavigation(mesh, { snapHorizontal: 1.25 })
+try {
+  const route = wider.route(start, outside)
+  if (route.status !== 'complete' || outside[2] - route.points.at(-1)[2] <= .55 ||
+      wider.route(start, [8, 1.5, 11]).status !== 'unreachable') {
+    throw new Error('The copied runtime did not widen horizontal snapping while preserving the floor limit.')
+  }
+} finally {
+  wider.dispose()
+}
 console.log(mesh.backend + ': copied runtime and bake pass')
 const glbPath = ${JSON.stringify(join(scene, 'src/navmesh/examples/glb-mesh.ts'))}
 const shipped = await readFile(glbPath, 'utf8')
@@ -132,6 +145,9 @@ if (mesh.backend === 'detour') {
   await run(offline, 'verify.mjs')
   await run(offline, 'measure.mjs', join(scene, 'src/navmesh/runtime.mjs'), 'baked.ts', 'routes.json')
   await run(offline, 'measure.mjs', join(scene, 'src/navmesh/runtime.mjs'), 'glb-baked.ts', 'glb-routes.json')
+  await run(offline, 'blockout-surfaces.mjs', 'blockout.json', 'blockout-surfaces.json')
+  await run(offline, 'bake.mjs', 'blockout-surfaces.json', 'blockout-mesh.ts')
+  await run(offline, 'measure.mjs', join(scene, 'src/navmesh/runtime.mjs'), 'blockout-mesh.ts', 'blockout-routes.json')
   const sceneJson = JSON.parse(await readFile('scene.json', 'utf8'))
   sceneJson.display = { title: 'Copied navmesh kit · ' + backend }
   sceneJson.spawnPoints = sceneJson.spawnPoints.slice(0, 1)
