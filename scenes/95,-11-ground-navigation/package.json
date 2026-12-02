@@ -37,7 +37,7 @@
     "verify:coverage": "tsx scripts/verify-catalog-coverage.ts",
     "verify:handoff": "node scripts/verify-lab-handoff.mjs",
     "probe:prepare": "tsx scripts/bake.ts && tsx scripts/prepare-detour-sdk-probe.ts",
-    "test": "vitest run",
+    "test": "tsx scripts/bake.ts && vitest run",
     "test:capture": "node --test tools/explorer/capture.node-test.mjs",
     "types": "tsx scripts/bake.ts && tsc --noEmit"
   },
