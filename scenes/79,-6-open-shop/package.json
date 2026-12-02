@@ -1,0 +1,26 @@
+{
+  "name": "open-shop",
+  "version": "1.0.0",
+  "description": "SDK7 scene to test opening the in-game shop from a scene (EU_SHOP and EU_SHOP_NAMES)",
+  "scripts": {
+    "start": "sdk-commands start",
+    "deploy": "sdk-commands deploy",
+    "build": "sdk-commands build",
+    "upgrade-sdk": "npm install --save-dev @dcl/sdk@latest",
+    "upgrade-sdk:next": "npm install --save-dev @dcl/sdk@next"
+  },
+  "devDependencies": {
+    "@dcl/js-runtime": "7.35.2-46718131684.commit-da9b2d2",
+    "@dcl/sdk": "7.35.2-46718131684.commit-da9b2d2"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=6.0.0"
+  },
+  "prettier": {
+    "semi": false,
+    "singleQuote": true,
+    "printWidth": 120,
+    "trailingComma": "none"
+  }
+}
