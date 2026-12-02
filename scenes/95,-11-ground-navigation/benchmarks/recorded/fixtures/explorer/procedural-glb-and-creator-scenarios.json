@@ -1,0 +1,55 @@
+{
+  "capturedOn": "2026-12-02",
+  "client": "Bevy Headless in client mode",
+  "clientRelease": "0.1.0-46944657771.commit-731e8ba",
+  "sdk": "7.30.1",
+  "parcel": "95,-11",
+  "sourceRevision": {
+    "sha": "deb76b00a6653f1b0f115f3704dd9c500b5fb8c8",
+    "title": "fix: serialize explicit SDK transforms in procedural GLB recipe"
+  },
+  "scope": "Local SDK7 preview. The runner invoked the recipe actions and stepped the SDK replay visuals.",
+  "summary": {
+    "attempts": 24,
+    "passed": 24,
+    "replays": 9,
+    "totalReplays": 9
+  },
+  "proceduralGlb": [
+    {"backend":"navcat","seed":11,"phase":0,"status":"pass","colliderReadyMs":297,"bakeMs":184,"queryMs":10,"readyMs":194},
+    {"backend":"navcat","seed":11,"phase":1,"status":"pass","colliderReadyMs":234,"bakeMs":100,"queryMs":1,"readyMs":101},
+    {"backend":"navcat","seed":11,"phase":2,"status":"pass","colliderReadyMs":232,"bakeMs":107,"queryMs":1,"readyMs":108},
+    {"backend":"navcat","seed":42,"phase":0,"status":"pass","colliderReadyMs":265,"bakeMs":31,"queryMs":0,"readyMs":31},
+    {"backend":"navcat","seed":42,"phase":1,"status":"pass","colliderReadyMs":233,"bakeMs":49,"queryMs":0,"readyMs":49},
+    {"backend":"navcat","seed":42,"phase":2,"status":"pass","colliderReadyMs":233,"bakeMs":18,"queryMs":1,"readyMs":19},
+    {"backend":"navcat","seed":77,"phase":0,"status":"pass","colliderReadyMs":264,"bakeMs":20,"queryMs":1,"readyMs":21},
+    {"backend":"navcat","seed":77,"phase":1,"status":"pass","colliderReadyMs":229,"bakeMs":13,"queryMs":0,"readyMs":13},
+    {"backend":"navcat","seed":77,"phase":2,"status":"pass","colliderReadyMs":237,"bakeMs":15,"queryMs":2,"readyMs":17},
+    {"backend":"navcat","seed":104,"phase":0,"status":"pass","colliderReadyMs":262,"bakeMs":19,"queryMs":2,"readyMs":21},
+    {"backend":"navcat","seed":104,"phase":1,"status":"pass","colliderReadyMs":230,"bakeMs":19,"queryMs":0,"readyMs":19},
+    {"backend":"navcat","seed":104,"phase":2,"status":"pass","colliderReadyMs":232,"bakeMs":15,"queryMs":1,"readyMs":16},
+    {"backend":"detour","seed":104,"phase":0,"status":"pass","colliderReadyMs":265,"bakeMs":45,"queryMs":6,"readyMs":51},
+    {"backend":"detour","seed":104,"phase":1,"status":"pass","colliderReadyMs":234,"bakeMs":5,"queryMs":1,"readyMs":6},
+    {"backend":"detour","seed":104,"phase":2,"status":"pass","colliderReadyMs":237,"bakeMs":5,"queryMs":2,"readyMs":7},
+    {"backend":"detour","seed":11,"phase":0,"status":"pass","colliderReadyMs":288,"bakeMs":8,"queryMs":2,"readyMs":10},
+    {"backend":"detour","seed":11,"phase":1,"status":"pass","colliderReadyMs":233,"bakeMs":4,"queryMs":1,"readyMs":5},
+    {"backend":"detour","seed":11,"phase":2,"status":"pass","colliderReadyMs":234,"bakeMs":5,"queryMs":0,"readyMs":5},
+    {"backend":"detour","seed":42,"phase":0,"status":"pass","colliderReadyMs":298,"bakeMs":6,"queryMs":0,"readyMs":6},
+    {"backend":"detour","seed":42,"phase":1,"status":"pass","colliderReadyMs":236,"bakeMs":4,"queryMs":0,"readyMs":4},
+    {"backend":"detour","seed":42,"phase":2,"status":"pass","colliderReadyMs":230,"bakeMs":4,"queryMs":1,"readyMs":5},
+    {"backend":"detour","seed":77,"phase":0,"status":"pass","colliderReadyMs":298,"bakeMs":7,"queryMs":1,"readyMs":8},
+    {"backend":"detour","seed":77,"phase":1,"status":"pass","colliderReadyMs":234,"bakeMs":7,"queryMs":0,"readyMs":7},
+    {"backend":"detour","seed":77,"phase":2,"status":"pass","colliderReadyMs":622,"bakeMs":14,"queryMs":13,"readyMs":27}
+  ],
+  "creatorReplays": [
+    {"id":"reachable-shelter","variant":"reachable","verdict":"pass","detail":"2/2 arrived · 7 queries · obsolete result discarded"},
+    {"id":"reachable-shelter","variant":"nearest","verdict":"pass","detail":"west blocked · beyond-gate blocked"},
+    {"id":"stable-group-roles","variant":"region","verdict":"pass","detail":"4 replans · 5 queries · 0 obsolete results"},
+    {"id":"stable-group-roles","variant":"continuous","verdict":"pass","detail":"27 replans · 27 queries · 24 obsolete results"},
+    {"id":"seeded-route-sample","variant":"queued-grid","verdict":"pass","detail":"Pair 30 · arrived"},
+    {"id":"seeded-route-sample","variant":"navmesh","verdict":"pass","detail":"Pair 30 · blocked · unsafe-step"},
+    {"id":"seeded-route-sample","variant":"checked-direct","verdict":"pass","detail":"Pair 30 · blocked · unsafe-step"},
+    {"id":"seeded-route-sample","variant":"long-corridor","verdict":"pass","detail":"Pair 29 · arrived"},
+    {"id":"seeded-route-sample","variant":"disconnected","verdict":"pass","detail":"Pair 0 · blocked · unreachable"}
+  ]
+}

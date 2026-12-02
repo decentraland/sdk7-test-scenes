@@ -1,0 +1,161 @@
+{
+  "version": 2,
+  "backend": "detour",
+  "source": "https://github.com/decentraland/sdk7-test-scenes/tree/main/scenes/95,-11-ground-navigation",
+  "detourWasmSha256": "6220ab732e1984fcbf728d72384157d6a51512ba9bad3a7d41a5ab2e794610f2",
+  "patch": "https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/tools/catalog/patched-detour.patch",
+  "sources": [
+    {
+      "name": "recast-navigation-js",
+      "version": "0.44.0",
+      "url": "https://github.com/isaac-mason/recast-navigation-js",
+      "license": "MIT"
+    },
+    {
+      "name": "Recast Navigation",
+      "revision": "599fd0f023181c0a484df2a18cf1d75a3553852e",
+      "url": "https://github.com/isaac-mason/recastnavigation/tree/599fd0f023181c0a484df2a18cf1d75a3553852e",
+      "license": "Zlib"
+    },
+    {
+      "name": "FastLZ",
+      "url": "https://github.com/isaac-mason/recastnavigation/blob/599fd0f023181c0a484df2a18cf1d75a3553852e/RecastDemo/Contrib/fastlz/fastlz.c",
+      "license": "MIT"
+    }
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 4326,
+      "sha256": "7f94f018d990a58d2f022ad4e69cea56b8da9a0cc095251203113b8fa056fd56",
+      "text": true
+    },
+    "src/navmesh/runtime.mjs": {
+      "bytes": 26111,
+      "sha256": "93a32cec4a43094ebb77ab706bc4854064f3c93ac885c2097f75dd1b2d772d2c",
+      "text": true
+    },
+    "src/navmesh/runtime.d.mts": {
+      "bytes": 768,
+      "sha256": "134fffeeb6357c615390046307b480f794d5cc0bea679f7a41becc9d2eb5b7a3",
+      "text": true
+    },
+    "src/navmesh/types.ts": {
+      "bytes": 734,
+      "sha256": "97bba1d08b190ecb13ce487ddf25ee111cf347963515c0ee2723a25f86fd36b0",
+      "text": true
+    },
+    "src/navmesh/examples/layout.ts": {
+      "bytes": 1967,
+      "sha256": "8eefd01cb62bcf6705a4899cf22bda14c69f40f7d4b8606649367d375de9e810",
+      "text": true
+    },
+    "src/navmesh/examples/two-floors.ts": {
+      "bytes": 6513,
+      "sha256": "e71b222d723d64fa52492f546af6fcd5fdab430e5563aec489ffc7f4879f7716",
+      "text": true
+    },
+    "src/navmesh/examples/mesh.ts": {
+      "bytes": 16405,
+      "sha256": "06a875149062c625204ba9b16d013574786bb9af9690e1d603bf3d6111cf482e",
+      "text": true
+    },
+    "src/navmesh/examples/starter.ts": {
+      "bytes": 224,
+      "sha256": "bc2458adf0c74843e503746bae3612b9c417119046104dd6594feb55af8ebd2c",
+      "text": true
+    },
+    "models/navmesh-example/two-floors.glb": {
+      "bytes": 1824,
+      "sha256": "a09c2fdc5fcea44a85db39ddbdd459a95f9eca2418310450f7e8fb5f5d0f6fe2"
+    },
+    "src/navmesh/examples/glb-layout.ts": {
+      "bytes": 265,
+      "sha256": "a98709c438425dc927cb4ba3f0bd45408732fff33537ce64432cc1b83971c808",
+      "text": true
+    },
+    "src/navmesh/examples/glb-mesh.ts": {
+      "bytes": 15141,
+      "sha256": "592ed89f4b963d11d34438b159e60ddbca8806acf8c6363bbcb6d06417acf8cb",
+      "text": true
+    },
+    "src/navmesh/examples/glb-starter.ts": {
+      "bytes": 298,
+      "sha256": "02dc7f20cf3aab1bff5d65928fbd63e687414f6118bc74ebbc10cb8ce1f3a586",
+      "text": true
+    },
+    "tools/README.md": {
+      "bytes": 5585,
+      "sha256": "56aaed03bc3cda5927c055f6bf695990f02bdbf2f4b0667d32912cfa0df5b3e9",
+      "text": true
+    },
+    "tools/bake.mjs": {
+      "bytes": 29676,
+      "sha256": "2a02c81180ff71df40f859b7eeb2f18a5a6329eef39b6cfed54644c321b44547",
+      "text": true
+    },
+    "tools/glb-surfaces.mjs": {
+      "bytes": 7584,
+      "sha256": "6e00cf74e8f5d957b0f501b7af6145d548246a8a39324e67c43842a308b45be0",
+      "text": true
+    },
+    "tools/blockout-surfaces.mjs": {
+      "bytes": 6733,
+      "sha256": "5e5f32dfb40f7fbb1a18789f3e81bbbe970ae85304d56faf58100c063cbac8ba",
+      "text": true
+    },
+    "tools/blockout.json": {
+      "bytes": 454,
+      "sha256": "9bdb27294cb0798afab22a9d68399886384cda46dd8d20c833c76867017440e1",
+      "text": true
+    },
+    "tools/blockout-routes.json": {
+      "bytes": 326,
+      "sha256": "c978a2aea15c28906f822ceeef827dc097b52943e334a1fd6aa5ffd7cc4f9c17",
+      "text": true
+    },
+    "tools/measure.mjs": {
+      "bytes": 1501,
+      "sha256": "813fef2d8a7de46c4c8702e3a2ae51b85fc810400a77a3cbb88e1d57ef295f65",
+      "text": true
+    },
+    "tools/glb-routes.json": {
+      "bytes": 334,
+      "sha256": "408a57f7c1bf9c6559fa5b73dc6f846d64bba4f8e6d786ab900bdde4dc34d916",
+      "text": true
+    },
+    "tools/surfaces.json": {
+      "bytes": 2648,
+      "sha256": "9100beb3dcf322609af63a2b9600f956574623f9be2750aea13a4ae59975451e",
+      "text": true
+    },
+    "tools/routes.json": {
+      "bytes": 495,
+      "sha256": "cec850723846b1f8ac619a2afcff6aee1d0d5b38cf306818595f3066e52a8693",
+      "text": true
+    },
+    "licenses/Ground Navigation Lab.txt": {
+      "bytes": 1080,
+      "sha256": "cd2c387a94f5bef886d64db49d47fb60440e40192ff6bd7f36ab440916a6f78a",
+      "text": true
+    },
+    "licenses/recast-navigation-js.txt": {
+      "bytes": 1071,
+      "sha256": "319340bb218c8a01bf041dc8f6f2390f176d7c332920695b0774b972b4e99162",
+      "text": true
+    },
+    "licenses/RecastNavigation.txt": {
+      "bytes": 858,
+      "sha256": "b72df6b55f0bb938a6d6d4bffc75054c99732f16c10f9b1ecbc89ff5effb0e7a",
+      "text": true
+    },
+    "licenses/FastLZ.txt": {
+      "bytes": 1269,
+      "sha256": "cdde85c9f04742fcf9ecbe041ee17eb4687596d9751f23f5e69605e0427548bd",
+      "text": true
+    },
+    "src/navmesh/detour-wasm.mjs": {
+      "bytes": 1016304,
+      "sha256": "6220ab732e1984fcbf728d72384157d6a51512ba9bad3a7d41a5ab2e794610f2"
+    }
+  }
+}

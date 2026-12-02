@@ -1,0 +1,11 @@
+[package]
+name = "ground-navigation-polyanya"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+glam = "=0.33.12"
+polyanya = { version = "=0.18.0", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

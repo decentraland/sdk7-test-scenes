@@ -1,0 +1,30 @@
+[
+  {
+    "id": "coupled-floor-topology",
+    "status": "pass",
+    "detail": "navcat · 3 NPCs arrived\nOld lower path stopped. Upper bypass stayed open.\nRevision 2 published. One stale result dropped.",
+    "metrics": {
+      "arrived": 3,
+      "revision": 2,
+      "staleRejected": 1,
+      "editToRouteMs": 1218,
+      "peakCallbackMs": 24
+    },
+    "elapsedWallMs": 7314,
+    "clock": "Date.now"
+  },
+  {
+    "id": "coupled-floor-topology",
+    "status": "pass",
+    "detail": "detour · 3 NPCs arrived\nOld lower path stopped. Upper bypass stayed open.\nRevision 2 published. One stale result dropped.",
+    "metrics": {
+      "arrived": 3,
+      "revision": 2,
+      "staleRejected": 1,
+      "editToRouteMs": 1216,
+      "peakCallbackMs": 5
+    },
+    "elapsedWallMs": 14816,
+    "clock": "Date.now"
+  }
+]

@@ -1,0 +1,14 @@
+.*
+bin/*.map
+**/*.md
+node_modules
+package*.json
+pnpm-lock.yaml
+src
+scripts
+test
+tools
+creator
+benchmarks
+docs/research
+tsconfig.json

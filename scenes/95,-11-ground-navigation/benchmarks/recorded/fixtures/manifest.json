@@ -1,0 +1,112 @@
+[
+  {
+    "path": "explorer/glb-kits.json",
+    "bytes": 524,
+    "sha256": "e7367d6c6976317cdacf703949e1040c6b030fee4db83b22e805df2a5f2b33e4"
+  },
+  {
+    "path": "explorer/procedural-rounds.json",
+    "bytes": 5183,
+    "sha256": "4b73130c6176bc6ad4376efc92b541da8279649dd0edef082d0fdc5fba397733"
+  },
+  {
+    "path": "explorer/procedural-glb-and-creator-scenarios.json",
+    "bytes": 4570,
+    "sha256": "01f2e86ec7aa83b423e06218d21919ec03d418b57d288331983e6d369453263f"
+  },
+  {
+    "path": "explorer/procedural-replays.json",
+    "bytes": 1887,
+    "sha256": "eea74cdc040eb60accbcd271569bb24ad6246c322cf49f3c679f9fb68d10f6e5"
+  },
+  {
+    "path": "explorer/coupled-floors.json",
+    "bytes": 847,
+    "sha256": "f3994b70ac7a709fe4cdfe246a6e4751cb65ec0ed98f6b5b43848fec86d7d878"
+  },
+  {
+    "path": "explorer/lift-transfer.json",
+    "bytes": 2350,
+    "sha256": "b90ffaec621dd79c35e9a0531246819d513f9399a19154eab544be0960fecd77"
+  },
+  {
+    "path": "explorer/planar-width.json",
+    "bytes": 7105,
+    "sha256": "5c04e1c8bb928c211d0c59fd4aacb7d670807bb3dedd91665ebe6de153c0e4ee"
+  },
+  {
+    "path": "explorer/destructible-bridge.json",
+    "bytes": 16306,
+    "sha256": "3a4bf60ba114fc0a20fe5d1788c66f2f16576d6f2457922a7dec50b0d89f655f"
+  },
+  {
+    "path": "explorer/random-bridge.json",
+    "bytes": 14333,
+    "sha256": "4e238aadd47b951ffa020eeba572aa844fb0e5a6ad2237003b86b97d901bf23b"
+  },
+  {
+    "path": "explorer/htn-delivery.json",
+    "bytes": 105225,
+    "sha256": "49c197408d9dcddc1d5eb2aae8447e740f8af52b038a753da1188423e540c23e"
+  },
+  {
+    "path": "explorer/creator-recipes-control.json",
+    "bytes": 14747,
+    "sha256": "509ef3527d680ea712e13bf0c337c87837bf053695768b80ed0d9d898c30e237"
+  },
+  {
+    "path": "explorer/creator-replay.json",
+    "bytes": 583,
+    "sha256": "c5afb2f502562092307bee7c0b276aa9c0addc5a507c93186be58e7d03cdf77a"
+  },
+  {
+    "path": "explorer/sdk-integration-local.json",
+    "bytes": 5370,
+    "sha256": "c413d9e483eaf14ee97d3e43db9dc683575ea51ac56ce56362208e6c6f1d56b5"
+  },
+  {
+    "path": "explorer/sdk-integration-hosted.json",
+    "bytes": 754,
+    "sha256": "bbfacb16ce9758efe2b51d2b7c3337c4f6a5b64d6963240935791dfe5229f772"
+  },
+  {
+    "path": "explorer/sdk-integration-provenance.json",
+    "bytes": 326,
+    "sha256": "4600a54b6549554f2cb06e4c4a340111e1df3c7bc5409180bddbc03fef7cefe4"
+  },
+  {
+    "path": "explorer/detour-wall-segments.json",
+    "bytes": 6168,
+    "sha256": "0531554b93ea69c8842bfc43ac01601e3df190aeed62e8f3ff6f0e019b709cf1"
+  },
+  {
+    "path": "native/arena.json",
+    "bytes": 12964,
+    "sha256": "57c9275b1055e4c74cc1553b93dafc0f9bbe57f6613fa43f759e9aa5a82aa7ab"
+  },
+  {
+    "path": "native/procedural-routes.json",
+    "bytes": 49229,
+    "sha256": "89bc9723d99109b00a26ea5769fa4a915c558510d759d30c29b8fcc9722b7622"
+  },
+  {
+    "path": "native/dotsnav-width.json",
+    "bytes": 11886,
+    "sha256": "91f8cea91d27bf0d771cca2eb75b580762f0cf4e399645af7289772be7208dab"
+  },
+  {
+    "path": "native/dotsnav-bridge.json",
+    "bytes": 28065,
+    "sha256": "5dc073a0a515bbb3f6b2c41897daa714c8364797862ec4e4e0cc0c34765e614a"
+  },
+  {
+    "path": "detour-ab/mesh.json",
+    "bytes": 16380,
+    "sha256": "eaf5c4398664ee822e22bdcff2e3837538fddfbd97425b08cdcd9b07e3d22bb6"
+  },
+  {
+    "path": "detour-ab/recorded.json",
+    "bytes": 16591,
+    "sha256": "c257a26a74df5f92787b1333f1237ca7f27c17f89467272681a06a4eb5a31e20"
+  }
+]

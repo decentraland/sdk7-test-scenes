@@ -1,0 +1,546 @@
+{
+  "capturedAt": "2026-12-02T14:01:29.075Z",
+  "node": "v24.22.1",
+  "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+  "platform": "win32",
+  "arch": "x64",
+  "source": "navcat creator kit and synthetic flat box blockout",
+  "warmup": 20,
+  "samples": 200,
+  "tickSeconds": 0.05,
+  "firstOpenMs": 0.3149999999998272,
+  "results": [
+    {
+      "scenario": "doorway",
+      "mode": "grid",
+      "ticks": 46,
+      "queries": 1,
+      "repairAttempts": 0,
+      "outcome": "arrived",
+      "position": [
+        7.5,
+        0,
+        9
+      ],
+      "events": [
+        {
+          "kind": "start",
+          "target": "primary"
+        },
+        {
+          "kind": "arrived",
+          "target": "primary"
+        }
+      ],
+      "routeQueriesMs": {
+        "p50": 0.06670000000008258,
+        "p95": 0.20949999999993452
+      },
+      "repairMs": null,
+      "fullSimulationMs": {
+        "p50": 0.4915000000000873,
+        "p95": 1.0878999999999905
+      }
+    },
+    {
+      "scenario": "door-closes",
+      "mode": "grid",
+      "ticks": 46,
+      "queries": 2,
+      "repairAttempts": 1,
+      "outcome": "arrived",
+      "position": [
+        5.4,
+        0,
+        5.85
+      ],
+      "events": [
+        {
+          "kind": "start",
+          "target": "primary"
+        },
+        {
+          "kind": "repair-queued",
+          "target": "primary",
+          "reason": "unsafe-step"
+        },
+        {
+          "kind": "blocked",
+          "target": "primary",
+          "reason": "unsafe-step"
+        },
+        {
+          "kind": "start",
+          "target": "fallback"
+        },
+        {
+          "kind": "arrived",
+          "target": "fallback"
+        }
+      ],
+      "routeQueriesMs": {
+        "p50": 0.1564000000003034,
+        "p95": 0.24929999999994834
+      },
+      "repairMs": {
+        "p50": 6.4266999999999825,
+        "p95": 7.772799999999734
+      },
+      "fullSimulationMs": {
+        "p50": 7.0909999999998945,
+        "p95": 8.689499999999953
+      }
+    },
+    {
+      "scenario": "target-upstairs",
+      "mode": "grid",
+      "ticks": 30,
+      "queries": 1,
+      "repairAttempts": 0,
+      "outcome": "arrived",
+      "position": [
+        5.4,
+        0,
+        5.85
+      ],
+      "events": [
+        {
+          "kind": "start",
+          "target": "primary"
+        },
+        {
+          "kind": "blocked",
+          "target": "primary",
+          "reason": "goal-floor"
+        },
+        {
+          "kind": "start",
+          "target": "fallback"
+        },
+        {
+          "kind": "arrived",
+          "target": "fallback"
+        }
+      ],
+      "routeQueriesMs": {
+        "p50": 0.017699999999877036,
+        "p95": 0.05680000000029395
+      },
+      "repairMs": null,
+      "fullSimulationMs": {
+        "p50": 0.1989000000003216,
+        "p95": 0.3548000000000684
+      }
+    },
+    {
+      "scenario": "both-blocked",
+      "mode": "grid",
+      "ticks": 44,
+      "queries": 2,
+      "repairAttempts": 2,
+      "outcome": "stopped",
+      "position": [
+        6.057714078538767,
+        0,
+        6.037918308153936
+      ],
+      "events": [
+        {
+          "kind": "start",
+          "target": "primary"
+        },
+        {
+          "kind": "repair-queued",
+          "target": "primary",
+          "reason": "unsafe-step"
+        },
+        {
+          "kind": "blocked",
+          "target": "primary",
+          "reason": "unsafe-step"
+        },
+        {
+          "kind": "start",
+          "target": "fallback"
+        },
+        {
+          "kind": "repair-queued",
+          "target": "fallback",
+          "reason": "unsafe-step"
+        },
+        {
+          "kind": "blocked",
+          "target": "fallback",
+          "reason": "unsafe-step"
+        },
+        {
+          "kind": "stop"
+        }
+      ],
+      "routeQueriesMs": {
+        "p50": 0.13389999999981228,
+        "p95": 0.18809999999939464
+      },
+      "repairMs": {
+        "p50": 7.9465000000000146,
+        "p95": 8.82069999999976
+      },
+      "fullSimulationMs": {
+        "p50": 8.61030000000028,
+        "p95": 9.42509999999993
+      }
+    },
+    {
+      "scenario": "thin-wall-detour",
+      "mode": "off",
+      "ticks": 37,
+      "queries": 2,
+      "repairAttempts": 0,
+      "outcome": "arrived",
+      "position": [
+        5.4,
+        0,
+        5.85
+      ],
+      "events": [
+        {
+          "kind": "start",
+          "target": "primary"
+        },
+        {
+          "kind": "blocked",
+          "target": "primary",
+          "reason": "unsafe-step"
+        },
+        {
+          "kind": "start",
+          "target": "fallback"
+        },
+        {
+          "kind": "arrived",
+          "target": "fallback"
+        }
+      ],
+      "routeQueriesMs": {
+        "p50": 0.05469999999968422,
+        "p95": 0.12400000000070577
+      },
+      "repairMs": null,
+      "fullSimulationMs": {
+        "p50": 0.3966000000000349,
+        "p95": 0.6147000000000844
+      }
+    },
+    {
+      "scenario": "thin-wall-detour",
+      "mode": "grid",
+      "ticks": 27,
+      "queries": 1,
+      "repairAttempts": 1,
+      "outcome": "arrived",
+      "position": [
+        9.4,
+        0,
+        9.1
+      ],
+      "events": [
+        {
+          "kind": "start",
+          "target": "primary"
+        },
+        {
+          "kind": "repair-queued",
+          "target": "primary",
+          "reason": "unsafe-step"
+        },
+        {
+          "kind": "repair",
+          "target": "primary",
+          "method": "grid",
+          "reason": "unsafe-step"
+        },
+        {
+          "kind": "arrived",
+          "target": "primary"
+        }
+      ],
+      "routeQueriesMs": {
+        "p50": 0.06279999999969732,
+        "p95": 0.09699999999975262
+      },
+      "repairMs": {
+        "p50": 4.6315999999997075,
+        "p95": 5.5372000000006665
+      },
+      "fullSimulationMs": {
+        "p50": 5.030800000000454,
+        "p95": 5.911699999999655
+      }
+    },
+    {
+      "scenario": "thin-wall-detour",
+      "mode": "vector",
+      "ticks": 25,
+      "queries": 1,
+      "repairAttempts": 1,
+      "outcome": "arrived",
+      "position": [
+        9.4,
+        0,
+        9.1
+      ],
+      "events": [
+        {
+          "kind": "start",
+          "target": "primary"
+        },
+        {
+          "kind": "repair-queued",
+          "target": "primary",
+          "reason": "unsafe-step"
+        },
+        {
+          "kind": "repair",
+          "target": "primary",
+          "method": "vector",
+          "reason": "unsafe-step"
+        },
+        {
+          "kind": "arrived",
+          "target": "primary"
+        }
+      ],
+      "routeQueriesMs": {
+        "p50": 0.023200000000542786,
+        "p95": 0.05729999999948632
+      },
+      "repairMs": {
+        "p50": 0.3842000000004191,
+        "p95": 0.649199999999837
+      },
+      "fullSimulationMs": {
+        "p50": 0.628099999999904,
+        "p95": 1.0366000000003623
+      }
+    },
+    {
+      "scenario": "stall-recovery",
+      "mode": "grid",
+      "ticks": 30,
+      "queries": 1,
+      "repairAttempts": 1,
+      "outcome": "arrived",
+      "position": [
+        9.4,
+        0,
+        9.1
+      ],
+      "events": [
+        {
+          "kind": "start",
+          "target": "primary"
+        },
+        {
+          "kind": "repair-queued",
+          "target": "primary",
+          "reason": "no-progress"
+        },
+        {
+          "kind": "repair",
+          "target": "primary",
+          "method": "direct",
+          "reason": "no-progress"
+        },
+        {
+          "kind": "arrived",
+          "target": "primary"
+        }
+      ],
+      "routeQueriesMs": {
+        "p50": 0.016700000000128057,
+        "p95": 0.041499999999359716
+      },
+      "repairMs": {
+        "p50": 0.005699999999706051,
+        "p95": 0.007999999999810825
+      },
+      "fullSimulationMs": {
+        "p50": 0.191899999999805,
+        "p95": 0.28700000000026193
+      }
+    }
+  ],
+  "watchdog": {
+    "warmup": 20,
+    "samples": 100,
+    "ticksPerSample": 120,
+    "results": [
+      {
+        "bots": 100,
+        "workload": "moving",
+        "perTickMs": {
+          "p50": 0.00393500000000131,
+          "p95": 0.004335833333334449
+        }
+      },
+      {
+        "bots": 100,
+        "workload": "stationary",
+        "perTickMs": {
+          "p50": 0.0027858333333369957,
+          "p95": 0.004464166666662095
+        }
+      },
+      {
+        "bots": 500,
+        "workload": "moving",
+        "perTickMs": {
+          "p50": 0.01924416666666578,
+          "p95": 0.021444166666666813
+        }
+      },
+      {
+        "bots": 500,
+        "workload": "stationary",
+        "perTickMs": {
+          "p50": 0.012813333333330472,
+          "p95": 0.015165833333329222
+        }
+      },
+      {
+        "bots": 1000,
+        "workload": "moving",
+        "perTickMs": {
+          "p50": 0.03783000000000054,
+          "p95": 0.04133000000000114
+        }
+      },
+      {
+        "bots": 1000,
+        "workload": "stationary",
+        "perTickMs": {
+          "p50": 0.02781083333333451,
+          "p95": 0.030455833333326153
+        }
+      }
+    ]
+  },
+  "repairBursts": {
+    "warmup": 10,
+    "samples": 40,
+    "budget": {
+      "maxPerTick": 2,
+      "softBudgetMs": 6,
+      "maxPending": 64,
+      "maxWaitTicks": 16
+    },
+    "from": [
+      7.55,
+      0,
+      9.1
+    ],
+    "goal": [
+      9.4,
+      0,
+      9.1
+    ],
+    "results": [
+      {
+        "bots": 1,
+        "mode": "grid",
+        "burstMs": {
+          "p50": 4.683799999998882,
+          "p95": 5.410799999999654
+        },
+        "peakDispatchMs": {
+          "p50": 4.66479999999865,
+          "p95": 5.397800000000643
+        },
+        "lastReadyTick": {
+          "p50": 1,
+          "p95": 1
+        }
+      },
+      {
+        "bots": 8,
+        "mode": "grid",
+        "burstMs": {
+          "p50": 37.2450000000008,
+          "p95": 41.518199999998615
+        },
+        "peakDispatchMs": {
+          "p50": 9.41110000000117,
+          "p95": 10.03650000000016
+        },
+        "lastReadyTick": {
+          "p50": 4,
+          "p95": 4
+        }
+      },
+      {
+        "bots": 16,
+        "mode": "grid",
+        "burstMs": {
+          "p50": 70.33560000000034,
+          "p95": 75.74099999999999
+        },
+        "peakDispatchMs": {
+          "p50": 9.708400000003166,
+          "p95": 11.188599999997678
+        },
+        "lastReadyTick": {
+          "p50": 8,
+          "p95": 8
+        }
+      },
+      {
+        "bots": 1,
+        "mode": "vector",
+        "burstMs": {
+          "p50": 0.349900000001071,
+          "p95": 0.5093999999990046
+        },
+        "peakDispatchMs": {
+          "p50": 0.36560000000099535,
+          "p95": 0.502200000002631
+        },
+        "lastReadyTick": {
+          "p50": 1,
+          "p95": 1
+        }
+      },
+      {
+        "bots": 8,
+        "mode": "vector",
+        "burstMs": {
+          "p50": 3.0790999999990163,
+          "p95": 4.782000000002881
+        },
+        "peakDispatchMs": {
+          "p50": 0.9890999999988708,
+          "p95": 1.4831999999987602
+        },
+        "lastReadyTick": {
+          "p50": 4,
+          "p95": 4
+        }
+      },
+      {
+        "bots": 16,
+        "mode": "vector",
+        "burstMs": {
+          "p50": 5.719100000002072,
+          "p95": 6.522399999998015
+        },
+        "peakDispatchMs": {
+          "p50": 0.8981999999996333,
+          "p95": 1.335399999999936
+        },
+        "lastReadyTick": {
+          "p50": 8,
+          "p95": 8
+        }
+      }
+    ]
+  }
+}

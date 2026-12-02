@@ -1,0 +1,30 @@
+[
+  {
+    "id": "upper-floor",
+    "start": [
+      12.4,
+      0,
+      2.6
+    ],
+    "goal": [
+      8,
+      3,
+      11.5
+    ],
+    "expected": "complete"
+  },
+  {
+    "id": "isolated-platform",
+    "start": [
+      8,
+      0,
+      7
+    ],
+    "goal": [
+      7.5,
+      3,
+      3
+    ],
+    "expected": "unreachable"
+  }
+]

@@ -1,0 +1,5 @@
+[
+  { "id": "cross-door-and-low-rail", "start": [7.5, 0, 2.1], "goal": [7.5, 0, 9], "expected": "complete" },
+  { "id": "go-around-thin-wall-tip", "start": [8.4, 0, 10.5], "goal": [12.4, 0, 10.5], "expected": "complete" },
+  { "id": "raised-goal", "start": [7.5, 0, 9], "goal": [3.9, 2.2, 11.5], "expected": "unreachable" }
+]

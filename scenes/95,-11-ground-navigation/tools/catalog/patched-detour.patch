@@ -1,0 +1,210 @@
+diff --git a/packages/recast-navigation-core/src/nav-mesh-query.ts b/packages/recast-navigation-core/src/nav-mesh-query.ts
+index 36807d6..57ce8f9 100644
+--- a/packages/recast-navigation-core/src/nav-mesh-query.ts
++++ b/packages/recast-navigation-core/src/nav-mesh-query.ts
+@@ -302,6 +302,74 @@ export class NavMeshQuery {
+     };
+   }
+
++  /**
++   * Gets the wall segments of a polygon under the supplied filter.
++   * With includePortals, passable segments include their neighbour reference.
++   * A wall (including a portal blocked by the filter) has neighbourRef 0.
++   * Inspect status for DT_BUFFER_TOO_SMALL before using a partial segment list.
++   */
++  getPolyWallSegments(
++    polyRef: number,
++    options?: {
++      filter?: QueryFilter;
++      includePortals?: boolean;
++      maxSegments?: number;
++    },
++  ) {
++    const filter = options?.filter ?? this.defaultFilter;
++    const includePortals = options?.includePortals ?? false;
++    const maxSegments = options?.maxSegments ?? 64;
++    if (
++      !Number.isInteger(maxSegments) ||
++      maxSegments < 1 ||
++      maxSegments > 0x7fffffff / 6
++    ) {
++      throw new RangeError(
++        'maxSegments must be a positive integer within the segment buffer limit',
++      );
++    }
++
++    const vertices = new FloatArray();
++    const neighbours = new UnsignedIntArray();
++    const count = new Raw.IntRef();
++    try {
++      vertices.resize(maxSegments * 6);
++      if (includePortals) neighbours.resize(maxSegments);
++      const status = this.raw.getPolyWallSegments(
++        polyRef,
++        filter.raw,
++        vertices.raw,
++        neighbours.raw,
++        count,
++        maxSegments,
++        includePortals,
++      );
++      const coordinates = vertices.getHeapView();
++      const refs = includePortals ? neighbours.getHeapView() : undefined;
++      const point = (offset: number): Vector3 => ({
++        x: coordinates[offset],
++        y: coordinates[offset + 1],
++        z: coordinates[offset + 2],
++      });
++      return {
++        success: statusSucceed(status),
++        status,
++        segments: array((i) => {
++          const offset = i * 6;
++          return {
++            start: point(offset),
++            end: point(offset + 3),
++            neighbourRef: refs?.[i] ?? 0,
++          };
++        }, count.value),
++      };
++    } finally {
++      Raw.destroy(count);
++      neighbours.destroy();
++      vertices.destroy();
++    }
++  }
++
+   /**
+    * Returns the closest point on the given polygon to the given position.
+    *
+diff --git a/packages/recast-navigation-wasm/CMakeLists.txt b/packages/recast-navigation-wasm/CMakeLists.txt
+index 0261f5f..108efa1 100644
+--- a/packages/recast-navigation-wasm/CMakeLists.txt
++++ b/packages/recast-navigation-wasm/CMakeLists.txt
+@@ -14,6 +14,11 @@ set(RECAST_SRC_DIR ${CMAKE_CURRENT_SOURCE_DIR}/src/)
+
+ project("recast-navigation-wasm")
+
++# Recast/Detour assertions embed __FILE__ in the release WASM. Use one
++# compiler prefix for assets built from different checkout directories.
++set(RECAST_SOURCE_PREFIX_MAP "-ffile-prefix-map=${CMAKE_CURRENT_SOURCE_DIR}=/recast-navigation-wasm")
++add_compile_options("${RECAST_SOURCE_PREFIX_MAP}")
++
+ set(CMAKE_CXX_STANDARD 17)
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+@@ -98,6 +103,7 @@ set(EMCC_WASM_COMPAT_ESM_ARGS ${EMCC_ARGS}
+ set(EMCC_GLUE_ARGS
+   -c
+   -std=c++17
++  "${RECAST_SOURCE_PREFIX_MAP}"
+   -I${RECAST_SRC_DIR}
+   -I${CMAKE_CURRENT_SOURCE_DIR}/recastnavigation/Detour/Include
+   -I${CMAKE_CURRENT_SOURCE_DIR}/recastnavigation/DetourCrowd/Include
+diff --git a/packages/recast-navigation-wasm/recast-navigation.idl b/packages/recast-navigation-wasm/recast-navigation.idl
+index 37960e3..ed99034 100644
+--- a/packages/recast-navigation-wasm/recast-navigation.idl
++++ b/packages/recast-navigation-wasm/recast-navigation.idl
+@@ -458,6 +458,10 @@ interface NavMeshQuery {
+
+     unsigned long findPath(unsigned long startRef, unsigned long endRef, [Const] float[] startPos, [Const] float[] endPos, [Const] dtQueryFilter filter, UnsignedIntArray path, long maxPath);
+
++    unsigned long initSlicedFindPath(unsigned long startRef, unsigned long endRef, [Const] float[] startPos, [Const] float[] endPos, [Const] dtQueryFilter filter, unsigned long options);
++    unsigned long updateSlicedFindPath(long maxIterations, IntRef doneIterations);
++    unsigned long finalizeSlicedFindPath(UnsignedIntArray path, IntRef pathCount, long maxPath);
++
+     unsigned long closestPointOnPoly(unsigned long ref, [Const] float[] pos, Vec3 closest, BoolRef posOverPoly);
+
+     unsigned long findClosestPoint([Const] float[] position, [Const] float[] halfExtents, [Const] dtQueryFilter filter, UnsignedIntRef resultPolyRef, Vec3 resultPoint, BoolRef resultPosOverPoly);
+@@ -470,6 +474,8 @@ interface NavMeshQuery {
+
+     unsigned long queryPolygons([Const] float[] center, [Const] float[] halfExtents, [Const] dtQueryFilter filter, UnsignedIntArray polys, IntRef polyCount, [Const] long maxPolys);
+
++    unsigned long getPolyWallSegments(unsigned long ref, [Const] dtQueryFilter filter, FloatArray segmentVerts, UnsignedIntArray segmentRefs, IntRef segmentCount, long maxSegments, boolean includePortals);
++
+     unsigned long raycast(unsigned long startRef, [Const] float[] startPos, [Const] float[] endPos, [Const] dtQueryFilter filter, [Const] unsigned long options, dtRaycastHit hit, unsigned long prevRef);
+
+     unsigned long findRandomPointAroundCircle(unsigned long startRef, [Const] float[] centerPos, float radius, [Const] dtQueryFilter filter, UnsignedIntRef resultRandomRef, Vec3 resultRandomPoint);
+diff --git a/packages/recast-navigation-wasm/src/NavMeshQuery.cpp b/packages/recast-navigation-wasm/src/NavMeshQuery.cpp
+index b4492f5..3e1cc0c 100644
+--- a/packages/recast-navigation-wasm/src/NavMeshQuery.cpp
++++ b/packages/recast-navigation-wasm/src/NavMeshQuery.cpp
+@@ -29,6 +29,33 @@ dtStatus NavMeshQuery::findPath(dtPolyRef startRef, dtPolyRef endRef, const floa
+     return status;
+ }
+
++dtStatus NavMeshQuery::initSlicedFindPath(dtPolyRef startRef, dtPolyRef endRef, const float *startPos, const float *endPos, const dtQueryFilter *filter, unsigned int options)
++{
++    if (!filter || !startPos || !endPos)
++        return DT_FAILURE | DT_INVALID_PARAM;
++    return m_navQuery->initSlicedFindPath(startRef, endRef, startPos, endPos, filter, options);
++}
++
++dtStatus NavMeshQuery::updateSlicedFindPath(int maxIterations, IntRef *doneIterations)
++{
++    if (!doneIterations)
++        return DT_FAILURE | DT_INVALID_PARAM;
++    doneIterations->value = 0;
++    if (maxIterations <= 0)
++        return DT_FAILURE | DT_INVALID_PARAM;
++    return m_navQuery->updateSlicedFindPath(maxIterations, &doneIterations->value);
++}
++
++dtStatus NavMeshQuery::finalizeSlicedFindPath(UnsignedIntArray *path, IntRef *pathCount, int maxPath)
++{
++    if (!pathCount)
++        return DT_FAILURE | DT_INVALID_PARAM;
++    pathCount->value = 0;
++    if (!path || maxPath <= 0 || maxPath > path->size)
++        return DT_FAILURE | DT_INVALID_PARAM;
++    return m_navQuery->finalizeSlicedFindPath(path->data, &pathCount->value, maxPath);
++}
++
+ dtStatus NavMeshQuery::closestPointOnPoly(dtPolyRef ref, const float *pos, Vec3 *closest, BoolRef *posOverPoly)
+ {
+     return m_navQuery->closestPointOnPoly(ref, pos, &closest->x, &posOverPoly->value);
+@@ -63,6 +90,20 @@ dtStatus NavMeshQuery::queryPolygons(const float *center, const float *halfExten
+     return m_navQuery->queryPolygons(center, halfExtents, filter, polys->data, &polyCount->value, maxPolys);
+ }
+
++dtStatus NavMeshQuery::getPolyWallSegments(dtPolyRef ref, const dtQueryFilter *filter, FloatArray *segmentVerts, UnsignedIntArray *segmentRefs, IntRef *segmentCount, const int maxSegments, const bool includePortals)
++{
++    if (!segmentCount)
++        return DT_FAILURE | DT_INVALID_PARAM;
++    segmentCount->value = 0;
++
++    if (!filter || !segmentVerts || maxSegments <= 0 || maxSegments > segmentVerts->size / 6 ||
++        (includePortals && (!segmentRefs || maxSegments > segmentRefs->size)))
++        return DT_FAILURE | DT_INVALID_PARAM;
++
++    return m_navQuery->getPolyWallSegments(ref, filter, segmentVerts->data,
++        includePortals ? segmentRefs->data : nullptr, &segmentCount->value, maxSegments);
++}
++
+ dtStatus NavMeshQuery::raycast(dtPolyRef startRef, const float *startPos, const float *endPos, const dtQueryFilter *filter, const unsigned int options, dtRaycastHit *hit, dtPolyRef prevRef)
+ {
+     return m_navQuery->raycast(startRef, startPos, endPos, filter, options, hit, prevRef);
+diff --git a/packages/recast-navigation-wasm/src/NavMeshQuery.h b/packages/recast-navigation-wasm/src/NavMeshQuery.h
+index d561e06..8551a38 100644
+--- a/packages/recast-navigation-wasm/src/NavMeshQuery.h
++++ b/packages/recast-navigation-wasm/src/NavMeshQuery.h
+@@ -49,6 +49,10 @@ public:
+
+     dtStatus findPath(dtPolyRef startRef, dtPolyRef endRef, const float *startPos, const float *endPos, const dtQueryFilter *filter, UnsignedIntArray *path, int maxPath);
+
++    dtStatus initSlicedFindPath(dtPolyRef startRef, dtPolyRef endRef, const float *startPos, const float *endPos, const dtQueryFilter *filter, unsigned int options);
++    dtStatus updateSlicedFindPath(int maxIterations, IntRef *doneIterations);
++    dtStatus finalizeSlicedFindPath(UnsignedIntArray *path, IntRef *pathCount, int maxPath);
++
+     dtStatus closestPointOnPoly(dtPolyRef ref, const float *pos, Vec3 *closest, BoolRef *posOverPoly);
+
+     dtStatus findClosestPoint(const float *position, const float *halfExtents, const dtQueryFilter *filter, UnsignedIntRef *resultPolyRef, Vec3 *resultPoint, BoolRef *resultPosOverPoly);
+@@ -70,6 +74,8 @@ public:
+
+     dtStatus queryPolygons(const float *center, const float *halfExtents, const dtQueryFilter *filter, UnsignedIntArray *polys, IntRef *polyCount, const int maxPolys);
+
++    dtStatus getPolyWallSegments(dtPolyRef ref, const dtQueryFilter *filter, FloatArray *segmentVerts, UnsignedIntArray *segmentRefs, IntRef *segmentCount, const int maxSegments, const bool includePortals);
++
+     dtStatus raycast(dtPolyRef startRef, const float *startPos, const float *endPos, const dtQueryFilter *filter, const unsigned int options, dtRaycastHit *hit, dtPolyRef prevRef);
+
+     dtStatus findRandomPointAroundCircle(dtPolyRef startRef, const float *centerPos, const float radius, const dtQueryFilter *filter, UnsignedIntRef *resultRandomRef, Vec3 *resultRandomPoint);

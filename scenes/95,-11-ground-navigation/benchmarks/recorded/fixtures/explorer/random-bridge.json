@@ -1,0 +1,698 @@
+{
+  "rays": [
+    {
+      "method": "graph",
+      "seed": 2563908742,
+      "run": 1,
+      "revision": 1,
+      "expected": false,
+      "solidControl": true,
+      "pass": true
+    },
+    {
+      "method": "graph",
+      "seed": 2563908742,
+      "run": 1,
+      "revision": 2,
+      "expected": false,
+      "solidControl": true,
+      "pass": true
+    },
+    {
+      "method": "graph",
+      "seed": 2563908742,
+      "run": 1,
+      "revision": 3,
+      "expected": true,
+      "solidControl": true,
+      "pass": true
+    },
+    {
+      "method": "vector",
+      "seed": 2563908742,
+      "run": 2,
+      "revision": 1,
+      "expected": false,
+      "solidControl": true,
+      "pass": true
+    },
+    {
+      "method": "vector",
+      "seed": 2563908742,
+      "run": 2,
+      "revision": 2,
+      "expected": false,
+      "solidControl": true,
+      "pass": true
+    },
+    {
+      "method": "vector",
+      "seed": 2563908742,
+      "run": 2,
+      "revision": 3,
+      "expected": true,
+      "solidControl": true,
+      "pass": true
+    },
+    {
+      "method": "navcat-dirty",
+      "seed": 2563908742,
+      "run": 3,
+      "revision": 1,
+      "expected": false,
+      "solidControl": true,
+      "pass": true
+    },
+    {
+      "method": "navcat-dirty",
+      "seed": 2563908742,
+      "run": 3,
+      "revision": 2,
+      "expected": false,
+      "solidControl": true,
+      "pass": true
+    },
+    {
+      "method": "navcat-dirty",
+      "seed": 2563908742,
+      "run": 3,
+      "revision": 3,
+      "expected": true,
+      "solidControl": true,
+      "pass": true
+    },
+    {
+      "method": "detour-dirty",
+      "seed": 2563908742,
+      "run": 4,
+      "revision": 1,
+      "expected": false,
+      "solidControl": true,
+      "pass": true
+    },
+    {
+      "method": "detour-dirty",
+      "seed": 2563908742,
+      "run": 4,
+      "revision": 2,
+      "expected": false,
+      "solidControl": true,
+      "pass": true
+    },
+    {
+      "method": "detour-dirty",
+      "seed": 2563908742,
+      "run": 4,
+      "revision": 3,
+      "expected": true,
+      "solidControl": true,
+      "pass": true
+    },
+    {
+      "method": "navcat-full",
+      "seed": 2563908742,
+      "run": 5,
+      "revision": 1,
+      "expected": false,
+      "solidControl": true,
+      "pass": true
+    },
+    {
+      "method": "navcat-full",
+      "seed": 2563908742,
+      "run": 5,
+      "revision": 2,
+      "expected": false,
+      "solidControl": true,
+      "pass": true
+    },
+    {
+      "method": "navcat-full",
+      "seed": 2563908742,
+      "run": 5,
+      "revision": 3,
+      "expected": true,
+      "solidControl": true,
+      "pass": true
+    },
+    {
+      "method": "detour-full",
+      "seed": 2563908742,
+      "run": 6,
+      "revision": 1,
+      "expected": false,
+      "solidControl": true,
+      "pass": true
+    },
+    {
+      "method": "detour-full",
+      "seed": 2563908742,
+      "run": 6,
+      "revision": 2,
+      "expected": false,
+      "solidControl": true,
+      "pass": true
+    },
+    {
+      "method": "detour-full",
+      "seed": 2563908742,
+      "run": 6,
+      "revision": 3,
+      "expected": true,
+      "solidControl": true,
+      "pass": true
+    },
+    {
+      "method": "detour-full",
+      "seed": 2563908742,
+      "run": 7,
+      "revision": 1,
+      "expected": false,
+      "solidControl": true,
+      "pass": true
+    },
+    {
+      "method": "detour-full",
+      "seed": 363028664,
+      "run": 8,
+      "revision": 1,
+      "expected": false,
+      "solidControl": true,
+      "pass": true
+    }
+  ],
+  "edits": [
+    {
+      "method": "graph",
+      "seed": 2563908742,
+      "run": 1,
+      "revision": 0,
+      "operation": "start",
+      "holes": 0,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 9,
+      "routeCheckMs": 1
+    },
+    {
+      "method": "graph",
+      "seed": 2563908742,
+      "run": 1,
+      "revision": 1,
+      "operation": "break",
+      "patch": [
+        3.563394662721548,
+        9.090237552034669,
+        6.7614012793055736,
+        11.863877008897251
+      ],
+      "holes": 1,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 0,
+      "routeCheckMs": 5
+    },
+    {
+      "method": "graph",
+      "seed": 2563908742,
+      "run": 1,
+      "revision": 2,
+      "operation": "break",
+      "patch": [
+        12.747961167518516,
+        4.0710585392126815,
+        14.787159037261736,
+        5.715362805440091
+      ],
+      "holes": 2,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 0,
+      "routeCheckMs": 3
+    },
+    {
+      "method": "graph",
+      "seed": 2563908742,
+      "run": 1,
+      "revision": 3,
+      "operation": "repair",
+      "patch": [
+        12.747961167518516,
+        4.0710585392126815,
+        14.787159037261736,
+        5.715362805440091
+      ],
+      "holes": 1,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 0,
+      "routeCheckMs": 2
+    },
+    {
+      "method": "vector",
+      "seed": 2563908742,
+      "run": 2,
+      "revision": 0,
+      "operation": "start",
+      "holes": 0,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 3,
+      "routeCheckMs": 1
+    },
+    {
+      "method": "vector",
+      "seed": 2563908742,
+      "run": 2,
+      "revision": 1,
+      "operation": "break",
+      "patch": [
+        3.563394662721548,
+        9.090237552034669,
+        6.7614012793055736,
+        11.863877008897251
+      ],
+      "holes": 1,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 0,
+      "routeCheckMs": 0
+    },
+    {
+      "method": "vector",
+      "seed": 2563908742,
+      "run": 2,
+      "revision": 2,
+      "operation": "break",
+      "patch": [
+        12.747961167518516,
+        4.0710585392126815,
+        14.787159037261736,
+        5.715362805440091
+      ],
+      "holes": 2,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 1,
+      "routeCheckMs": 0
+    },
+    {
+      "method": "vector",
+      "seed": 2563908742,
+      "run": 2,
+      "revision": 3,
+      "operation": "repair",
+      "patch": [
+        12.747961167518516,
+        4.0710585392126815,
+        14.787159037261736,
+        5.715362805440091
+      ],
+      "holes": 1,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 0,
+      "routeCheckMs": 0
+    },
+    {
+      "method": "navcat-dirty",
+      "seed": 2563908742,
+      "run": 3,
+      "revision": 0,
+      "operation": "start",
+      "holes": 0,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 245,
+      "routeCheckMs": 1
+    },
+    {
+      "method": "navcat-dirty",
+      "seed": 2563908742,
+      "run": 3,
+      "revision": 1,
+      "operation": "break",
+      "patch": [
+        3.563394662721548,
+        9.090237552034669,
+        6.7614012793055736,
+        11.863877008897251
+      ],
+      "holes": 1,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 70,
+      "routeCheckMs": 1
+    },
+    {
+      "method": "navcat-dirty",
+      "seed": 2563908742,
+      "run": 3,
+      "revision": 2,
+      "operation": "break",
+      "patch": [
+        12.747961167518516,
+        4.0710585392126815,
+        14.787159037261736,
+        5.715362805440091
+      ],
+      "holes": 2,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 30,
+      "routeCheckMs": 2
+    },
+    {
+      "method": "navcat-dirty",
+      "seed": 2563908742,
+      "run": 3,
+      "revision": 3,
+      "operation": "repair",
+      "patch": [
+        12.747961167518516,
+        4.0710585392126815,
+        14.787159037261736,
+        5.715362805440091
+      ],
+      "holes": 1,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 29,
+      "routeCheckMs": 1
+    },
+    {
+      "method": "detour-dirty",
+      "seed": 2563908742,
+      "run": 4,
+      "revision": 0,
+      "operation": "start",
+      "holes": 0,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 98,
+      "routeCheckMs": 2
+    },
+    {
+      "method": "detour-dirty",
+      "seed": 2563908742,
+      "run": 4,
+      "revision": 1,
+      "operation": "break",
+      "patch": [
+        3.563394662721548,
+        9.090237552034669,
+        6.7614012793055736,
+        11.863877008897251
+      ],
+      "holes": 1,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 12,
+      "routeCheckMs": 1
+    },
+    {
+      "method": "detour-dirty",
+      "seed": 2563908742,
+      "run": 4,
+      "revision": 2,
+      "operation": "break",
+      "patch": [
+        12.747961167518516,
+        4.0710585392126815,
+        14.787159037261736,
+        5.715362805440091
+      ],
+      "holes": 2,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 6,
+      "routeCheckMs": 1
+    },
+    {
+      "method": "detour-dirty",
+      "seed": 2563908742,
+      "run": 4,
+      "revision": 3,
+      "operation": "repair",
+      "patch": [
+        12.747961167518516,
+        4.0710585392126815,
+        14.787159037261736,
+        5.715362805440091
+      ],
+      "holes": 1,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 7,
+      "routeCheckMs": 1
+    },
+    {
+      "method": "navcat-full",
+      "seed": 2563908742,
+      "run": 5,
+      "revision": 0,
+      "operation": "start",
+      "holes": 0,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 175,
+      "routeCheckMs": 0
+    },
+    {
+      "method": "navcat-full",
+      "seed": 2563908742,
+      "run": 5,
+      "revision": 1,
+      "operation": "break",
+      "patch": [
+        3.563394662721548,
+        9.090237552034669,
+        6.7614012793055736,
+        11.863877008897251
+      ],
+      "holes": 1,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 179,
+      "routeCheckMs": 1
+    },
+    {
+      "method": "navcat-full",
+      "seed": 2563908742,
+      "run": 5,
+      "revision": 2,
+      "operation": "break",
+      "patch": [
+        12.747961167518516,
+        4.0710585392126815,
+        14.787159037261736,
+        5.715362805440091
+      ],
+      "holes": 2,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 165,
+      "routeCheckMs": 2
+    },
+    {
+      "method": "navcat-full",
+      "seed": 2563908742,
+      "run": 5,
+      "revision": 3,
+      "operation": "repair",
+      "patch": [
+        12.747961167518516,
+        4.0710585392126815,
+        14.787159037261736,
+        5.715362805440091
+      ],
+      "holes": 1,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 161,
+      "routeCheckMs": 1
+    },
+    {
+      "method": "detour-full",
+      "seed": 2563908742,
+      "run": 6,
+      "revision": 0,
+      "operation": "start",
+      "holes": 0,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 65,
+      "routeCheckMs": 0
+    },
+    {
+      "method": "detour-full",
+      "seed": 2563908742,
+      "run": 6,
+      "revision": 1,
+      "operation": "break",
+      "patch": [
+        3.563394662721548,
+        9.090237552034669,
+        6.7614012793055736,
+        11.863877008897251
+      ],
+      "holes": 1,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 43,
+      "routeCheckMs": 1
+    },
+    {
+      "method": "detour-full",
+      "seed": 2563908742,
+      "run": 6,
+      "revision": 2,
+      "operation": "break",
+      "patch": [
+        12.747961167518516,
+        4.0710585392126815,
+        14.787159037261736,
+        5.715362805440091
+      ],
+      "holes": 2,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 48,
+      "routeCheckMs": 1
+    },
+    {
+      "method": "detour-full",
+      "seed": 2563908742,
+      "run": 6,
+      "revision": 3,
+      "operation": "repair",
+      "patch": [
+        12.747961167518516,
+        4.0710585392126815,
+        14.787159037261736,
+        5.715362805440091
+      ],
+      "holes": 1,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 49,
+      "routeCheckMs": 1
+    },
+    {
+      "method": "detour-full",
+      "seed": 2563908742,
+      "run": 7,
+      "revision": 0,
+      "operation": "start",
+      "holes": 0,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 55,
+      "routeCheckMs": 0
+    },
+    {
+      "method": "detour-full",
+      "seed": 2563908742,
+      "run": 7,
+      "revision": 1,
+      "operation": "break",
+      "patch": [
+        3.563394662721548,
+        9.090237552034669,
+        6.7614012793055736,
+        11.863877008897251
+      ],
+      "holes": 1,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 49,
+      "routeCheckMs": 1
+    },
+    {
+      "method": "detour-full",
+      "seed": 363028664,
+      "run": 8,
+      "revision": 0,
+      "operation": "start",
+      "holes": 0,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 55,
+      "routeCheckMs": 0
+    },
+    {
+      "method": "detour-full",
+      "seed": 363028664,
+      "run": 8,
+      "revision": 1,
+      "operation": "break",
+      "patch": [
+        12.571535580491183,
+        12.395934344073758,
+        13.683512712439988,
+        14
+      ],
+      "holes": 1,
+      "outcomes": [
+        "complete",
+        "complete"
+      ],
+      "navMs": 59,
+      "routeCheckMs": 0
+    }
+  ]
+}
