@@ -83,6 +83,8 @@ Run `pnpm compare:glb-rounds` for the Node comparison. It writes one row per see
 | Patched Detour | Wall removed | 5.84 | 6.09 | 6.70 |
 | Patched Detour | Ramp removed | 5.04 | 5.30 | 5.84 |
 
+Bevy Headless in client mode passed all 24 combinations on SDK 7.30.1. The local preview exercised the recipe's SDK collider raycasts and follower through all three phases for each seed and backend. The capture records these client timings separately from the Node benchmark. [Explorer acceptance results](../benchmarks/recorded/fixtures/explorer/procedural-glb-and-creator-scenarios.json)
+
 ## Reproduce the measurements
 
 ```sh

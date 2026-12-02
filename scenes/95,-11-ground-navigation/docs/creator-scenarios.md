@@ -2,6 +2,8 @@
 
 Open **Traversal tests** in Ground Navigation Lab and choose one of the three examples below. Select a variant and press **Run**. All three use synthetic geometry and the same scenario logic as the Node comparison.
 
+All nine variants reached their expected verdict in a local Bevy Headless client on SDK 7.30.1. The run stepped the SDK replay visuals and included the blocked controls. [Explorer acceptance results](../benchmarks/recorded/fixtures/explorer/procedural-glb-and-creator-scenarios.json)
+
 Run the complete comparison from the scene directory.
 
 ```sh

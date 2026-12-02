@@ -10,6 +10,11 @@
     "sha256": "4b73130c6176bc6ad4376efc92b541da8279649dd0edef082d0fdc5fba397733"
   },
   {
+    "path": "explorer/procedural-glb-and-creator-scenarios.json",
+    "bytes": 4570,
+    "sha256": "01f2e86ec7aa83b423e06218d21919ec03d418b57d288331983e6d369453263f"
+  },
+  {
     "path": "explorer/procedural-replays.json",
     "bytes": 1887,
     "sha256": "eea74cdc040eb60accbcd271569bb24ad6246c322cf49f3c679f9fb68d10f6e5"
