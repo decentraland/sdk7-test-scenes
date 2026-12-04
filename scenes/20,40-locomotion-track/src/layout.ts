@@ -55,3 +55,43 @@ export const SLOPES_PITCH = 2.8
 
 // Wall for collision tests: 24 m long along z, 3 m high, its west face 20 m east of the track edge.
 export const WALL = { x: 150, zMin: 103, zMax: 127, height: 3, thickness: 0.5 }
+
+// Slide course: long steep slabs, V troughs, a pit and edge checks for sliding down steep faces. It uses the free
+// ground east of the stairs (x 136..158, z 40..67) and east of the slopes plateau (x 154..159, z 72..88). Unity
+// Explorer's capsule is 0.3 m in radius and stands on faces up to 46 degrees.
+//
+// Every collider's axis-aligned bounds stay inside the scene (x 0..160): Unity Explorer turns off a primitive collider
+// whose bounds cross the scene edge, and a steep slab's box reaches past its crest by its thickness.
+
+// Tower the slabs hang from: its west face x = 152 is the crest of every slab.
+export const SLIDE_TOWER = { xMin: 152, xMax: 158, height: 12, zMin: 40, zMax: 56 }
+export const SLIDE_WIDTH = 2.4
+// Slabs from the tower top to 0.2 m below the ground, 2.4 m wide, 0.8 m apart. The surface is 12.2 / sin(angle) m
+// long: 16.7 m at 47 degrees, 12.2 m at 85.
+export const SLIDE_LANES = [
+  { angle: 47, zMin: 40.4 },
+  { angle: 60, zMin: 43.6 },
+  { angle: 80, zMin: 46.8 },
+  { angle: 85, zMin: 50 }
+]
+// A 3 m slab at 85 degrees hanging from the tower top: the slide ends 9 m above the ground and turns into a fall.
+export const SLIDE_DROP = { angle: 85, length: 3, zMin: 53.2 }
+
+// V troughs: two faces meet at a line on the ground at x = 152 and rise to plateaus 3 m high. The trough runs north,
+// open at both ends.
+export const TROUGH_APEX_X = 152
+export const TROUGH_RIM = 3
+export const TROUGH_PLATEAU_WEST_X = 147
+export const TROUGH_PLATEAU_EAST_X = 157
+export const TROUGHS = [
+  { west: 60, east: 60, zMin: 58, zMax: 62 },
+  { west: 60, east: 85, zMin: 63, zMax: 67 }
+]
+
+// Pit: four 60 degree faces meet at a point on the ground and rise to a ring 3 m high and 2.5 m wide.
+export const PIT = { x: 141, z: 62.5, angle: 60, rim: 3, ring: 2.5 }
+
+// Edges: a ledge 1 m high and a step 0.25 m high (under Unity Explorer's 0.3 m step offset), each with a vertical
+// west face at x = 154. Standing on such an edge must not count as standing on a steep face.
+export const EDGE_LEDGE = { xMin: 154, xMax: 159, height: 1, zMin: 72, zMax: 78 }
+export const EDGE_STEP = { xMin: 154, xMax: 159, height: 0.25, zMin: 82, zMax: 88 }

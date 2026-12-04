@@ -46,6 +46,34 @@ below, yellow equal, red above.
 | `slopes-top` | `(150, 3, 85.2)`: on the plateau above the 46 degree ramp | west |
 | `wall` | `(138, 0, 115)` | east |
 
+## Slide course
+
+Faces steeper than the slope limit, for checking how the player slides down them, comes to rest between two of them
+and stands on an edge. It sits east of the stairs and of the slopes plateau. All faces are red; the numbers are in
+`src/layout.ts`.
+
+| Feature | Scene position | Sizes |
+| --- | --- | --- |
+| Slide lanes | slabs falling west from a tower top 12 m high (tower x 152..158, z 40..56); 2.4 m wide, z 40.4, 43.6, 46.8, 50 | 47, 60, 80 and 85 degrees, from the tower top to the ground: 16.7 m of face at 47 degrees, 12.2 m at 85 |
+| Slide into a drop | slab at z 53.2..55.6 on the same tower | 85 degrees, 3 m of face; it ends 9 m above the ground, so the slide turns into a fall |
+| V troughs | two faces meeting on the ground along x = 152, running north, between plateaus 3 m high | 60/60 degrees at z 58..62, 60/85 degrees at z 63..67 |
+| Pit | four faces meeting at a point on the ground at (141, 62.5), inside a ring 3 m high | 60 degrees; ring x 136.8..145.2, z 58.3..66.7 |
+| Edges | a ledge 1 m high (z 72..78) and a step 0.25 m high (z 82..88), vertical west face at x = 154 | white lines 0.1, 0.2 and 0.3 m back from the edge |
+
+A capsule 0.3 m in radius comes to rest on both faces of a trough or the pit, clear of the floor: in the 60/60 trough
+its bottom is 0.3 m above the floor.
+
+| Spawn point | Position | Facing |
+| --- | --- | --- |
+| `slide-47`, `slide-60`, `slide-80`, `slide-85`, `slide-85-drop` | `(153, 12, 41.6 / 44.8 / 48 / 51.2 / 54.4)`: on the tower, 1 m from the crest | west |
+| `trough-60-60`, `trough-60-85` | `(149.27, 3, 60 / 65)`: on the west plateau, 1 m from the rim | east |
+| `trough-60-60-in`, `trough-60-85-in` | `(152, 1, 60)`, `(151.9, 1, 65)`: just above the trough | north |
+| `pit` | `(141, 3, 59.77)`: on the ring, 1 m from the south rim | north |
+| `pit-in` | `(141, 1, 62.5)`: just above the bottom | north |
+| `edge-1-0.3`, `edge-1-0.1`, `edge-1-0` | `(154.3 / 154.1 / 154, 1, 73 / 75 / 77)`: on the ledge, the capsule's axis 0.3, 0.1 and 0 m from the edge | west |
+| `step-0.25` | `(152.8, 0, 85)`: before the step | east |
+| `step-0.25-edge` | `(154.1, 0.25, 86)`: on the step, 0.1 m from its edge | west |
+
 ## Readout
 
 A small panel shows the player's scene position, offset from the spawn, horizontal speed (averaged over 0.1 s),
