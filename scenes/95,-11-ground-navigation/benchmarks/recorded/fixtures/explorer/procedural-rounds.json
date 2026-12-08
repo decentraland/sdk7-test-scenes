@@ -1,0 +1,224 @@
+[
+  {
+    "seed": 0,
+    "profile": "scout",
+    "edit": "obstacle",
+    "mode": "modules",
+    "status": "pass",
+    "detail": "Upper floor reached via a different stair.\nOpen 2 ms · edit 0 ms",
+    "metrics": {
+      "generationMs": 0,
+      "openMs": 2,
+      "startRouteMs": 3,
+      "editMs": 0,
+      "updateTicks": 1,
+      "peakUpdateWorkMs": 1,
+      "finalY": 6.1,
+      "navDataBytes": 12081,
+      "cachedLocalRoutes": 16
+    },
+    "initialPortals": [
+      "stairs-0-east",
+      "stairs-1-east"
+    ],
+    "revisedPortals": [
+      "stairs-0-west",
+      "stairs-1-west"
+    ],
+    "clock": "Date.now"
+  },
+  {
+    "seed": 0,
+    "profile": "scout",
+    "edit": "obstacle",
+    "mode": "polygons",
+    "status": "pass",
+    "detail": "Upper floor reached via a different stair.\nOpen 4 ms · edit 1 ms",
+    "metrics": {
+      "generationMs": 1,
+      "openMs": 4,
+      "startRouteMs": 3,
+      "editMs": 1,
+      "updateTicks": 1,
+      "peakUpdateWorkMs": 1,
+      "finalY": 6,
+      "navDataBytes": 4388,
+      "cachedLocalRoutes": 16
+    },
+    "initialPortals": [
+      "stairs-0-east",
+      "stairs-1-east"
+    ],
+    "revisedPortals": [
+      "stairs-0-west",
+      "stairs-1-west"
+    ],
+    "clock": "Date.now"
+  },
+  {
+    "seed": 0,
+    "profile": "scout",
+    "edit": "obstacle",
+    "mode": "navcat",
+    "status": "pass",
+    "detail": "Upper floor reached via a different stair.\nOpen 75 ms · edit 36 ms",
+    "metrics": {
+      "generationMs": 0,
+      "openMs": 75,
+      "startRouteMs": 4,
+      "editMs": 36,
+      "updateTicks": 1,
+      "peakUpdateWorkMs": 36,
+      "finalY": 6.1000000000000005,
+      "navDataBytes": 69727,
+      "cachedLocalRoutes": 16
+    },
+    "initialPortals": [
+      "stairs-0-east",
+      "stairs-1-east"
+    ],
+    "revisedPortals": [
+      "stairs-0-west",
+      "stairs-1-west"
+    ],
+    "clock": "Date.now"
+  },
+  {
+    "seed": 0,
+    "profile": "scout",
+    "edit": "obstacle",
+    "mode": "detour",
+    "status": "pass",
+    "detail": "Upper floor reached via a different stair.\nOpen 56 ms · edit 7 ms",
+    "metrics": {
+      "generationMs": 0,
+      "openMs": 56,
+      "startRouteMs": 5,
+      "editMs": 7,
+      "updateTicks": 1,
+      "peakUpdateWorkMs": 7,
+      "finalY": 6.099999904632568,
+      "navDataBytes": 12984,
+      "cachedLocalRoutes": 16
+    },
+    "initialPortals": [
+      "stairs-0-east",
+      "stairs-1-east"
+    ],
+    "revisedPortals": [
+      "stairs-0-west",
+      "stairs-1-west"
+    ],
+    "clock": "Date.now"
+  },
+  {
+    "seed": 0,
+    "profile": "scout",
+    "edit": "obstacle",
+    "mode": "tilecache",
+    "status": "pass",
+    "detail": "Upper floor reached via a different stair.\nOpen 22 ms · edit 22 ms",
+    "metrics": {
+      "generationMs": 0,
+      "openMs": 22,
+      "startRouteMs": 13,
+      "editMs": 22,
+      "updateTicks": 4,
+      "peakUpdateWorkMs": 1,
+      "finalY": 6.099999904632568,
+      "navDataBytes": 22680,
+      "cachedLocalRoutes": 16
+    },
+    "initialPortals": [
+      "stairs-0-east",
+      "stairs-1-east"
+    ],
+    "revisedPortals": [
+      "stairs-0-west",
+      "stairs-1-west"
+    ],
+    "clock": "Date.now"
+  },
+  {
+    "seed": 0,
+    "profile": "scout",
+    "edit": "obstacle",
+    "mode": "grid",
+    "status": "pass",
+    "detail": "Upper floor reached via a different stair.\nOpen 18 ms · edit 2 ms",
+    "metrics": {
+      "generationMs": 0,
+      "openMs": 18,
+      "startRouteMs": 8,
+      "editMs": 2,
+      "updateTicks": 1,
+      "peakUpdateWorkMs": 5,
+      "finalY": 6,
+      "gridNodes": 1017,
+      "gridEdges": 1960,
+      "cachedLocalRoutes": 16
+    },
+    "initialPortals": [
+      "stairs-0-east",
+      "stairs-1-east"
+    ],
+    "revisedPortals": [
+      "stairs-0-west",
+      "stairs-1-east"
+    ],
+    "clock": "Date.now"
+  },
+  {
+    "seed": 2,
+    "profile": "scout",
+    "edit": "gap",
+    "mode": "modules",
+    "status": "pass",
+    "detail": "Upper floor reached via a different stair.\nOpen 2 ms · edit 0 ms",
+    "metrics": {
+      "generationMs": 0,
+      "openMs": 2,
+      "startRouteMs": 3,
+      "editMs": 0,
+      "updateTicks": 1,
+      "peakUpdateWorkMs": 1,
+      "finalY": 6.1,
+      "navDataBytes": 12081,
+      "cachedLocalRoutes": 16
+    },
+    "initialPortals": [
+      "stairs-0-east",
+      "service-lift"
+    ],
+    "revisedPortals": [
+      "stairs-0-west",
+      "service-lift"
+    ],
+    "clock": "Date.now"
+  },
+  {
+    "seed": 2,
+    "profile": "scout",
+    "edit": "none",
+    "connector": "lift",
+    "mode": "modules",
+    "status": "pass",
+    "detail": "Reached goal using lift.\nOpen 3 ms",
+    "metrics": {
+      "generationMs": 0,
+      "openMs": 3,
+      "startRouteMs": 2,
+      "editMs": 0,
+      "updateTicks": 0,
+      "peakUpdateWorkMs": 1,
+      "finalY": 6.1,
+      "navDataBytes": 12081,
+      "cachedLocalRoutes": 16
+    },
+    "initialPortals": [
+      "service-lift"
+    ],
+    "revisedPortals": [],
+    "clock": "Date.now"
+  }
+]

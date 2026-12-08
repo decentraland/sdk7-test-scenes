@@ -1,0 +1,92 @@
+[
+  {
+    "id": "two-lift-transfer",
+    "status": "pass",
+    "detail": "navcat · transfer / transfer\nBoth riders arrived. The second waited for a free landing.",
+    "metrics": {
+      "arrivals": 2,
+      "landingWaitSeconds": 5.25,
+      "lastArrivalSeconds": 25.75,
+      "bakeMs": 38,
+      "planMs": 2,
+      "peakFrameMs": 12
+    },
+    "elapsedWallMs": 26238,
+    "clock": "Date.now"
+  },
+  {
+    "id": "two-lift-transfer",
+    "status": "pass",
+    "detail": "navcat · ramp\nNo lift transfer fit the landing reservation.",
+    "metrics": {
+      "arrivals": 1,
+      "landingWaitSeconds": 0,
+      "lastArrivalSeconds": 9.5,
+      "bakeMs": 39,
+      "planMs": 2,
+      "peakFrameMs": 1
+    },
+    "elapsedWallMs": 36585,
+    "clock": "Date.now"
+  },
+  {
+    "id": "two-lift-transfer",
+    "status": "pass",
+    "detail": "navcat · safe stop\nNo lift transfer fit the landing reservation.",
+    "metrics": {
+      "arrivals": 0,
+      "landingWaitSeconds": 0,
+      "lastArrivalSeconds": 0,
+      "bakeMs": 22,
+      "planMs": 1,
+      "peakFrameMs": 1
+    },
+    "elapsedWallMs": 44520,
+    "clock": "Date.now"
+  },
+  {
+    "id": "two-lift-transfer",
+    "status": "pass",
+    "detail": "detour · transfer / transfer\nBoth riders arrived. The second waited for a free landing.",
+    "metrics": {
+      "arrivals": 2,
+      "landingWaitSeconds": 5.25,
+      "lastArrivalSeconds": 25.75,
+      "bakeMs": 15,
+      "planMs": 3,
+      "peakFrameMs": 1
+    },
+    "elapsedWallMs": 71414,
+    "clock": "Date.now"
+  },
+  {
+    "id": "two-lift-transfer",
+    "status": "pass",
+    "detail": "detour · ramp\nNo lift transfer fit the landing reservation.",
+    "metrics": {
+      "arrivals": 1,
+      "landingWaitSeconds": 0,
+      "lastArrivalSeconds": 9.5,
+      "bakeMs": 5,
+      "planMs": 1,
+      "peakFrameMs": 1
+    },
+    "elapsedWallMs": 81606,
+    "clock": "Date.now"
+  },
+  {
+    "id": "two-lift-transfer",
+    "status": "pass",
+    "detail": "detour · safe stop\nNo lift transfer fit the landing reservation.",
+    "metrics": {
+      "arrivals": 0,
+      "landingWaitSeconds": 0,
+      "lastArrivalSeconds": 0,
+      "bakeMs": 4,
+      "planMs": 1,
+      "peakFrameMs": 1
+    },
+    "elapsedWallMs": 89506,
+    "clock": "Date.now"
+  }
+]

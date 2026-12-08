@@ -1,0 +1,44 @@
+[
+  {
+    "id": "gate-open",
+    "start": [
+      12.4,
+      0,
+      2.6
+    ],
+    "goal": [
+      8,
+      3,
+      11.5
+    ],
+    "expected": "complete"
+  },
+  {
+    "id": "underpass",
+    "start": [
+      8,
+      0,
+      7
+    ],
+    "goal": [
+      8,
+      0,
+      11.5
+    ],
+    "expected": "complete"
+  },
+  {
+    "id": "isolated-upper-platform",
+    "start": [
+      8,
+      0,
+      7
+    ],
+    "goal": [
+      7.5,
+      3,
+      3
+    ],
+    "expected": "unreachable"
+  }
+]

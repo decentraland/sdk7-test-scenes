@@ -1,0 +1,26 @@
+{
+  "name": "sdk7-authoritative-navigation-preview",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "start": "sdk-commands start",
+    "build": "sdk-commands build",
+    "types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ngraph.graph": "20.1.2",
+    "ngraph.path": "1.6.1"
+  },
+  "devDependencies": {
+    "@dcl/js-runtime": "7.34.1-45870774320.commit-456d0c1",
+    "@dcl/sdk": "7.34.1-45870774320.commit-456d0c1",
+    "@dcl/sdk-commands": "7.34.1-45870774320.commit-456d0c1",
+    "typescript": "5.9.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "@dcl/mini-comms@1.0.1-20230216163137.commit-a4c75be>@dcl/protocol": "1.0.0-34643020503.commit-6402953"
+    }
+  }
+}

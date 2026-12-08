@@ -65,14 +65,29 @@ jobs:
         with:
           node-version: 24
 
-      - name: Install npm packages
-        run: npm install
+      - name: Install scene dependencies
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            corepack pnpm install --frozen-lockfile
+          else
+            npm install
+          fi
 
       - name: Build scene
-        run: npm run build
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            corepack pnpm run build
+          else
+            npm run build
+          fi
 
       - name: Deploy scene
-        run: npm run deploy -- --target-content=https://worlds-content-server.decentraland.zone --multi-scene
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            corepack pnpm run deploy --target-content=https://worlds-content-server.decentraland.zone --multi-scene
+          else
+            npm run deploy -- --target-content=https://worlds-content-server.decentraland.zone --multi-scene
+          fi
 
   pr-comment:
     name: Post PR test instructions

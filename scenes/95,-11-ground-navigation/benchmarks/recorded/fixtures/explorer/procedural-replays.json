@@ -1,0 +1,76 @@
+[
+  {
+    "seed": 0,
+    "profile": "scout",
+    "edit": "obstacle",
+    "mode": "retained",
+    "status": "pass",
+    "detail": "Upper floor reached via a different stair.\nOpen 73 ms · edit 28 ms",
+    "metrics": {
+      "generationMs": 0,
+      "openMs": 73,
+      "startRouteMs": 4,
+      "editMs": 28,
+      "updateTicks": 6,
+      "peakUpdateWorkMs": 4,
+      "finalY": 6.1000000000000005,
+      "retainedColumns": 6,
+      "appliedColumns": 6,
+      "totalTiles": 26,
+      "cachedLocalRoutes": 16
+    },
+    "initialPortals": [
+      "stairs-0-east",
+      "stairs-1-east"
+    ],
+    "revisedPortals": [
+      "stairs-0-west",
+      "stairs-1-west"
+    ],
+    "clock": "Date.now"
+  },
+  {
+    "seed": 0,
+    "profile": "scout",
+    "edit": "gap",
+    "mode": "retained",
+    "status": "pass",
+    "detail": "Upper floor reached via a different stair.\nOpen 40 ms · edit 23 ms",
+    "metrics": {
+      "generationMs": 0,
+      "openMs": 40,
+      "startRouteMs": 2,
+      "editMs": 23,
+      "updateTicks": 6,
+      "peakUpdateWorkMs": 2,
+      "finalY": 6.1000000000000005,
+      "retainedColumns": 6,
+      "appliedColumns": 6,
+      "totalTiles": 26,
+      "cachedLocalRoutes": 16
+    },
+    "initialPortals": [
+      "stairs-0-east",
+      "stairs-1-east"
+    ],
+    "revisedPortals": [
+      "stairs-0-west",
+      "stairs-1-west"
+    ],
+    "clock": "Date.now"
+  },
+  {
+    "id": "procedural-native-references",
+    "status": "pass",
+    "detail": "Across the offset island\nRecorded routes · Funnel 10.40 m · Polyanya 10.00 m",
+    "elapsedWallMs": 2,
+    "clock": "Date.now"
+  },
+  {
+    "id": "procedural-native-references",
+    "status": "pass",
+    "detail": "Stair loop · scout\nRecorded routes · Open 43.49 m · closed 50.21 m",
+    "elapsedWallMs": 423,
+    "clock": "Date.now"
+  }
+]

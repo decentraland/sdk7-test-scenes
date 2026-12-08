@@ -1,0 +1,119 @@
+{
+  "detourWasmSha256": "6220ab732e1984fcbf728d72384157d6a51512ba9bad3a7d41a5ab2e794610f2",
+  "recordedNodeSha256": "ca318497d6f12eb352c48f08e55bb93ba11f4f230d96b282c2785d6717cce1a6",
+  "movingAiCases": [
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "M04"
+  ],
+  "movingAi": {
+    "arena.map": {
+      "archive": "dao/arena.map.zip",
+      "sha256": "9887c3022fb76d8e2b49db4a54641e31df79607cf96c2a0ec362702808113d4d"
+    },
+    "room-32-32-4.map": {
+      "archive": "mapf/room-32-32-4.map.zip",
+      "sha256": "f107fefbf63c7a1a3753e4a033452301a1cdd7043cab7f45e4ed0e7dec1e90a9"
+    },
+    "scen-even/room-32-32-4-even-1.scen": {
+      "archive": "mapf/room-32-32-4.map-scen-even.zip",
+      "sha256": "e45904b73636469251f2de1357a1671cd043c5dbd7e26f3c93e887b7a005e3ac"
+    },
+    "maze-32-32-2.map": {
+      "archive": "mapf/maze-32-32-2.map.zip",
+      "sha256": "5c549328775ce530072cb05eda8f9010235a7e29294806d6aebb0ad667479cd3"
+    },
+    "scen-even/maze-32-32-2-even-1.scen": {
+      "archive": "mapf/maze-32-32-2.map-scen-even.zip",
+      "sha256": "37bec27afb18e8f6e1395d348b5769399dac27c188d6faffffcb6343e326ce3e"
+    },
+    "maze-128-128-1.map": {
+      "archive": "mapf/maze-128-128-1.map.zip",
+      "sha256": "9ef42dc6c43a2b07364c9678b7501a6a7ff1fc7e61215abae6d34000ba8e70c9"
+    },
+    "scen-even/maze-128-128-1-even-1.scen": {
+      "archive": "mapf/maze-128-128-1.map-scen-even.zip",
+      "sha256": "bd665c4f8fe07a907b5d8e130e739276f5d94c3b818384e01b52c97086e15d22"
+    },
+    "random-32-32-10.map": {
+      "archive": "mapf/random-32-32-10.map.zip",
+      "sha256": "4240fddfa77d88b72ce779e02acf46a5ff056a3b04af5a4e35f7bc86cdfba3ec"
+    },
+    "scen-even/random-32-32-10-even-1.scen": {
+      "archive": "mapf/random-32-32-10.map-scen-even.zip",
+      "sha256": "363a370224c35fa88aed5d49604fd9944d02e175eca3695c3c254ec3b2353434"
+    },
+    "random-32-32-20.map": {
+      "archive": "mapf/random-32-32-20.map.zip",
+      "sha256": "8c5a83498ab92a2579aeef91c5f42d9ecf9019ef038cf98e623061a15beb6f56"
+    },
+    "scen-even/random-32-32-20-even-1.scen": {
+      "archive": "mapf/random-32-32-20.map-scen-even.zip",
+      "sha256": "e92b716f0219df276ff826f61139057da005efa1cf2331016bd6e02333b04855"
+    },
+    "random-64-64-20.map": {
+      "archive": "mapf/random-64-64-20.map.zip",
+      "sha256": "0702bcc7df0529a819845c5d70050464c0946ae234881f27b9f4202b81f40c83"
+    },
+    "scen-even/random-64-64-20-even-1.scen": {
+      "archive": "mapf/random-64-64-20.map-scen-even.zip",
+      "sha256": "1d5cbb0c897dd17e2d8289c273f6bb3aec362c0a8ac67e88bafa3101dabef8fa"
+    },
+    "den312d.map": {
+      "archive": "mapf/den312d.map.zip",
+      "sha256": "1b3d72a358329a9a37d0aed62ad2668ee7882c4c745c73dc8b4f5d75493c79c4"
+    },
+    "scen-even/den312d-even-1.scen": {
+      "archive": "mapf/den312d.map-scen-even.zip",
+      "sha256": "7cbc5a2f60d6f95b98c383d67198fd912d79c9bdc452e1028b687bcd9fef722c"
+    },
+    "Berlin_1_256.map": {
+      "archive": "mapf/Berlin_1_256.map.zip",
+      "sha256": "1e381d55ea4c69b9d6ffac00dc3d37e17d29384a002ae4175b190394e2a302c0"
+    },
+    "scen-random/Berlin_1_256-random-1.scen": {
+      "archive": "mapf/Berlin_1_256.map-scen-random.zip",
+      "sha256": "1804b34f97378035a128da24c17733cfd2a5d175d54023ea904a8f4ea85b55bf"
+    },
+    "warehouse-10-20-10-2-1.map": {
+      "archive": "mapf/warehouse-10-20-10-2-1.map.zip",
+      "sha256": "c8d1b2f24788ed6bd1ccf45065b96b4ce82d65f88c72de750e03e2758637bff0"
+    },
+    "scen-even/warehouse-10-20-10-2-1-even-1.scen": {
+      "archive": "mapf/warehouse-10-20-10-2-1.map-scen-even.zip",
+      "sha256": "6dc9e580ebb72a0a01227e3eaf802e07f7743dad5423d73155600eb815365e1b"
+    },
+    "scen-random/warehouse-10-20-10-2-1-random-1.scen": {
+      "archive": "mapf/warehouse-10-20-10-2-1.map-scen-random.zip",
+      "sha256": "cc8694ea3b0781781bde18fab744386cecc09a836e7cbf12849728ef07a19868"
+    },
+    "room-64-64-16.map": {
+      "archive": "mapf/room-64-64-16.map.zip",
+      "sha256": "983df5c9bf0c59799daa107feb1b2d3ed81c5d32bf4b23d019f06161d0be6092"
+    },
+    "scen-even/room-64-64-16-even-1.scen": {
+      "archive": "mapf/room-64-64-16.map-scen-even.zip",
+      "sha256": "515e3d4ce649b0a5039566e03c85e839626883997854125611be751664db3a82"
+    },
+    "scen-random/room-64-64-16-random-1.scen": {
+      "archive": "mapf/room-64-64-16.map-scen-random.zip",
+      "sha256": "1a4c70b3a9182d88e7162444f363cbc97ee999015f75b1987a0ff6efa9f884ec"
+    },
+    "empty-32-32.map": {
+      "archive": "mapf/empty-32-32.map.zip",
+      "sha256": "5b11a28f65d09a0ba260b77cb698bb22c73cfe1e1f5e159997de6108cd31bf68"
+    },
+    "scen-even/empty-32-32-even-1.scen": {
+      "archive": "mapf/empty-32-32.map-scen-even.zip",
+      "sha256": "1c7914d198168b6668fb3c27b3b01e81e3694426405ed74be2824330b4b12a71"
+    },
+    "scen-random/empty-32-32-random-1.scen": {
+      "archive": "mapf/empty-32-32.map-scen-random.zip",
+      "sha256": "4ce49401f9d9b9aece505bddb5da1e720450a9325c17f3817e0fa98069454342"
+    }
+  }
+}

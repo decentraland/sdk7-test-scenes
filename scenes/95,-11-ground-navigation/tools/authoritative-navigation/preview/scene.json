@@ -1,0 +1,14 @@
+{
+  "ecs7": true,
+  "runtimeVersion": "7",
+  "display": {
+    "title": "Authoritative Navigation Recipe",
+    "description": "A server-owned NPC follows navcat routes and replans with HTN when a collider blocks movement."
+  },
+  "main": "bin/index.js",
+  "scene": { "parcels": ["0,0"], "base": "0,0" },
+  "spawnPoints": [
+    { "name": "observation", "default": true, "position": { "x": 12, "y": 0, "z": 2 }, "cameraTarget": { "x": 7.5, "y": 1, "z": 6 } }
+  ],
+  "authoritativeMultiplayer": true
+}
