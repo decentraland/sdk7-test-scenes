@@ -101,7 +101,7 @@ if (route.status === 'complete') {
 
 Make the smallest new fixture that reproduces the gap. Keep the same start, goal, floor, collider revision and body size for the baseline and the candidate. Verify a successful route and a blocked or interrupted control. For a new backend, check initialization, one real route, actual movement and cleanup in your target Explorer. [Port status and acceptance criteria](future-work.md#what-runs-today-and-what-to-port)
 
-For example, if a new thin wall blocks a server-owned NPC, first reproduce the [thin-wall fixture](authoritative-navigation.md#what-to-check). Keep the original goal and compare the existing local grid search with the vector visibility repair. Check the full swept body before accepting the detour and keep the case where both goals are blocked. Only move to a mesh rebuild comparison if the game needs subsequent queries to see that topology change. [Server movement and repair source](../src/recipes/authoritative-navigation/move-action.ts)
+For example, if a new thin wall blocks a server-owned NPC, first reproduce the [thin-wall fixture](authoritative-navigation.md#what-to-check). Keep the original goal and compare the existing local grid search with the vector visibility repair. Check the full swept body before accepting the detour and retain **Both targets blocked** as the safe-stop control. Only move to a mesh rebuild comparison if the game needs subsequent queries to see that topology change. [Server movement and repair source](../src/recipes/authoritative-navigation/move-action.ts)
 
 ### Worked example for a three-floor arena
 
