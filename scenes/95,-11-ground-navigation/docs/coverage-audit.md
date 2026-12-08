@@ -1,6 +1,6 @@
 # Ground navigation coverage audit
 
-[Cookbook](recipes.md) · [Performance and evidence](performance.md) · [Future work](future-work.md)
+[Cookbook](recipes.md) · [Performance and evidence](performance.md) · [Extend Ground Navigation Lab](future-work.md)
 
 Three independent research passes checked gameplay, algorithms and behavior integration against the source, catalogue, reproducible fixtures and recorded results. The audit covers walking actors and authored transitions.
 

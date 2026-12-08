@@ -57,6 +57,8 @@ These Node tests exercise the same frame and route checks used by the scene. The
 
 ## Adapt a recipe to your scene
 
+Start with the closest recipe and decide which part of navigation needs to change. The same game can keep a navmesh for walking, use a portal graph between floors, and use a movement controller for doors, lifts and other actions.
+
 1. **Locate the failing layer.** A valid destination and polygon corridor are the planner's job. Walking the corridor, sweeping the body, reserving a ladder and confirming landing belong to the movement controller. Doors, capabilities and goals are supplied by gameplay. Keep that split when comparing engines.
 2. **Start with one actor and one goal.** Copy the SDK7 kit if you need a navigator for prepared geometry. Use its matching offline tool to bake your indexed collision surfaces. Pass scene-local XYZ in metres and use the same radius, height and clearance assumptions at bake, query and movement time.
 3. **Port the mechanism.** Follow the recipe's Source links. Reuse the smallest relevant logic and its supporting types, then substitute your colliders, anchors, materials and policies. Recipe fixtures, visual panels and terminal adapters exercise the mechanism. The copy kit supplies the prepared-mesh interface. Advanced runtime examples may need imports from the pinned backend that the minimal interface does not expose.
@@ -87,6 +89,19 @@ if (route.status === 'complete') {
 - **Detour** is useful for an existing Recast pipeline, its native TileCache, or a Detour-specific query. The [creator folder](../creator/detour/) includes the patched WASM and examples for its additional wall-segment and sliced-search queries. Verify the runtime on your target Explorer.
 - **Authored paths and cell graphs** are useful when movement already fits lane, room, tile or portal rules. The procedural example combines them with navmesh legs through a graph of transitions.
 - **Game actions and controllers** add abilities, animation, body sweeps, timing and reservations to a plan. The same planner can drive different actions for different NPCs.
+
+### Extend or replace one navigation layer
+
+| What the baseline gets wrong | What to keep and what to try |
+| --- | --- |
+| The path is valid but the NPC snags, boards too early, or mishandles a closed door | Keep the navigator. Extend the [movement and transition recipes](#traversal-and-recovery) with the collider checks, reservations, or failure state your game needs. For a server-owned NPC, use the [same-goal repair example](authoritative-navigation.md#choose-how-to-repair-a-route) to compare a local grid or visibility route after a blocked sweep. |
+| One part of the level changes repeatedly | Start with the [local tile update and full-bake baseline](procedural.md#coupled-floor-edits). Extend navcat or Detour using the existing tile and snapshot contract. Study the [layered mesh donors](future-work.md#which-approach-to-investigate) for affected-tile indexing and publication. If multiple NPC radii need to share a frequently edited floor, compare that baseline with the [DotsNav/LCT width probe](planar-width.md#what-changes-in-each-method) before porting its geometry kernel. |
+| Routes on a prepared floor are too long, or queries exhaust the frame budget | Keep the collision input, endpoint checks and follower. Compare the [Polyanya reference](procedural.md#native-route-replays) with A* plus funnel on the same planar polygons. For a budget problem, measure the [patched Detour sliced query](lab.md#patched-detour-queries) before building a search that can resume over several ticks. [Static indexes and budgeted search](future-work.md#which-approach-to-investigate) |
+| The level is built from rooms, lanes or cells with authored transitions | Keep the door and link rules. Compare the live [prepared-room and cell-graph recipes](procedural.md#layouts-and-search) with one full bake. Use the [landmass reference](procedural.md#native-route-replays) if room and agent lifecycle is the part you need to change. |
+
+Make the smallest new fixture that reproduces the gap. Keep the same start, goal, floor, collider revision and body size for the baseline and the candidate. Verify a successful route and a blocked or interrupted control. For a new backend, check initialization, one real route, actual movement and cleanup in your target Explorer. [Port status and acceptance criteria](future-work.md#what-runs-today-and-what-to-port)
+
+For example, if a new thin wall blocks a server-owned NPC, first reproduce the [thin-wall fixture](authoritative-navigation.md#what-to-check). Keep the original goal and compare the existing local grid search with the vector visibility repair. Check the full swept body before accepting the detour and retain **Both targets blocked** as the safe-stop control. Only move to a mesh rebuild comparison if the game needs subsequent queries to see that topology change. [Server movement and repair source](../src/recipes/authoritative-navigation/move-action.ts)
 
 ### Worked example for a three-floor arena
 

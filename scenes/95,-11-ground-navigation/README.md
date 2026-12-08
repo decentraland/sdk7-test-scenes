@@ -23,6 +23,8 @@ This cookbook helps you choose and implement ground navigation for NPCs in an SD
 
 In **Traversal tests → Creator recipes**, pick a group and the named example. A simulation offers **Run**, variants and **Reset**. Live panels provide their own controls. A pass can mean the NPC arrived, or that it correctly refused unsafe movement. [Menu walkthrough and how to read each result](docs/recipes.md#use-the-scene-to-make-a-choice)
 
+If the closest recipe leaves a gap, start with the part that fails. You can keep the current navigator and add a movement rule, reuse a tile-update pattern from another engine, or compare a different search or geometry model on the same test. [Extend a recipe or compare another approach](docs/recipes.md#extend-or-replace-one-navigation-layer) · [Research candidates and port status](docs/future-work.md#what-runs-today-and-what-to-port)
+
 ## Choose an engine
 
 | Your scene | Start with | What to check |
@@ -128,4 +130,4 @@ Start with the [164-case Node comparison and 29 recipe phase timings](benchmarks
 
 The [lab reference](docs/lab.md) covers local setup, advanced traversal fixtures, reproducing the four-backend comparison and SDK7 integration. See [Rebuild the copy kits](docs/lab.md#rebuild-the-copy-kits) for packaging and independent build checks.
 
-If the cookbook leaves a gap, see [future work](docs/future-work.md) for missing scenarios, port candidates and the tests that would justify each approach. Run `pnpm verify:handoff` from the scene folder to check the recipe index, saved report, links and reference fixtures.
+For new fixtures or navigation backends, see the [research and port backlog](docs/future-work.md). It lists missing scenarios, port candidates and the tests that would justify each approach. Run `pnpm verify:handoff` from the scene folder to check the recipe index, saved report, links and reference fixtures.
