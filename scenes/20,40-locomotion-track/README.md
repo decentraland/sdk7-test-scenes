@@ -81,12 +81,14 @@ peak speed, heading (0 = north, 90 = east) and distance moved. It updates at mos
 
 - `1`: show or hide the panel (sampling stops while hidden).
 - `2`: reset peak speed and distance.
-- `3`: the next time of day, set with `SkyboxTime`: night (00:00), morning (07:00), day (12:00), evening (18:00). The
-  scene starts at noon (`skyboxConfig.fixedTime`); the panel names the time it set last.
+- `3`: the next time of day, in the cycle scene default, night (00:00), morning (07:00), day (12:00), evening (18:00).
+  Night to evening set `SkyboxTime`; scene default removes it, so the sky returns to the scene's own noon
+  (`skyboxConfig.fixedTime`). The panel shows `scene default` until the first press, then the step it set last.
 
 ## Running
 
-Locally: `npm install`, then `npm run start` (pnpm: `pnpm install`, `pnpm start`).
+Locally: `npm install`, then `npm run start`. With pnpm the SDK needs a hoisted `node_modules`:
+`pnpm install --config.node-linker=hoisted`, then `pnpm start`.
 
 Deployed: the scene is in the `sdk7testscenes.dcl.eth` world on the zone environment. Arrive with
 `?position=24,44`, for example `decentraland://?dclenv=zone&realm=sdk7testscenes.dcl.eth&position=24,44`; any parcel

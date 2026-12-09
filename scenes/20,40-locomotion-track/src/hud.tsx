@@ -3,7 +3,7 @@ import { Color4 } from '@dcl/sdk/math'
 import ReactEcs, { Label, ReactEcsRenderer, UiEntity } from '@dcl/sdk/react-ecs'
 import { SPAWN } from './layout'
 
-// Key 1 shows or hides the readout, key 2 resets peak speed and distance, key 3 sets the next time of day. The readout
+// Key 1 shows or hides the readout, key 2 resets peak speed and distance, key 3 steps the time of day. The readout
 // samples the player every SAMPLE_SECONDS, so the UI changes at most 10 times a second however fast the explorer
 // renders.
 const TOGGLE = InputAction.IA_ACTION_3
@@ -11,14 +11,16 @@ const RESET = InputAction.IA_ACTION_4
 const NEXT_TIME = InputAction.IA_ACTION_5
 const SAMPLE_SECONDS = 0.1
 
-// The times of day key 3 steps through with SkyboxTime, from the scene's own noon (skyboxConfig.fixedTime).
-const TIMES = [
+// The times of day key 3 steps through. The first, scene default, removes SkyboxTime, so the sky returns to the scene's
+// own time (skyboxConfig.fixedTime); the others set it.
+const TIMES: { name: string; hour?: number }[] = [
+  { name: 'scene default' },
   { name: 'night', hour: 0 },
   { name: 'morning', hour: 7 },
   { name: 'day', hour: 12 },
   { name: 'evening', hour: 18 }
 ]
-let timeIndex = 2
+let timeIndex = 0
 
 const state = {
   visible: true,
@@ -51,7 +53,9 @@ function hudSystem(dt: number) {
   }
   if (inputSystem.isTriggered(NEXT_TIME, PointerEventType.PET_DOWN)) {
     timeIndex = (timeIndex + 1) % TIMES.length
-    SkyboxTime.createOrReplace(engine.RootEntity, { fixedTime: TIMES[timeIndex].hour * 3600 })
+    const { hour } = TIMES[timeIndex]
+    if (hour === undefined) SkyboxTime.deleteFrom(engine.RootEntity)
+    else SkyboxTime.createOrReplace(engine.RootEntity, { fixedTime: hour * 3600 })
   }
   if (!state.visible) {
     lastX = undefined
@@ -83,6 +87,11 @@ function hudSystem(dt: number) {
 
 const f = (n: number, digits = 2) => n.toFixed(digits)
 
+function timeText(): string {
+  const { name, hour } = TIMES[timeIndex]
+  return hour === undefined ? `time ${name}` : `time ${name} ${String(hour).padStart(2, '0')}:00`
+}
+
 function Row(props: { text: string; color?: Color4 }) {
   return (
     <Label
@@ -112,7 +121,7 @@ function Hud() {
       <Row text={`from spawn E ${f(state.x - SPAWN.x)}  N ${f(state.z - SPAWN.z)}`} />
       <Row text={`speed ${f(state.speed)} m/s  peak ${f(state.peak)}`} color={Color4.Yellow()} />
       <Row text={`heading ${f(state.yawDeg, 0)} deg  walked ${f(state.distance, 1)} m`} />
-      <Row text={`time ${TIMES[timeIndex].name} ${String(TIMES[timeIndex].hour).padStart(2, '0')}:00`} />
+      <Row text={timeText()} />
       <Row text="[1] hide  [2] reset peak/distance  [3] time" color={Color4.Gray()} />
     </UiEntity>
   )
