@@ -571,21 +571,21 @@ static void crouch_and_stand(void)
     b3DestroyWorld(world);
 }
 
-static Move carry(b3WorldId world, b3ShapeId platform, b3Vec3 feet, b3WorldTransform next)
+static Move carry(b3WorldId world, const b3Capsule* capsule, b3ShapeId platform, b3Vec3 feet, b3WorldTransform next)
 {
     b3BodyId body = b3Shape_GetBody(platform);
     b3Vec3 anchor = b3Body_GetLocalPoint(body, b3ToPos(feet));
     b3Vec3 target = b3ToVec3(b3TransformWorldPoint(next, anchor));
-    Move result = move(world, &standing, feet, b3Sub(target, feet), platform);
+    Move result = move(world, capsule, feet, b3Sub(target, feet), platform);
     if (b3Length(b3Sub(target, result.feet)) > contact_allowance) {
         // The platform driver rejects the whole transform when its rider is blocked.
         result.feet = feet;
-        result.contacts = contacts_at(world, &standing, feet, b3_nullShapeId);
+        result.contacts = contacts_at(world, capsule, feet, b3_nullShapeId);
         result.penetration = penetration_at(&result.contacts);
         return result;
     }
     b3Body_SetTransform(body, next.p, next.q);
-    result.contacts = contacts_at(world, &standing, result.feet, b3_nullShapeId);
+    result.contacts = contacts_at(world, capsule, result.feet, b3_nullShapeId);
     result.penetration = penetration_at(&result.contacts);
     return result;
 }
@@ -605,7 +605,7 @@ static void platform_motion(void)
         b3WorldTransform next = b3Body_GetTransform(body);
         next.p = b3OffsetPos(next.p, deltas[i]);
         b3Vec3 expected = b3Add(start, deltas[i]);
-        Move moved = carry(world, platform, start, next);
+        Move moved = carry(world, &standing, platform, start, next);
         Support support = support_below(world, &standing, moved.feet, ground_snap, b3_nullShapeId);
         check(support.walkable && B3_ID_EQUALS(support.shape, platform), "Moving platform must retain the rider's support");
         check(b3Length(b3Sub(moved.feet, expected)) < 0.008f && moved.penetration <= contact_allowance,
@@ -619,7 +619,7 @@ static void platform_motion(void)
         // Sweep each 15 degree interval independently to follow the platform's changing frame.
         b3WorldTransform next = b3Body_GetTransform(body);
         next.q = b3MakeQuatFromAxisAngle(b3Vec3_axisY, tick * 0.261799388f);
-        Move moved = carry(world, platform, start, next);
+        Move moved = carry(world, &standing, platform, start, next);
         Support support = support_below(world, &standing, moved.feet, ground_snap, b3_nullShapeId);
         check(moved.first_fraction == 1.0f && moved.penetration <= contact_allowance &&
               support.walkable && B3_ID_EQUALS(support.shape, platform), "Rotating platform must retain support through each interval");
@@ -675,7 +675,7 @@ static void platform_ceiling(void)
     box_new(world, b3_staticBody, (b3Vec3){0, 1.95f, 0}, (b3Vec3){2, 0.15f, 2});
     b3Vec3 feet = {0, 0.005f, 0};
     b3WorldTransform next = {b3ToPos((b3Vec3){0, 0.25f, 0}), b3Quat_identity};
-    Move stopped = carry(world, platform, feet, next);
+    Move stopped = carry(world, &standing, platform, feet, next);
     Support support = support_below(world, &standing, stopped.feet, ground_snap, b3_nullShapeId);
     b3Vec3 actual_position = b3ToVec3(b3Body_GetPosition(b3Shape_GetBody(platform)));
     check(stopped.first_fraction < 0.5f && b3LengthSquared(b3Sub(stopped.feet, feet)) == 0.0f &&
@@ -795,7 +795,7 @@ static void platform_and_actor(void)
     b3BodyId other_body = b3Shape_GetBody(other);
     b3Vec3 intended_platform = {1.2f, 0, 0};
     b3WorldTransform moved = {b3ToPos(b3Add(platform_start, intended_platform)), b3Quat_identity};
-    Move reject = carry(world, platform, rider_start, moved);
+    Move reject = carry(world, &standing, platform, rider_start, moved);
     check(reject.first_fraction < 0.65f && reject.feet.x == rider_start.x &&
           b3ToVec3(b3Body_GetPosition(b3Shape_GetBody(platform))).x == platform_start.x,
           "The platform update must stop when carrying the rider would hit another actor");
@@ -807,7 +807,7 @@ static void platform_and_actor(void)
     b3Vec3 other_intent = {0, 0, 1.0f};
     Move other_move = move(world, &standing, other_start, other_intent, other);
     b3Body_SetTransform(other_body, b3ToPos(other_move.feet), b3Quat_identity);
-    Move retry = carry(world, platform, reject.feet, moved);
+    Move retry = carry(world, &standing, platform, reject.feet, moved);
     Support support = support_below(world, &standing, retry.feet, ground_snap, b3_nullShapeId);
     check(other_move.first_fraction == 1.0f && retry.first_fraction == 1.0f && fabsf(retry.feet.x - 1.2f) < 0.008f &&
           support.walkable && B3_ID_EQUALS(support.shape, platform),
@@ -817,6 +817,9 @@ static void platform_and_actor(void)
          "firstCastFraction", retry.first_fraction);
     b3DestroyWorld(world);
 }
+
+#include "box3d-lab-dynamics-gameplay.inc"
+#include "box3d-lab-geometry-gameplay.inc"
 
 int main(void)
 {
@@ -837,5 +840,7 @@ int main(void)
     pushable_box();
     rapid_crossing();
     platform_and_actor();
+    navigation_lab_dynamics_gameplay();
+    navigation_lab_geometry_gameplay();
     return EXIT_SUCCESS;
 }

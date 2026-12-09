@@ -540,6 +540,124 @@ static b3MeshData* add_mesh(b3WorldId world, b3Vec3* vertices, int vertex_count,
     return mesh;
 }
 
+enum { hole_max_quads = 24 };
+
+typedef struct {
+    b3Vec3 vertices[4 * hole_max_quads];
+    int32_t indices[6 * hole_max_quads];
+    int quads;
+} HoleMesh;
+
+static void add_hole_floor(HoleMesh* mesh, float x0, float x1, float z0, float z1)
+{
+    require(mesh->quads < hole_max_quads, "Hole floor exceeds fixture mesh capacity");
+    int start = 4 * mesh->quads;
+    mesh->vertices[start] = (b3Vec3){x0, 0, z0};
+    mesh->vertices[start + 1] = (b3Vec3){x0, 0, z1};
+    mesh->vertices[start + 2] = (b3Vec3){x1, 0, z1};
+    mesh->vertices[start + 3] = (b3Vec3){x1, 0, z0};
+    const int32_t triangle_indices[] = {0, 1, 2, 0, 2, 3};
+    for (int i = 0; i < 6; ++i) {
+        mesh->indices[6 * mesh->quads + i] = start + triangle_indices[i];
+    }
+    ++mesh->quads;
+}
+
+static bool hole_floor_support(b3WorldId world, b3Pos position, b3Pos* supported)
+{
+    const b3Pos start = b3OffsetPos(position, (b3Vec3){0, 0.1f, 0});
+    const b3Vec3 probe = {0, -0.2f, 0};
+    float fraction = standard_cast(world, start, probe);
+    if (fraction == 1) return false;
+    b3Pos raw = b3OffsetPos(start, b3MulSV(fraction, probe));
+    Contacts contacts = contacts_at(world, &standard_capsule, raw, b3DefaultQueryFilter());
+    if (best_normal(&contacts, b3Vec3_axisY) < 0.70710678f) return false;
+    b3Vec3 correction = b3SolvePlanes(b3Vec3_zero, contacts.planes, contacts.count).delta;
+    *supported = b3OffsetPos(raw, correction);
+    return true;
+}
+
+static void hole_tessellation(void)
+{
+    // Ground Navigation Lab P02 tessellation invariance. The same floor has a
+    // rectangular hole x=[4,6], z=[3,5] under either tessellation.
+    const b3Pos route[] = {{1, 0, 4}, {3.6, 0, 2.65}, {6.4, 0, 2.65}, {9, 0, 4}};
+    const float expected_length = 2 * sqrtf(2.6f * 2.6f + 1.35f * 1.35f) + 2.8f;
+    const b3Vec3 skin = {0, 0.006f, 0};
+    float baseline_length = 0, baseline_loss_x = 0;
+    b3Pos baseline_end = origin;
+    for (int strips = 0; strips < 2; ++strips) {
+        HoleMesh layout = {0};
+        const char* scenario = strips ? "lab-hole-tessellation-strips" : "lab-hole-tessellation-coarse";
+        if (strips) {
+            for (int i = 0; i < 20; ++i) {
+                float x0 = 0.5f * i, x1 = x0 + 0.5f;
+                if (i >= 8 && i < 12) {
+                    add_hole_floor(&layout, x0, x1, 0, 3);
+                    add_hole_floor(&layout, x0, x1, 5, 8);
+                } else {
+                    add_hole_floor(&layout, x0, x1, 0, 8);
+                }
+            }
+        } else {
+            add_hole_floor(&layout, 0, 4, 0, 8);
+            add_hole_floor(&layout, 6, 10, 0, 8);
+            add_hole_floor(&layout, 4, 6, 0, 3);
+            add_hole_floor(&layout, 4, 6, 5, 8);
+        }
+        b3WorldId world = new_world();
+        b3MeshData* mesh = add_mesh(world, layout.vertices, 4 * layout.quads, layout.indices, 2 * layout.quads,
+                                   NULL, b3DefaultShapeDef());
+        b3Pos feet = route[0];
+        require(hole_floor_support(world, feet, &feet), "Hole route must start on supported floor");
+        int supported_steps = 0, total_steps = 0;
+        float covered_length = 0, min_fraction = 1, max_height_error = 0;
+        for (size_t section = 1; section < sizeof(route) / sizeof(route[0]); ++section) {
+            b3Vec3 span = b3SubPos(route[section], route[section - 1]);
+            int steps = (int)ceilf(b3Length(span) / 0.125f);
+            b3Vec3 delta = b3MulSV(1.0f / steps, span);
+            for (int tick = 0; tick < steps; ++tick) {
+                float fraction = standard_cast(world, b3OffsetPos(feet, skin), delta);
+                b3Vec3 travel = b3MulSV(fraction, delta);
+                feet = b3OffsetPos(feet, travel);
+                supported_steps += hole_floor_support(world, feet, &feet);
+                ++total_steps;
+                min_fraction = b3MinFloat(min_fraction, fraction);
+                covered_length += b3Length(travel);
+                max_height_error = b3MaxFloat(max_height_error, fabsf((float)feet.y));
+            }
+        }
+        expect(scenario, "supported-route-steps", supported_steps, total_steps, total_steps);
+        expect(scenario, "minimum-route-cast-fraction", min_fraction, 1, 1);
+        expect(scenario, "route-length-m", covered_length, expected_length - 0.001, expected_length + 0.001);
+        expect(scenario, "maximum-route-foot-height-error-m", max_height_error, 0, 0.006);
+        expect(scenario, "route-endpoint-error-m", b3Length(b3SubPos(feet, route[3])), 0, 0.0061);
+        expect(scenario, "hole-center-down-cast-fraction", standard_cast(world, (b3Pos){5, 0.2, 4}, (b3Vec3){0, -0.4f, 0}), 1, 1);
+
+        float first_loss_x = 0;
+        for (int tick = 1; tick <= 32; ++tick) {
+            b3Pos direct = {1 + 0.125f * tick, 0, 4};
+            b3Pos ignored;
+            if (!hole_floor_support(world, direct, &ignored)) {
+                first_loss_x = (float)direct.x;
+                break;
+            }
+        }
+        expect(scenario, "first-unsupported-straight-step-x", first_loss_x, 4.0, 4.5);
+        if (strips) {
+            expect(scenario, "route-length-error-vs-coarse-m", fabsf(covered_length - baseline_length), 0, 0.001);
+            expect(scenario, "route-endpoint-error-vs-coarse-m", b3Length(b3SubPos(feet, baseline_end)), 0, 0.006);
+            expect(scenario, "hole-boundary-error-vs-coarse-m", fabsf(first_loss_x - baseline_loss_x), 0, 0.00001);
+        } else {
+            baseline_length = covered_length;
+            baseline_end = feet;
+            baseline_loss_x = first_loss_x;
+        }
+        b3DestroyWorld(world);
+        b3DestroyMesh(mesh);
+    }
+}
+
 static void ramp_seam_and_winding(void)
 {
     b3Vec3 vertices[] = {{-2, 0, -2}, {-2, 0, 2}, {2, 2, -2}, {2, 2, 2}};
@@ -616,20 +734,78 @@ static void heightfield_hole_and_materials(void)
     b3DestroyMesh(mesh);
 }
 
+static bool shelf_contains_footprint(float feet, float center, float width, float radius)
+{
+    return fabsf(feet - center) + radius <= 0.5f * width + 1e-6f;
+}
+
+static void thin_ledge_between_probes(void)
+{
+    // Ground Navigation Lab TALK-T08 Thin ledge between probes.
+    const b3Capsule actor = {{0, 0.25f, 0}, {0, 1.55f, 0}, 0.25f};
+    const b3Capsule post = {{0, 0.25f, 0}, {0, 1.55f, 0}, 0.42f};
+    const b3Pos start = {0, 0, 0.9};
+    const b3QueryFilter filter = b3DefaultQueryFilter();
+    b3WorldId world = new_world();
+    b3ShapeDef shape_def = b3DefaultShapeDef();
+    b3CreateCapsuleShape(body_at(world, (b3Pos){2, 0, 0}, b3_staticBody), &shape_def, &post);
+    int sweep_choices = 0;
+    int fixed_choices = 0;
+    int narrow_contacts = 0;
+    int narrow_choices = 0;
+    const float narrow_width = 0.42f;
+    const float width = 0.54f;
+    for (int i = 0; i < 8; ++i) {
+        float center = 0.918f + 0.025f * i;
+        // Full-footprint support is a gameplay rule. A raw downward cast onto the
+        // too-small shelf still contacts and must be distinguished from eligibility.
+        float first_z = center - 0.5f * width + actor.radius;
+        b3BodyId shelf = body_at(world, (b3Pos){3, -0.1, center}, b3_staticBody);
+        box_on(shelf, (b3Vec3){0.425f, 0.1f, 0.5f * width}, 1, false);
+        b3Vec3 approach = {3, 0, first_z - 0.9f};
+        float access = cast(world, &actor, start, approach, filter);
+        float drop = cast(world, &actor, (b3Pos){3, 0.2, first_z}, (b3Vec3){0, -0.3f, 0}, filter);
+        sweep_choices += access == 1 && drop < 1 && shelf_contains_footprint(first_z, center, width, actor.radius);
+        for (int probe = 0; probe < 7; ++probe) {
+            if (shelf_contains_footprint(probe * 0.2f, center, width, actor.radius)) {
+                ++fixed_choices;
+                break;
+            }
+        }
+        b3DestroyBody(shelf);
+        b3BodyId narrow = body_at(world, (b3Pos){3, -0.1, center}, b3_staticBody);
+        box_on(narrow, (b3Vec3){0.425f, 0.1f, 0.5f * narrow_width}, 1, false);
+        float narrow_drop = cast(world, &actor, (b3Pos){3, 0.2, center}, (b3Vec3){0, -0.3f, 0}, filter);
+        narrow_contacts += narrow_drop < 1;
+        narrow_choices += narrow_drop < 1 && shelf_contains_footprint(center, center, narrow_width, actor.radius);
+        b3DestroyBody(narrow);
+    }
+    expect("lab-thin-ledge", "swept-approach-and-support-phases", sweep_choices, 8, 8);
+    expect("lab-thin-ledge", "fixed-probe-found-phases", fixed_choices, 2, 2);
+    expect("lab-thin-ledge", "narrow-phases-with-geometric-contact", narrow_contacts, 8, 8);
+    expect("lab-thin-ledge", "narrow-phases-allowed-by-footprint-rule", narrow_choices, 0, 0);
+    expect("lab-thin-ledge", "blocked-approach-fraction", cast(world, &actor, start, (b3Vec3){3, 0, -1.8f}, filter), 0.35, 0.65);
+    b3DestroyWorld(world);
+}
+
+static void read_glb_mesh(b3Vec3* vertices, int vertex_count, int32_t* indices, int index_count)
+{
+    for (int i = 0; i < vertex_count; ++i) {
+        require(scanf("%f%f%f", &vertices[i].x, &vertices[i].y, &vertices[i].z) == 3 && b3IsValidVec3(vertices[i]),
+                "GLB fixture requires finite SDK-frame vertices on stdin");
+    }
+    for (int i = 0; i < index_count; ++i) {
+        int index;
+        require(scanf("%d", &index) == 1 && 0 <= index && index < vertex_count, "Invalid GLB triangle index");
+        indices[i] = index;
+    }
+}
+
 static void glb_ramp(void)
 {
     b3Vec3 vertices[4];
     int32_t indices[6];
-    for (int i = 0; i < 4; ++i) {
-        require(scanf("%f%f%f", &vertices[i].x, &vertices[i].y, &vertices[i].z) == 3 && b3IsValidVec3(vertices[i]),
-                "GLB ramp requires four finite SDK-frame vertices on stdin");
-    }
-    for (int i = 0; i < 6; ++i) {
-        int index;
-        require(scanf("%d", &index) == 1 && 0 <= index && index < 4, "Invalid GLB ramp triangle index");
-        indices[i] = index;
-    }
-
+    read_glb_mesh(vertices, 4, indices, 6);
     b3WorldId world = new_world();
     b3MeshData* mesh = add_mesh(world, vertices, 4, indices, 2, NULL, b3DefaultShapeDef());
     const b3Pos low = {-0.45, 3, 0.7};
@@ -648,10 +824,115 @@ static void glb_ramp(void)
     b3DestroyMesh(mesh);
 }
 
+static void glb_mirrored(void)
+{
+    // Ground Navigation Lab RECIPE-MIRRORED-GLB Mirrored ramp in a nested GLB.
+    const b3QueryFilter filter = b3DefaultQueryFilter();
+    const b3Vec3 normal = b3Normalize((b3Vec3){0, 1, 0.2464f / 1.05f});
+    const float bottom_offset = standard_capsule.radius * (1.0f / normal.y - 1.0f);
+    const float stations[] = {0.6f, 1.3f, 2.0f, 2.7f, 3.4f};
+    for (int instance = 0; instance < 2; ++instance) {
+        const char* scenario = instance == 0 ? "lab-glb-mirrored-single" : "lab-glb-mirrored-double";
+        b3Vec3 vertices[4];
+        int32_t indices[6];
+        read_glb_mesh(vertices, 4, indices, 6);
+        for (int t = 0; t < 6; t += 3) {
+            b3Vec3 a = vertices[indices[t]], b = vertices[indices[t + 1]], c = vertices[indices[t + 2]];
+            b3Vec3 facing = b3Normalize(b3Cross(b3Sub(b, a), b3Sub(c, a)));
+            expect(scenario, t == 0 ? "first-imported-winding" : "second-imported-winding", b3Dot(facing, normal), 0.999, 1.001);
+        }
+        b3WorldId world = new_world();
+        b3MeshData* mesh = add_mesh(world, vertices, 4, indices, 2, NULL, b3DefaultShapeDef());
+        b3Vec3 local_vertices[4];
+        // Negative control: use the same decoded geometry while omitting its scene
+        // parent position and yaw. Reverse that placement independently here.
+        for (int i = 0; i < 4; ++i) {
+            local_vertices[i] = (b3Vec3){10 - vertices[i].z, vertices[i].y - 0.2f, vertices[i].x - 6};
+        }
+        b3WorldId unplaced = new_world();
+        b3MeshData* local = add_mesh(unplaced, local_vertices, 4, indices, 2, NULL, b3DefaultShapeDef());
+        float height_error = 0, min_alignment = 1, max_overlap_m = 0, smallest_unplaced_fraction = 1;
+        b3Pos first = origin, last = origin;
+        for (size_t i = 0; i < sizeof(stations) / sizeof(stations[0]); ++i) {
+            float distance = stations[i];
+            float lateral = 0.9f + 0.1175f * distance;
+            float x = instance == 0 ? 7.55f + 1.2f * lateral : 5.15f - 1.2f * lateral;
+            float surface_y = (instance == 0 ? 0.32f : 0.60f) + 0.2464f * distance;
+            float z = (instance == 0 ? 6.1f : 15.025f) - 1.05f * distance;
+            b3Pos start = {x, surface_y + 1.0f, z};
+            b3Pos raw = cast_end(world, start, down);
+            Contacts contacts = contacts_at(world, &standard_capsule, raw, filter);
+            b3Vec3 correction = b3SolvePlanes(b3Vec3_zero, contacts.planes, contacts.count).delta;
+            b3Pos settled = b3OffsetPos(raw, correction);
+            if (i == 0) first = settled;
+            last = settled;
+            Contacts after = contacts_at(world, &standard_capsule, settled, filter);
+            height_error = b3MaxFloat(height_error, fabsf((float)settled.y - surface_y - bottom_offset));
+            min_alignment = b3MinFloat(min_alignment, best_normal(&contacts, normal));
+            max_overlap_m = b3MaxFloat(max_overlap_m, max_overlap(&after, b3Vec3_zero));
+            smallest_unplaced_fraction = b3MinFloat(smallest_unplaced_fraction, standard_cast(unplaced, start, down));
+        }
+        expect(scenario, "max-settled-height-error-m", height_error, 0, 0.01);
+        expect(scenario, "min-support-normal-alignment", min_alignment, 0.99, 1.001);
+        expect(scenario, "max-settled-penetration-m", max_overlap_m, 0, 0.006);
+        expect(scenario, "unplaced-control-min-cast-fraction", smallest_unplaced_fraction, 1, 1);
+        const b3Vec3 clearance = {0, 0.006f, 0};
+        expect(scenario, "uphill-seam-cast-fraction", standard_cast(world, b3OffsetPos(first, clearance), b3SubPos(last, first)), 1, 1);
+        expect(scenario, "downhill-seam-cast-fraction", standard_cast(world, b3OffsetPos(last, clearance), b3SubPos(first, last)), 1, 1);
+        b3DestroyWorld(unplaced);
+        b3DestroyMesh(local);
+        b3DestroyWorld(world);
+        b3DestroyMesh(mesh);
+    }
+}
+
+static void glb_masks(void)
+{
+    // Ground Navigation Lab RECIPE-GLB-MASKS Pointer-only glass and a hidden physics wall.
+    enum { glass = 2, physics = 4 };
+    b3Vec3 vertices[2][8];
+    int32_t indices[2][36];
+    b3MeshData* meshes[2];
+    b3WorldId world = new_world();
+    for (int i = 0; i < 2; ++i) {
+        read_glb_mesh(vertices[i], 8, indices[i], 36);
+        b3ShapeDef shape_def = b3DefaultShapeDef();
+        shape_def.filter.categoryBits = i == 0 ? glass : physics;
+        meshes[i] = add_mesh(world, vertices[i], 8, indices[i], 12, NULL, shape_def);
+    }
+    b3QueryFilter physical_only = b3DefaultQueryFilter();
+    physical_only.maskBits = physics;
+    b3QueryFilter wrong_mesh_only = b3DefaultQueryFilter();
+    wrong_mesh_only.maskBits = glass;
+    const b3Capsule actor = {{0, 0.22f, 0}, {0, 1.38f, 0}, 0.22f};
+    const b3Vec3 across = {4, 0, 0};
+    expect("lab-glb-collision-masks", "direct-physical-hit",
+           cast(world, &actor, (b3Pos){2, 0, 3}, across, physical_only), 0.39, 0.43);
+    expect("lab-glb-collision-masks", "direct-wrong-mesh-clear",
+           cast(world, &actor, (b3Pos){2, 0, 3}, across, wrong_mesh_only), 1, 1);
+    expect("lab-glb-collision-masks", "bypass-ignores-pointer-mesh",
+           cast(world, &actor, (b3Pos){2, 0, 4.7}, across, physical_only), 1, 1);
+    expect("lab-glb-collision-masks", "bypass-wrong-mesh-hit",
+           cast(world, &actor, (b3Pos){2, 0, 4.7}, across, wrong_mesh_only), 0.49, 0.55);
+    const b3Pos start = {3.5, 0, 3.8};
+    const b3Vec3 across_corner = {0.9f, 0, 0.85f};
+    expect("lab-glb-collision-masks", "corner-cut-overlapping-endpoints",
+           overlaps(world, &actor, start, physical_only) + overlaps(world, &actor, b3OffsetPos(start, across_corner), physical_only), 0, 0);
+    expect("lab-glb-collision-masks", "corner-cut-swept-hit",
+           cast(world, &actor, start, across_corner, physical_only), 0.1, 0.25);
+    b3DestroyWorld(world);
+    b3DestroyMesh(meshes[0]);
+    b3DestroyMesh(meshes[1]);
+}
+
 int main(int argc, char** argv)
 {
     if (argc == 2 && strcmp(argv[1], "--glb-ramp") == 0) {
         glb_ramp();
+    } else if (argc == 2 && strcmp(argv[1], "--glb-mirrored") == 0) {
+        glb_mirrored();
+    } else if (argc == 2 && strcmp(argv[1], "--glb-masks") == 0) {
+        glb_masks();
     } else if (argc == 1) {
         outside_corner_and_box_seam();
         sequential_contacts();
@@ -663,8 +944,10 @@ int main(int argc, char** argv)
         compound_gap();
         ramp_seam_and_winding();
         heightfield_hole_and_materials();
+        thin_ledge_between_probes();
+        hole_tessellation();
     } else {
-        require(false, "Usage: character-mover-geometry-scenarios [--glb-ramp < triangles]");
+        require(false, "Usage: character-mover-geometry-scenarios [--glb-ramp|--glb-mirrored|--glb-masks < triangles]");
     }
     return failures == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
 }

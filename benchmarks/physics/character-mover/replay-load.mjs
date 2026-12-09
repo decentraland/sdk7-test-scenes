@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
 import { cpus } from 'node:os'
 import { parseArgs } from 'node:util'
+import { crowdObservations, labCrowdFixtures } from './lab-crowd-fixtures.mjs'
 import { openMoverWasm } from './mover-wasm.mjs'
 
 const { positionals, values } = parseArgs({
@@ -15,8 +16,7 @@ if (positionals.length !== 3) {
   throw new Error('Usage: pnpm exec node replay-load.mjs <native runner> <Box3D wasm> <new report.json> [--trace] [--native-build <toolchain and flags>] [--wasm-build <toolchain and flags>]')
 }
 
-const radius = 0.3
-const height = 1.6
+const defaultBody = { radius: 0.3, height: 1.6 }
 const positionTolerance = 0.0001
 const distanceTolerance = 0.00005
 const fractionTolerance = 0.0001
@@ -99,13 +99,15 @@ function longFrameFixture(id, framePackets) {
   }
 }
 
-function nativeReplay({ boxes, starts, commands, budget }) {
+function nativeReplay({ boxes, starts, commands, budget, body = defaultBody, crowd }) {
   const rows = [
-    [boxes.length, starts.length, commands.length, budget, radius, height],
-    ...boxes, ...starts,
+    [boxes.length, starts.length, commands.length, budget, body.radius, body.height],
+    ...(crowd ? [[Number(crowd.peerContacts)]] : []),
+    ...boxes,
+    ...starts.map((start, actor) => crowd ? [...start, crowd.releases[actor]] : start),
     ...commands.flatMap(({ edits, rebuild, desired }) => [[edits.length, Number(rebuild)], ...edits, ...desired])
   ]
-  const actual = spawnSync(native, ['--replay'], {
+  const actual = spawnSync(native, [crowd ? '--replay-crowd' : '--replay'], {
     input: rows.map(row => row.join(' ')).join('\n') + '\n',
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024
@@ -128,20 +130,29 @@ function nativeReplay({ boxes, starts, commands, budget }) {
   })
 }
 
-function wasmReplay({ boxes, starts, commands, budget }) {
+function wasmReplay({ boxes, starts, commands, budget, body = defaultBody, crowd }) {
   const wasm = openMoverWasm(module)
-  wasm.mover_open(radius, height)
+  wasm.mover_open(body.radius, body.height)
   try {
     const handles = boxes.map(box => wasm.mover_replay_box(...box))
     const positions = starts.map(point => point.slice())
-    return commands.map(({ edits, rebuild, desired }) => {
+    const proxies = starts.map(() => 0n)
+    return commands.map(({ edits, rebuild, desired }, tick) => {
       const started = performance.now()
       for (const [box, ...transform] of edits) wasm.mover_replay_edit(handles[box], ...transform)
       if (rebuild) wasm.mover_replay_rebuild()
       const indexMs = performance.now() - started
       const moverStarted = performance.now()
+      if (crowd?.peerContacts) {
+        crowd.releases.forEach((release, actor) => {
+          if (release === tick) proxies[actor] = wasm.mover_replay_actor(...positions[actor])
+        })
+      }
       const actors = desired.map((delta, index) => {
-        const pointer = wasm.mover_replay_step(...positions[index], ...delta, budget)
+        if (crowd && crowd.releases[index] > tick) return [...positions[index].map(Math.fround), 1, 0, 0, 0, 0, 0]
+        const pointer = crowd
+          ? wasm.mover_replay_crowd_step(...positions[index], ...delta, budget, proxies[index])
+          : wasm.mover_replay_step(...positions[index], ...delta, budget)
         const data = [...new Float32Array(wasm.memory.buffer, pointer, 9)]
         positions[index] = data.slice(0, 3)
         return data
@@ -180,7 +191,8 @@ const fixtures = [
     ...Array.from({ length: 5 }, () => [north(0.2)]),
     [north(0.1), east(0.1)]
   ]),
-  longFrameFixture('lab-long-frame-chord', [[[0.6, 0, 1.2]]])
+  longFrameFixture('lab-long-frame-chord', [[[0.6, 0, 1.2]]]),
+  ...labCrowdFixtures
 ]
 
 const cases = fixtures.map(fixture => {
@@ -218,14 +230,20 @@ const cases = fixtures.map(fixture => {
       limited += a[8]
     }
   }
-  assert.ok(maxResidual <= residualLimit, `${fixture.id}: ${maxResidual} m of residual penetration`)
+  const overlapCeiling = fixture.crowd?.rawOverlapCeilingM ?? residualLimit
+  assert.ok(maxResidual <= overlapCeiling, `${fixture.id}: ${maxResidual} m of residual penetration (ceiling ${overlapCeiling} m)`)
   const samples = [c[0], c.at(-1)]
+  const crowd = fixture.crowd && {
+    ...fixture.crowd,
+    observations: { c: crowdObservations(fixture, c), wasm: crowdObservations(fixture, wasm) }
+  }
   return {
     id: fixture.id,
     npcs: fixture.starts.length,
     boxes: fixture.boxes.length,
     ticks: fixture.commands.length,
     ...(fixture.callsPerFrame && { callsPerFrame: fixture.callsPerFrame }),
+    ...(crowd && { body: fixture.body, crowd }),
     castBudget: fixture.budget,
     index: {
       edits: fixture.commands.reduce((count, tick) => count + tick.edits.length, 0),
