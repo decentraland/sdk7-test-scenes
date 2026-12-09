@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "box3dRevision": "8441b4a06d6d09dcfb0b0f704df4d847d1437b92",
+  "labRevision": "aa418c53ed76867d61b3162824fadb29386da712",
+  "units": "metres",
+  "body": {
+    "radius": 0.3,
+    "height": 1.6
+  },
+  "results": [
+    {
+      "id": "open-floor",
+      "steps": [
+        {
+          "desired": [
+            0.8,
+            0,
+            -0.5
+          ],
+          "lab": {
+            "accepted": true,
+            "position": [
+              0.8,
+              0,
+              -0.5
+            ]
+          },
+          "box3d": {
+            "position": [
+              0.800000012,
+              0,
+              -0.5
+            ],
+            "castFraction": 1,
+            "casts": 1,
+            "planes": 1,
+            "maxCorrection": 0,
+            "residualOverlap": 0
+          }
+        },
+        {
+          "desired": [
+            0.2,
+            0,
+            1.25
+          ],
+          "lab": {
+            "accepted": true,
+            "position": [
+              1,
+              0,
+              0.75
+            ]
+          },
+          "box3d": {
+            "position": [
+              1,
+              0,
+              0.75
+            ],
+            "castFraction": 1,
+            "casts": 1,
+            "planes": 1,
+            "maxCorrection": 0,
+            "residualOverlap": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "thin-wall-long-tick",
+      "steps": [
+        {
+          "desired": [
+            3,
+            0,
+            0
+          ],
+          "lab": {
+            "accepted": false,
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          "box3d": {
+            "position": [
+              1.10500002,
+              0,
+              0
+            ],
+            "castFraction": 0.36833334,
+            "casts": 1,
+            "planes": 2,
+            "maxCorrection": 0,
+            "residualOverlap": 0.00499999523
+          }
+        }
+      ]
+    },
+    {
+      "id": "wall-slide",
+      "steps": [
+        {
+          "desired": [
+            2,
+            0,
+            3.2
+          ],
+          "lab": {
+            "accepted": false,
+            "position": [
+              0.4,
+              0,
+              -1.7
+            ]
+          },
+          "box3d": {
+            "position": [
+              1.10500002,
+              0,
+              1.50000024
+            ],
+            "castFraction": 0.352499992,
+            "casts": 2,
+            "planes": 4,
+            "maxCorrection": 0,
+            "residualOverlap": 0.00499999523
+          }
+        },
+        {
+          "desired": [
+            0,
+            0,
+            0.5
+          ],
+          "lab": {
+            "accepted": true,
+            "position": [
+              0.4,
+              0,
+              -1.2
+            ]
+          },
+          "box3d": {
+            "position": [
+              1.10500002,
+              0,
+              2.00000024
+            ],
+            "castFraction": 1,
+            "casts": 1,
+            "planes": 2,
+            "maxCorrection": 0,
+            "residualOverlap": 0.00499999523
+          }
+        }
+      ]
+    },
+    {
+      "id": "inside-corner",
+      "steps": [
+        {
+          "desired": [
+            3,
+            0,
+            3
+          ],
+          "lab": {
+            "accepted": false,
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          "box3d": {
+            "position": [
+              1.10500002,
+              0,
+              1.50499988
+            ],
+            "castFraction": 0.36833334,
+            "casts": 2,
+            "planes": 5,
+            "maxCorrection": 0,
+            "residualOverlap": 0.00499999523
+          }
+        },
+        {
+          "desired": [
+            0.25,
+            0,
+            0.25
+          ],
+          "lab": {
+            "accepted": true,
+            "position": [
+              0.25,
+              0,
+              0.25
+            ]
+          },
+          "box3d": {
+            "position": [
+              1.10500002,
+              0,
+              1.50499988
+            ],
+            "castFraction": 0.0199999809,
+            "casts": 1,
+            "planes": 2,
+            "maxCorrection": 0.00707103359,
+            "residualOverlap": 0.00499999523
+          }
+        }
+      ]
+    },
+    {
+      "id": "doorway-68-cm",
+      "steps": [
+        {
+          "desired": [
+            2,
+            0,
+            0
+          ],
+          "lab": {
+            "accepted": true,
+            "position": [
+              2,
+              0,
+              0
+            ]
+          },
+          "box3d": {
+            "position": [
+              2,
+              0,
+              0
+            ],
+            "castFraction": 1,
+            "casts": 1,
+            "planes": 0,
+            "maxCorrection": 0,
+            "residualOverlap": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "doorway-50-cm",
+      "steps": [
+        {
+          "desired": [
+            2,
+            0,
+            0
+          ],
+          "lab": {
+            "accepted": false,
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          "box3d": {
+            "position": [
+              0.843685925,
+              0,
+              0.000186459394
+            ],
+            "castFraction": 0.421607375,
+            "casts": 5,
+            "planes": 13,
+            "maxCorrection": 0.00555920694,
+            "residualOverlap": 0.00531223416
+          }
+        }
+      ]
+    },
+    {
+      "id": "rotated-wall-diagonal",
+      "steps": [
+        {
+          "desired": [
+            3,
+            0,
+            0
+          ],
+          "lab": {
+            "accepted": false,
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          "box3d": {
+            "position": [
+              1.54354572,
+              0,
+              -0.847068429
+            ],
+            "castFraction": 0.350297928,
+            "casts": 2,
+            "planes": 3,
+            "maxCorrection": 0,
+            "residualOverlap": 0.00499999523
+          }
+        }
+      ]
+    },
+    {
+      "id": "overhead-clearance",
+      "steps": [
+        {
+          "desired": [
+            2,
+            0,
+            0
+          ],
+          "lab": {
+            "accepted": true,
+            "position": [
+              2,
+              0,
+              0
+            ]
+          },
+          "box3d": {
+            "position": [
+              2,
+              0,
+              0
+            ],
+            "castFraction": 1,
+            "casts": 1,
+            "planes": 0,
+            "maxCorrection": 0,
+            "residualOverlap": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "overhead-blocked",
+      "steps": [
+        {
+          "desired": [
+            2,
+            0,
+            0
+          ],
+          "lab": {
+            "accepted": false,
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          "box3d": {
+            "position": [
+              0.588917613,
+              -0.00500002084,
+              0
+            ],
+            "castFraction": 0.291001111,
+            "casts": 5,
+            "planes": 10,
+            "maxCorrection": 0.00778450491,
+            "residualOverlap": 0.00575384498
+          }
+        }
+      ]
+    },
+    {
+      "id": "shallow-initial-overlap",
+      "steps": [
+        {
+          "desired": [
+            0,
+            0,
+            0
+          ],
+          "lab": {
+            "accepted": false,
+            "position": [
+              1.14,
+              0,
+              0
+            ]
+          },
+          "box3d": {
+            "position": [
+              1.10500002,
+              0,
+              0
+            ],
+            "castFraction": 1,
+            "casts": 0,
+            "planes": 2,
+            "maxCorrection": 0.0349999629,
+            "residualOverlap": 0.00499999523
+          }
+        }
+      ]
+    }
+  ]
+}
