@@ -160,20 +160,27 @@ static Move move(b3WorldId world, const b3Capsule* capsule, b3Vec3 feet, b3Vec3 
     return result;
 }
 
+static Support support_from_contacts(const Contacts* contacts, b3Vec3 feet, float fraction)
+{
+    Support support = {.feet = feet, .fraction = fraction};
+    for (int i = 0; i < contacts->count; ++i) {
+        b3Vec3 candidate = contacts->planes[i].plane.normal;
+        if (candidate.y > support.normal.y) {
+            support.normal = candidate;
+            support.shape = contacts->shapes[i];
+        }
+    }
+    support.walkable = support.normal.y + slope_tolerance >= walkable_normal_y;
+    return support;
+}
+
 static Support support_below(b3WorldId world, const b3Capsule* capsule, b3Vec3 feet, float distance, b3ShapeId ignored)
 {
     b3Vec3 down = {0, -distance, 0};
     float fraction = cast(world, capsule, feet, down, ignored);
-    Support support = {.feet = b3MulAdd(feet, fraction, down), .fraction = fraction};
-    Contacts contacts = contacts_at(world, capsule, support.feet, ignored);
-    for (int i = 0; i < contacts.count; ++i) {
-        b3Vec3 candidate = contacts.planes[i].plane.normal;
-        if (candidate.y > support.normal.y) {
-            support.normal = candidate;
-            support.shape = contacts.shapes[i];
-        }
-    }
-    support.walkable = support.normal.y + slope_tolerance >= walkable_normal_y;
+    b3Vec3 target = b3MulAdd(feet, fraction, down);
+    Contacts contacts = contacts_at(world, capsule, target, ignored);
+    Support support = support_from_contacts(&contacts, target, fraction);
     if (support.walkable) {
         // Raw mesh casts can reach up to 10 mm of overlap. Apply the same separation as a normal move.
         support.feet = b3Add(support.feet, b3SolvePlanes(b3Vec3_zero, contacts.planes, contacts.count).delta);
@@ -408,6 +415,111 @@ static void jump(void)
         Support support = support_below(world, &standing, airborne.feet, ground_snap, b3_nullShapeId);
         emit(i ? "jump-ceiling-landing" : "jump-clear-landing", highest.feet, b3Vec3_zero, airborne.feet,
              support, landed.penetration, "landingVelocityMps", airborne.velocity_y);
+        b3DestroyWorld(world);
+    }
+}
+
+static bool has_side_contact(const Contacts* contacts, b3ShapeId wall)
+{
+    for (int i = 0; i < contacts->count; ++i) {
+        b3Vec3 normal = contacts->planes[i].plane.normal;
+        if (B3_ID_EQUALS(contacts->shapes[i], wall) && normal.x < -0.8f && fabsf(normal.y) < walkable_normal_y) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static void jump_along_wall(void)
+{
+    // Ground Navigation Lab EXEC-T10 False floor contact while jumping alongside a wall.
+    // Use its capsule, boxes, 30 Hz launch and run-up. Box3D resolves the rounded top edge.
+    const b3Capsule capsule = {{0, 0.25f, 0}, {0, 1.55f, 0}, 0.25f};
+    const float dt = 1.0f / 30.0f;
+    const float launch_speed = 4.905f;
+    const float expected_apex = launch_speed * launch_speed / (2 * gravity);
+    float control_apex = 0;
+    for (int side_wall = 0; side_wall < 2; ++side_wall) {
+        b3WorldId world = world_new();
+        b3ShapeId floor = box_new(world, b3_staticBody, (b3Vec3){0, -0.1f, 2.5f}, (b3Vec3){3, 0.1f, 5.5f});
+        b3ShapeId wall = b3_nullShapeId;
+        if (side_wall) {
+            wall = box_new(world, b3_staticBody, (b3Vec3){0.325f, 0.7f, 1.1f}, (b3Vec3){0.075f, 0.7f, 1.7f});
+        }
+        const float target_x = side_wall ? 0.01f : 0;
+        b3Vec3 feet = {0, 0, -0.6f};
+        bool run_up_hit = false;
+        for (int tick = 0; tick < 6; ++tick) {
+            Move run_up = move(world, &capsule, feet, (b3Vec3){target_x - feet.x, 0, 0.1f}, b3_nullShapeId);
+            run_up_hit |= has_side_contact(&run_up.contacts, wall);
+            feet = run_up.feet;
+        }
+        Support launch = support_below(world, &capsule, feet, ground_snap, b3_nullShapeId);
+        check(launch.walkable && B3_ID_EQUALS(launch.shape, floor) && run_up_hit == (side_wall != 0),
+              "Wall jump must launch from the floor after the intended run-up contact");
+
+        b3Vec3 start = feet;
+        float velocity = launch_speed;
+        bool grounded = false;
+        bool side_contact = false;
+        int ascent_contacts = 0;
+        int retriggers = 0;
+        int landings = 0;
+        int landing_tick = 0;
+        Move highest = {.feet = start};
+        Move landed = {0};
+        Support landing = {0};
+        for (int tick = 0; tick < 35; ++tick) {
+            if (tick == 1) {
+                check(side_contact == (side_wall != 0), "The airborne jump request must follow the actual side contact");
+                if (grounded) {
+                    velocity = launch_speed;
+                    ++retriggers;
+                }
+            }
+            const float dy = velocity * dt - 0.5f * gravity * dt * dt;
+            velocity -= gravity * dt;
+            Move step = move(world, &capsule, feet, (b3Vec3){target_x - feet.x, dy, 0.1f}, b3_nullShapeId);
+            feet = step.feet;
+            side_contact = has_side_contact(&step.contacts, wall);
+            Support support = support_from_contacts(&step.contacts, feet, step.first_fraction);
+            if (dy > 0 && side_contact) {
+                check(!support.walkable, "Ascent side contact must not classify as walkable support");
+                ++ascent_contacts;
+            }
+            if (feet.y > highest.feet.y) {
+                highest = step;
+            }
+            bool was_grounded = grounded;
+            grounded = dy < 0 && support.walkable;
+            if (grounded) {
+                velocity = 0;
+                if (!was_grounded) {
+                    ++landings;
+                    landing_tick = tick + 1;
+                    landing = support;
+                    landed = step;
+                    check(B3_ID_EQUALS(landing.shape, floor), "Lateral contact must not count as a landing");
+                }
+            }
+            check(step.penetration <= contact_allowance, "Wall jump exceeded the contact tolerance");
+        }
+        check(landings == 1 && grounded && retriggers == 0 && (ascent_contacts > 0) == (side_wall != 0),
+              "Wall jump must reject the airborne impulse and produce one real landing");
+        check(fabsf(highest.feet.y - start.y - expected_apex) <= contact_allowance &&
+              landing_tick >= 29 && landing_tick <= 31 && fabsf(landed.feet.y) <= contact_allowance &&
+              fabsf(landed.feet.z - start.z - 0.1f * landing_tick) < 0.001f,
+              "Wall jump lost ballistics, tangential travel or contact allowance");
+        if (side_wall) {
+            check(fabsf(highest.feet.y - control_apex) <= contact_allowance, "Wall jump apex diverged from the clear control");
+        } else {
+            control_apex = highest.feet.y;
+        }
+        Support airborne = {.fraction = highest.first_fraction};
+        emit(side_wall ? "jump-along-wall-apex" : "jump-along-wall-clear-control", start, (b3Vec3){0, launch_speed, 3},
+             highest.feet, airborne, highest.penetration, "ascentSideContactTicks", (float)ascent_contacts);
+        emit(side_wall ? "jump-along-wall-floor-landing" : "jump-along-wall-clear-landing", start, (b3Vec3){0, 0, 3},
+             landed.feet, landing, landed.penetration, "airborneImpulsesAccepted", (float)retriggers);
         b3DestroyWorld(world);
     }
 }
@@ -716,6 +828,7 @@ int main(void)
     steps();
     fall_off_edge();
     jump();
+    jump_along_wall();
     crouch_and_stand();
     platform_motion();
     platform_transfer_and_loss();

@@ -369,6 +369,84 @@ static void filter_and_index_scenarios(void)
     b3DestroyWorld(world);
 }
 
+static float door_contact_offset(b3BodyId door, b3WorldTransform pose, b3Pos feet, const b3Capsule* capsule)
+{
+    b3BodyPlaneResult plane;
+    int count = b3Body_CollideMover(door, &plane, 1, feet, capsule, b3DefaultQueryFilter(), pose);
+    return count == 0 ? 0 : b3MaxFloat(0, plane.result.plane.offset);
+}
+
+static b3WorldTransform door_pose(b3Pos hinge, float degrees)
+{
+    return (b3WorldTransform){hinge, b3MakeQuatFromAxisAngle(b3Vec3_axisY, -degrees * (B3_PI / 180.0f))};
+}
+
+static void swinging_door_arc(void)
+{
+    // RECIPE-SWING-DOOR in Lab: recipe-runtime.ts and recipe-runtime-support.ts.
+    const b3Pos hinge = {4, 0.2, 2};
+    const b3Pos unsafe_wait = {3.44, 0.2, 2.56};
+    const b3Pos safe_pocket = {3.28, 0.2, 3.43};
+    const b3Capsule capsule = {{0, 0.2f, 0}, {0, 1.45f, 0}, 0.2f};
+    const float half_length = 1.1f / 2;
+    const float half_height = 1.9f / 2;
+    b3WorldId world = new_world();
+    b3BodyId door = body_at(world, hinge, b3_kinematicBody);
+    b3BoxHull leaf = b3MakeOffsetBoxHull(0.05f, half_height, half_length, (b3Vec3){0, half_height, half_length});
+    b3ShapeDef shape_def = b3DefaultShapeDef();
+    b3CreateHullShape(door, &shape_def, &leaf.base);
+
+    const float contact_allowance = 0.006f;
+    // The test driver subdivides Lab's 0.6 s swing at 60 Hz. Each query tests one hypothetical pose.
+    const int swing_intervals = 36;
+    float endpoint_contact = 0;
+    float maximum_unsafe_contact = 0;
+    float maximum_safe_contact = 0;
+    float first_blocked_degrees = -1;
+    for (int sample = 0; sample <= swing_intervals; ++sample) {
+        float degrees = 90.0f * sample / swing_intervals;
+        b3WorldTransform pose = door_pose(hinge, degrees);
+        float unsafe_contact = door_contact_offset(door, pose, unsafe_wait, &capsule);
+        maximum_unsafe_contact = b3MaxFloat(maximum_unsafe_contact, unsafe_contact);
+        if (sample == 0 || sample == swing_intervals) {
+            endpoint_contact = b3MaxFloat(endpoint_contact, unsafe_contact);
+        }
+        if (first_blocked_degrees < 0 && unsafe_contact > contact_allowance) {
+            first_blocked_degrees = degrees;
+        }
+        maximum_safe_contact = b3MaxFloat(maximum_safe_contact, door_contact_offset(door, pose, safe_pocket, &capsule));
+    }
+    expect("lab-swinging-door", "unsafe-wait-endpoint-plane-offset-m", endpoint_contact, 0, 0);
+    expect("lab-swinging-door", "unsafe-wait-first-blocked-angle-deg", first_blocked_degrees, 25, 32.5);
+    expect("lab-swinging-door", "unsafe-wait-peak-plane-offset-m", maximum_unsafe_contact, 0.17, 0.205);
+    expect("lab-swinging-door", "safe-pocket-peak-plane-offset-m", maximum_safe_contact, 0, 0);
+    b3WorldTransform unchanged = b3Body_GetTransform(door);
+    expect("lab-swinging-door", "hypothetical-position-change-m", b3Length(b3SubPos(unchanged.p, hinge)), 0, 0);
+    expect("lab-swinging-door", "hypothetical-rotation-vector-length", b3Length(unchanged.q.v), 0, 0);
+
+    // Box3D v0.1.0 does not supply a mover plane once the capsule core is inside a hull.
+    b3WorldTransform midpoint = door_pose(hinge, 45);
+    expect("lab-swinging-door", "unsafe-wait-midpoint-plane-offset-m",
+           door_contact_offset(door, midpoint, unsafe_wait, &capsule), 0, 0);
+    b3QueryFilter filter = b3DefaultQueryFilter();
+    int endpoint_overlaps = 0;
+    int safe_blocked_samples = 0;
+    for (int sample = 0; sample <= swing_intervals; ++sample) {
+        b3WorldTransform pose = door_pose(hinge, 90.0f * sample / swing_intervals);
+        b3Body_SetTransform(door, pose.p, pose.q);
+        safe_blocked_samples += overlaps(world, &capsule, safe_pocket, filter) != 0;
+        if (sample == 0 || sample == swing_intervals) {
+            endpoint_overlaps += overlaps(world, &capsule, unsafe_wait, filter);
+        }
+    }
+    expect("lab-swinging-door", "unsafe-wait-endpoint-overlap-count", endpoint_overlaps, 0, 0);
+    expect("lab-swinging-door", "safe-pocket-overlapping-samples", safe_blocked_samples, 0, 0);
+    b3Body_SetTransform(door, midpoint.p, midpoint.q);
+    expect("lab-swinging-door", "unsafe-wait-midpoint-overlap-count",
+           overlaps(world, &capsule, unsafe_wait, filter), 1, 1);
+    b3DestroyWorld(world);
+}
+
 static void contact_plane_sets(void)
 {
     Contacts opposed = {.planes = {
@@ -580,6 +658,7 @@ int main(int argc, char** argv)
         cast_precision();
         capsule_sizes();
         filter_and_index_scenarios();
+        swinging_door_arc();
         contact_plane_sets();
         compound_gap();
         ramp_seam_and_winding();

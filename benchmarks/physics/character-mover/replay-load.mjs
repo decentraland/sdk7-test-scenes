@@ -77,6 +77,28 @@ function budgetCase(budget) {
   }
 }
 
+// Ground Navigation Lab RECIPE-LONG-FRAME: Preserve two turns in a long frame.
+// Double planar metres to fit this runner's 0.3 m capsule radius.
+const longFrameStart = [9.5, 0, 6]
+const longFrameRoute = [[10, 0, 6], [10, 0, 7.2], [10.1, 0, 7.2]]
+const longFrameNotches = [
+  [7.54, 0, 6.46, 9.54, 2, 7.66, 0],
+  [10.46, 0, 5.54, 12.46, 2, 6.74, 0]
+]
+const east = distance => [distance, 0, 0]
+const north = distance => [0, 0, distance]
+
+function longFrameFixture(id, framePackets) {
+  return {
+    id,
+    budget: castBudget,
+    boxes: [floor, ...longFrameNotches],
+    starts: [longFrameStart],
+    callsPerFrame: framePackets.map(packet => packet.length),
+    commands: framePackets.flat().map(delta => ({ edits: [], rebuild: false, desired: [delta] }))
+  }
+}
+
 function nativeReplay({ boxes, starts, commands, budget }) {
   const rows = [
     [boxes.length, starts.length, commands.length, budget, radius, height],
@@ -151,7 +173,14 @@ const fixtures = [
   grid('256-clustered-index-edits', 256, true, true),
   toggleGate,
   budgetCase(5),
-  budgetCase(1)
+  budgetCase(1),
+  longFrameFixture('lab-long-frame-segmented', [[east(0.5), north(1.2), east(0.1)]]),
+  longFrameFixture('lab-long-frame-nine-packets', [
+    [east(0.2)], [east(0.2)], [east(0.1), north(0.1)],
+    ...Array.from({ length: 5 }, () => [north(0.2)]),
+    [north(0.1), east(0.1)]
+  ]),
+  longFrameFixture('lab-long-frame-chord', [[[0.6, 0, 1.2]]])
 ]
 
 const cases = fixtures.map(fixture => {
@@ -196,6 +225,7 @@ const cases = fixtures.map(fixture => {
     npcs: fixture.starts.length,
     boxes: fixture.boxes.length,
     ticks: fixture.commands.length,
+    ...(fixture.callsPerFrame && { callsPerFrame: fixture.callsPerFrame }),
     castBudget: fixture.budget,
     index: {
       edits: fixture.commands.reduce((count, tick) => count + tick.edits.length, 0),
@@ -224,6 +254,24 @@ assert.ok(constrained.firstActor[0][2] + 0.05 < full.firstActor[0][2],
 assert.ok(constrained.maxCorrection > 0.04, 'overlap must still get corrected within the reduced budget')
 assert.equal(caseInfo.get('64-open').limited, 0)
 assert.ok(caseInfo.get('64-clustered').contacts > caseInfo.get('64-open').contacts)
+
+function assertLongFrameRoute(id, cornerSteps) {
+  const { firstActor: trace } = caseInfo.get(id)
+  for (const [index, corner] of longFrameRoute.entries()) {
+    const [x, y, z] = trace[cornerSteps[index]]
+    assert.ok(Math.hypot(x - corner[0], y - corner[1], z - corner[2]) <= positionTolerance,
+      `${id} must reach waypoint ${index + 1} within ${positionTolerance} m`)
+  }
+  assert.ok(trace.every(step => step[3] === 1), `${id} must accept every segment of the safe route`)
+}
+
+assertLongFrameRoute('lab-long-frame-segmented', [0, 1, 2])
+assertLongFrameRoute('lab-long-frame-nine-packets', [2, 9, 10])
+const chord = caseInfo.get('lab-long-frame-chord')
+const [chordX, , chordZ, chordFraction] = chord.firstActor[0]
+const [endX, , endZ] = longFrameRoute.at(-1)
+assert.ok(chordFraction > 0.12 && chordFraction < 0.17 && chord.contacts > 0 && Math.hypot(chordX - endX, chordZ - endZ) > 0.5,
+  'the direct chord must hit the first bend and stop short of the safe route endpoint')
 
 const report = {
   schemaVersion: 1,
