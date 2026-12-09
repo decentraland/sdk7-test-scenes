@@ -1,5 +1,6 @@
 import { canSweep } from '@lab-movement'
 import fixtures from './fixtures.json'
+import { decodeBase64, openMoverWasm } from './mover-wasm.mjs'
 
 declare const BOX3D_BASE64: string
 type Point = [number, number, number]
@@ -30,38 +31,7 @@ const wall = cases.find(f => f.id === 'thin-wall-long-tick')!
 const workloads = [...cases, { ...wall, id: `${wall.id}-128-distant`, boxes: [...distant, ...wall.boxes] }]
 
 function initialize() {
-  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
-  const padding = BOX3D_BASE64.endsWith('==') ? 2 : Number(BOX3D_BASE64.endsWith('='))
-  const bytes = new Uint8Array(BOX3D_BASE64.length * 3 / 4 - padding)
-  let accumulator = 0
-  let bits = 0
-  let offset = 0
-  for (const char of BOX3D_BASE64) {
-    if (char === '=') break
-    accumulator = (accumulator << 6) | alphabet.indexOf(char)
-    bits += 6
-    if (bits >= 8) {
-      bits -= 8
-      bytes[offset++] = accumulator >>> bits
-    }
-  }
-  let memory: WebAssembly.Memory
-  const wasm = new WebAssembly.Instance(new WebAssembly.Module(bytes), {
-    env: { emscripten_notify_memory_growth() {} },
-    wasi_snapshot_preview1: {
-      proc_exit(code: number) { throw new Error(`Box3D exited ${code}`) },
-      fd_write() { return 52 },
-      fd_close() { return 52 },
-      fd_seek() { return 52 },
-      clock_time_get(_clock: number, _precision: bigint, address: number) {
-        new DataView(memory.buffer).setBigUint64(address, BigInt(Math.floor(performance.now() * 1e6)), true)
-        return 0
-      }
-    }
-  }).exports as World
-  memory = wasm.memory
-  wasm._initialize()
-  return wasm
+  return openMoverWasm(new WebAssembly.Module(decodeBase64(BOX3D_BASE64))) as World
 }
 
 function quantiles(batchMs: number[], commandsPerBatch: number) {

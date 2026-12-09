@@ -3,6 +3,7 @@
 #endif
 
 #include <float.h>
+#include <math.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -27,6 +28,7 @@ typedef struct {
     int contacts;
     float max_correction;
     float max_residual_overlap;
+    bool cast_limit_reached;
 } Step;
 
 static void fail(const char* message)
@@ -46,7 +48,7 @@ static b3Vec3 read_vec(void)
 }
 #endif
 
-static void add_box(b3WorldId world, b3Vec3 min, b3Vec3 max, float yaw)
+static b3BodyId add_box(b3WorldId world, b3Vec3 min, b3Vec3 max, float yaw)
 {
     b3Vec3 half = b3MulSV(0.5f, b3Sub(max, min));
     b3BodyDef body_def = b3DefaultBodyDef();
@@ -57,6 +59,7 @@ static void add_box(b3WorldId world, b3Vec3 min, b3Vec3 max, float yaw)
     b3ShapeDef shape_def = b3DefaultShapeDef();
     b3BoxHull hull = b3MakeBoxHull(half.x, half.y, half.z);
     b3CreateHullShape(body, &shape_def, &hull.base);
+    return body;
 }
 
 static bool collect_planes(b3ShapeId shape, const b3PlaneResult* results, int count, void* context)
@@ -84,11 +87,12 @@ static Contacts query_contacts(b3WorldId world, const b3Capsule* capsule, b3Vec3
     return contacts;
 }
 
-static Step move(b3WorldId world, const b3Capsule* capsule, b3Vec3 position, b3Vec3 remaining, bool trace)
+static Step move_with_budget(b3WorldId world, const b3Capsule* capsule, b3Vec3 position,
+                             b3Vec3 remaining, bool trace, int cast_budget)
 {
     const float min_motion = 1e-6f;
     Step step = {.position = position, .first_fraction = 1.0f};
-    for (int i = 0; i < max_casts; ++i) {
+    for (int i = 0; i < cast_budget; ++i) {
         float fraction = 1.0f;
         if (b3LengthSquared(remaining) > min_motion * min_motion) {
             fraction = b3World_CastMover(world, step.position, capsule, remaining, b3DefaultQueryFilter(), NULL, NULL);
@@ -117,6 +121,7 @@ static Step move(b3WorldId world, const b3Capsule* capsule, b3Vec3 position, b3V
             (fraction == 0.0f && b3LengthSquared(b3Sub(remaining, unspent)) <= min_motion * min_motion)) {
             break;
         }
+        step.cast_limit_reached = i + 1 == cast_budget;
     }
 
     if (trace) {
@@ -126,6 +131,11 @@ static Step move(b3WorldId world, const b3Capsule* capsule, b3Vec3 position, b3V
         }
     }
     return step;
+}
+
+static Step move(b3WorldId world, const b3Capsule* capsule, b3Vec3 position, b3Vec3 remaining, bool trace)
+{
+    return move_with_budget(world, capsule, position, remaining, trace, max_casts);
 }
 
 #ifdef __EMSCRIPTEN__
@@ -145,6 +155,39 @@ EMSCRIPTEN_KEEPALIVE void mover_box(float x0, float y0, float z0, float x1, floa
     add_box(probe_world, (b3Vec3){x0, y0, z0}, (b3Vec3){x1, y1, z1}, yaw);
 }
 
+EMSCRIPTEN_KEEPALIVE uint64_t mover_replay_box(float x0, float y0, float z0,
+                                              float x1, float y1, float z1, float yaw)
+{
+    return b3StoreBodyId(add_box(probe_world, (b3Vec3){x0, y0, z0}, (b3Vec3){x1, y1, z1}, yaw));
+}
+
+EMSCRIPTEN_KEEPALIVE void mover_replay_edit(uint64_t body, float x, float y, float z, float yaw)
+{
+    b3Body_SetTransform(b3LoadBodyId(body), (b3Vec3){x, y, z}, b3MakeQuatFromAxisAngle(b3Vec3_axisY, -yaw));
+}
+
+EMSCRIPTEN_KEEPALIVE void mover_replay_rebuild(void)
+{
+    b3World_RebuildStaticTree(probe_world);
+}
+
+EMSCRIPTEN_KEEPALIVE const float* mover_replay_step(float x, float y, float z, float dx, float dy, float dz, int budget)
+{
+    static float output[9];
+    if (budget < 1 || budget > max_casts) fail("Invalid replay cast budget");
+    Step step = move_with_budget(probe_world, &probe_capsule, (b3Vec3){x, y, z}, (b3Vec3){dx, dy, dz}, true, budget);
+    output[0] = step.position.x;
+    output[1] = step.position.y;
+    output[2] = step.position.z;
+    output[3] = step.first_fraction;
+    output[4] = (float)step.casts;
+    output[5] = (float)step.contacts;
+    output[6] = step.max_correction;
+    output[7] = step.max_residual_overlap;
+    output[8] = (float)step.cast_limit_reached;
+    return output;
+}
+
 EMSCRIPTEN_KEEPALIVE const b3Vec3* mover_step(float x, float y, float z, float dx, float dy, float dz)
 {
     probe_position = move(probe_world, &probe_capsule, (b3Vec3){x, y, z}, (b3Vec3){dx, dy, dz}, false).position;
@@ -156,6 +199,95 @@ EMSCRIPTEN_KEEPALIVE void mover_close(void)
     b3DestroyWorld(probe_world);
 }
 #else
+typedef struct {
+    int box;
+    b3Vec3 center;
+    float yaw;
+} BoxEdit;
+
+static void* allocate(size_t count, size_t item_size)
+{
+    void* memory = calloc(count, item_size);
+    if (memory == NULL) fail("Could not allocate replay data");
+    return memory;
+}
+
+static void replay(void)
+{
+    int box_count, actor_count, tick_count, budget;
+    float radius, height;
+    if (scanf("%d%d%d%d%f%f", &box_count, &actor_count, &tick_count, &budget, &radius, &height) != 6 ||
+        box_count < 1 || box_count > 10000 || actor_count < 1 || actor_count > 1024 ||
+        tick_count < 1 || tick_count > 10000 || budget < 1 || budget > max_casts ||
+        !isfinite(radius) || !isfinite(height) || radius <= 0.0f || height <= 2.0f * radius) {
+        fail("Invalid replay header");
+    }
+
+    b3BodyId* bodies = allocate((size_t)box_count, sizeof(*bodies));
+    BoxEdit* edits = allocate((size_t)box_count, sizeof(*edits));
+    b3Vec3* positions = allocate((size_t)actor_count, sizeof(*positions));
+    b3Vec3* desired = allocate((size_t)actor_count, sizeof(*desired));
+    Step* results = allocate((size_t)actor_count, sizeof(*results));
+    b3Capsule capsule = {{0, radius, 0}, {0, height - radius, 0}, radius};
+    b3WorldDef def = b3DefaultWorldDef();
+    b3WorldId world = b3CreateWorld(&def);
+    for (int i = 0; i < box_count; ++i) {
+        b3Vec3 min = read_vec();
+        b3Vec3 max = read_vec();
+        float yaw;
+        if (scanf("%f", &yaw) != 1 || !isfinite(yaw) || min.x >= max.x || min.y >= max.y || min.z >= max.z) {
+            fail("Invalid replay box");
+        }
+        bodies[i] = add_box(world, min, max, yaw);
+    }
+    for (int i = 0; i < actor_count; ++i) positions[i] = read_vec();
+
+    for (int tick = 0; tick < tick_count; ++tick) {
+        int edit_count, rebuild;
+        if (scanf("%d%d", &edit_count, &rebuild) != 2 || edit_count < 0 || edit_count > box_count ||
+            (rebuild != 0 && rebuild != 1)) {
+            fail("Invalid replay tick");
+        }
+        for (int i = 0; i < edit_count; ++i) {
+            BoxEdit* edit = edits + i;
+            if (scanf("%d", &edit->box) != 1 || edit->box < 0 || edit->box >= box_count) fail("Invalid replay box index");
+            edit->center = read_vec();
+            if (scanf("%f", &edit->yaw) != 1 || !isfinite(edit->yaw)) fail("Invalid replay yaw");
+        }
+        for (int i = 0; i < actor_count; ++i) desired[i] = read_vec();
+
+        uint64_t started = b3GetTicks();
+        for (int i = 0; i < edit_count; ++i) {
+            BoxEdit edit = edits[i];
+            b3Body_SetTransform(bodies[edit.box], edit.center, b3MakeQuatFromAxisAngle(b3Vec3_axisY, -edit.yaw));
+        }
+        if (rebuild != 0) b3World_RebuildStaticTree(world);
+        double index_ms = b3GetMilliseconds(started);
+        started = b3GetTicks();
+        for (int i = 0; i < actor_count; ++i) {
+            results[i] = move_with_budget(world, &capsule, positions[i], desired[i], true, budget);
+            positions[i] = results[i].position;
+        }
+        double movers_ms = b3GetMilliseconds(started);
+        printf("T %d %.9g %.9g\n", tick, index_ms, movers_ms);
+        for (int i = 0; i < actor_count; ++i) {
+            const Step* step = results + i;
+            printf("A %.9g %.9g %.9g %.9g %d %d %.9g %.9g %d\n",
+                   step->position.x, step->position.y, step->position.z, step->first_fraction,
+                   step->casts, step->contacts, step->max_correction, step->max_residual_overlap, step->cast_limit_reached);
+        }
+    }
+    int extra;
+    do { extra = getchar(); } while (extra == ' ' || extra == '\t' || extra == '\r' || extra == '\n');
+    if (extra != EOF) fail("Unexpected trailing replay data");
+    b3DestroyWorld(world);
+    free(results);
+    free(desired);
+    free(positions);
+    free(edits);
+    free(bodies);
+}
+
 static void benchmark(int test, b3WorldId world, const b3Capsule* capsule, b3Vec3 start,
                       const b3Vec3* commands, int step_count)
 {
@@ -187,9 +319,13 @@ static void benchmark(int test, b3WorldId world, const b3Capsule* capsule, b3Vec
 
 int main(int argc, char** argv)
 {
+    if (argc == 2 && strcmp(argv[1], "--replay") == 0) {
+        replay();
+        return EXIT_SUCCESS;
+    }
     bool run_benchmark = argc == 2 && strcmp(argv[1], "--benchmark") == 0;
     if (argc != 1 && !run_benchmark) {
-        fail("Usage: character-mover-reference [--benchmark]");
+        fail("Usage: character-mover-reference [--benchmark|--replay]");
     }
     int case_count;
     if (scanf("%d", &case_count) != 1 || case_count < 1) {

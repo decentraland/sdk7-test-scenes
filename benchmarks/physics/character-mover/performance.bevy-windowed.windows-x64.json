@@ -1,0 +1,2185 @@
+{
+  "clientVersion": "b9f681b01b6506eafb156831a3f116370a41e274",
+  "labRevision": "aa418c53ed76867d61b3162824fadb29386da712",
+  "labSourceSha256": "11e63d52953ab668f6a91cb028d2e0d797d684f8c2d8289548e2cb9c14eeeb42",
+  "wasmSha256": "9fce231f00a57551a8cc703eb37d63bbdcaf823791a68220fcce4e8fc0ebf889",
+  "source": "Local instrumented Ground Navigation Lab preview",
+  "publishedReferenceEntity": "bafkreieee7zw4bc2t5r2wx5dqhdo6l4oigugpkiob53d7cqtocgxikgb4a",
+  "publishedReferenceLookup": "https://worlds-content-server.decentraland.zone/world/sdk7testscenes.dcl.eth/scenes?x1=95&x2=95&y1=-11&y2=-11",
+  "parcel": "95,-11",
+  "fps": 60,
+  "vsync": false,
+  "renderer": "Vulkan",
+  "lab": {
+    "window": {
+      "width": 1280,
+      "height": 720,
+      "dpi": 144
+    },
+    "frames": {
+      "cpuMs": {
+        "samples": 5219,
+        "p50": 16.6623,
+        "p95": 18.9359,
+        "max": 578.1138
+      },
+      "gpuMs": {
+        "samples": 5219,
+        "p50": 0.914112,
+        "p95": 1.873312,
+        "max": 6.691936
+      },
+      "csvSha256": "0abbd27875eeffcc493a8aa5819f1d5eb2fe243a387f19c009a7bc5d8fe008dc"
+    },
+    "route": {
+      "kind": "start",
+      "backend": "lab",
+      "authoritative": false,
+      "actors": 64,
+      "period": 160,
+      "tickSeconds": 0.05,
+      "replansPerTick": 8,
+      "route": [
+        [
+          7.5,
+          0.1,
+          3.2
+        ],
+        [
+          7.5,
+          0.1,
+          6.6
+        ],
+        [
+          7.5,
+          0.1,
+          6.75
+        ],
+        [
+          7.5,
+          0.1,
+          7.050000000000001
+        ],
+        [
+          7.5,
+          0.1,
+          7.3500000000000005
+        ],
+        [
+          7.5,
+          0.1,
+          7.5
+        ],
+        [
+          7.5,
+          0.1,
+          7.65
+        ],
+        [
+          7.5,
+          0.1,
+          9.2
+        ]
+      ],
+      "camera": {
+        "position": {
+          "x": 7.5,
+          "y": 0,
+          "z": 1.4
+        },
+        "cameraTarget": {
+          "x": 7.5,
+          "y": 1.2,
+          "z": 8.5
+        }
+      }
+    },
+    "samples": [
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 22,
+        "moverMs": 40,
+        "ecsMs": 0,
+        "crdtMs": 1774,
+        "crdtBatches": 114,
+        "crdtBytes": 192983,
+        "stepMs": 68,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 40,
+        "clockMs": 1796833248298,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 8,
+        "moverMs": 22,
+        "ecsMs": 0,
+        "crdtMs": 1820,
+        "crdtBatches": 120,
+        "crdtBytes": 181624,
+        "stepMs": 34,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 80,
+        "clockMs": 1796833250296,
+        "subject": [
+          7.38,
+          0,
+          9.2
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 10,
+        "moverMs": 28,
+        "ecsMs": 6,
+        "crdtMs": 1826,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 44,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 120,
+        "clockMs": 1796833252298,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 12,
+        "moverMs": 16,
+        "ecsMs": 0,
+        "crdtMs": 1832,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 30,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 160,
+        "clockMs": 1796833254296,
+        "subject": [
+          7.38,
+          0,
+          3.2
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 18,
+        "moverMs": 22,
+        "ecsMs": 4,
+        "crdtMs": 1860,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 44,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 200,
+        "clockMs": 1796833256296,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 14,
+        "moverMs": 14,
+        "ecsMs": 2,
+        "crdtMs": 1832,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 34,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 240,
+        "clockMs": 1796833258297,
+        "subject": [
+          7.38,
+          0,
+          9.2
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 6,
+        "moverMs": 18,
+        "ecsMs": 2,
+        "crdtMs": 1900,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 26,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 280,
+        "clockMs": 1796833260297,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 16,
+        "moverMs": 20,
+        "ecsMs": 2,
+        "crdtMs": 1874,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 38,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 320,
+        "clockMs": 1796833262296,
+        "subject": [
+          7.38,
+          0,
+          3.2
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 6,
+        "moverMs": 22,
+        "ecsMs": 2,
+        "crdtMs": 1880,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 30,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 360,
+        "clockMs": 1796833264300,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 12,
+        "moverMs": 18,
+        "ecsMs": 0,
+        "crdtMs": 1850,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 32,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 400,
+        "clockMs": 1796833266286,
+        "subject": [
+          7.38,
+          0,
+          9.2
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 10,
+        "moverMs": 6,
+        "ecsMs": 2,
+        "crdtMs": 1864,
+        "crdtBatches": 118,
+        "crdtBytes": 174080,
+        "stepMs": 20,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 440,
+        "clockMs": 1796833268293,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 14,
+        "moverMs": 16,
+        "ecsMs": 0,
+        "crdtMs": 1860,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 32,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 480,
+        "clockMs": 1796833270289,
+        "subject": [
+          7.38,
+          0,
+          3.2
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 10,
+        "moverMs": 10,
+        "ecsMs": 0,
+        "crdtMs": 1850,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 20,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 520,
+        "clockMs": 1796833272288,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 4,
+        "moverMs": 28,
+        "ecsMs": 0,
+        "crdtMs": 1874,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 32,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 560,
+        "clockMs": 1796833274287,
+        "subject": [
+          7.38,
+          0,
+          9.2
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 4,
+        "moverMs": 12,
+        "ecsMs": 2,
+        "crdtMs": 1862,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 20,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 600,
+        "clockMs": 1796833276287,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 18,
+        "moverMs": 12,
+        "ecsMs": 2,
+        "crdtMs": 1866,
+        "crdtBatches": 117,
+        "crdtBytes": 174080,
+        "stepMs": 32,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 640,
+        "clockMs": 1796833278288,
+        "subject": [
+          7.38,
+          0,
+          3.2
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 10,
+        "moverMs": 10,
+        "ecsMs": 2,
+        "crdtMs": 1874,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 22,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 680,
+        "clockMs": 1796833280295,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 8,
+        "moverMs": 8,
+        "ecsMs": 0,
+        "crdtMs": 1858,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 18,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 720,
+        "clockMs": 1796833282285,
+        "subject": [
+          7.38,
+          0,
+          9.2
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 10,
+        "moverMs": 18,
+        "ecsMs": 0,
+        "crdtMs": 1862,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 28,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 760,
+        "clockMs": 1796833284293,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 8,
+        "moverMs": 14,
+        "ecsMs": 2,
+        "crdtMs": 1870,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 28,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 800,
+        "clockMs": 1796833286294,
+        "subject": [
+          7.38,
+          0,
+          3.2
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 8,
+        "moverMs": 14,
+        "ecsMs": 0,
+        "crdtMs": 1866,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 24,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 840,
+        "clockMs": 1796833288298,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 4,
+        "moverMs": 18,
+        "ecsMs": 4,
+        "crdtMs": 1884,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 26,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 880,
+        "clockMs": 1796833290298,
+        "subject": [
+          7.38,
+          0,
+          9.2
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 14,
+        "moverMs": 10,
+        "ecsMs": 4,
+        "crdtMs": 1870,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 30,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 920,
+        "clockMs": 1796833292288,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 10,
+        "moverMs": 14,
+        "ecsMs": 0,
+        "crdtMs": 1888,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 24,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 960,
+        "clockMs": 1796833294295,
+        "subject": [
+          7.38,
+          0,
+          3.2
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 4,
+        "moverMs": 20,
+        "ecsMs": 2,
+        "crdtMs": 1870,
+        "crdtBatches": 118,
+        "crdtBytes": 174080,
+        "stepMs": 26,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1000,
+        "clockMs": 1796833296283,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 8,
+        "moverMs": 6,
+        "ecsMs": 2,
+        "crdtMs": 1888,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 16,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1040,
+        "clockMs": 1796833298290,
+        "subject": [
+          7.38,
+          0,
+          9.2
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 8,
+        "moverMs": 8,
+        "ecsMs": 0,
+        "crdtMs": 1872,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 18,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1080,
+        "clockMs": 1796833300290,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 12,
+        "moverMs": 14,
+        "ecsMs": 2,
+        "crdtMs": 1868,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 28,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1120,
+        "clockMs": 1796833302295,
+        "subject": [
+          7.38,
+          0,
+          3.2
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 8,
+        "moverMs": 8,
+        "ecsMs": 0,
+        "crdtMs": 1874,
+        "crdtBatches": 117,
+        "crdtBytes": 174080,
+        "stepMs": 16,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1160,
+        "clockMs": 1796833304290,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 4,
+        "moverMs": 10,
+        "ecsMs": 8,
+        "crdtMs": 1876,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 22,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1200,
+        "clockMs": 1796833306290,
+        "subject": [
+          7.38,
+          0,
+          9.2
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 8,
+        "moverMs": 14,
+        "ecsMs": 0,
+        "crdtMs": 1870,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 24,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1240,
+        "clockMs": 1796833308292,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 8,
+        "moverMs": 16,
+        "ecsMs": 0,
+        "crdtMs": 1876,
+        "crdtBatches": 117,
+        "crdtBytes": 174080,
+        "stepMs": 26,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1280,
+        "clockMs": 1796833310284,
+        "subject": [
+          7.38,
+          0,
+          3.2
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 6,
+        "moverMs": 12,
+        "ecsMs": 2,
+        "crdtMs": 1890,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 24,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1320,
+        "clockMs": 1796833312286,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 12,
+        "moverMs": 10,
+        "ecsMs": 2,
+        "crdtMs": 1886,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 24,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1360,
+        "clockMs": 1796833314294,
+        "subject": [
+          7.38,
+          0,
+          9.2
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 6,
+        "moverMs": 30,
+        "ecsMs": 2,
+        "crdtMs": 1870,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 38,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1400,
+        "clockMs": 1796833316294,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 4,
+        "moverMs": 18,
+        "ecsMs": 0,
+        "crdtMs": 1870,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 26,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1440,
+        "clockMs": 1796833318294,
+        "subject": [
+          7.38,
+          0,
+          3.2
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 16,
+        "moverMs": 8,
+        "ecsMs": 0,
+        "crdtMs": 1850,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 24,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1480,
+        "clockMs": 1796833320294,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 16,
+        "moverMs": 14,
+        "ecsMs": 0,
+        "crdtMs": 1866,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 32,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1520,
+        "clockMs": 1796833322295,
+        "subject": [
+          7.38,
+          0,
+          9.2
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 6,
+        "moverMs": 16,
+        "ecsMs": 0,
+        "crdtMs": 1886,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 24,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1560,
+        "clockMs": 1796833324297,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 12,
+        "moverMs": 16,
+        "ecsMs": 2,
+        "crdtMs": 1842,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 32,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1600,
+        "clockMs": 1796833326294,
+        "subject": [
+          7.38,
+          0,
+          3.2
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 14,
+        "moverMs": 10,
+        "ecsMs": 2,
+        "crdtMs": 1886,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 26,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1640,
+        "clockMs": 1796833328294,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 8,
+        "moverMs": 14,
+        "ecsMs": 0,
+        "crdtMs": 1870,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 22,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1680,
+        "clockMs": 1796833330295,
+        "subject": [
+          7.38,
+          0,
+          9.2
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "lab",
+        "authoritative": false,
+        "navcatMs": 6,
+        "moverMs": 18,
+        "ecsMs": 2,
+        "crdtMs": 1888,
+        "crdtBatches": 117,
+        "crdtBytes": 174080,
+        "stepMs": 26,
+        "maxRouteErrorM": 0,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1720,
+        "clockMs": 1796833332286,
+        "subject": [
+          7.38,
+          0,
+          6.199999999999999
+        ]
+      }
+    ],
+    "moverMs": {
+      "samples": 43,
+      "p50": 0.35,
+      "p95": 0.7,
+      "max": 1
+    },
+    "navcatMs": {
+      "samples": 43,
+      "p50": 0.2,
+      "p95": 0.45,
+      "max": 0.55
+    },
+    "ecsMs": {
+      "samples": 43,
+      "p50": 0.05,
+      "p95": 0.1,
+      "max": 0.2
+    },
+    "crdtMs": {
+      "samples": 43,
+      "p50": 46.75,
+      "p95": 47.2,
+      "max": 47.5
+    },
+    "missedTicks": 0.0,
+    "routeErrorM": 0.0,
+    "adapter": {
+      "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+      "driver": "610.62",
+      "backend": "Vulkan"
+    }
+  },
+  "box3d": {
+    "window": {
+      "width": 1280,
+      "height": 720,
+      "dpi": 144
+    },
+    "frames": {
+      "cpuMs": {
+        "samples": 5390,
+        "p50": 16.6604,
+        "p95": 18.7925,
+        "max": 61.6333
+      },
+      "gpuMs": {
+        "samples": 5390,
+        "p50": 0.922848,
+        "p95": 2.090976,
+        "max": 4.640992
+      },
+      "csvSha256": "b90cb34a2faef5f0613f3348d7f7a658ccb184fb877e6c3f048f8b9808e52884"
+    },
+    "route": {
+      "kind": "start",
+      "backend": "box3d",
+      "authoritative": false,
+      "actors": 64,
+      "period": 160,
+      "tickSeconds": 0.05,
+      "replansPerTick": 8,
+      "route": [
+        [
+          7.5,
+          0.1,
+          3.2
+        ],
+        [
+          7.5,
+          0.1,
+          6.6
+        ],
+        [
+          7.5,
+          0.1,
+          6.75
+        ],
+        [
+          7.5,
+          0.1,
+          7.050000000000001
+        ],
+        [
+          7.5,
+          0.1,
+          7.3500000000000005
+        ],
+        [
+          7.5,
+          0.1,
+          7.5
+        ],
+        [
+          7.5,
+          0.1,
+          7.65
+        ],
+        [
+          7.5,
+          0.1,
+          9.2
+        ]
+      ],
+      "camera": {
+        "position": {
+          "x": 7.5,
+          "y": 0,
+          "z": 1.4
+        },
+        "cameraTarget": {
+          "x": 7.5,
+          "y": 1.2,
+          "z": 8.5
+        }
+      }
+    },
+    "samples": [
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 32,
+        "moverMs": 10,
+        "ecsMs": 0,
+        "crdtMs": 1816,
+        "crdtBatches": 111,
+        "crdtBytes": 192779,
+        "stepMs": 48,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 40,
+        "clockMs": 1796833348883,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 12,
+        "moverMs": 8,
+        "ecsMs": 2,
+        "crdtMs": 1832,
+        "crdtBatches": 118,
+        "crdtBytes": 181420,
+        "stepMs": 22,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 80,
+        "clockMs": 1796833350866,
+        "subject": [
+          7.380000114440918,
+          0,
+          9.199987411499023
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 12,
+        "moverMs": 6,
+        "ecsMs": 2,
+        "crdtMs": 1868,
+        "crdtBatches": 117,
+        "crdtBytes": 174080,
+        "stepMs": 22,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 120,
+        "clockMs": 1796833352886,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 16,
+        "moverMs": 22,
+        "ecsMs": 0,
+        "crdtMs": 1852,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 38,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 160,
+        "clockMs": 1796833354890,
+        "subject": [
+          7.380000114440918,
+          0,
+          3.200000047683716
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 14,
+        "moverMs": 2,
+        "ecsMs": 4,
+        "crdtMs": 1856,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 20,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 200,
+        "clockMs": 1796833356889,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 14,
+        "moverMs": 10,
+        "ecsMs": 2,
+        "crdtMs": 1882,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 26,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 240,
+        "clockMs": 1796833358887,
+        "subject": [
+          7.380000114440918,
+          0,
+          9.199987411499023
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 8,
+        "moverMs": 4,
+        "ecsMs": 2,
+        "crdtMs": 1860,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 14,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 280,
+        "clockMs": 1796833360885,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 2,
+        "moverMs": 12,
+        "ecsMs": 0,
+        "crdtMs": 1874,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 14,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 320,
+        "clockMs": 1796833362886,
+        "subject": [
+          7.380000114440918,
+          0,
+          3.200000047683716
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 10,
+        "moverMs": 16,
+        "ecsMs": 2,
+        "crdtMs": 1866,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 28,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 360,
+        "clockMs": 1796833364864,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 10,
+        "moverMs": 6,
+        "ecsMs": 4,
+        "crdtMs": 1862,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 22,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 400,
+        "clockMs": 1796833366865,
+        "subject": [
+          7.380000114440918,
+          0,
+          9.199987411499023
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 8,
+        "moverMs": 10,
+        "ecsMs": 0,
+        "crdtMs": 1876,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 20,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 440,
+        "clockMs": 1796833368868,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 16,
+        "moverMs": 8,
+        "ecsMs": 0,
+        "crdtMs": 1864,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 24,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 480,
+        "clockMs": 1796833370865,
+        "subject": [
+          7.380000114440918,
+          0,
+          3.200000047683716
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 12,
+        "moverMs": 2,
+        "ecsMs": 2,
+        "crdtMs": 1878,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 16,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 520,
+        "clockMs": 1796833372865,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 10,
+        "moverMs": 8,
+        "ecsMs": 2,
+        "crdtMs": 1866,
+        "crdtBatches": 121,
+        "crdtBytes": 174080,
+        "stepMs": 20,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 560,
+        "clockMs": 1796833374886,
+        "subject": [
+          7.380000114440918,
+          0,
+          9.199987411499023
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 14,
+        "moverMs": 4,
+        "ecsMs": 2,
+        "crdtMs": 1856,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 20,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 600,
+        "clockMs": 1796833376886,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 10,
+        "moverMs": 4,
+        "ecsMs": 4,
+        "crdtMs": 1860,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 20,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 640,
+        "clockMs": 1796833378885,
+        "subject": [
+          7.380000114440918,
+          0,
+          3.200000047683716
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 8,
+        "moverMs": 6,
+        "ecsMs": 0,
+        "crdtMs": 1884,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 16,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 680,
+        "clockMs": 1796833380886,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 8,
+        "moverMs": 14,
+        "ecsMs": 2,
+        "crdtMs": 1878,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 24,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 720,
+        "clockMs": 1796833382886,
+        "subject": [
+          7.380000114440918,
+          0,
+          9.199987411499023
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 8,
+        "moverMs": 2,
+        "ecsMs": 0,
+        "crdtMs": 1858,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 10,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 760,
+        "clockMs": 1796833384865,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 6,
+        "moverMs": 16,
+        "ecsMs": 0,
+        "crdtMs": 1878,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 24,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 800,
+        "clockMs": 1796833386887,
+        "subject": [
+          7.380000114440918,
+          0,
+          3.200000047683716
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 12,
+        "moverMs": 6,
+        "ecsMs": 0,
+        "crdtMs": 1876,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 18,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 840,
+        "clockMs": 1796833388889,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 8,
+        "moverMs": 12,
+        "ecsMs": 0,
+        "crdtMs": 1824,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 20,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 880,
+        "clockMs": 1796833390865,
+        "subject": [
+          7.380000114440918,
+          0,
+          9.199987411499023
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 8,
+        "moverMs": 6,
+        "ecsMs": 2,
+        "crdtMs": 1868,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 18,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 920,
+        "clockMs": 1796833392865,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 12,
+        "moverMs": 18,
+        "ecsMs": 4,
+        "crdtMs": 1864,
+        "crdtBatches": 121,
+        "crdtBytes": 174080,
+        "stepMs": 34,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 960,
+        "clockMs": 1796833394886,
+        "subject": [
+          7.380000114440918,
+          0,
+          3.200000047683716
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 10,
+        "moverMs": 8,
+        "ecsMs": 0,
+        "crdtMs": 1862,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 18,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1000,
+        "clockMs": 1796833396883,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 12,
+        "moverMs": 8,
+        "ecsMs": 0,
+        "crdtMs": 1842,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 20,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1040,
+        "clockMs": 1796833398886,
+        "subject": [
+          7.380000114440918,
+          0,
+          9.199987411499023
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 12,
+        "moverMs": 8,
+        "ecsMs": 2,
+        "crdtMs": 1876,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 24,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1080,
+        "clockMs": 1796833400887,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 6,
+        "moverMs": 10,
+        "ecsMs": 2,
+        "crdtMs": 1838,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 18,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1120,
+        "clockMs": 1796833402886,
+        "subject": [
+          7.380000114440918,
+          0,
+          3.200000047683716
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 12,
+        "moverMs": 8,
+        "ecsMs": 0,
+        "crdtMs": 1878,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 22,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1160,
+        "clockMs": 1796833404887,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 14,
+        "moverMs": 12,
+        "ecsMs": 0,
+        "crdtMs": 1858,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 26,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1200,
+        "clockMs": 1796833406886,
+        "subject": [
+          7.380000114440918,
+          0,
+          9.199987411499023
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 10,
+        "moverMs": 8,
+        "ecsMs": 0,
+        "crdtMs": 1862,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 18,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1240,
+        "clockMs": 1796833408888,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 10,
+        "moverMs": 10,
+        "ecsMs": 0,
+        "crdtMs": 1826,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 20,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1280,
+        "clockMs": 1796833410864,
+        "subject": [
+          7.380000114440918,
+          0,
+          3.200000047683716
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 10,
+        "moverMs": 6,
+        "ecsMs": 4,
+        "crdtMs": 1844,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 20,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1320,
+        "clockMs": 1796833412876,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 2,
+        "moverMs": 16,
+        "ecsMs": 2,
+        "crdtMs": 1900,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 22,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1360,
+        "clockMs": 1796833414883,
+        "subject": [
+          7.380000114440918,
+          0,
+          9.199987411499023
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 10,
+        "moverMs": 4,
+        "ecsMs": 4,
+        "crdtMs": 1852,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 18,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1400,
+        "clockMs": 1796833416893,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 4,
+        "moverMs": 4,
+        "ecsMs": 0,
+        "crdtMs": 1860,
+        "crdtBatches": 117,
+        "crdtBytes": 174080,
+        "stepMs": 8,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1440,
+        "clockMs": 1796833418894,
+        "subject": [
+          7.380000114440918,
+          0,
+          3.200000047683716
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 8,
+        "moverMs": 8,
+        "ecsMs": 4,
+        "crdtMs": 1868,
+        "crdtBatches": 117,
+        "crdtBytes": 174080,
+        "stepMs": 20,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1480,
+        "clockMs": 1796833420893,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 6,
+        "moverMs": 8,
+        "ecsMs": 0,
+        "crdtMs": 1844,
+        "crdtBatches": 117,
+        "crdtBytes": 174080,
+        "stepMs": 14,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1520,
+        "clockMs": 1796833422878,
+        "subject": [
+          7.380000114440918,
+          0,
+          9.199987411499023
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 10,
+        "moverMs": 10,
+        "ecsMs": 0,
+        "crdtMs": 1854,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 20,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1560,
+        "clockMs": 1796833424888,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 8,
+        "moverMs": 4,
+        "ecsMs": 4,
+        "crdtMs": 1848,
+        "crdtBatches": 117,
+        "crdtBytes": 174080,
+        "stepMs": 18,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1600,
+        "clockMs": 1796833426888,
+        "subject": [
+          7.380000114440918,
+          0,
+          3.200000047683716
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 12,
+        "moverMs": 10,
+        "ecsMs": 2,
+        "crdtMs": 1870,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 26,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1640,
+        "clockMs": 1796833428881,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 4,
+        "moverMs": 6,
+        "ecsMs": 2,
+        "crdtMs": 1862,
+        "crdtBatches": 120,
+        "crdtBytes": 174080,
+        "stepMs": 12,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1680,
+        "clockMs": 1796833430898,
+        "subject": [
+          7.380000114440918,
+          0,
+          9.199987411499023
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 12,
+        "moverMs": 0,
+        "ecsMs": 4,
+        "crdtMs": 1846,
+        "crdtBatches": 117,
+        "crdtBytes": 174080,
+        "stepMs": 18,
+        "maxRouteErrorM": 1.297009692375453E-05,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1720,
+        "clockMs": 1796833432892,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 10,
+        "moverMs": 2,
+        "ecsMs": 0,
+        "crdtMs": 1848,
+        "crdtBatches": 117,
+        "crdtBytes": 174080,
+        "stepMs": 12,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1760,
+        "clockMs": 1796833434879,
+        "subject": [
+          7.380000114440918,
+          0,
+          3.200000047683716
+        ]
+      },
+      {
+        "kind": "sample",
+        "backend": "box3d",
+        "authoritative": false,
+        "navcatMs": 2,
+        "moverMs": 8,
+        "ecsMs": 4,
+        "crdtMs": 1840,
+        "crdtBatches": 119,
+        "crdtBytes": 174080,
+        "stepMs": 14,
+        "maxRouteErrorM": 7.82096672245317E-06,
+        "missedTicks": 0,
+        "ticks": 40,
+        "lastSequence": 1800,
+        "clockMs": 1796833436881,
+        "subject": [
+          7.380000114440918,
+          0,
+          6.199995040893555
+        ]
+      }
+    ],
+    "moverMs": {
+      "samples": 45,
+      "p50": 0.2,
+      "p95": 0.4,
+      "max": 0.55
+    },
+    "navcatMs": {
+      "samples": 45,
+      "p50": 0.25,
+      "p95": 0.4,
+      "max": 0.8
+    },
+    "ecsMs": {
+      "samples": 45,
+      "p50": 0.05,
+      "p95": 0.1,
+      "max": 0.1
+    },
+    "crdtMs": {
+      "samples": 45,
+      "p50": 46.55,
+      "p95": 47.05,
+      "max": 47.5
+    },
+    "missedTicks": 0.0,
+    "routeErrorM": 1.297009692375453E-05,
+    "adapter": {
+      "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+      "driver": "610.62",
+      "backend": "Vulkan"
+    }
+  }
+}
