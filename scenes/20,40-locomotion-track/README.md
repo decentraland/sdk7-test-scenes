@@ -81,6 +81,8 @@ peak speed, heading (0 = north, 90 = east) and distance moved. It updates at mos
 
 - `1`: show or hide the panel (sampling stops while hidden).
 - `2`: reset peak speed and distance.
+- `3`: the next time of day, set with `SkyboxTime`: night (00:00), morning (07:00), day (12:00), evening (18:00). The
+  scene starts at noon (`skyboxConfig.fixedTime`); the panel names the time it set last.
 
 ## Running
 
