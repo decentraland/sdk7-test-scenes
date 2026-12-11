@@ -95,3 +95,20 @@ export const PIT = { x: 141, z: 62.5, angle: 60, rim: 3, ring: 2.5 }
 // west face at x = 154. Standing on such an edge must not count as standing on a steep face.
 export const EDGE_LEDGE = { xMin: 154, xMax: 159, height: 1, zMin: 72, zMax: 78 }
 export const EDGE_STEP = { xMin: 154, xMax: 159, height: 0.25, zMin: 82, zMax: 88 }
+
+// Moving platforms: boxes the player can ride, in the free ground east of the ledges (x 141..159.5, z 2.5..37.5).
+// Each is 3 x 3 m and 0.3 m thick; its lowest stop puts the top 0.3 m above the ground, under Unity Explorer's
+// 0.35 m step offset, so the player steps on. Points are the centre of the top face. Every platform loops on the
+// wall clock, so all clients see the same phase. Speeds are along the path, in m/s.
+export const PLATFORM_SIZE = 3
+export const PLATFORM_THICKNESS = 0.3
+export const PLATFORM_TOP = 0.3
+// Lanes running north, west to east; the lift and, north of it, the diagonal share one.
+export const PLATFORM_HORIZONTAL_X = 142.5
+export const PLATFORM_LIFT_X = 146.1
+export const PLATFORM_SWITCHES_X = 149.7
+// The path-changing platform turns between two lines, x 154 and x 158.
+export const PLATFORM_TURNS_WEST_X = 154
+export const PLATFORM_TURNS_EAST_X = 158
+// Where the lanes start; their signs stand 2 m south of it.
+export const PLATFORMS_Z_MIN = 4

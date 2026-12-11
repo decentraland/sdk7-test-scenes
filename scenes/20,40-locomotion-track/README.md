@@ -74,6 +74,33 @@ its bottom is 0.3 m above the floor.
 | `step-0.25` | `(152.8, 0, 85)`: before the step | east |
 | `step-0.25-edge` | `(154.1, 0.25, 86)`: on the step, 0.1 m from its edge | west |
 
+## Moving platforms
+
+Boxes the player can ride, for watching remote avatars and a self-replica on a moving floor. They use the free ground
+east of the ledges (x 141..159.5, z 2.5..35.5). Each platform is 3 x 3 m and 0.3 m thick; at its lowest its top is
+0.3 m above the ground, so the player steps on. Each runs a fixed path forever, one linear `Tween` per leg; the phase
+comes from the wall clock, so every client shows a platform in the same place. A sign 2 m south of each platform's
+first stop names it; the numbers are in `src/layout.ts` and `src/platforms.ts`.
+
+| Platform | Scene position of its top centre | Motion | Cycle |
+| --- | --- | --- | --- |
+| Horizontal | x 142.5, z 4 to 24, top 0.3 m | north and back at 2 m/s, 1 s at each end | 22 s |
+| Lift | x 146.1, z 4, top 0.3 to 6.3 m | up and down at 1.5 m/s, 2 s at the bottom, 1 s at the top | 11 s |
+| Diagonal | x 146.1, z 10 to 16, top 0.3 to 6.3 m | 45 degrees up going north and back at 2 m/s, 2 s at the bottom, 1 s at the top | 11.5 s |
+| Switches | x 149.7, z 4 to 31, top 0.3 to 6.3 m | 3 m vertical, northward and 45 degree legs at 2 m/s, then the same path back south; 1 s holds at four corners, 2 s at each end | 64.5 s |
+| Turns | top 0.3 m, between x 154 and 158, z 4 to 34 | a flat loop, below | 29.3 s |
+
+- **Switches** goes through every switch between vertical, sideways and diagonal legs: north it runs up, sideways,
+  down, sideways, diagonal up, up, diagonal down, down, diagonal up, sideways, diagonal down, up, diagonal up, down,
+  diagonal down; coming back south reverses each switch, so up into sideways becomes sideways into down. The holds sit
+  at corners whose switches also occur elsewhere without a stop.
+- **Turns**, from (154, 4): 2 s stop, north 12 m at 1.5 m/s, east 4 m at 1.5 m/s, north 12 m at 4 m/s, 2 s stop,
+  west 4 m at 2 m/s, north 6 m at 3 m/s, back south 12 m at 3 m/s without stopping, then on south 18 m at 5 m/s.
+
+| Spawn point | Position | Facing |
+| --- | --- | --- |
+| `platforms` | `(136, 0, 1)`: south of the ledges, west of the platforms | north-east |
+
 ## Readout
 
 A small panel shows the player's scene position, offset from the spawn, horizontal speed (averaged over 0.1 s),

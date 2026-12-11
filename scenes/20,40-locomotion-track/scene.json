@@ -476,6 +476,20 @@
         "y": 1.75,
         "z": 86
       }
+    },
+    {
+      "name": "platforms",
+      "default": false,
+      "position": {
+        "x": 136,
+        "y": 0,
+        "z": 1
+      },
+      "cameraTarget": {
+        "x": 150,
+        "y": 3,
+        "z": 16
+      }
     }
   ],
   "featureToggles": {

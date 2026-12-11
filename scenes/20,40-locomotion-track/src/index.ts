@@ -1,4 +1,5 @@
 import { createHud } from './hud'
+import { createPlatforms } from './platforms'
 import { createCourse } from './course'
 import { createSlideCourse } from './slide-course'
 import { createTrack } from './track'
@@ -9,5 +10,6 @@ export function main() {
   createTrack()
   createCourse()
   createSlideCourse()
+  createPlatforms()
   createHud()
 }
