@@ -1,0 +1,46 @@
+{
+  "ecs7": true,
+  "runtimeVersion": "7",
+  "display": {
+    "title": "Physics Push Comparison",
+    "description": "Legacy and physics player pushes side by side",
+    "favicon": "favicon_asset"
+  },
+  "owner": "",
+  "contact": {
+    "name": "SDK",
+    "email": ""
+  },
+  "main": "bin/index.js",
+  "tags": [],
+  "scene": {
+    "parcels": [
+      "12,0",
+      "12,1",
+      "13,0",
+      "13,1"
+    ],
+    "base": "12,0"
+  },
+  "spawnPoints": [
+    {
+      "name": "spawn1",
+      "default": true,
+      "position": {
+        "x": 12,
+        "y": 0,
+        "z": 22
+      },
+      "cameraTarget": {
+        "x": 12,
+        "y": 1,
+        "z": 9
+      }
+    }
+  ],
+  "requiredPermissions": [],
+  "featureToggles": {},
+  "worldConfiguration": {
+    "name": "sdk7testscenes.dcl.eth"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "physics-push-comparison",
+  "version": "1.0.0",
+  "description": "Legacy and physics player pushes side by side",
+  "scripts": {
+    "start": "sdk-commands start",
+    "deploy": "sdk-commands deploy",
+    "build": "sdk-commands build"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=6.0.0"
+  },
+  "prettier": {
+    "semi": false,
+    "singleQuote": true,
+    "printWidth": 120,
+    "trailingComma": "none"
+  },
+  "devDependencies": {
+    "@dcl/sdk": "7.35.3-49302795586.commit-701eec5",
+    "@dcl/js-runtime": "7.35.3-49302795586.commit-701eec5"
+  }
+}
