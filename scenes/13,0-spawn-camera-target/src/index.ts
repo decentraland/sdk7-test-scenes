@@ -8,7 +8,7 @@ import { engine, Material, MeshRenderer, TextShape, Transform } from '@dcl/sdk/e
  *  - "front" (the default) lands at (12, 0, 22) and faces the red pillar at (12, 1, 9): straight
  *    ahead, toward lower z.
  *  - "back" lands at (4, 0, 4) and faces the blue pillar at (4, 1, 20): the opposite way, toward
- *    higher z. Teleport to it with `/teleport 12 0 --spawn back`.
+ *    higher z. Teleport to it with `/teleport 13 0 --spawn back`.
  *
  * Each landing spot is marked with a flat tile, and each target with a pillar and a label.
  */
