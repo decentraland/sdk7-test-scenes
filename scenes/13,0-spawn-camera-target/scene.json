@@ -1,0 +1,58 @@
+{
+  "ecs7": true,
+  "runtimeVersion": "7",
+  "display": {
+    "title": "Spawn Point cameraTarget Test Scene",
+    "description": "Landing on a spawn point faces its cameraTarget: the red pillar for the default spawn point, the blue one for the 'back' spawn point"
+  },
+  "owner": "",
+  "contact": {
+    "name": "SDK",
+    "email": ""
+  },
+  "main": "bin/index.js",
+  "tags": [],
+  "scene": {
+    "parcels": [
+      "13,0",
+      "13,1"
+    ],
+    "base": "13,0"
+  },
+  "spawnPoints": [
+    {
+      "name": "front",
+      "default": true,
+      "position": {
+        "x": 12,
+        "y": 0,
+        "z": 22
+      },
+      "cameraTarget": {
+        "x": 12,
+        "y": 1,
+        "z": 9
+      }
+    },
+    {
+      "name": "back",
+      "position": {
+        "x": 4,
+        "y": 0,
+        "z": 4
+      },
+      "cameraTarget": {
+        "x": 4,
+        "y": 1,
+        "z": 20
+      }
+    }
+  ],
+  "featureToggles": {
+    "voiceChat": "enabled",
+    "portableExperiences": "enabled"
+  },
+  "worldConfiguration": {
+    "name": "sdk7testscenes.dcl.eth"
+  }
+}
