@@ -2,9 +2,9 @@ import { ColliderLayer, engine, GltfContainer, GltfContainerLoadingState, Loadin
 import { Color4, Quaternion, Vector3 } from '@dcl/sdk/math'
 import { getSurfaces, SLABS, type Point } from '../arena'
 import { createProbeWorld, requireCheck, until, type ProbeWorld } from '../sdk-collision-probes'
-import { distance, makeNavcatRecipeNavigator, playback, STANDING } from './recipe-runtime-support'
+import { distance, makeNavcatRecipeNavigator } from './recipe-runtime-support'
 import {
-  markerPath, mirroredRampAsset, mirroredRampCheck, MIRRORED_MODEL, PATROL_GROUP_MOVE, PATROL_MARKERS, rampStations,
+  followPatrol, markerPath, mirroredRampAsset, mirroredRampCheck, MIRRORED_MODEL, PATROL_GROUP_MOVE, PATROL_MARKERS, rampStations,
   RAMP_PARENT, RAMP_YAW
 } from './recipe-creator-geometry'
 import { transformPosition } from '../navmesh/surface-transform'
@@ -153,10 +153,12 @@ function* named(world: ProbeWorld): ReturnType<SceneProbe> {
     if (after.path && after.arrivals.length === 3) {
       const [sx, sy, sz] = after.path[0]
       const bot = world.marker(Vector3.create(sx, sy + 0.12, sz), green)
-      const movement = playback([{ phase: 'patrol', points: after.path, height: STANDING }], () => [], true, '', {})
-      while (movement.frame().verdict === 'running') {
-        movement.step(1 / 30)
-        const [x, y, z] = movement.frame().bots[0].feet
+      const movement = followPatrol(after.path)
+      let outcome: ReturnType<typeof movement.advance> = 'moving'
+      while (outcome === 'moving') {
+        outcome = movement.advance(3 / 30)
+        requireCheck(outcome !== 'blocked', 'Box3D blocked the named patrol')
+        const [x, y, z] = movement.position()
         Transform.getMutable(bot).position = Vector3.create(x, y + 0.12, z)
         const observed = Transform.get(bot).position
         const expected = after.points[observedMarkers]

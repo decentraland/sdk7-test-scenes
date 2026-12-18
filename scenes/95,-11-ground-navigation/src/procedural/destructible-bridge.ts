@@ -101,11 +101,14 @@ export function inspectBridgeRoute(route: Route, from: Point, to: Point, radius:
     return { outcome: 'unsafe' as const, points: route.points, metres: 0, clearance: null }
   }
   const points: Point[] = [from, ...route.points, to]
+  const mover = createCharacterMover({ radius, height: 1.6 }, meshSurfaces(bridgeSurfaces(holes)))
   let clearance = Infinity, metres = 0
   for (let i = 1; i < points.length; i++) {
     const a = points[i - 1], b = points[i]
     clearance = Math.min(clearance, bridgeClearance(a, b, holes))
-    if (!supportedBridgeStep(a, b, radius, holes)) return { outcome: 'unsafe' as const, points, metres: 0, clearance }
+    if (!supportedBridgeStep(a, b, radius, holes) || !hasSurfaceSupport(mover, b, .26)) {
+      return { outcome: 'unsafe' as const, points, metres: 0, clearance }
+    }
     metres += distance(a, b)
   }
   return { outcome: 'complete' as const, points, metres, clearance }
@@ -121,9 +124,12 @@ export function observeBridgeBreak(stale: Route, holes: readonly Hole[]) {
   const dx = waypoint[0] - x, dz = waypoint[2] - z
   const scale = .21 / Math.hypot(dx, dz)
   const step: Point = [x + dx * scale, y, z + dz * scale]
-  const fell = !supportedBridgeStep(BRIDGE_STANDING, BRIDGE_STANDING, radius, holes)
-  const stopped = supportedBridgeStep(BRIDGE_FOLLOWER, BRIDGE_FOLLOWER, radius, holes) &&
+  const mover = createCharacterMover({ radius, height: 1.6 }, meshSurfaces(bridgeSurfaces(holes)))
+  const fell = !hasSurfaceSupport(mover, BRIDGE_STANDING, .2)
+  const stopped = hasSurfaceSupport(mover, BRIDGE_FOLLOWER, .2) &&
     !supportedBridgeStep(BRIDGE_FOLLOWER, step, radius, holes)
   if (!fell || !stopped) throw new Error('The collapse must drop the standing actor and block the stale step.')
   return { fell, stopped, follower: BRIDGE_FOLLOWER, falling: BRIDGE_STANDING }
 }
+import { createCharacterMover } from '../character-mover/index'
+import { hasSurfaceSupport, meshSurfaces } from '../character-mover/surface-support'

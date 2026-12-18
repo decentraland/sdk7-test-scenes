@@ -57,11 +57,13 @@ pnpm types
 pnpm start --mcp
 ```
 
-- **Switch engine** cycles navcat live and the Detour, Godot and landmass route replays. The same controller follows all four routes.
+- **Switch engine** cycles navcat live and the Detour, Godot and landmass route replays. Box3D moves the NPC against the authored floor and the current SDK7 gate collider for all four.
 - **Upper deck** starts a route to the bridge. **Toggle gate** switches ramps. With navcat live, try closing the gate while the bot is climbing: it replans from its current position. If the gate closes while the bot occupies its footprint, the demo restarts from the scenario start. The reference modes replay the corresponding open or closed run from the same scripted start.
 - **Underpass** keeps the bot on the lower floor. **Isolated platform** displays a failed route. The bright line is the route, the yellow sphere is the bot and the small cube marks its target.
-- **Opposing groups** runs navcat avoidance live. Three bots from each end of the upper deck swap sides. The board shows arrivals and steps with overlap.
+- **Opposing groups** runs navcat avoidance and resolves NPC contacts with Box3D. Three bots from each end of the upper deck swap sides. The board shows arrivals and steps with overlap.
 - **Run WASM probe** initializes Detour in the current Explorer and runs six route checks and the opposing-groups case in the background. The panel shows initialization and Detour's results. The scene log also records navcat results and timing.
+
+The arena logs the final mover pose and verdict under `[ground-navigation-movement]`. **Two floors · navcat + Box3D** and **Two floors · Detour + Box3D** take live queries through the same follower. Procedural floors, Delivery and Coupled floor edits check movement against the current support or obstacles. The lift fixtures also use Box3D to carry riders. [Mover verification](coverage-audit.md#box3d-movement)
 
 ## Traversal tests
 
@@ -97,7 +99,7 @@ The hosted run with Desktop Explorer `v0.199.0-alpha-main` and two Unity Editor 
 
 ## Compare traversal planners
 
-`pnpm compare:traversal` runs 36 variants with the reference approach, navcat and Detour. It writes route probes, ticks, the matched research cases and final verdicts to `.comparison/traversal-node.json`. Both engines bake the same walkable tops and blocked areas from each fixture. The runner records separate native link checks for six fixtures, with authored and projected endpoints, and tests direction and reachability when a link is removed.
+`pnpm compare:traversal` runs 48 variants with the reference approach, navcat and Detour. It writes route probes, ticks, the matched research cases and final verdicts to `.comparison/traversal-node.json`. Both engines bake the same walkable tops and blocked areas from each fixture. The runner records separate native link checks for six fixtures, with authored and projected endpoints, and tests direction and reachability when a link is removed.
 
 The shared controllers own jumping, climbing, contacts, cancellation and recovery. The shaft fixture presents the two consecutive hangs as one link between walkable floors in the native link check. The planner approaches and the native link checks run separately, so the report does not treat finding an off-mesh link as proof of executing it.
 

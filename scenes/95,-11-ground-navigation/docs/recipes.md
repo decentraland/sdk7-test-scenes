@@ -8,7 +8,7 @@ Use this cookbook to choose a navigation approach, see its failure controls in t
 
 | What you are building or debugging | Open this first | Then inspect |
 | --- | --- | --- |
-| Baked floors, ramps and standard NPC movement | **Two floors · navcat live** and **Two floors · Detour live** | [Copy the kit and route a new NPC](#adapt-a-recipe-to-your-scene) |
+| Baked floors, ramps and standard NPC movement | **Two floors · navcat + Box3D** and **Two floors · Detour + Box3D** | [Copy the kit and route a new NPC](#adapt-a-recipe-to-your-scene) |
 | Box colliders on one flat floor, with server-owned NPC movement | [Bake navigation from a box blockout](blockout-navigation.md) | [Test doorway clearance, a low rail, a wall tip and a raised goal](blockout-navigation.md#check-routes-and-movement) |
 | Upper and lower targets have the same XZ | [Pick the clicked floor](#recipe-click-floor) | [Reject a shortcut to the wrong floor](#recipe-raycast) and [underpass and isolated targets](lab.md#run-the-scene) |
 | NPC crosses imported walls, models moved or a ramp is mirrored | [GLB collision masks](#recipe-glb-masks) | [Mirrored GLB ramp](#recipe-mirrored-glb) and [bake freshness](#recipe-bake-freshness) |
@@ -24,12 +24,12 @@ Use this cookbook to choose a navigation approach, see its failure controls in t
 ## Use the scene to make a choice
 
 1. [Open Ground Navigation Lab on .zone](https://decentraland.zone/jump/?dclenv=zone&realm=sdk7testscenes.dcl.eth&position=95,-11), or [run your checkout locally](lab.md#run-the-scene) for the menu and examples in that revision.
-2. For a baseline, open **Traversal tests → Two floors · navcat live**. Repeat with **Two floors · Detour live**. In both, the NPC should reach the upper-floor marker and the isolated platform should be unreachable. These panels query both backends in the SDK runtime.
+2. Open **Traversal tests → Two floors · navcat + Box3D**. Repeat with **Two floors · Detour + Box3D**. Both panels query the backend in the SDK runtime and run the route through Box3D. The NPC should reach the upper-floor marker and the isolated platform should be unreachable.
 3. Return with **Choose another test** or **Back to comparison**, as offered by the current panel. In **Traversal tests → Creator recipes**, choose **SDK7 authoring**, **Gameplay**, **Navigation APIs** or **Runtime operations** and open the named recipe. The seven traversal simulations, procedural layouts, width test and native replays are directly under **Traversal tests**. Offline bake freshness runs from the terminal.
 4. A simulation offers variants and **Run**, **Pause** and **Reset**. Use the default to learn the expected sequence, then select a blocked, interrupted or otherwise adverse variant when it is available. Live panels expose their own controls. A green result can mean the fixture correctly rejected an unsafe action or inaccessible goal.
 5. Capture the exact scenario, variant, backend, input geometry, NPC dimensions and outcome. Run the matching terminal case if you need both backends, the additional variants or repeatable measurements.
 
-The opening arena's **Switch engine** includes saved Detour, Godot and landmass routes beside live navcat. **Run WASM probe** and **Two floors · Detour live** execute Detour in the scene. Treat the labels and the fixture's actual backend as part of the result. [Arena controls and four-backend comparison](lab.md#run-the-scene)
+The opening arena's **Switch engine** includes saved Detour, Godot and landmass routes beside live navcat. Box3D follows each route and contacts the arena geometry. **Run WASM probe** and **Two floors · Detour + Box3D** execute Detour in the scene. [Arena controls and four-backend comparison](lab.md#run-the-scene)
 
 ### What a result proves
 

@@ -138,6 +138,12 @@ export function markerPath(find: (name: string) => Point | undefined, from = [8,
   return { points, arrivals, path }
 }
 
+export function followPatrol(path: readonly Point[]) {
+  const follower = createGroundRouteFollower({ radius: RADIUS, height: STANDING }, meshSurfaces(getSurfaces(true)))
+  follower.assign(path[0], path)
+  return follower
+}
+
 export function markerCases(makeNavigator: GeometryNavigatorFactory) {
   const nav = makeNavigator(getSurfaces(true))
   try {
@@ -153,6 +159,7 @@ export function markerCases(makeNavigator: GeometryNavigatorFactory) {
     const moved = after.points.every((point, i) =>
       distance(point, transformPosition(before.points[i], { translation: PATROL_GROUP_MOVE })) < 1e-8)
     const passed = before.arrivals.length === 3 && after.arrivals.length === 3 && moved &&
+      [before.path, after.path].every(path => path && followPatrol(path).advance(80) === 'arrived') &&
       before.points[0][0] === before.points[1][0] && before.points[0][2] === before.points[1][2] &&
       before.points[0][1] !== before.points[1][1] &&
       missing.missing === 'patrol-b' && missing.arrivals.length === 0 &&
@@ -243,13 +250,17 @@ export function parcelCheck(makeNavigator: GeometryNavigatorFactory) {
   const relocated = parcelBounds(layout([21, -13]))
   const shrinkEach = parcelBounds(layout([-95, -11]), parcelRadius + 0.15)
   const aabb = slab('whole-AABB control', left, right, bottom, top)
+  const support = meshSurfaces(main.map(({ surface }) => surface))
   const variants = [main, relocated, [aabb], shrinkEach].map((pieces) => {
     const nav = makeNavigator(pieces.map(({ surface }) => surface))
     try {
       const route = nav.route(parcelStart, parcelGoal)
       const path = [parcelStart, ...route.points]
       const end = path[path.length - 1]
+      const follower = createGroundRouteFollower({ radius: parcelRadius, height: STANDING }, support)
+      follower.assign(parcelStart, path)
       return { path, complete: route.status === 'complete' && distance(end, parcelGoal) < 0.15,
+        physics: follower.advance(50),
         reachesCutout: nav.route(parcelStart, voidGoal).status === 'complete',
         supported: path.slice(1).every((point, i) => sweepWithinParcels(path[i], point)) }
     } finally { nav.dispose?.() }
@@ -264,6 +275,7 @@ export function parcelCheck(makeNavigator: GeometryNavigatorFactory) {
   }
   const seams = Number(crossed(0, innerX)) + Number(crossed(2, innerZ))
   const passed = combined.complete && moved.complete && combined.supported && !combined.reachesCutout &&
+    combined.physics === 'arrived' && moved.physics === 'arrived' && aabbControl.physics === 'blocked' &&
     !supportsDisc(voidGoal) && seams === 2 && matchesMoved && aabbControl.complete && aabbControl.reachesCutout &&
     !aabbControl.supported && !seamsControl.complete
   return { passed, variants, main, aabb, shrinkEach, detail:
@@ -294,3 +306,5 @@ export const creatorGeometryRecipes: readonly TraversalScenario[] = [{
       () => shapes, result.passed, result.detail, result.metrics)
   }
 }]
+import { createGroundRouteFollower } from '../character-mover/ground-route'
+import { meshSurfaces } from '../character-mover/surface-support'

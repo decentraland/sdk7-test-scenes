@@ -1,3 +1,4 @@
+import { createCharacterMover } from '../../character-mover/index'
 import type { Navigator, Point } from '../../navmesh/types'
 import { rectDistance, type Rect } from '../../procedural/clearance'
 
@@ -41,19 +42,21 @@ export function boxBounds({ min, max, yaw }: Box): Rect {
   return [cx - x, cz - z, cx + x, cz + z]
 }
 
-// For this flat blockout, the body is a vertical cylinder and its swept footprint is a capsule.
-// The step-over threshold must agree with the policy used when cutting the bake.
-export function canSweep(layout: Blockout, obstacles: readonly Box[], from: Point, to: Point) {
+function insideFloor(layout: Blockout, [x, y, z]: Point) {
   const { floor, settings: { radius } } = layout
-  if ([from, to].some(([x, y, z]) => ![x, y, z].every(Number.isFinite) ||
-      y !== floor.y || x < floor.min[0] + radius || x > floor.max[0] - radius ||
-      z < floor.min[1] + radius || z > floor.max[1] - radius)) return false
+  return Number.isFinite(x) && Number.isFinite(z) && y === floor.y &&
+    x >= floor.min[0] + radius && x <= floor.max[0] - radius &&
+    z >= floor.min[1] + radius && z <= floor.max[1] - radius
+}
 
+// Configuration-space check used by the flat blockout planners.
+export function canSweep(layout: Blockout, obstacles: readonly Box[], from: Point, to: Point) {
+  if (!insideFloor(layout, from) || !insideFloor(layout, to)) return false
   return !obstacles.some((box) => {
     if (!blocksBody(layout, box)) return false
     const start = box.yaw ? rotateAboutBox(from, box, -box.yaw) : from
     const end = box.yaw ? rotateAboutBox(to, box, -box.yaw) : to
-    return rectDistance(start, end, [box.min[0], box.min[2], box.max[0], box.max[2]]) < radius
+    return rectDistance(start, end, [box.min[0], box.min[2], box.max[0], box.max[2]]) < layout.settings.radius
   })
 }
 
@@ -80,10 +83,15 @@ export type AcceptMove = (from: Point, to: Point) => boolean
 export function followRoute(layout: Blockout, points: readonly Point[], start: Point) {
   let position = start
   let waypoint = 0
+  const { radius, height = defaultBodyHeight } = layout.settings
+  const mover = createCharacterMover({ radius, height }, [])
   return {
     remaining: () => points.slice(waypoint),
     advance(dt: number, obstacles: readonly Box[], acceptMove?: AcceptMove): { position: Point; result: MoveResult } {
       if (!Number.isFinite(dt) || dt <= 0) throw new RangeError('Movement requires a positive finite tick.')
+      mover.setMovingColliders(obstacles.filter(box => blocksBody(layout, box)).map(({ min, max, yaw }) => ({
+        min: [min[0], min[1], min[2]], max: [max[0], max[1], max[2]], yaw
+      })))
       let budget = speed * dt
       while (waypoint < points.length && budget > 0) {
         const target = points[waypoint]
@@ -94,7 +102,8 @@ export function followRoute(layout: Blockout, points: readonly Point[], start: P
           position[0] + (target[0] - position[0]) * fraction, layout.floor.y,
           position[2] + (target[2] - position[2]) * fraction
         ]
-        if (!canSweep(layout, obstacles, position, next)) {
+        if (!insideFloor(layout, position) || !insideFloor(layout, next) ||
+            mover.cast(position, [next[0] - position[0], 0, next[2] - position[2]])) {
           return { position, result: { status: 'blocked', reason: 'unsafe-step' } }
         }
         if (step > 0 && acceptMove && !acceptMove(position, next)) return { position, result: { status: 'moving' } }

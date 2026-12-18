@@ -1,0 +1,136 @@
+{
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "logicalCpus": 24
+  },
+  "workload": {
+    "warmupTicks": 12,
+    "measuredTicks": 40,
+    "spacingM": 0.9,
+    "stepLengthM": 0.22,
+    "rosterResetsEachTick": true
+  },
+  "crowds": [
+    {
+      "count": 32,
+      "blockedNpcs": 16,
+      "fullRebuildMs": {
+        "update": {
+          "p50": 1.437,
+          "p95": 2.074
+        },
+        "move": {
+          "p50": 0.532,
+          "p95": 1.309
+        }
+      },
+      "refitMs": {
+        "update": {
+          "p50": 0.128,
+          "p95": 0.233
+        },
+        "move": {
+          "p50": 0.434,
+          "p95": 0.891
+        }
+      }
+    },
+    {
+      "count": 64,
+      "blockedNpcs": 32,
+      "fullRebuildMs": {
+        "update": {
+          "p50": 6.093,
+          "p95": 7.602
+        },
+        "move": {
+          "p50": 0.778,
+          "p95": 1.243
+        }
+      },
+      "refitMs": {
+        "update": {
+          "p50": 0.218,
+          "p95": 0.34
+        },
+        "move": {
+          "p50": 0.605,
+          "p95": 0.96
+        }
+      }
+    },
+    {
+      "count": 128,
+      "blockedNpcs": 64,
+      "fullRebuildMs": {
+        "update": {
+          "p50": 22.593,
+          "p95": 24.449
+        },
+        "move": {
+          "p50": 1.483,
+          "p95": 1.673
+        }
+      },
+      "refitMs": {
+        "update": {
+          "p50": 0.405,
+          "p95": 0.515
+        },
+        "move": {
+          "p50": 1.081,
+          "p95": 1.186
+        }
+      }
+    },
+    {
+      "count": 256,
+      "blockedNpcs": 128,
+      "fullRebuildMs": {
+        "update": {
+          "p50": 86.367,
+          "p95": 96.253
+        },
+        "move": {
+          "p50": 3.521,
+          "p95": 4.467
+        }
+      },
+      "refitMs": {
+        "update": {
+          "p50": 0.823,
+          "p95": 0.937
+        },
+        "move": {
+          "p50": 2.26,
+          "p95": 2.642
+        }
+      }
+    }
+  ],
+  "longFrame": {
+    "command": [
+      5,
+      0,
+      0
+    ],
+    "position": [
+      3.226435534191704,
+      0,
+      0.22505568548652463
+    ],
+    "firstFraction": 0.12999969298416747,
+    "casts": 5,
+    "castLimitReached": true,
+    "remainingDisplacement": [
+      1.5024933073050186,
+      0,
+      0.27596058786935945
+    ],
+    "maxResidualOverlap": 0.0050000000000000044
+  }
+}

@@ -9,8 +9,7 @@ import type { LiveRecipe, LiveRecipeAction, LiveRecipeResult } from '../recipes/
 import { awaitSurface, createProbeWorld, requireCheck, until } from '../sdk-collision-probes'
 import { segmentPose } from './drawing'
 import { generateGlbRound, GLB_PHASES, GLB_SEEDS, glbModelPath, hasGlb, inScene, type GlbPhase } from './glb-round-layout'
-import { checkGlbRound } from './glb-round-navigation'
-import { createRouteFollower, distance } from './routes'
+import { checkGlbRound, createGlbRouteFollower } from './glb-round-navigation'
 
 const vec = ([x, y, z]: Point) => Vector3.create(x, y, z)
 const npcPoint = ([x, y, z]: Point): Point => [x, y + .24, z]
@@ -30,7 +29,7 @@ export const glbRoundTest: LiveRecipe = {
     const visuals: Entity[] = []
     const probes = createProbeWorld()
     let pending: Generator | undefined
-    let following: { entity: Entity; follower: ReturnType<typeof createRouteFollower> }[] = []
+    let following: { entity: Entity; follower: ReturnType<typeof createGlbRouteFollower> }[] = []
     let result: LiveRecipeResult | undefined
 
     function clearVisuals() {
@@ -106,11 +105,8 @@ export const glbRoundTest: LiveRecipe = {
           rotation: [pose.rotation.x, pose.rotation.y, pose.rotation.z, pose.rotation.w]
         }, color)
       }
-      const metres = points.slice(1).reduce((total, point, i) => total + distance(points[i], point), 0)
       const entity = geometry({ translation: npcPoint(points[0]), scale: [.42, .42, .42] }, color, true)
-      following.push({ entity, follower: createRouteFollower(points[0], {
-        legs: [{ points, distance: metres }], distance: metres, portals: []
-      }) })
+      following.push({ entity, follower: createGlbRouteFollower(round, phase, templates, points) })
     }
 
     function* verifyAndRoute(started: number) {
@@ -193,11 +189,13 @@ export const glbRoundTest: LiveRecipe = {
       try {
         if (pending && !pending.next().done) return
         pending = undefined
-        for (const { entity, follower } of following) {
-          follower.step(Math.min(dt, .05))
-          Transform.getMutable(entity).position = vec(npcPoint(follower.position))
-        }
-        if (following.every(({ follower }) => follower.complete)) publish()
+        const complete = following.map(({ entity, follower }) => {
+          const outcome = follower.advance(3.5 * Math.min(dt, .05))
+          Transform.getMutable(entity).position = vec(npcPoint(follower.position()))
+          requireCheck(outcome !== 'blocked', 'Box3D blocked the GLB route at ' + follower.position().join(', '))
+          return outcome === 'arrived'
+        })
+        if (complete.every(Boolean)) publish()
       } catch (error) {
         fail(error)
       }

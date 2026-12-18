@@ -9,6 +9,13 @@ import { glbRoundSurfaces, inRound, inScene, wallFootprint,
 const settings = { ...NAVIGATION_BAKE, cellSize: .1, cellHeight: .05 }
 const snap: [number, number, number] = [.2, .15, .2]
 
+export function createGlbRouteFollower(round: GlbRound, phase: GlbPhase, templates: GlbTemplates, points: readonly Point[]) {
+  const follower = createGroundRouteFollower({ radius: settings.radius, height: settings.height },
+    meshSurfaces(glbRoundSurfaces(round, phase, templates)))
+  follower.assign(points[0], points)
+  return follower
+}
+
 function openNavigation(backend: Backend, surfaces: readonly Surface[]): Navigation {
   if (backend === 'navcat') {
     const navigator = createNavcatNavigatorFromMesh(bakeNavcatMesh(surfaces, settings), undefined, snap)
@@ -65,3 +72,5 @@ export function checkGlbRound(
     navigator.dispose()
   }
 }
+import { createGroundRouteFollower } from '../character-mover/ground-route'
+import { meshSurfaces } from '../character-mover/surface-support'

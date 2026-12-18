@@ -126,7 +126,9 @@ export function generateRound(seed: number): Round {
     // the receiving pad of the one-way drop.
     for (const y of [3, 6]) {
       const inner = drop ? 13 : 3
-      const outer = drop ? (y === 3 ? z1 : z - AGENT_RADII.heavy - .05) : 2.25
+      // Keep the upper landing out of the largest lift rider's swept capsule.
+      const outer = drop ? (y === 3 ? z1 : z - AGENT_RADII.heavy - .05)
+        : preset.special === 'lift' && y === 6 ? z + AGENT_RADII.heavy + .05 : 2.25
       slabs.push({ x0, x1, z0: Math.min(inner, outer), z1: Math.max(inner, outer), y0: y, y1: y })
     }
     portals.push({

@@ -125,7 +125,9 @@ export function createRoomGrid(profile: Profile) {
   }
 }
 
-export function createRouteFollower(start: Point, route: ProceduralRoute) {
+export type RouteGuard = (from: Point, to: Point, portal: Leg['portal']) => boolean
+
+export function createRouteFollower(start: Point, route: ProceduralRoute, allowed?: RouteGuard) {
   let position = start
   let leg = 0
   let index = 0
@@ -149,18 +151,19 @@ export function createRouteFollower(start: Point, route: ProceduralRoute) {
         const target = current.points[index]
         const length = distance(position, target)
         const traveled = Math.min(length, remaining * 3.5)
+        const alpha = length > 0 ? traveled / length : 1
+        const next: Point = alpha === 1 ? target : [
+          position[0] + (target[0] - position[0]) * alpha,
+          position[1] + (target[1] - position[1]) * alpha,
+          position[2] + (target[2] - position[2]) * alpha
+        ]
+        if (allowed && !allowed(position, next, current.portal)) {
+          throw new Error('Box3D blocked ' + (current.portal ?? 'walking') + ' at ' + next.map(value => value.toFixed(3)).join(', '))
+        }
         moved += traveled
         remaining -= traveled / 3.5
-        if (traveled < length) {
-          const alpha = traveled / length
-          position = [
-            position[0] + (target[0] - position[0]) * alpha,
-            position[1] + (target[1] - position[1]) * alpha,
-            position[2] + (target[2] - position[2]) * alpha
-          ]
-          break
-        }
-        position = target
+        position = next
+        if (alpha < 1) break
         index++
         if (index === current.points.length) {
           index = wait = 0

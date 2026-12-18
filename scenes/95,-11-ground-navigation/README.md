@@ -2,7 +2,7 @@
 
 This cookbook helps you choose and implement ground navigation for NPCs in an SDK7 scene. Try a recipe in Ground Navigation Lab, inspect the case that should fail, then take the matching code and bake settings into your own scene.
 
-[Open Ground Navigation Lab in Explorer](https://decentraland.zone/jump/?dclenv=zone&realm=sdk7testscenes.dcl.eth&position=95,-11). Open **Traversal tests** and pick **Two floors · navcat live** or **Two floors · Detour live**. The yellow NPC should reach the upper-floor marker. The isolated platform should report unreachable. The label shows **PASS** when both checks succeed. Switch examples to compare the same route and see the timing for a batch of 64 queries.
+[Open Ground Navigation Lab in Explorer](https://decentraland.zone/jump/?dclenv=zone&realm=sdk7testscenes.dcl.eth&position=95,-11). Open **Traversal tests** and pick **Two floors · navcat + Box3D** or **Two floors · Detour + Box3D**. The yellow NPC should reach the upper-floor marker. The isolated platform should report unreachable. The label shows **PASS** when both checks succeed. Switch examples to compare the same route and see the timing for a batch of 64 queries.
 
 ## Find your recipe
 
@@ -22,6 +22,12 @@ This cookbook helps you choose and implement ground navigation for NPCs in an SD
 | A hitch or a fullscreen UI pause leaves stale movement | **Two turns in one long frame** and **Resume after fullscreen UI**. [Hitches](docs/recipes.md#recipe-long-frame) · [Resume](docs/recipes.md#recipe-scene-resume) |
 
 In **Traversal tests → Creator recipes**, pick a group and the named example. A simulation offers **Run**, variants and **Reset**. Live panels provide their own controls. A pass can mean the NPC arrived, or that it correctly refused unsafe movement. [Menu walkthrough and how to read each result](docs/recipes.md#use-the-scene-to-make-a-choice)
+
+In **Traversal tests**, open **Box3D mover · wall slide** or **Box3D mover · closing door**. The orange Lab NPC and cyan lean NPC receive the same step commands in matching lanes. At the wall, Lab rejects a blocked step and lean continues along the wall. Before each step, the driver reads each door's SDK `Transform` and physical `MeshCollider` and supplies the lean lane snapshot via `setMovingColliders`. Both NPCs stop at the closed door, and two Explorer physics rays verify its position. Select **Restart** to repeat either run. [Mover source](src/character-mover/)
+
+Open **Box3D mover · test gallery** for all 17 SDK7 examples. Use **Previous test**, **Next test**, or **Run all 17**. The gallery runs the shared fixtures through the same mover and shows its final pose and residual overlap. [Scene fixtures](src/character-mover/examples/)
+
+Run `pnpm run probe:prepare --box3d-sdk-colliders` to generate an SDK7 preview in `.comparison/box3d-sdk-colliders-sdk`. Build the preview with `pnpm exec sdk-commands build --skip-install --dir .comparison/box3d-sdk-colliders-sdk`, then open it in Explorer. The `[box3d-sdk-colliders]` probe checks the open, closed, reopened, and removed box, then runs the live closing-door recipe. [Probe source](tools/sdk-detour-probe/box3d-sdk-colliders.ts)
 
 If the closest recipe leaves a gap, start with the part that fails. You can keep the current navigator and add a movement rule, reuse a tile-update pattern from another engine, or compare a different search or geometry model on the same test. [Extend a recipe or compare another approach](docs/recipes.md#extend-or-replace-one-navigation-layer) · [Research candidates and port status](docs/future-work.md#what-runs-today-and-what-to-port)
 

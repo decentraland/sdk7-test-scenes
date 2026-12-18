@@ -1,7 +1,9 @@
 import type { Point, Surface } from '../arena'
+import { createGroundRouteFollower } from '../character-mover/ground-route'
+import { meshSurfaces } from '../character-mover/surface-support'
 import type { Navigator, Route } from '../navigation'
 import { pointAt } from './recipe-gameplay-support'
-import { distance, FLOOR, pathLength, slab } from './recipe-runtime-support'
+import { distance, FLOOR, pathLength, RADIUS, slab, STANDING } from './recipe-runtime-support'
 
 export const locomotionFloor = slab('locomotion floor', 1, 13, 2, 9)
 export const locomotionStart: Point = [2, FLOOR, 3.5]
@@ -22,6 +24,8 @@ export function getLocomotionPath(nav: Navigator): Point[] {
 export function makeLocomotion(points: readonly Point[]) {
   if (points.length < 2) throw new Error('Locomotion requires a path.')
   const length = pathLength(points)
+  const mover = createGroundRouteFollower({ radius: RADIUS, height: STANDING }, meshSurfaces([locomotionFloor.surface]))
+  mover.assign(points[0], points)
   let travelled = 0
   let elapsed = 0
   let speed = 0
@@ -34,8 +38,10 @@ export function makeLocomotion(points: readonly Point[]) {
       const intent = travelled >= length || (elapsed >= 1 && elapsed < 1.8) ? 0 : 2
       const delta = intent - speed
       speed += Math.sign(delta) * Math.min(Math.abs(delta), 4 * dt)
-      travelled = Math.min(length, travelled + speed * dt)
-      const next = pointAt(points, travelled)
+      const step = Math.min(length - travelled, speed * dt)
+      travelled += step
+      if (mover.advance(step) === 'blocked') throw new Error('Box3D blocked the locomotion route.')
+      const next = mover.position()
       const speedMetresPerSecond = distance(position, next) / dt
       position = next
       const clip: Clip = speedMetresPerSecond > 0.025 ? 'walk' : 'idle'
@@ -76,6 +82,12 @@ export function makeResumeController(route: (from: Point, to: Point, revision: n
   let points = route(position, resumeGoal, revision).points
   if (points.length < 2) throw new Error('Resume fixture requires a valid open route.')
   let length = pathLength(points)
+  function follower(open: boolean) {
+    const mover = createGroundRouteFollower({ radius: RADIUS, height: STANDING }, meshSurfaces(resumeGeometry(open)))
+    mover.assign(position, points)
+    return mover
+  }
+  let mover = unsafe ? undefined : follower(true)
 
   return {
     position: () => position,
@@ -92,11 +104,18 @@ export function makeResumeController(route: (from: Point, to: Point, revision: n
         points = [position, ...next.points]
         length = pathLength(points)
         travelled = 0
+        mover = follower(revision === 0)
       }
       const stepSeconds = !unsafe && previousHidden ? Math.min(dt, 0.1) : dt
       previousHidden = false
-      travelled = Math.min(length, travelled + Math.max(stepSeconds, 0) * 3)
-      position = pointAt(points, travelled)
+      const budget = Math.max(stepSeconds, 0) * 3
+      if (mover) {
+        if (mover.advance(budget) === 'blocked') throw new Error('Box3D blocked the route after resume.')
+        position = mover.position()
+      } else {
+        travelled = Math.min(length, travelled + budget)
+        position = pointAt(points, travelled)
+      }
       return { from, position, revision, stepSeconds }
     }
   }

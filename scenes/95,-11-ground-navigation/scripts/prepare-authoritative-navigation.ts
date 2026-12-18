@@ -18,6 +18,8 @@ for (const [from, to] of [
   ['src/recipes/authoritative-navigation', 'src/recipes/authoritative-navigation'],
   ['src/htn-planner', 'src/htn-planner'],
   ['src/procedural/clearance.ts', 'src/procedural/clearance.ts'],
+  ...['geometry.ts', 'index.ts', 'mesh.ts', 'round.ts', 'spatial-index.ts'].map(name =>
+    [`src/character-mover/${name}`, `src/character-mover/${name}`]),
   ['tools/navmesh/blockout.json', 'src/blockout.json'],
   ['creator/navcat/licenses', 'licenses'],
   ...['runtime.mjs', 'runtime.d.mts', 'types.ts'].map((name) =>

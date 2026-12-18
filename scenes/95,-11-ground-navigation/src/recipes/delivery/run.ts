@@ -1,8 +1,11 @@
+import { createCharacterMover, type StaticBox } from '../../character-mover/index'
+import { hasSurfaceSupport, meshSurfaces } from '../../character-mover/surface-support'
 import type { Point } from '../../navmesh/types'
 import { rectDistance } from '../../procedural/clearance'
-import { createRouteFollower, distance } from '../../procedural/routes'
+import { slabSurface } from '../../procedural/layout'
+import { createRouteFollower, distance, type RouteGuard } from '../../procedural/routes'
 import {
-  BLOCKER, DELIVERY_PROFILES, DOOR, HELPER_START, LOWER_DROP, RAMP, START, SWITCH, UPPER_DROP,
+  BLOCKER, DELIVERY_PROFILES, DOOR, HELPER_START, LOWER_DROP, LOWER_SUPPORT, RAMP, START, SWITCH, UPPER_DROP, UPPER_SUPPORT,
   fitsCrossing, pathLength, routeEndsAt, type DeliveryMap, type DeliveryProfile, type Floor, type GroundRoute, type Place
 } from './map'
 import { createDeliveryPlanner, type Action, type Method } from './planning'
@@ -46,10 +49,22 @@ export type DeliveryTrace = {
   ticket?: Pick<Ticket, 'serial' | 'revision' | 'generation' | 'goal'>; route?: GroundRoute['status']; partialMetres?: number
 }
 
-function follow(from: Point, points: Point[]) {
+function follow(from: Point, points: Point[], guard: RouteGuard) {
   const metres = pathLength(points)
-  return createRouteFollower(from, { legs: [{ points, distance: metres }], distance: metres, portals: [] })
+  return createRouteFollower(from, { legs: [{ points, distance: metres }], distance: metres, portals: [] }, guard)
 }
+
+const supportSurfaces = meshSurfaces([...LOWER_SUPPORT, UPPER_SUPPORT, DOOR.support, RAMP.support].map(slabSurface))
+const [blockX0, blockZ0, blockX1, blockZ1] = BLOCKER
+const corridorBlocker: StaticBox = { min: [blockX0, 0, blockZ0], max: [blockX1, .9, blockZ1] }
+const threshold = DOOR.support.z0
+const doorLeft = DOOR.from.point[0] - DOOR.opening / 2
+const doorRight = DOOR.from.point[0] + DOOR.opening / 2
+const jambs: StaticBox[] = [
+  { min: [DOOR.support.x0, 0, threshold - .07], max: [doorLeft, 1.34, threshold + .07] },
+  { min: [doorRight, 0, threshold - .07], max: [DOOR.support.x1, 1.34, threshold + .07] }
+]
+const doorLeaf: StaticBox = { min: [doorLeft, 0, threshold - .07], max: [doorRight, 1.34, threshold + .07] }
 
 function partialPrefix(result: Extract<GroundRoute, { status: 'complete' }>): GroundRoute {
   const start = result.points[0]
@@ -70,6 +85,12 @@ export function createDeliveryRun(map: DeliveryMap, variant: DeliveryCase, now =
   const planner = createDeliveryPlanner()
   const profile = deliveryProfileFor(variant)
   const radius = DELIVERY_PROFILES[profile]
+  const carrierBody = { radius, height: .7 }
+  const carrierSupport = createCharacterMover(carrierBody, supportSurfaces)
+  const carrierSweep = createCharacterMover(carrierBody, jambs)
+  const helperBody = { radius: DELIVERY_PROFILES.compact, height: .7 }
+  const helperSupport = createCharacterMover(helperBody, supportSurfaces)
+  const helperSweep = createCharacterMover(helperBody, jambs)
   let carrier = START, helper = HELPER_START
   let helperAvailable = variant.id !== 'wait' && variant.id !== 'lower-drop'
   const rampAvailable = helperAvailable
@@ -97,6 +118,13 @@ export function createDeliveryRun(map: DeliveryMap, variant: DeliveryCase, now =
   }
   const portal = () => method === 'helper-door' ? DOOR : RAMP
   const destination = () => method === 'lower-drop' ? LOWER_DROP : UPPER_DROP
+  const motionGuard = (support: typeof carrierSupport, collision: typeof carrierSweep): RouteGuard => (from, to) => {
+    collision.setMovingColliders([...(held ? [] : [doorLeaf]), ...(blocked ? [corridorBlocker] : [])])
+    return hasSurfaceSupport(support, to, .28) &&
+      !collision.cast(from, [to[0] - from[0], to[1] - from[1], to[2] - from[2]])
+  }
+  const carrierGuard = motionGuard(carrierSupport, carrierSweep)
+  const helperGuard = motionGuard(helperSupport, helperSweep)
 
   function query(from: Place, to: Place) {
     const before = now()
@@ -112,7 +140,7 @@ export function createDeliveryRun(map: DeliveryMap, variant: DeliveryCase, now =
     if (route.status !== 'complete') throw new Error('The helper cannot reach the switch.')
     claimed = true
     metrics.claims++
-    helperMotor = follow(helper.point, route.points)
+    helperMotor = follow(helper.point, route.points, helperGuard)
     helperMovesAt = seconds + helperDispatchSeconds
     log('helper-claimed', 'helper-route-ready')
   }
@@ -213,14 +241,14 @@ export function createDeliveryRun(map: DeliveryMap, variant: DeliveryCase, now =
     if (!carrier.floor && blocked && crossesBlocker(result.points, radius)) {
       throw new Error('The published route intersects the lower obstacle.')
     }
-    state = { tag: 'movement', state: 'follow-route', motor: follow(carrier.point, result.points), ticket }
+    state = { tag: 'movement', state: 'follow-route', motor: follow(carrier.point, result.points, carrierGuard), ticket }
     log('route-accepted', 'complete-on-current-floor', ticket, result.status)
   }
 
   function startCrossing(pass: Crossing) {
     if (!routeEndsAt([carrier.point], pass.from) || carrier.floor !== pass.from.floor) throw new Error('The transition starts on the wrong deck.')
     if (!fitsCrossing(profile, pass)) throw new Error('The carrier does not fit through this transition.')
-    state = { tag: 'transfer', state: 'cross', portal: pass, motor: follow(carrier.point, pass.waypoints) }
+    state = { tag: 'transfer', state: 'cross', portal: pass, motor: follow(carrier.point, pass.waypoints, carrierGuard) }
     log('crossing-committed', pass === DOOR ? 'helper-holds-door' : 'ramp-entry')
   }
 
@@ -274,6 +302,10 @@ export function createDeliveryRun(map: DeliveryMap, variant: DeliveryCase, now =
     }
     log('route-queued', 'deliberately-delayed-old-snapshot', obsolete)
     blocked = true
+    // Exercise the obsolete path against the same blocker the follower will see after this edit.
+    if (queued.points.slice(1).every((point, index) => carrierGuard(queued.points[index], point, undefined))) {
+      throw new Error('Box3D accepted the stale route after the corridor edit.')
+    }
     blockedAt = seconds
     revision++
     metrics.routeRepairs++

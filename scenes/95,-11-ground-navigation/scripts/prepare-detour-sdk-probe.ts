@@ -7,14 +7,18 @@ const sdkAvatars = process.argv.includes('--sdk-avatars')
 const sdkIntegration = process.argv.includes('--sdk-integration') || sdkAvatars
 const wallSegments = process.argv.includes('--wall-segments')
 const creatorRecipes = process.argv.includes('--creator-recipes')
+const box3dSdkColliders = process.argv.includes('--box3d-sdk-colliders')
 const recipeCase = process.argv.find((arg) => arg.startsWith('--recipe-case='))?.slice('--recipe-case='.length)
 const wasmModule = process.argv.find((arg) => arg.startsWith('--detour-wasm='))?.slice('--detour-wasm='.length)
 if (wallSegments && (sdkIntegration || traversal || crowdLoad || creatorRecipes)) {
   throw new Error('--wall-segments requires its own probe.')
 }
 if (creatorRecipes && (sdkIntegration || traversal || crowdLoad)) throw new Error('--creator-recipes requires its own probe.')
+if (box3dSdkColliders && (creatorRecipes || wallSegments || sdkIntegration || traversal || crowdLoad || wasmModule)) {
+  throw new Error('--box3d-sdk-colliders requires its own probe.')
+}
 if (recipeCase !== undefined && !creatorRecipes) throw new Error('--recipe-case requires --creator-recipes.')
-const mode = creatorRecipes ? 'creator-recipes'
+const mode = box3dSdkColliders ? 'box3d-sdk-colliders' : creatorRecipes ? 'creator-recipes'
   : wallSegments ? 'wall-segments' : sdkIntegration ? 'sdk-integration' : traversal ? 'traversal-compare' : crowdLoad ? 'crowd-load' : 'detour'
 const folder = resolve('.comparison', mode + '-sdk')
 await mkdir(resolve(folder, 'src'), { recursive: true })
@@ -36,7 +40,10 @@ await writeFile(resolve(folder, 'tsconfig.json'), JSON.stringify({
   include: ['src/**/*.ts']
 }))
 await writeFile(resolve(folder, '.dclignore'), '.*\nnode_modules\nsrc\npackage.json\ntsconfig.json\n')
-const entry = creatorRecipes
+const entry = box3dSdkColliders
+  ? "import { runBox3dSdkColliderProbe } from '../../../tools/sdk-detour-probe/box3d-sdk-colliders'\n" +
+    'export function main() { runBox3dSdkColliderProbe() }\n'
+  : creatorRecipes
   ? "import { runCreatorRecipesAcceptance } from '../../../tools/sdk-detour-probe/creator-recipes-acceptance'\n" +
     'export function main() { runCreatorRecipesAcceptance(' + (JSON.stringify(recipeCase) ?? '') + ') }\n'
   : wallSegments

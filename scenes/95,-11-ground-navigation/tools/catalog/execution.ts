@@ -1,5 +1,7 @@
 import type { Point } from '../../src/arena'
-import { advance, BOT_RADIUS, capsuleHits, interpolate, supports } from '../../src/traversal/fixtures/mantles-support'
+import { createCharacterMover } from '../../src/character-mover/index'
+import { createGroundMover } from '../../src/recipes/box3d-ground-movement'
+import { advance, BOT_HEIGHT, BOT_RADIUS, capsuleHits, interpolate, supports, traversalBox } from '../../src/traversal/fixtures/mantles-support'
 import { createTraversalNavigator, traversalSurfaces } from '../sdk-detour-probe/traversal-routing'
 import { withNavigator } from './advanced-actions-support'
 import { canStepUp, descendingSupport, distance, resolveMotion, worldPoint } from './execution-support'
@@ -438,22 +440,19 @@ function edgeLanding() {
 function slideAlongWall() {
   const wall = box('side wall', 'obstacle', [0.25, 0, -2], [0.6, 2.4, 8])
   const direction: Point = [1 / Math.sqrt(26), 0, 5 / Math.sqrt(26)]
+  const mover = createCharacterMover({ radius: BOT_RADIUS, height: BOT_HEIGHT }, [traversalBox(wall)])
   const samples = [30, 60, 120].map((hz) => {
     let feet: Point = [0, 0, 0]
     let stepCount = 0
     let wallTicks = 0
     for (let i = 0; i < hz; i++) {
-      const destination: Point = [feet[0] + 1 / hz, feet[1], feet[2] + 5 / hz]
-      if (!capsuleHits(feet, destination, wall)) {
-        feet = destination
-      } else if (canStepUp(feet, direction, 0.3, 0.4, [wall])) {
-        stepCount++
-        feet = [destination[0], 0.3, destination[2]]
-      } else {
+      const step = mover.move(feet, [1 / hz, 0, 5 / hz])
+      if (step.castLimitReached || step.maxResidualOverlap > 0.006) return { feet, stepCount, wallTicks, hz }
+      if (step.firstFraction < 1) {
         wallTicks++
-        const slide: Point = [feet[0], feet[1], destination[2]]
-        if (!capsuleHits(feet, slide, wall)) feet = slide
+        if (canStepUp(feet, direction, 0.3, 0.4, [wall])) stepCount++
       }
+      feet = step.position
     }
     return { feet, stepCount, wallTicks, hz }
   })
@@ -475,8 +474,15 @@ function crampedAutostep() {
   }
   const cramped = attempt(2.45)
   const clear = attempt(2.95)
+  const floor = box('approach floor', 'surface', [0, -.2, -1], [4, 0, 1])
+  const walk = (barrierX: number) => createGroundMover({ radius: BOT_RADIUS, height: BOT_HEIGHT },
+    [floor, step, wallFor(barrierX)].map(traversalBox), { stepHeight: .25 }).walk(from, [.65, 0, 0])
+  const crampedMove = walk(2.45)
+  const clearMove = walk(2.95)
   return check(capsuleHits(from, [1.85, 0, 0], step) && distance(cramped, from) < 1e-8 &&
-    distance(clear, advanced) < 1e-8,
+    distance(clear, advanced) < 1e-8 &&
+    crampedMove.mode === 'blocked' && distance(crampedMove.position, from) < .01 &&
+    clearMove.mode === 'step' && distance(clearMove.position, advanced) < .01,
   'Identical step heights. The short top refuses atomically; moving the barrier back admits a supported autostep.')
 }
 

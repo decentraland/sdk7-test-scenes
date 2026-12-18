@@ -9,12 +9,24 @@ Three independent research passes checked gameplay, algorithms and behavior inte
 | Area | Evidence and boundary |
 | --- | --- |
 | General ground navigation | The saved Node catalogue has 164 cases. It records 164 passes for navcat and 163 passes for patched Detour. Detour marks the polygon-reference-zero convention as inapplicable because zero is its invalid sentinel. The catalogue tests planners, controllers and integration at different layers. [Per-case results](performance.md#per-case-performance) |
-| Engine and creator examples | The two-floor starter runs navcat and Detour live in the SDK. Twenty-eight menu recipes were verified in Desktop Explorer and one recipe exercises bake freshness offline. Seven traversal fixtures provide 36 selectable test variants in the comparison, with native link checks reported separately. Godot and landmass also have a native arena comparison with a distinct workload. [Cookbook](recipes.md) · [Traversal comparison](lab.md#compare-traversal-planners) · [Four-backend comparison](lab.md#recorded-results) |
+| Engine and creator examples | The two-floor starter runs navcat and Detour live in the SDK. Twenty-eight menu recipes were verified in Desktop Explorer and one recipe exercises bake freshness offline. Seven traversal fixtures provide 48 selectable test variants in the comparison, with native link checks reported separately. Godot and landmass also have a native arena comparison with a distinct workload. [Cookbook](recipes.md) · [Traversal comparison](lab.md#compare-traversal-planners) · [Four-backend comparison](lab.md#recorded-results) |
 | Round generation and edits | 104 Node configurations cover seven methods, two sizes, four deterministic three-floor layouts and the supported edits. The layouts use one room template and one changing passage at a time. Desktop Explorer observations cover a subset of that matrix. [Procedural measurements](procedural.md#recorded-results) |
 | Changing passage width | Forty route checks cover five approaches at four phases for two radii. The DotsNav harness contributes eight native queries on one edited mesh and the scene reproduces those paths. Desktop Explorer exercised all 20 menu states and both NPCs followed their revised routes after the first narrowing. [Width case and regeneration](planar-width.md) |
 | Client support | The recorded SDK7 smoke and acceptance runs use Unity-based Desktop Explorer. Bevy Desktop and Bevy Web require a fresh target-client check for each live backend, including the shipped Detour WASM. [WASM integration notes](procedural.md#running-the-algorithms-in-a-creator-scene) |
 
 These results support selecting a ground-navigation recipe for a specific workload. A production scene still needs its own geometry and movement checks. Independently passing mechanics can interact through state, resource occupancy and route revisions.
+
+## Box3D movement
+
+| Scene entry | Movement exercised |
+| --- | --- |
+| Arena and Two floors | Follow open-gate, closed-gate and underpass routes. Reject the isolated floor and stop a stale route at the newly closed gate. Resolve contacts for six opposing NPCs. |
+| Traversal | Run all 48 variants with Box3D queries. Includes standing and crouch clearance, landing, moving lift support, ladder exit and interrupted traversal. |
+| Changing geometry | Check live door and passage clearance, stop at lost support, check rebuilt GLB paths, hold on a removed connector and resume after both floors publish. |
+| Delivery and lifts | Verify movement against current corridor and door geometry. Carry riders between reserved landings and check support under the ramp alternative. |
+| Creator movement | Check both turns of a long frame, reject the blocked chord, apply the current revision after resume, follow named patrol markers, and move NPCs through intercept, concealment and conveyor routes. |
+
+`pnpm test` exercises the scene's movement functions. `pnpm compare:traversal` runs each traversal variant with both planners. `pnpm compare:procedural --verify-only` runs all 104 seed, profile, method and passage edit combinations through the scene's Box3D movement checks. `pnpm compare:catalog --full-evidence --verify-only` also covers planner and scheduler cases, including path queries, tile builds and capacity decisions. Remote landing pads use native avatar raycasts. The long robot's turn uses its rectangular footprint.
 
 ## Reproduce or resume a port
 

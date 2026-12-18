@@ -1,0 +1,1961 @@
+{
+  "schemaVersion": 1,
+  "build": {
+    "native": "Clang 23.1.5: -O3 -std=c17 -ffp-contract=off -fuse-ld=lld; linked Box3D CMake Release x64",
+    "wasm": "Emscripten 4.0.10: -O3 -std=gnu17 -ffp-contract=off -DBOX3D_DISABLE_SIMD --no-entry -sSTANDALONE_WASM -sALLOW_MEMORY_GROWTH=1",
+    "executableSha256": "9b5f807fea36ed782e33b4cc9ae318e89997e3dcdf949c37ecb6f4faebc7dcf1",
+    "wasmSha256": "4ad62dfdcc08986efc4bde7942d363c397ebf38970804a8e32f0223660995928"
+  },
+  "wasmRuntime": "Node 24.22.1 / V8 13.6.233.17-node.58",
+  "platform": "win32 x64",
+  "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+  "tolerances": {
+    "positionM": 0.0001,
+    "distanceM": 0.00005,
+    "firstFraction": 0.0001,
+    "residualM": 0.006
+  },
+  "actorFields": [
+    "x",
+    "y",
+    "z",
+    "firstFraction",
+    "casts",
+    "contacts",
+    "maxCorrectionM",
+    "residualM",
+    "castLimitReached"
+  ],
+  "cases": [
+    {
+      "id": "one-open",
+      "npcs": 1,
+      "boxes": 1,
+      "ticks": 60,
+      "castBudget": 5,
+      "index": {
+        "edits": 0,
+        "rebuilds": 0
+      },
+      "casts": 60,
+      "contacts": 35,
+      "limited": 0,
+      "maxCorrection": 0,
+      "maxResidual": 5.96046448e-8,
+      "maxDifference": {
+        "position": 4.632568284534955e-8,
+        "fraction": 0,
+        "distance": 2.4609377612171222e-17
+      },
+      "hashes": {
+        "c": "00de92a5d774336e1953cf786cb6bdd8a25c62e25addaaa0be1b0562bb1808c8",
+        "wasm": "4e5e2f45cd9f9ce22fa2f29bd18a37e0cc13a8912347741836016e097bf58249"
+      },
+      "millisecondsPerTick": {
+        "c": {
+          "index": {
+            "p50": 0,
+            "p95": 0.0000999999975,
+            "max": 0.000300000014
+          },
+          "mover": {
+            "p50": 0.000600000028,
+            "p95": 0.0013,
+            "max": 0.0175000001
+          }
+        },
+        "wasm": {
+          "index": {
+            "p50": 0.0005999999999914962,
+            "p95": 0.004199999999997317,
+            "max": 0.015299999999996317
+          },
+          "mover": {
+            "p50": 0.0075999999999964984,
+            "p95": 0.03309999999999036,
+            "max": 2.766900000000021
+          }
+        }
+      },
+      "samples": [
+        [
+          2.3499999,
+          0,
+          2.04999995,
+          1,
+          1,
+          1,
+          0,
+          5.96046448e-8,
+          0
+        ],
+        [
+          12.500001,
+          0,
+          10.249999,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "64-open",
+      "npcs": 64,
+      "boxes": 1,
+      "ticks": 60,
+      "castBudget": 5,
+      "index": {
+        "edits": 0,
+        "rebuilds": 0
+      },
+      "casts": 3840,
+      "contacts": 2283,
+      "limited": 0,
+      "maxCorrection": 0,
+      "maxResidual": 8.94069672e-8,
+      "maxDifference": {
+        "position": 4.990234714341568e-8,
+        "fraction": 0,
+        "distance": 3.691406641825683e-17
+      },
+      "hashes": {
+        "c": "c64dd194186a59c22ef7ec810e9fdd9e15555975f9981817bd28e0ad23cdce98",
+        "wasm": "d9f2f6065609d56e1428752d0a358057f72343d0306e830dc4f05d2e77778aff"
+      },
+      "millisecondsPerTick": {
+        "c": {
+          "index": {
+            "p50": 0.0000999999975,
+            "p95": 0.000199999995,
+            "max": 0.000300000014
+          },
+          "mover": {
+            "p50": 0.0835999995,
+            "p95": 0.130700007,
+            "max": 0.148200005
+          }
+        },
+        "wasm": {
+          "index": {
+            "p50": 0.0004000000000132786,
+            "p95": 0.0010999999999796728,
+            "max": 0.0018000000000029104
+          },
+          "mover": {
+            "p50": 0.2494999999999834,
+            "p95": 0.39509999999998513,
+            "max": 1.1978000000000009
+          }
+        }
+      },
+      "samples": [
+        [
+          2.3499999,
+          0,
+          2.04999995,
+          1,
+          1,
+          1,
+          0,
+          5.96046448e-8,
+          0
+        ],
+        [
+          12.500001,
+          0,
+          10.249999,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "64-clustered",
+      "npcs": 64,
+      "boxes": 129,
+      "ticks": 60,
+      "castBudget": 5,
+      "index": {
+        "edits": 0,
+        "rebuilds": 0
+      },
+      "casts": 4800,
+      "contacts": 7504,
+      "limited": 0,
+      "maxCorrection": 0.00538593065,
+      "maxResidual": 0.00500041246,
+      "maxDifference": {
+        "position": 4.958496013784952e-8,
+        "fraction": 4.740600134667261e-10,
+        "distance": 4.7627925908733104e-12
+      },
+      "hashes": {
+        "c": "ab1be06a64dd86dbee90490dccb66482449aff9b2929d22a8391263a95a3896f",
+        "wasm": "b32d9482e98ffe5d8edeab101473f3030674cf0ef53cfea1f3cdee1f34857cb7"
+      },
+      "millisecondsPerTick": {
+        "c": {
+          "index": {
+            "p50": 0.0000999999975,
+            "p95": 0.0000999999975,
+            "max": 0.000300000014
+          },
+          "mover": {
+            "p50": 0.247700006,
+            "p95": 0.903500021,
+            "max": 1.10389996
+          }
+        },
+        "wasm": {
+          "index": {
+            "p50": 0.0004999999999881766,
+            "p95": 0.0013000000000147338,
+            "max": 0.0024999999999977263
+          },
+          "mover": {
+            "p50": 0.44399999999996,
+            "p95": 1.0985999999999763,
+            "max": 2.856800000000021
+          }
+        }
+      },
+      "samples": [
+        [
+          1.70499992,
+          0,
+          1.70499992,
+          0.651351273,
+          2,
+          5,
+          6.04284125e-8,
+          0.00500005484,
+          0
+        ],
+        [
+          0.574999928,
+          0,
+          0.604999959,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "256-clustered-index-edits",
+      "npcs": 256,
+      "boxes": 513,
+      "ticks": 60,
+      "castBudget": 5,
+      "index": {
+        "edits": 15360,
+        "rebuilds": 12
+      },
+      "casts": 23040,
+      "contacts": 30986,
+      "limited": 0,
+      "maxCorrection": 0.00500100432,
+      "maxResidual": 0.00500041246,
+      "maxDifference": {
+        "position": 4.958496013784952e-8,
+        "fraction": 4.965514666110948e-10,
+        "distance": 4.678392222234873e-12
+      },
+      "hashes": {
+        "c": "06591f8ced43066bc5d3338d1f80efb8acf6ca1edbb3a95fd7bc5b3f81b020f5",
+        "wasm": "34ce1e35b215eaadfda18d6a6abb02b0573730e17d0304d08326a655198eadc2"
+      },
+      "millisecondsPerTick": {
+        "c": {
+          "index": {
+            "p50": 0.198500007,
+            "p95": 0.279799998,
+            "max": 0.327600002
+          },
+          "mover": {
+            "p50": 1.17550004,
+            "p95": 3.49289989,
+            "max": 4.01569986
+          }
+        },
+        "wasm": {
+          "index": {
+            "p50": 0.4510999999999967,
+            "p95": 0.8277000000000498,
+            "max": 1.7863999999999578
+          },
+          "mover": {
+            "p50": 2.316799999999944,
+            "p95": 4.58910000000003,
+            "max": 12.184500000000071
+          }
+        }
+      },
+      "samples": [
+        [
+          1.70499992,
+          0,
+          1.70499992,
+          0.651351273,
+          2,
+          5,
+          6.04284125e-8,
+          0.00500005484,
+          0
+        ],
+        [
+          0.654999852,
+          0,
+          0.604999959,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "moving-gate-same-tick",
+      "npcs": 1,
+      "boxes": 2,
+      "ticks": 4,
+      "castBudget": 5,
+      "index": {
+        "edits": 2,
+        "rebuilds": 1
+      },
+      "casts": 4,
+      "contacts": 5,
+      "limited": 0,
+      "maxCorrection": 5.49480319e-8,
+      "maxResidual": 0.00500005484,
+      "maxDifference": {
+        "position": 9.265137546066171e-10,
+        "fraction": 2.3721313802127497e-10,
+        "distance": 3.726807057402581e-12
+      },
+      "hashes": {
+        "c": "a0c7e10fe343452e0dd6adfed2cdbe50de72d7d32b560fc5d85f320b585ed586",
+        "wasm": "ebbc1dc956dd5d8816e5d682a3568dd8bff7e8727936c07c0e763d6337e1d537"
+      },
+      "millisecondsPerTick": {
+        "c": {
+          "index": {
+            "p50": 0.00039999999,
+            "p95": 0.0270000007,
+            "max": 0.0270000007
+          },
+          "mover": {
+            "p50": 0.00179999997,
+            "p95": 0.0450999998,
+            "max": 0.0450999998
+          }
+        },
+        "wasm": {
+          "index": {
+            "p50": 0.010600000000067666,
+            "p95": 0.0725999999999658,
+            "max": 0.0725999999999658
+          },
+          "mover": {
+            "p50": 0.008799999999837382,
+            "p95": 0.0785000000000764,
+            "max": 0.0785000000000764
+          }
+        }
+      },
+      "samples": [
+        [
+          1.1049999,
+          0,
+          0,
+          0.6049999,
+          1,
+          2,
+          0,
+          0.00499993563,
+          0
+        ],
+        [
+          1.10500002,
+          0,
+          0,
+          0.599999964,
+          1,
+          2,
+          5.49480319e-8,
+          0.00500005484,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "cast-budget-5",
+      "npcs": 2,
+      "boxes": 3,
+      "ticks": 1,
+      "castBudget": 5,
+      "index": {
+        "edits": 0,
+        "rebuilds": 0
+      },
+      "casts": 2,
+      "contacts": 6,
+      "limited": 0,
+      "maxCorrection": 0.0550001226,
+      "maxResidual": 0.00500005484,
+      "maxDifference": {
+        "position": 3.7060547963818635e-9,
+        "fraction": 3.8172914829104343e-10,
+        "distance": 3.6556625782058205e-11
+      },
+      "hashes": {
+        "c": "8cf58387ea803605c7033bb6cac75b265f46b095e59ff55a948a58ca90492ad0",
+        "wasm": "04b9981e3dc26f5b0bd85caeaf43750fdfaf17608aeadf1f75a542c508429676"
+      },
+      "millisecondsPerTick": {
+        "c": {
+          "index": {
+            "p50": 0.000300000014,
+            "p95": 0.000300000014,
+            "max": 0.000300000014
+          },
+          "mover": {
+            "p50": 0.0557000004,
+            "p95": 0.0557000004,
+            "max": 0.0557000004
+          }
+        },
+        "wasm": {
+          "index": {
+            "p50": 0.0036000000000058208,
+            "p95": 0.0036000000000058208,
+            "max": 0.0036000000000058208
+          },
+          "mover": {
+            "p50": 0.06850000000008549,
+            "p95": 0.06850000000008549,
+            "max": 0.06850000000008549
+          }
+        }
+      },
+      "samples": [
+        [
+          1.70499992,
+          0,
+          1.70499992,
+          0.430357128,
+          2,
+          5,
+          7.77082505e-8,
+          0.00500005484,
+          0
+        ],
+        [
+          1.70499992,
+          0,
+          1.70499992,
+          0.430357128,
+          2,
+          5,
+          7.77082505e-8,
+          0.00500005484,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "cast-budget-1",
+      "npcs": 2,
+      "boxes": 3,
+      "ticks": 1,
+      "castBudget": 1,
+      "index": {
+        "edits": 0,
+        "rebuilds": 0
+      },
+      "casts": 1,
+      "contacts": 3,
+      "limited": 1,
+      "maxCorrection": 0.0550001226,
+      "maxResidual": 0.00500005484,
+      "maxDifference": {
+        "position": 3.946838411650333e-9,
+        "fraction": 3.8172914829104343e-10,
+        "distance": 3.6556625782058205e-11
+      },
+      "hashes": {
+        "c": "86abcec00f9f5a1dde7e946f2214b2ba53678c4c82b5cf87cc00da4a5bdc56cf",
+        "wasm": "d03e8215a76c8c493b27205af76d2f4f7b3a2de8ffebda7f17f8bb282106257a"
+      },
+      "millisecondsPerTick": {
+        "c": {
+          "index": {
+            "p50": 0.000300000014,
+            "p95": 0.000300000014,
+            "max": 0.000300000014
+          },
+          "mover": {
+            "p50": 0.057500001,
+            "p95": 0.057500001,
+            "max": 0.057500001
+          }
+        },
+        "wasm": {
+          "index": {
+            "p50": 0.0017000000000280124,
+            "p95": 0.0017000000000280124,
+            "max": 0.0017000000000280124
+          },
+          "mover": {
+            "p50": 0.049999999999954525,
+            "p95": 0.049999999999954525,
+            "max": 0.049999999999954525
+          }
+        }
+      },
+      "samples": [
+        [
+          1.70499992,
+          0,
+          1.57589281,
+          0.430357128,
+          1,
+          2,
+          5.49480319e-8,
+          0.00500005484,
+          1
+        ],
+        [
+          1.70499992,
+          0,
+          1.57589281,
+          0.430357128,
+          1,
+          2,
+          5.49480319e-8,
+          0.00500005484,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "lab-long-frame-segmented",
+      "npcs": 1,
+      "boxes": 3,
+      "ticks": 3,
+      "callsPerFrame": [
+        3
+      ],
+      "castBudget": 5,
+      "index": {
+        "edits": 0,
+        "rebuilds": 0
+      },
+      "casts": 3,
+      "contacts": 0,
+      "limited": 0,
+      "maxCorrection": 0,
+      "maxResidual": 0,
+      "maxDifference": {
+        "position": 1.8530274203953923e-8,
+        "fraction": 0,
+        "distance": 0
+      },
+      "hashes": {
+        "c": "35c73402207a2d80cbb1ec605c83e6d43b231461dadc36f1ef50ab0b15130272",
+        "wasm": "5c21ff7a970a424f2f41e0670aa70f7927f8b6aa9b6c240fec53833f5e14fec3"
+      },
+      "millisecondsPerTick": {
+        "c": {
+          "index": {
+            "p50": 0.0000999999975,
+            "p95": 0.000300000014,
+            "max": 0.000300000014
+          },
+          "mover": {
+            "p50": 0.00240000011,
+            "p95": 0.0346999988,
+            "max": 0.0346999988
+          }
+        },
+        "wasm": {
+          "index": {
+            "p50": 0.0005000000001018634,
+            "p95": 0.003200000000106229,
+            "max": 0.003200000000106229
+          },
+          "mover": {
+            "p50": 0.011199999999917054,
+            "p95": 0.05139999999983047,
+            "max": 0.05139999999983047
+          }
+        }
+      },
+      "samples": [
+        [
+          10,
+          0,
+          6,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          10.1000004,
+          0,
+          7.19999981,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "lab-long-frame-nine-packets",
+      "npcs": 1,
+      "boxes": 3,
+      "ticks": 11,
+      "callsPerFrame": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "castBudget": 5,
+      "index": {
+        "edits": 0,
+        "rebuilds": 0
+      },
+      "casts": 11,
+      "contacts": 4,
+      "limited": 0,
+      "maxCorrection": 0,
+      "maxResidual": 0,
+      "maxDifference": {
+        "position": 1.8530274203953923e-8,
+        "fraction": 0,
+        "distance": 0
+      },
+      "hashes": {
+        "c": "432425fe4a09c417129adb7084cddf89b083bed02ae11e43effded778cac6696",
+        "wasm": "08d2faf753c9199431fe36cdf3d69f509a6a8fcbccf979bc2fb6508402100834"
+      },
+      "millisecondsPerTick": {
+        "c": {
+          "index": {
+            "p50": 0,
+            "p95": 0.000300000014,
+            "max": 0.000300000014
+          },
+          "mover": {
+            "p50": 0.00170000002,
+            "p95": 0.0491999984,
+            "max": 0.0491999984
+          }
+        },
+        "wasm": {
+          "index": {
+            "p50": 0.0003000000001520675,
+            "p95": 0.0018000000000029104,
+            "max": 0.0018000000000029104
+          },
+          "mover": {
+            "p50": 0.0039000000001578883,
+            "p95": 0.035499999999956344,
+            "max": 0.035499999999956344
+          }
+        }
+      },
+      "samples": [
+        [
+          9.69999981,
+          0,
+          6,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          10.1000004,
+          0,
+          7.19999886,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "lab-long-frame-chord",
+      "npcs": 1,
+      "boxes": 3,
+      "ticks": 1,
+      "callsPerFrame": [
+        1
+      ],
+      "castBudget": 5,
+      "index": {
+        "edits": 0,
+        "rebuilds": 0
+      },
+      "casts": 3,
+      "contacts": 4,
+      "limited": 0,
+      "maxCorrection": 0,
+      "maxResidual": 0.00499987602,
+      "maxDifference": {
+        "position": 3.814697180359872e-8,
+        "fraction": 3.2363128843471145e-10,
+        "distance": 2.33886694733787e-12
+      },
+      "hashes": {
+        "c": "32a94166ad8f40bd1f5f03a0c534cdf3ab3d3fe834107668fa3cbd06e6d5f77e",
+        "wasm": "1159af068f2518a6d57f2c5e9ff9187c3e22390d0b8f6312e85b94f75ea8beb0"
+      },
+      "millisecondsPerTick": {
+        "c": {
+          "index": {
+            "p50": 0.000300000014,
+            "p95": 0.000300000014,
+            "max": 0.000300000014
+          },
+          "mover": {
+            "p50": 0.0643000007,
+            "p95": 0.0643000007,
+            "max": 0.0643000007
+          }
+        },
+        "wasm": {
+          "index": {
+            "p50": 0.0027000000000043656,
+            "p95": 0.0027000000000043656,
+            "max": 0.0027000000000043656
+          },
+          "mover": {
+            "p50": 0.05410000000006221,
+            "p95": 0.05410000000006221,
+            "max": 0.05410000000006221
+          }
+        }
+      },
+      "samples": [
+        [
+          10.165,
+          0,
+          6.26777458,
+          0.140263423,
+          3,
+          4,
+          0,
+          0.00499987602,
+          0
+        ],
+        [
+          10.165,
+          0,
+          6.26777458,
+          0.140263423,
+          3,
+          4,
+          0,
+          0.00499987602,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "m05-antipodal-8-30-symmetric",
+      "npcs": 8,
+      "boxes": 1,
+      "ticks": 105,
+      "body": {
+        "radius": 0.3,
+        "height": 1.6
+      },
+      "crowd": {
+        "peerContacts": true,
+        "stepHz": 30,
+        "releases": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ringM": 4,
+        "rotationRad": 0,
+        "skew": false,
+        "rawOverlapCeilingM": 0.01,
+        "observations": {
+          "c": {
+            "minCommittedGapM": 0.5929809982197825,
+            "clippedFirstCasts": 216,
+            "peerGapTargetMisses": 127,
+            "residualTargetMisses": 127
+          },
+          "wasm": {
+            "minCommittedGapM": 0.5929809544159009,
+            "clippedFirstCasts": 216,
+            "peerGapTargetMisses": 127,
+            "residualTargetMisses": 127
+          }
+        }
+      },
+      "castBudget": 5,
+      "index": {
+        "edits": 0,
+        "rebuilds": 0
+      },
+      "casts": 1491,
+      "contacts": 2824,
+      "limited": 0,
+      "maxCorrection": 0.0147545328,
+      "maxResidual": 0.00701904297,
+      "maxDifference": {
+        "position": 4.993896496330308e-8,
+        "fraction": 4.965286237723632e-10,
+        "distance": 4.985342000329851e-11
+      },
+      "hashes": {
+        "c": "53b4b5d785aefd5dbe0b9aa1b8545888727a1080c5c2270073c0c7ab7cffa106",
+        "wasm": "b7255172db363830702a790b958ebf50aea6a19908de8355e1c470edcb0f5335"
+      },
+      "millisecondsPerTick": {
+        "c": {
+          "index": {
+            "p50": 0.0000999999975,
+            "p95": 0.0000999999975,
+            "max": 0.000300000014
+          },
+          "mover": {
+            "p50": 0.0182000007,
+            "p95": 0.138999999,
+            "max": 0.216000006
+          }
+        },
+        "wasm": {
+          "index": {
+            "p50": 0.0003999999998995918,
+            "p95": 0.0006000000000767614,
+            "max": 0.0020999999999276042
+          },
+          "mover": {
+            "p50": 0.040199999999913416,
+            "p95": 0.18689999999992324,
+            "max": 0.8301000000001295
+          }
+        }
+      },
+      "samples": [
+        [
+          15.9333334,
+          0,
+          12,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          14.6977873,
+          0,
+          12.0243816,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "m05-antipodal-8-60-skew",
+      "npcs": 8,
+      "boxes": 1,
+      "ticks": 330,
+      "body": {
+        "radius": 0.3,
+        "height": 1.6
+      },
+      "crowd": {
+        "peerContacts": true,
+        "stepHz": 60,
+        "releases": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ringM": 8,
+        "rotationRad": 0.5235987755982988,
+        "skew": true,
+        "rawOverlapCeilingM": 0.01,
+        "observations": {
+          "c": {
+            "minCommittedGapM": 0.592891277832901,
+            "clippedFirstCasts": 433,
+            "peerGapTargetMisses": 205,
+            "residualTargetMisses": 205
+          },
+          "wasm": {
+            "minCommittedGapM": 0.5928912466671764,
+            "clippedFirstCasts": 433,
+            "peerGapTargetMisses": 205,
+            "residualTargetMisses": 205
+          }
+        }
+      },
+      "castBudget": 5,
+      "index": {
+        "edits": 0,
+        "rebuilds": 0
+      },
+      "casts": 3500,
+      "contacts": 5054,
+      "limited": 0,
+      "maxCorrection": 0.0153820943,
+      "maxResidual": 0.00710874796,
+      "maxDifference": {
+        "position": 5.000000058430487e-8,
+        "fraction": 4.954986421168428e-10,
+        "distance": 4.977941496508986e-11
+      },
+      "hashes": {
+        "c": "99a72bd6a0a99021f179017025c4cff12025ef08a0efae23793fd65c83355ef5",
+        "wasm": "de1f8aa739696716fac6489f5dbca4d2faae041698fad1c5bf19801de282721c"
+      },
+      "millisecondsPerTick": {
+        "c": {
+          "index": {
+            "p50": 0.0000999999975,
+            "p95": 0.0000999999975,
+            "max": 0.000300000014
+          },
+          "mover": {
+            "p50": 0.0185000002,
+            "p95": 0.0931999981,
+            "max": 0.116999999
+          }
+        },
+        "wasm": {
+          "index": {
+            "p50": 0.0003999999998995918,
+            "p95": 0.0006000000000767614,
+            "max": 0.0026000000000294676
+          },
+          "mover": {
+            "p50": 0.03760000000011132,
+            "p95": 0.11570000000006075,
+            "max": 3.893299999999954
+          }
+        }
+      },
+      "samples": [
+        [
+          18.9193268,
+          0,
+          15.9833517,
+          1,
+          1,
+          1,
+          0,
+          2.98023224e-8,
+          0
+        ],
+        [
+          14.5043182,
+          0,
+          13.4022493,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "m05-antipodal-32-30-skew",
+      "npcs": 32,
+      "boxes": 1,
+      "ticks": 105,
+      "body": {
+        "radius": 0.3,
+        "height": 1.6
+      },
+      "crowd": {
+        "peerContacts": true,
+        "stepHz": 30,
+        "releases": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ringM": 4,
+        "rotationRad": 0.5235987755982988,
+        "skew": true,
+        "rawOverlapCeilingM": 0.03,
+        "observations": {
+          "c": {
+            "minCommittedGapM": 0.5866173338804597,
+            "clippedFirstCasts": 1701,
+            "peerGapTargetMisses": 327,
+            "residualTargetMisses": 327
+          },
+          "wasm": {
+            "minCommittedGapM": 0.5866173147540465,
+            "clippedFirstCasts": 1701,
+            "peerGapTargetMisses": 327,
+            "residualTargetMisses": 327
+          }
+        }
+      },
+      "castBudget": 5,
+      "index": {
+        "edits": 0,
+        "rebuilds": 0
+      },
+      "casts": 6523,
+      "contacts": 14443,
+      "limited": 4,
+      "maxCorrection": 0.0328477956,
+      "maxResidual": 0.0133827329,
+      "maxDifference": {
+        "position": 4.9963379211703796e-8,
+        "fraction": 4.998855634985588e-10,
+        "distance": 4.9730681378479247e-11
+      },
+      "hashes": {
+        "c": "3925af01120042f07db31bc9048820c0d7659b40fed0829df5b5b3f37e3fb35b",
+        "wasm": "cd522816683f115c10d3000d58d20a760260c30ec2f695ae6c5966888b10fd5b"
+      },
+      "millisecondsPerTick": {
+        "c": {
+          "index": {
+            "p50": 0.0000999999975,
+            "p95": 0.0000999999975,
+            "max": 0.000300000014
+          },
+          "mover": {
+            "p50": 0.228100002,
+            "p95": 0.519200027,
+            "max": 0.57099998
+          }
+        },
+        "wasm": {
+          "index": {
+            "p50": 0.0003000000001520675,
+            "p95": 0.000600000000304135,
+            "max": 0.0025000000000545697
+          },
+          "mover": {
+            "p50": 0.35869999999977153,
+            "p95": 0.6385000000000218,
+            "max": 0.710399999999936
+          }
+        }
+      },
+      "samples": [
+        [
+          15.4263248,
+          0,
+          13.9667387,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          15.3122578,
+          0,
+          14.0660133,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "m05-antipodal-32-60-symmetric",
+      "npcs": 32,
+      "boxes": 1,
+      "ticks": 210,
+      "body": {
+        "radius": 0.3,
+        "height": 1.6
+      },
+      "crowd": {
+        "peerContacts": true,
+        "stepHz": 60,
+        "releases": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ringM": 4,
+        "rotationRad": 0,
+        "skew": false,
+        "rawOverlapCeilingM": 0.03,
+        "observations": {
+          "c": {
+            "minCommittedGapM": 0.5730505981664787,
+            "clippedFirstCasts": 3222,
+            "peerGapTargetMisses": 837,
+            "residualTargetMisses": 837
+          },
+          "wasm": {
+            "minCommittedGapM": 0.5730506023095009,
+            "clippedFirstCasts": 3222,
+            "peerGapTargetMisses": 837,
+            "residualTargetMisses": 837
+          }
+        }
+      },
+      "castBudget": 5,
+      "index": {
+        "edits": 0,
+        "rebuilds": 0
+      },
+      "casts": 11364,
+      "contacts": 25677,
+      "limited": 4,
+      "maxCorrection": 0.0973670259,
+      "maxResidual": 0.0269494057,
+      "maxDifference": {
+        "position": 5.000000058430487e-8,
+        "fraction": 4.997253721938932e-10,
+        "distance": 4.949684065391757e-11
+      },
+      "hashes": {
+        "c": "312d07caab53e6cc69fa79a0f089d9f9e9aee02c2123917d5cff87f52e330e9b",
+        "wasm": "586f3af845d6d00692c9c265f6569dfef31b565d02ef1def4fe4ae31c267ecf3"
+      },
+      "millisecondsPerTick": {
+        "c": {
+          "index": {
+            "p50": 0.0000999999975,
+            "p95": 0.0000999999975,
+            "max": 0.000199999995
+          },
+          "mover": {
+            "p50": 0.227500007,
+            "p95": 0.456,
+            "max": 0.59920001
+          }
+        },
+        "wasm": {
+          "index": {
+            "p50": 0.0003000000001520675,
+            "p95": 0.0005000000001018634,
+            "max": 0.0016999999998006388
+          },
+          "mover": {
+            "p50": 0.2780999999999949,
+            "p95": 0.5589999999997417,
+            "max": 0.764299999999821
+          }
+        }
+      },
+      "samples": [
+        [
+          15.9666662,
+          0,
+          12,
+          1,
+          1,
+          1,
+          0,
+          5.96046448e-8,
+          0
+        ],
+        [
+          14.2401705,
+          0,
+          12.025548,
+          1,
+          1,
+          1,
+          0,
+          5.96046448e-8,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "m05-antipodal-32-60-symmetric-without-peers",
+      "npcs": 32,
+      "boxes": 1,
+      "ticks": 210,
+      "body": {
+        "radius": 0.3,
+        "height": 1.6
+      },
+      "crowd": {
+        "peerContacts": false,
+        "stepHz": 60,
+        "releases": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ringM": 4,
+        "rotationRad": 0,
+        "skew": false,
+        "rawOverlapCeilingM": 0.006,
+        "observations": {
+          "c": {
+            "minCommittedGapM": 0.000005374011537015286,
+            "clippedFirstCasts": 0,
+            "peerGapTargetMisses": 5792,
+            "residualTargetMisses": 0
+          },
+          "wasm": {
+            "minCommittedGapM": 0.0000053947966093944364,
+            "clippedFirstCasts": 0,
+            "peerGapTargetMisses": 5792,
+            "residualTargetMisses": 0
+          }
+        }
+      },
+      "castBudget": 5,
+      "index": {
+        "edits": 0,
+        "rebuilds": 0
+      },
+      "casts": 6720,
+      "contacts": 4866,
+      "limited": 0,
+      "maxCorrection": 0,
+      "maxResidual": 8.94069672e-8,
+      "maxDifference": {
+        "position": 4.993896496330308e-8,
+        "fraction": 0,
+        "distance": 3.691406641825683e-17
+      },
+      "hashes": {
+        "c": "01d48a508e8e82ac809be97808123a80c7eede590c5ed49a47afb1279007c3f2",
+        "wasm": "4ce0dc926be9c3f98650b3b6d835c79c4dcb0e3ce8109a57a20a57825d1a18f4"
+      },
+      "millisecondsPerTick": {
+        "c": {
+          "index": {
+            "p50": 0.0000999999975,
+            "p95": 0.0000999999975,
+            "max": 0.000300000014
+          },
+          "mover": {
+            "p50": 0.0447999984,
+            "p95": 0.0474000014,
+            "max": 0.100599997
+          }
+        },
+        "wasm": {
+          "index": {
+            "p50": 0.0001999999999497959,
+            "p95": 0.0003999999998995918,
+            "max": 0.0017000000002553861
+          },
+          "mover": {
+            "p50": 0.08739999999988868,
+            "p95": 0.10860000000002401,
+            "max": 0.5116000000002714
+          }
+        }
+      },
+      "samples": [
+        [
+          15.9666662,
+          0,
+          12,
+          1,
+          1,
+          1,
+          0,
+          5.96046448e-8,
+          0
+        ],
+        [
+          12.9999599,
+          0,
+          12,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "m06-crossing-same-tick-gate",
+      "npcs": 32,
+      "boxes": 9,
+      "ticks": 403,
+      "body": {
+        "radius": 0.25,
+        "height": 1.2
+      },
+      "crowd": {
+        "peerContacts": true,
+        "stepHz": 30,
+        "releases": [
+          0,
+          6,
+          12,
+          18,
+          24,
+          30,
+          36,
+          42,
+          0,
+          6,
+          12,
+          18,
+          24,
+          30,
+          36,
+          42,
+          0,
+          6,
+          12,
+          18,
+          24,
+          30,
+          36,
+          42,
+          0,
+          6,
+          12,
+          18,
+          24,
+          30,
+          36,
+          42
+        ],
+        "rawOverlapCeilingM": 0.02,
+        "gate": {
+          "closeTick": 43,
+          "actualCloseTick": 43,
+          "openTick": 343
+        },
+        "observations": {
+          "c": {
+            "minCommittedGapM": 0.48443581452717877,
+            "clippedFirstCasts": 2298,
+            "peerGapTargetMisses": 179,
+            "residualTargetMisses": 1944,
+            "gatePenetrationOnCloseM": 0.004787606562012575,
+            "maxGatePenetrationAfterInsertM": 0.01201018999999981,
+            "gateTargetMisses": 1791,
+            "maxFormerGatePenetrationAfterOpenM": 0.25,
+            "probeFractionOnClose": 0.301943779
+          },
+          "wasm": {
+            "minCommittedGapM": 0.4844358476131691,
+            "clippedFirstCasts": 2298,
+            "peerGapTargetMisses": 179,
+            "residualTargetMisses": 1944,
+            "gatePenetrationOnCloseM": 0.0047876112504788015,
+            "maxGatePenetrationAfterInsertM": 0.012010192871093395,
+            "gateTargetMisses": 1791,
+            "maxFormerGatePenetrationAfterOpenM": 0.25,
+            "probeFractionOnClose": 0.3019437789916992
+          }
+        }
+      },
+      "castBudget": 5,
+      "index": {
+        "edits": 8,
+        "rebuilds": 0
+      },
+      "casts": 8701,
+      "contacts": 47645,
+      "limited": 1,
+      "maxCorrection": 0.0309859756,
+      "maxResidual": 0.0155641437,
+      "maxDifference": {
+        "position": 5.000000058430487e-8,
+        "fraction": 4.937286135486829e-10,
+        "distance": 4.941406311909091e-11
+      },
+      "hashes": {
+        "c": "ce9e7225e072939f916ea9e383acb0cb138473a8019c51cf6d34fe8d299ae237",
+        "wasm": "bdc8dcf0ae2507a44d6c7f3224b7db1bea7d922d1d8caeb3a43c97100041065e"
+      },
+      "millisecondsPerTick": {
+        "c": {
+          "index": {
+            "p50": 0,
+            "p95": 0.0000999999975,
+            "max": 0.00579999993
+          },
+          "mover": {
+            "p50": 0.105300002,
+            "p95": 0.483900011,
+            "max": 0.572399974
+          }
+        },
+        "wasm": {
+          "index": {
+            "p50": 0.00040000000035433914,
+            "p95": 0.0015000000003055902,
+            "max": 0.023099999999885767
+          },
+          "mover": {
+            "p50": 0.15990000000010696,
+            "p95": 0.6094000000002779,
+            "max": 4.440900000000056
+          }
+        }
+      },
+      "samples": [
+        [
+          5.0666666,
+          0,
+          9.64999962,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          9.76024723,
+          0,
+          10.1477346,
+          0.0862367153,
+          3,
+          18,
+          0.00572530134,
+          0.00513771176,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "m06-crossing-delayed-gate",
+      "npcs": 32,
+      "boxes": 9,
+      "ticks": 403,
+      "body": {
+        "radius": 0.25,
+        "height": 1.2
+      },
+      "crowd": {
+        "peerContacts": true,
+        "stepHz": 30,
+        "releases": [
+          0,
+          6,
+          12,
+          18,
+          24,
+          30,
+          36,
+          42,
+          0,
+          6,
+          12,
+          18,
+          24,
+          30,
+          36,
+          42,
+          0,
+          6,
+          12,
+          18,
+          24,
+          30,
+          36,
+          42,
+          0,
+          6,
+          12,
+          18,
+          24,
+          30,
+          36,
+          42
+        ],
+        "rawOverlapCeilingM": 0.02,
+        "gate": {
+          "closeTick": 43,
+          "actualCloseTick": 44,
+          "openTick": 343
+        },
+        "observations": {
+          "c": {
+            "minCommittedGapM": 0.49178200368443925,
+            "clippedFirstCasts": 2302,
+            "peerGapTargetMisses": 337,
+            "residualTargetMisses": 1734,
+            "gatePenetrationOnCloseM": 0.050303791822654015,
+            "maxGatePenetrationAfterInsertM": 0.010976409999999603,
+            "gateTargetMisses": 1495,
+            "maxFormerGatePenetrationAfterOpenM": 0.25,
+            "probeFractionOnClose": 1
+          },
+          "wasm": {
+            "minCommittedGapM": 0.49178192682639377,
+            "clippedFirstCasts": 2302,
+            "peerGapTargetMisses": 337,
+            "residualTargetMisses": 1734,
+            "gatePenetrationOnCloseM": 0.05030375509662427,
+            "maxGatePenetrationAfterInsertM": 0.01097640991210902,
+            "gateTargetMisses": 1495,
+            "maxFormerGatePenetrationAfterOpenM": 0.25,
+            "probeFractionOnClose": 1
+          }
+        }
+      },
+      "castBudget": 5,
+      "index": {
+        "edits": 8,
+        "rebuilds": 0
+      },
+      "casts": 8665,
+      "contacts": 46270,
+      "limited": 7,
+      "maxCorrection": 0.0502989702,
+      "maxResidual": 0.0109757781,
+      "maxDifference": {
+        "position": 4.9963379211703796e-8,
+        "fraction": 4.980468815141137e-10,
+        "distance": 4.828491252661937e-11
+      },
+      "hashes": {
+        "c": "e40b37f71c4d6f5f3fa0a93acd42c007ed7753a4d782bac47fce142025e08a9f",
+        "wasm": "4c15ab3cacd8fbfe8c7e392d48a257af350899b55abe1f137bcfa0cf423959e4"
+      },
+      "millisecondsPerTick": {
+        "c": {
+          "index": {
+            "p50": 0,
+            "p95": 0.0000999999975,
+            "max": 0.00350000011
+          },
+          "mover": {
+            "p50": 0.104699999,
+            "p95": 0.438199997,
+            "max": 0.714100003
+          }
+        },
+        "wasm": {
+          "index": {
+            "p50": 0.0003999999998995918,
+            "p95": 0.0014999999993960955,
+            "max": 0.025300000000243017
+          },
+          "mover": {
+            "p50": 0.15229999999974098,
+            "p95": 0.6037000000005719,
+            "max": 0.7582000000002154
+          }
+        }
+      },
+      "samples": [
+        [
+          5.0666666,
+          0,
+          9.64999962,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          9.73073673,
+          0,
+          10.1089745,
+          0.0355664119,
+          3,
+          20,
+          0.00199049246,
+          0.00477930903,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "m01-passing-bay-open",
+      "npcs": 2,
+      "boxes": 7,
+      "ticks": 136,
+      "body": {
+        "radius": 0.3,
+        "height": 1.6
+      },
+      "crowd": {
+        "peerContacts": true,
+        "stepHz": 30,
+        "releases": [
+          0,
+          0
+        ],
+        "rawOverlapCeilingM": 0.006,
+        "bay": {
+          "pocketAvailable": true,
+          "yieldTick": 21,
+          "passTick": 75
+        },
+        "observations": {
+          "c": {
+            "minCommittedGapM": 0.8999996200000006,
+            "clippedFirstCasts": 0,
+            "peerGapTargetMisses": 0,
+            "residualTargetMisses": 0,
+            "yieldZ": 1.05000007,
+            "passX": 1.80000043,
+            "finalX": [
+              4.70000124,
+              1.80000043
+            ],
+            "swapped": true
+          },
+          "wasm": {
+            "minCommittedGapM": 0.8999996185302742,
+            "clippedFirstCasts": 0,
+            "peerGapTargetMisses": 0,
+            "residualTargetMisses": 0,
+            "yieldZ": 1.0500000715255737,
+            "passX": 1.8000004291534424,
+            "finalX": [
+              4.700001239776611,
+              1.8000004291534424
+            ],
+            "swapped": true
+          }
+        }
+      },
+      "castBudget": 5,
+      "index": {
+        "edits": 0,
+        "rebuilds": 0
+      },
+      "casts": 136,
+      "contacts": 252,
+      "limited": 0,
+      "maxCorrection": 0,
+      "maxResidual": 8.94069672e-8,
+      "maxDifference": {
+        "position": 4.855957413951728e-9,
+        "fraction": 0,
+        "distance": 3.691406641825683e-17
+      },
+      "hashes": {
+        "c": "19aef3a604c6fc1fc4fa709ae9bb7e1e26a88cce19bf4aa18952bc2e67a0bffe",
+        "wasm": "4aef01108282000562e772df581999096a6ab724524d1032b50450ca45ae0dc5"
+      },
+      "millisecondsPerTick": {
+        "c": {
+          "index": {
+            "p50": 0.0000999999975,
+            "p95": 0.0000999999975,
+            "max": 0.00039999999
+          },
+          "mover": {
+            "p50": 0.00389999989,
+            "p95": 0.00669999979,
+            "max": 0.0582000017
+          }
+        },
+        "wasm": {
+          "index": {
+            "p50": 0.00029999999969732016,
+            "p95": 0.0005000000001018634,
+            "max": 0.002199999999902502
+          },
+          "mover": {
+            "p50": 0.007300000000213913,
+            "p95": 0.009699999999611464,
+            "max": 0.08030000000053406
+          }
+        }
+      },
+      "samples": [
+        [
+          2.70000005,
+          0,
+          0.0500000007,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4.70000124,
+          0,
+          -3.7252903e-8,
+          1,
+          1,
+          1,
+          0,
+          2.98023224e-8,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "m01-passing-bay-without-pocket",
+      "npcs": 2,
+      "boxes": 3,
+      "ticks": 136,
+      "body": {
+        "radius": 0.3,
+        "height": 1.6
+      },
+      "crowd": {
+        "peerContacts": true,
+        "stepHz": 30,
+        "releases": [
+          0,
+          0
+        ],
+        "rawOverlapCeilingM": 0.006,
+        "bay": {
+          "pocketAvailable": false,
+          "yieldTick": 21,
+          "passTick": 75
+        },
+        "observations": {
+          "c": {
+            "minCommittedGapM": 0.5950000200000001,
+            "clippedFirstCasts": 109,
+            "peerGapTargetMisses": 0,
+            "residualTargetMisses": 0,
+            "yieldZ": 0.155000001,
+            "passX": 3.20767879,
+            "finalX": [
+              2.61267877,
+              3.20767879
+            ],
+            "swapped": false
+          },
+          "wasm": {
+            "minCommittedGapM": 0.5950000286102295,
+            "clippedFirstCasts": 109,
+            "peerGapTargetMisses": 0,
+            "residualTargetMisses": 0,
+            "yieldZ": 0.1550000011920929,
+            "passX": 3.20767879486084,
+            "finalX": [
+              2.6126787662506104,
+              3.20767879486084
+            ],
+            "swapped": false
+          }
+        }
+      },
+      "castBudget": 5,
+      "index": {
+        "edits": 0,
+        "rebuilds": 0
+      },
+      "casts": 193,
+      "contacts": 729,
+      "limited": 0,
+      "maxCorrection": 0.00623330008,
+      "maxResidual": 0.00534263253,
+      "maxDifference": {
+        "position": 4.967041000725203e-9,
+        "fraction": 4.6026993327785704e-10,
+        "distance": 4.984454689271889e-12
+      },
+      "hashes": {
+        "c": "53dfbdc5f6b536225b7ed6ebe78f295b30865ad60550ac2923991ba0670578e6",
+        "wasm": "83049d47a3579af9e0d034dea43650ccc213e2dcc1b2e7fc8f1b563df24738e4"
+      },
+      "millisecondsPerTick": {
+        "c": {
+          "index": {
+            "p50": 0,
+            "p95": 0.0000999999975,
+            "max": 0.00039999999
+          },
+          "mover": {
+            "p50": 0.00829999987,
+            "p95": 0.0164000001,
+            "max": 0.0820999965
+          }
+        },
+        "wasm": {
+          "index": {
+            "p50": 0.00029999999969732016,
+            "p95": 0.0004000000008090865,
+            "max": 0.01040000000011787
+          },
+          "mover": {
+            "p50": 0.013500000000021828,
+            "p95": 0.022100000000136788,
+            "max": 0.14500000000043656
+          }
+        }
+      },
+      "samples": [
+        [
+          2.70000005,
+          0,
+          0.0500000007,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2.61267877,
+          0,
+          -0.154999942,
+          0.0999999046,
+          1,
+          3,
+          0.00499987137,
+          0.00499999523,
+          0
+        ]
+      ]
+    }
+  ]
+}
