@@ -10,6 +10,8 @@ export type MoveResult = {
   position: Vec3
   firstFraction: number
   casts: number
+  castLimitReached: boolean
+  remainingDisplacement: Vec3
   maxResidualOverlap: number
 }
 
@@ -234,15 +236,24 @@ export function createCharacterMover({ radius, height }: Capsule, colliders: rea
       if (casts === 0) firstFraction = fraction
       casts++
       position = separate(addScaled(position, remaining, fraction))
-      if (fraction === 1) break
+      if (fraction === 1) {
+        remaining = zero
+        break
+      }
 
       for (const contact of contactsAt(position)) normals.push(contact.normal)
       const unspent = scaled(remaining, 1 - fraction)
       remaining = clip(unspent, normals)
-      if (fraction === 0 && remaining === unspent) break
+      if (fraction === 0 && remaining === unspent) {
+        remaining = zero
+        break
+      }
     }
     const maxResidualOverlap = contactsAt(position).reduce((max, contact) => Math.max(max, contact.depth), 0)
-    return { position, firstFraction, casts, maxResidualOverlap }
+    const castLimitReached = casts === maxCasts && hasMotion(remaining)
+    // Copy the zero vector so callers cannot mutate the solver's shared constant.
+    const remainingDisplacement: Vec3 = castLimitReached ? remaining : [0, 0, 0]
+    return { position, firstFraction, casts, castLimitReached, remainingDisplacement, maxResidualOverlap }
   }
 
   return { move, setMovingColliders }
