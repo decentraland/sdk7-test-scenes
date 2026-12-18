@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { createCharacterMover } from './index.js'
 import { compareStep, contactAllowance, distance, fixtures, ground } from './fixtures.js'
+import { contactBox, prepareBox } from './geometry.js'
 import type { StaticBox, Vec3 } from './index.js'
 
 const results = fixtures.map(fixture => {
@@ -89,7 +90,61 @@ assert.deepEqual(createCharacterMover(body, [...distant, ground, wall]).move([0,
   mover.move([0, 0, 0], delta), 'Distant indexed boxes must leave a local movement result unchanged')
 stress.push('1024 distant rotated boxes')
 
+// Fixtures adapted from Box3D v0.1.0 test/test_mover.c (Erin Catto, MIT).
+const upstream: string[] = []
+const zero: Vec3 = [0, 0, 0]
+const planeBody = { radius: 0.3, height: 1.6 }
+const depths = [0.5, 1]
+const parallelBoxes = depths.map((depth): StaticBox => ({
+  min: [-5, -5, -3], max: [5, 8, depth - planeBody.radius]
+}))
+for (const [index, box] of parallelBoxes.entries()) {
+  const contact = contactBox(prepareBox(box, planeBody), zero)
+  assert.ok(contact, 'ParallelPlanes must generate both contacts')
+  assert.ok(distance(contact.normal, [0, 0, 1]) < 1e-6)
+  assert.ok(Math.abs(contact.depth - depths[index]) < 1e-6)
+}
+const parallel = createCharacterMover(planeBody, parallelBoxes).move(zero, zero)
+const parallelReversed = createCharacterMover(planeBody, [...parallelBoxes].reverse()).move(zero, zero)
+safe(parallel)
+safe(parallelReversed)
+assert.ok(distance(parallel.position, [0, 0, 1]) < 0.0055, 'ParallelPlanes must satisfy the deeper plane')
+assert.ok(distance(parallel.position, parallelReversed.position) < 1e-6, 'ParallelPlanes must agree in both orders')
+upstream.push('ParallelPlanes')
+
+// Rotate the cube and capsule together by +90° about Z to make the capsule upright.
+const cube: StaticBox = { min: [-0.5, -0.5, -0.5], max: [0.5, 0.5, 0.5] }
+const hullBody = { radius: 0.2, height: 1 }
+const hull = prepareBox(cube, hullBody)
+const hullMover = createCharacterMover(hullBody, [cube])
+const separated: Vec3 = [-5, -0.5, 0]
+assert.equal(contactBox(hull, separated), undefined, 'MoverHullSeparated must produce no contact')
+assert.deepEqual(hullMover.move(separated, zero).position, separated)
+upstream.push('MoverHullSeparated')
+
+const touching: Vec3 = [-0.6, -0.5, 0]
+const contact = contactBox(hull, touching)
+assert.ok(contact, 'MoverHullTouching must produce a contact')
+assert.ok(distance(contact.normal, [-1, 0, 0]) < 1e-6, 'MoverHullTouching must face out of the box')
+assert.ok(Math.abs(contact.depth - 0.1) < 1e-4, 'MoverHullTouching must have 0.1 m penetration')
+const recoveredTouch = hullMover.move(touching, zero)
+safe(recoveredTouch)
+assert.ok(distance(recoveredTouch.position, [-0.7, -0.5, 0]) <= contactAllowance)
+upstream.push('MoverHullTouching')
+
+const innerBody = { radius: 0.1, height: 0.6 }
+const inside: Vec3 = [0, -0.3, 0]
+const innerContact = contactBox(prepareBox(cube, innerBody), inside)
+// The C GJK guard drops this contact. The analytic box contact can recover it.
+assert.ok(innerContact && innerContact.depth > 0, 'MoverHullDeepOverlap must produce a recovery contact')
+assert.ok(Math.abs(Math.hypot(...innerContact.normal) - 1) < 1e-6, 'Recovery needs a unit normal')
+const recoveredInside = createCharacterMover(innerBody, [cube]).move(inside, zero)
+safe(recoveredInside)
+assert.ok(distance(recoveredInside.position, inside) >= 0.6 - contactAllowance,
+  'MoverHullDeepOverlap must recover the capsule from inside the box')
+upstream.push('MoverHullDeepOverlap')
+
 console.log(JSON.stringify({ cases: results.length, commands: results.reduce((sum, item) => sum + item.steps.length, 0),
   maxPositionErrorM: Math.max(...results.flatMap(item => item.steps.map(step => step.positionErrorM))),
   maxFirstCastErrorM: Math.max(...results.flatMap(item => item.steps.map(step => step.firstCastErrorM))),
-  stress, results }, null, 2))
+  stress, upstream, results }, null, 2))
