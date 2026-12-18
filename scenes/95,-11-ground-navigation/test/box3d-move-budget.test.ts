@@ -1,14 +1,8 @@
 import { expect, test } from 'vitest'
-import { createCharacterMover, type StaticSphere, type Vec3 } from '../src/character-mover/index'
+import { createCharacterMover } from '../src/character-mover/index'
+import { longFrameExample } from '../src/character-mover/examples/move-budget'
 
-const body = { radius: 0.3, height: 1.6 }
-const start: Vec3 = [0, 0, 0]
-const command: Vec3 = [5, 0, 0]
-const centers: Vec3[] = [
-  [0.744638, 0.8, -0.536720], [1.290125, 0.8, 0.657871], [2.034763, 0.8, -0.423849],
-  [2.580250, 0.8, 0.770743], [3.324888, 0.8, -0.310978]
-]
-const obstacles: StaticSphere[] = centers.map(center => ({ kind: 'sphere', center, radius: 0.25 }))
+const { body, start, command, obstacles } = longFrameExample
 
 test('distinguishes exhausting the budget from finishing on the fifth sweep', () => {
   const completed = createCharacterMover(body, obstacles.slice(0, 4)).move(start, command)

@@ -50,14 +50,17 @@ export function createNpcContactTick({ radius, height }: Capsule, staticCollider
     }
     const staged = new Map(positions)
     const results: NpcContactStep[] = []
-    let updateProxies = true
+    mover.setMovingColliders(Array.from(positions, proxy), { incremental: true })
+    let slot = 0
     for (const [id, before] of positions) {
-      if (updateProxies) mover.setMovingColliders(Array.from(staged, proxy))
       const attempt = mover.move(before, intents.get(id) ?? zero, { excludeId: id })
       const accepted = attempt.maxResidualOverlap <= contactAllowance
       const position = accepted ? attempt.position : before
-      updateProxies = position.some((value, axis) => value !== before[axis])
-      if (updateProxies) staged.set(id, position)
+      if (position.some((value, axis) => value !== before[axis])) {
+        mover.updateMovingCollider(slot, proxy([id, position]))
+        staged.set(id, position)
+      }
+      slot++
       results.push({ ...attempt, id, position: [...position], accepted, blocked: !accepted || attempt.firstFraction < 1 })
     }
     positions = staged

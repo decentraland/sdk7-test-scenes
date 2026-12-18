@@ -1,7 +1,7 @@
 import { castBox, contactBox, contactSlop, prepareBox, type Capsule, type StaticBox, type Vec3 } from './geometry.js'
 import { castPolytope, contactPolytope, prepareConvex, prepareMesh, type PreparedPolytope, type StaticConvex, type StaticMesh } from './mesh.js'
 import { castRound, contactRound, prepareRound, type StaticCapsule, type StaticSphere } from './round.js'
-import { createSpatialIndex } from './spatial-index.js'
+import { createRefittableSpatialIndex, createSpatialIndex } from './spatial-index.js'
 
 export type { Capsule, StaticBox, Vec3 } from './geometry.js'
 export type { StaticConvex, StaticMesh } from './mesh.js'
@@ -252,11 +252,19 @@ export function createCharacterMover({ radius, height }: Capsule, colliders: rea
   }
 
   const queryStatic = createSpatialIndex(colliders.flatMap(prepareWorldCollider))
-  let queryMoving: typeof queryStatic | undefined
+  let movingIndex: { query: typeof queryStatic; update?: (slot: number, collider: PreparedCollider) => void } | undefined
 
   /** Replaces the moving colliders with their poses for the next move. */
-  function setMovingColliders(colliders: readonly StaticCollider[]) {
-    queryMoving = colliders.length ? createSpatialIndex(colliders.map(prepareCollider)) : undefined
+  function setMovingColliders(colliders: readonly StaticCollider[], { incremental = false } = {}) {
+    const prepared = colliders.map(prepareCollider)
+    movingIndex = incremental ? createRefittableSpatialIndex(prepared)
+      : prepared.length ? { query: createSpatialIndex(prepared) } : undefined
+  }
+
+  /** Replaces one slot in an incremental moving index. Slots follow the last snapshot's input order. */
+  function updateMovingCollider(slot: number, collider: StaticCollider) {
+    if (!movingIndex?.update) throw new RangeError('Set an incremental moving collider snapshot before updating slots')
+    movingIndex.update(slot, prepareCollider(collider))
   }
 
   function castAgainstCollider(prepared: PreparedCollider, start: Vec3,
@@ -302,7 +310,7 @@ export function createCharacterMover({ radius, height }: Capsule, colliders: rea
 
   function query(start: Vec3, end = start) {
     const nearby = queryStatic(start, end)
-    return queryMoving ? nearby.concat(queryMoving(start, end)) : nearby
+    return movingIndex ? nearby.concat(movingIndex.query(start, end)) : nearby
   }
 
   /** Reports positive penetration at a pose, including trigger volumes. */
@@ -423,5 +431,5 @@ export function createCharacterMover({ radius, height }: Capsule, colliders: rea
     return { position, firstFraction, casts, castLimitReached, remainingDisplacement, maxResidualOverlap }
   }
 
-  return { move, cast, setMovingColliders, castMovingCollider, overlap }
+  return { move, cast, setMovingColliders, updateMovingCollider, castMovingCollider, overlap }
 }
