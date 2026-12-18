@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { createCharacterMover } from './index.js'
 import { compareStep, contactAllowance, distance, fixtures, ground } from './fixtures.js'
 import { contactBox, prepareBox } from './geometry.js'
+import { checkRoundFixture, roundFixtures } from './round-fixtures.js'
 import type { StaticBox, Vec3 } from './index.js'
 
 const results = fixtures.map(fixture => {
@@ -90,6 +91,42 @@ assert.deepEqual(createCharacterMover(body, [...distant, ground, wall]).move([0,
   mover.move([0, 0, 0], delta), 'Distant indexed boxes must leave a local movement result unchanged')
 stress.push('1024 distant rotated boxes')
 
+const sphereSweep = createCharacterMover({ radius: 0.2, height: 2.4 }, [
+  { kind: 'sphere', center: [0, 0, 0], radius: 0.5 }
+]).move([-2, -1.2, 0], [4, 0, 0])
+safe(sphereSweep)
+assert.ok(distance(sphereSweep.position, [-0.695, -1.2, 0]) < 1e-6,
+  'A long step must stop at the rounded sphere surface')
+stress.push('capsule sweep against sphere')
+
+const crossCapsule = createCharacterMover(body, [ground,
+  { kind: 'capsule', a: [0, 1, -1], b: [0, 1, 1], radius: 0.2 }
+])
+const faceHit = crossCapsule.move([-10, 0, 0], [20, 0, 0])
+safe(faceHit)
+assert.ok(distance(faceHit.position, [-0.495, 0, 0]) < 1e-6, 'The crossed capsule cores must hit the offset face')
+const edgeHit = crossCapsule.move([-10, 0, 1.3], [20, 0, 0])
+safe(edgeHit)
+const edgeX = Math.sqrt(0.495 ** 2 - 0.3 ** 2)
+assert.ok(Math.abs(edgeHit.firstFraction - (10 - edgeX) / 20) < 1e-6, 'The rounded edge must hit at its analytic distance')
+assert.ok(edgeHit.position[2] > 1.3, 'A glancing capsule hit must slide around the end')
+const tiltedCapsule = createCharacterMover({ radius: 0.2, height: 2.4 }, [
+  { kind: 'capsule', a: [-1, -1, 0], b: [1, 1, 0], radius: 0.3 }
+])
+const tiltHit = tiltedCapsule.move([0.75, -0.45, -1], [0, 0, 2])
+safe(tiltHit)
+assert.ok(distance(tiltHit.position, [0.75, -0.45, -0.495]) < 1e-6, 'A tilted capsule must use the slanted core boundary')
+stress.push('capsule sweep across rounded face and edge')
+
+const sphereOnAxis = createCharacterMover({ radius: 0.2, height: 0.4 }, [
+  { kind: 'capsule', a: [0, 0, 0], b: [2, 2, 0], radius: 0.3 }
+]).move([1, 0.8, 0], [0, 0, 0])
+safe(sphereOnAxis)
+const axialShift = sphereOnAxis.position[0] - 1 + (sphereOnAxis.position[1] - 0.8)
+assert.ok(Math.abs(axialShift) < 1e-6 && Math.abs(distance(sphereOnAxis.position, [1, 0.8, 0]) - 0.495) < 1e-6,
+  'A sphere on a tilted axis must recover in one perpendicular correction')
+stress.push('sphere mover on the core of a tilted capsule')
+
 // Fixtures adapted from Box3D v0.1.0 test/test_mover.c (Erin Catto, MIT).
 const upstream: string[] = []
 const zero: Vec3 = [0, 0, 0]
@@ -143,6 +180,11 @@ safe(recoveredInside)
 assert.ok(distance(recoveredInside.position, inside) >= 0.6 - contactAllowance,
   'MoverHullDeepOverlap must recover the capsule from inside the box')
 upstream.push('MoverHullDeepOverlap')
+
+for (const fixture of roundFixtures) {
+  checkRoundFixture(fixture)
+  upstream.push(fixture.id)
+}
 
 console.log(JSON.stringify({ cases: results.length, commands: results.reduce((sum, item) => sum + item.steps.length, 0),
   maxPositionErrorM: Math.max(...results.flatMap(item => item.steps.map(step => step.positionErrorM))),

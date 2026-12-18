@@ -1,7 +1,10 @@
 import { castBox, contactBox, contactSlop, prepareBox, type Capsule, type StaticBox, type Vec3 } from './geometry.js'
+import { castRound, contactRound, prepareRound, type StaticCapsule, type StaticSphere } from './round.js'
 import { createSpatialIndex } from './spatial-index.js'
 
 export type { Capsule, StaticBox, Vec3 } from './geometry.js'
+export type { StaticCapsule, StaticSphere } from './round.js'
+export type StaticCollider = StaticBox | StaticSphere | StaticCapsule
 
 export type MoveResult = {
   position: Vec3
@@ -99,21 +102,31 @@ function clip(displacement: Vec3, normals: Vec3[]): Vec3 {
  * Builds a static collision world. Positions are the feet of an upright capsule.
  * The caller supplies desired displacement in metres for each step.
  */
-export function createCharacterMover(body: Capsule, boxes: readonly StaticBox[]) {
+export function createCharacterMover(body: Capsule, colliders: readonly StaticCollider[]) {
   if (!Number.isFinite(body.radius) || body.radius <= 0 ||
       !Number.isFinite(body.height) || body.height / 2 < body.radius) {
     throw new RangeError('Capsule height must be at least its diameter, with finite positive dimensions')
   }
   const slop = contactSlop(body.radius)
-  const prepared = boxes.map(box => {
-    if (!finiteVector(box.min) || !finiteVector(box.max) ||
-        box.min.some((value, axis) => value >= box.max[axis]) ||
-        !Number.isFinite(box.yaw ?? 0)) {
-      throw new RangeError('Static boxes need finite bounds with positive extents and a finite yaw')
+  const prepared = colliders.map(collider => {
+    let result
+    if ('kind' in collider) {
+      const a = collider.kind === 'sphere' ? collider.center : collider.a
+      const b = collider.kind === 'sphere' ? collider.center : collider.b
+      if (!finiteVector(a) || !finiteVector(b) || !Number.isFinite(collider.radius) || collider.radius <= 0) {
+        throw new RangeError('Static spheres and capsules need finite positions and a positive finite radius')
+      }
+      result = prepareRound(a, b, collider.radius, body)
+    } else {
+      const { min, max, yaw } = collider
+      if (!finiteVector(min) || !finiteVector(max) || min.some((value, axis) => value >= max[axis]) ||
+          !Number.isFinite(yaw ?? 0)) {
+        throw new RangeError('Static boxes need finite bounds with positive extents and a finite yaw')
+      }
+      result = prepareBox(collider, body)
     }
-    const result = prepareBox(box, body)
     if (!finiteVector(result.boundsMin) || !finiteVector(result.boundsMax)) {
-      throw new RangeError('Static box and capsule bounds exceed the numeric range')
+      throw new RangeError('Static collider and mover bounds exceed the numeric range')
     }
     return result
   })
@@ -121,8 +134,8 @@ export function createCharacterMover(body: Capsule, boxes: readonly StaticBox[])
 
   function contactsAt(position: Vec3): Contact[] {
     const contacts: Contact[] = []
-    for (const box of query(position)) {
-      const contact = contactBox(box, position)
+    for (const collider of query(position)) {
+      const contact = 'kind' in collider ? contactRound(collider, position) : contactBox(collider, position)
       if (contact) contacts.push(contact)
     }
     return contacts
@@ -160,8 +173,8 @@ export function createCharacterMover(body: Capsule, boxes: readonly StaticBox[])
       const target = addScaled(position, remaining, 1)
       let fraction = 1
       let normals: Vec3[] = []
-      for (const box of query(position, target)) {
-        const hit = castBox(box, position, remaining)
+      for (const collider of query(position, target)) {
+        const hit = 'kind' in collider ? castRound(collider, position, remaining) : castBox(collider, position, remaining)
         if (!hit) continue
         if (hit.fraction < fraction - fractionTolerance) normals = []
         if (hit.fraction <= fraction + fractionTolerance) {

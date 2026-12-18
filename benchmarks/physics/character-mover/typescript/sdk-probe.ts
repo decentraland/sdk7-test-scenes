@@ -2,6 +2,7 @@ import { engine, MeshRenderer, Transform } from '@dcl/sdk/ecs'
 import type { Entity } from '@dcl/sdk/ecs'
 import { compareStep, distance, fixtures } from './fixtures.js'
 import { createCharacterMover } from './index.js'
+import { startRoundProbe } from './sdk-round-probe.js'
 import type { StaticBox, Vec3 } from './index.js'
 
 const marker = '[box3d-lean-ts]'
@@ -40,8 +41,10 @@ export function main() {
           entity: markerEntity, transform: { x: observed.x, y: observed.y, z: observed.z } })
         caseIndex++
         if (caseIndex === fixtures.length) {
-          log({ id: 'done', status: 'pass', cases: caseIndex, commands })
           engine.removeSystem(tick)
+          for (const entity of boxes) engine.removeEntity(entity)
+          engine.removeEntity(markerEntity)
+          startRoundProbe(log, roundCases => log({ id: 'done', status: 'pass', cases: caseIndex, commands, roundCases }))
           return
         }
         for (const entity of boxes) engine.removeEntity(entity)

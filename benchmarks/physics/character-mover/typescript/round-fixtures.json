@@ -1,0 +1,18 @@
+{
+  "cases": [
+    { "id": "MoverSphereSeparated", "kind": "sphere", "a": [0, 0, 0], "b": [0, 0, 0], "radius": 0.5,
+      "feet": [-3, 3.8, 0], "moverRadius": 0.2, "moverHeight": 2.4, "depth": 0, "normal": "none" },
+    { "id": "MoverSphereTouching", "kind": "sphere", "a": [0, 0, 0], "b": [0, 0, 0], "radius": 0.5,
+      "feet": [-0.6, -1.2, 0], "moverRadius": 0.2, "moverHeight": 2.4, "depth": 0.1, "normal": "negativeX" },
+    { "id": "MoverSphereDeepOverlap", "kind": "sphere", "a": [0, 0, 0], "b": [0, 0, 0], "radius": 0.5,
+      "feet": [0, -1.2, 0], "moverRadius": 0.2, "moverHeight": 2.4, "depth": 0.7, "normal": "horizontal" },
+    { "id": "MoverCapsuleSeparated", "kind": "capsule", "a": [0, -1, 0], "b": [0, 1, 0], "radius": 0.3,
+      "feet": [-5, -1.2, 0], "moverRadius": 0.2, "moverHeight": 2.4, "depth": 0, "normal": "none" },
+    { "id": "MoverCapsuleTouching", "kind": "capsule", "a": [0, -1, 0], "b": [0, 1, 0], "radius": 0.3,
+      "feet": [-0.4, -1.2, 0], "moverRadius": 0.2, "moverHeight": 2.4, "depth": 0.1, "normal": "negativeX" },
+    { "id": "MoverCapsuleDeepOverlap", "kind": "capsule", "a": [-1, 0, 0], "b": [1, 0, 0], "radius": 0.3,
+      "feet": [0, -1.2, 0], "moverRadius": 0.2, "moverHeight": 2.4, "depth": 0.5, "normal": "alongZ" },
+    { "id": "MoverCapsuleParallelOverlap", "kind": "capsule", "a": [0, -1, 0], "b": [0, 1, 0], "radius": 0.3,
+      "feet": [0, -1.2, 0], "moverRadius": 0.2, "moverHeight": 2.4, "depth": 0.5, "normal": "horizontal" }
+  ]
+}
