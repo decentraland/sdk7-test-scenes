@@ -1,7 +1,9 @@
 import type { Point } from '../../arena'
+import { createCharacterMover } from '../../character-mover/index'
+import { carryPlatformRider } from '../../character-mover/platform-carry'
 import type { TraversalRouter, TraversalScenario, TraversalShape } from '../types'
 import { walkPoints } from '../walk'
-import { advance } from './mantles-support'
+import { advance, traversalBox } from './mantles-support'
 
 const LOW = 0.2
 const HIGH = 3.2
@@ -36,6 +38,11 @@ const treads = Array.from({ length: 15 }, (_, i) =>
 const fixedSurfaces = [lower, upper, topLanding, gallery, ...treads]
 const stairPoints: Point[] = treads.map(({ center: [, y, z] }) => [2.15, y + 0.1, z])
 
+const cabinId = 'cabin deck'
+function cabinDeck(height: number) {
+  return slab(cabinId, SHAFT_X, 7.4, ...SHAFT_Z, height)
+}
+
 function cabinHeight(clock: number) {
   const phase = clock % CYCLE
   if (phase <= OPEN_UNTIL) return LOW
@@ -57,7 +64,7 @@ function shaftSupport(feet: Point, deckHeight: number) {
 }
 
 function stairSupport(feet: Point) {
-  return fixedSurfaces.some(({ center: [x, y, z], size: [w, h, d] }) =>
+  return fixedSurfaces.find(({ center: [x, y, z], size: [w, h, d] }) =>
     Math.abs(feet[0] - x) <= w / 2 + TOLERANCE && Math.abs(feet[2] - z) <= d / 2 + TOLERANCE &&
     Math.abs(feet[1] - (y + h / 2)) <= RISE + TOLERANCE)
 }
@@ -86,6 +93,8 @@ export const elevator: TraversalScenario = {
     const variant = selected
     let clock: number = variant.clock
     let deckHeight = cabinHeight(clock)
+    const mover = createCharacterMover({ radius: RADIUS, height: HEIGHT }, fixedSurfaces.map(traversalBox))
+    let cabin = [traversalBox(cabinDeck(deckHeight))]
     let feet = start
     let phase: 'choose' | 'waiting' | 'boarding' | 'boarded' | 'riding' | 'exiting' | 'stairs' = 'choose'
     let verdict: 'running' | 'pass' | 'fail' = 'running'
@@ -97,10 +106,17 @@ export const elevator: TraversalScenario = {
       let budget = SPEED * dt
       while (points.length && budget > TOLERANCE) {
         const next = advance(feet, points[0], budget)
+        const [x, y, z] = next
+        // The stairs fixture follows a timed trajectory through tread centres.
+        // Probe from above the rise to check the actual tread under that trajectory.
+        const probeOffset = phase === 'stairs' ? RISE + 0.01 : 0.01
+        const tread = phase === 'stairs' ? stairSupport(next) : undefined
+        const support = mover.cast([x, y + probeOffset, z], [0, -2 * probeOffset, 0],
+          tread && { predicate: collider => collider.id === tread.id })
         if (!shaftSupport(feet, deckHeight) || !shaftSupport(next, deckHeight) ||
-            (phase === 'stairs' && !stairSupport(next))) {
+            (phase === 'stairs' && !tread) || support?.kind !== 'hit' || support.normal[1] < Math.SQRT1_2) {
           verdict = 'fail'
-          detail = 'Foot sweep left a stair or entered the shaft without a docked cabin.'
+          detail = 'Box3D could not verify support at ' + next.map(value => value.toFixed(3)).join('/') + '.'
           return false
         }
         budget -= Math.hypot(next[0] - feet[0], next[1] - feet[1], next[2] - feet[2])
@@ -136,7 +152,7 @@ export const elevator: TraversalScenario = {
 
     return {
       frame: () => ({
-        shapes: [...fixedSurfaces, slab('cabin deck', SHAFT_X, 7.4, ...SHAFT_Z, deckHeight)],
+        shapes: [...fixedSurfaces, cabinDeck(deckHeight)],
         bots: [{ id: 'elevator-bot', feet, radius: RADIUS, height: HEIGHT }],
         phase,
         verdict,
@@ -155,7 +171,23 @@ export const elevator: TraversalScenario = {
           }
         }
         clock += dt
-        deckHeight = cabinHeight(clock)
+        const nextDeckHeight = cabinHeight(clock)
+        if (phase === 'boarded' || phase === 'riding') {
+          mover.setMovingColliders(cabin)
+          const carried = carryPlatformRider(mover, { feet, movingColliders: cabin }, cabinId,
+            { center: cabinDeck(nextDeckHeight).center })
+          if (carried.status !== 'carried') {
+            verdict = 'fail'
+            detail = 'Box3D could not carry the rider through the shaft.'
+            return
+          }
+          feet = carried.feet
+          cabin = [traversalBox(cabinDeck(nextDeckHeight))]
+        } else {
+          cabin = [traversalBox(cabinDeck(nextDeckHeight))]
+          mover.setMovingColliders(cabin)
+        }
+        deckHeight = nextDeckHeight
         if (phase === 'waiting') {
           if ('disabledAt' in variant && clock >= variant.disabledAt) {
             useStairs()
@@ -174,7 +206,6 @@ export const elevator: TraversalScenario = {
             events.push('ride')
             phase = 'riding'
           }
-          feet = [cabinCenter[0], deckHeight, cabinCenter[2]]
           if (Math.abs(deckHeight - HIGH) <= TOLERANCE) {
             events.push('exit')
             points = [goal]

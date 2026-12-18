@@ -1,3 +1,4 @@
+import { createCharacterMover, type StaticBox } from '../character-mover/index'
 import type { Point, Route } from '../navmesh/types'
 import type { Rect } from './clearance'
 import { inspectBridgeRoute } from './destructible-bridge'
@@ -5,6 +6,16 @@ import { BRIDGE_BOUNDS, bridgeSurfaces, containsXZ, rectHole, supportedBridgeSte
 
 export const MAX_RANDOM_BRIDGE_HOLES = 16
 export type BridgeDamage = { bounds: Rect; center: Point; hole: Hole }
+
+export function bridgeFloorProbe(colliders: readonly StaticBox[]) {
+  // This readback is compared with an SDK ray. A character-sized probe can
+  // legitimately catch the far edge while the ray falls through the hole.
+  const mover = createCharacterMover({ radius: .001, height: .002 }, colliders)
+  return ([x, y, z]: Point) => {
+    const hit = mover.cast([x, y + .1, z], [0, -.2, 0])
+    return hit?.kind === 'hit' && hit.normal[1] > .999999
+  }
+}
 
 export function createRandomBridge(seed: number) {
   let state = seed >>> 0

@@ -127,6 +127,10 @@ const footprint = [[0, 0], ...Array.from({ length: 12 }, (_, i) => {
   return [radius * Math.cos(angle), radius * Math.sin(angle)]
 })]
 
+function cabinBox({ x0, x1, z0, z1 }: Slab, height: number, id: number): StaticBox & { id: number } {
+  return { id, min: [x0, height - .12, z0], max: [x1, height, z1] }
+}
+
 export async function openLiftRun(backend: Backend, mode: LiftMode, now = () => Date.now()) {
   if (backend === 'detour') await initializeDetour()
   const base = liftSurfaces(mode)
@@ -174,15 +178,31 @@ export async function openLiftRun(backend: Backend, mode: LiftMode, now = () => 
     throw new Error('Expected ' + expected + ' for every rider in ' + mode + '.')
   }
   const planMs = now() - beforePlan
+  const mover = createCharacterMover({ radius, height: 1.6 }, meshSurfaces(base.map(slabSurface)))
 
   function frame(tick: number) {
     const heights = [liftHeightAt(0, tick), liftHeightAt(1, tick)] as const
     const cabins = CABINS.map((slab, i) => ({ ...slab, y0: heights[i], y1: heights[i] }))
     const supportsAtTick = [...base, ...cabins]
-    const actors = riders.map((rider) => riderAt(rider, tick))
+    const actors = riders.map((rider) => {
+      const current = riderAt(rider, tick)
+      if (current.phase !== 'ride A' && current.phase !== 'ride B') return current
+      const index = current.phase === 'ride A' ? 0 : 1
+      const trip = index === 0 ? rider.plan!.first : rider.plan!.second
+      const previousY = liftHeightAt(index, Math.max(trip.board + LIFT_SCHEDULE.doors, tick - 1))
+      const snapshots = CABINS.map((slab, i) => cabinBox(slab, i === index ? previousY : heights[i], i))
+      mover.setMovingColliders(snapshots)
+      const [x, y, z] = current.point
+      const carried = carryPlatformRider(mover, { feet: [x, previousY, z], movingColliders: snapshots },
+        index, { center: [x, y - .06, z] })
+      if (carried.status !== 'carried') throw new Error('Box3D could not carry the rider in ' + current.phase + '.')
+      return { ...current, point: carried.feet }
+    })
+    mover.setMovingColliders(cabins.map((slab, i) => cabinBox(slab, heights[i], i)))
     const present = mode === 'Transfer and queue' ? actors.map(({ point }) => point) : [...actors.map(({ point }) => point), BLOCKER]
     for (const [x, y, z] of present) {
-      if (footprint.some(([dx, dz]) => !supportsAtTick.some((slab) => supports(slab, x + dx, y, z + dz)))) {
+      if (!hasSurfaceSupport(mover, [x, y, z], .28) ||
+          footprint.some(([dx, dz]) => !supportsAtTick.some((slab) => supports(slab, x + dx, y, z + dz)))) {
         throw new Error(mode + ': NPC footprint left support at tick ' + tick + ' at ' +
           [x, y, z].map((coordinate) => coordinate.toFixed(2)).join(', ') + '.')
       }
@@ -214,3 +234,6 @@ export async function openLiftRun(backend: Backend, mode: LiftMode, now = () => 
   const endTick = Math.max(firstTripsFinish, ...riders.map(({ arrival }) => arrival ?? 0))
   return { frame, endTick, riders, decisions, reserved, bakeMs, planMs }
 }
+import { createCharacterMover, type StaticBox } from '../character-mover/index'
+import { carryPlatformRider } from '../character-mover/platform-carry'
+import { hasSurfaceSupport, meshSurfaces } from '../character-mover/surface-support'

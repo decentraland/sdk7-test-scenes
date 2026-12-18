@@ -1,4 +1,5 @@
 import type { Point } from '../navmesh/types'
+import { followRoute, type Blockout } from '../recipes/authoritative-navigation/movement'
 import { rectDistance, type Rect } from './clearance'
 import { slabSurface } from './layout'
 
@@ -16,6 +17,17 @@ export const widthStart = (step: number) => step === 0 ? WIDTH_START : WIDTH_MOV
 
 export function widthLeaf(width: number): Rect {
   return [7, WIDTH_ISLAND[3] + width, 9, WIDTH_BOUNDS[3]]
+}
+
+export function followWidthRoute(points: readonly Point[], from: Point, width: number, radius: number) {
+  const [x0, z0, x1, z1] = WIDTH_BOUNDS
+  const layout: Blockout = {
+    floor: { min: [x0, z0], max: [x1, z1], y: 0 },
+    boxes: [WIDTH_ISLAND, widthLeaf(width)].map(([a, b, c, d]) => ({ min: [a, 0, b], max: [c, .65, d] })),
+    settings: { radius, height: 1.6 }
+  }
+  const follower = followRoute(layout, points.map(([x, , z]) => [x, 0, z]), from)
+  return { advance: (dt: number) => follower.advance(dt, layout.boxes) }
 }
 
 export function widthSurfaces(width?: number) {
@@ -50,7 +62,9 @@ export function checkWidthRoute(points: readonly Point[], width: number, radius:
     }
   }
   const near = (p: Point | undefined, q: Point) => !!p && Math.hypot(p[0] - q[0], p[2] - q[2]) < .001
-  const valid = !!lane && near(points[0], start) && near(points[points.length - 1], WIDTH_GOAL) && clearance + .00001 >= radius
+  const valid = !!lane && near(points[0], start) && near(points[points.length - 1], WIDTH_GOAL) &&
+    clearance + .00001 >= radius &&
+    followWidthRoute(points, start, width, radius).advance((length + 1) / 3).result.status === 'arrived'
   return { valid, lane, clearance, length }
 }
 

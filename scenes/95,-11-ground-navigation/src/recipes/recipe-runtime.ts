@@ -1,4 +1,7 @@
+import { createCharacterMover } from '../character-mover/index'
+import { hasSurfaceSupport, meshSurfaces } from '../character-mover/surface-support'
 import type { Point, Surface } from '../arena'
+import { capsuleHits } from '../traversal/fixtures/mantles-support'
 import type { TraversalScenario, TraversalShape } from '../traversal/types'
 import {
   FLOOR, RADIUS, STANDING, distance, makeNavcatRecipeNavigator, marker, pathLength, playback, slab,
@@ -42,17 +45,20 @@ function raycastRun(variant: string, makeNavigator: RecipeNavigatorFactory): Rec
     const shapes = [...scene.map(({ shape }) => shape), ...rampDisplay, ...(blocked ? [wall] : []),
       marker('lower target', LOWER_TARGET, showUpper ? 'guide' : 'target'),
       marker('balcony target', UPPER_TARGET, showUpper ? 'target' : 'guide')]
+    const support = createCharacterMover({ radius: RADIUS, height: STANDING }, meshSurfaces(geometry))
+    const wallBlocks = !blocked || capsuleHits(RAY_START, LOWER_TARGET, wall, RADIUS, STANDING)
     return playback([{
       phase: blocked ? 'wall rejects shortcut' : showUpper ? 'reject shortcut, route via ramp' : 'same-floor shortcut',
       height: STANDING, points: blocked ? [RAY_START] : showUpper
         ? (climbReached ? upstairs.points : [RAY_START])
         : [RAY_START, LOWER_TARGET], ...(blocked && { holdSeconds: 0.9 })
     }], () => shapes,
-    blocked ? toLower.visited > 0 && !toLower.horizontalClear && !lowerClear && !upperClear && upstairs.status === 'unreachable'
+    blocked ? wallBlocks && toLower.visited > 0 && !toLower.horizontalClear && !lowerClear && !upperClear && upstairs.status === 'unreachable'
       : lowerClear && toUpper.horizontalClear && !upperClear && climbReached,
     blocked ? 'Lower wall stops the navmesh ray. This layout has no alternative route.'
       : 'The horizontal ray reaches both XZ targets. The polygon check accepts only the same-floor shortcut.',
-    { bakes: 1, shortcutQueries: 2, routeQueries: 1, lowerRayPolygons: toLower.visited, upperRayPolygons: toUpper.visited })
+    { bakes: 1, shortcutQueries: 2, routeQueries: 1, lowerRayPolygons: toLower.visited, upperRayPolygons: toUpper.visited },
+    { move: (_from, to) => hasSurfaceSupport(support, to, .4), finish: feet => hasSurfaceSupport(support, feet, .4) })
   } finally {
     navigator.dispose?.()
   }
@@ -91,6 +97,15 @@ function swingClearance(point: Point) {
   const leafDistance = x <= 0 && z >= 0 ? Math.max(0, Math.hypot(x, z) - LEAF_LENGTH)
     : Math.min(distanceToLeaf(point, 0), distanceToLeaf(point, Math.PI / 2))
   return leafDistance - LEAF_HALF_WIDTH - RADIUS
+}
+
+function leafAt(angle: number): TraversalShape {
+  return {
+    id: 'swinging leaf', kind: 'obstacle',
+    center: [HINGE[0] - LEAF_LENGTH / 2 * Math.sin(angle), 1.15, HINGE[2] + LEAF_LENGTH / 2 * Math.cos(angle)],
+    size: [2 * LEAF_HALF_WIDTH, 1.9, LEAF_LENGTH],
+    yawDegrees: -angle * 180 / Math.PI
+  }
 }
 
 function arrivesAt(points: readonly Point[], goal: Point, tolerance = 0.12) {
@@ -175,11 +190,14 @@ function doorRun(variant: string, makeNavigator: RecipeNavigatorFactory): Recipe
       { bakes: 2, routeQueries: 4, pocketReachable: Number(pocketReachable), chosePocket: Number(usesPocket && !collisionControl),
         pocketClearanceMetres: safeMinimum, unsafeClearanceMetres: unsafeMinimum },
       {
-        move(from, to, phase, _height, fraction) {
+        move(from, to, phase, height, fraction) {
           if (phase === swingPhase) {
-            if (collisionControl && distanceToLeaf(to, fraction * Math.PI / 4) <= RADIUS + LEAF_HALF_WIDTH) collisionObserved = true
-            return distance(to, wait) <= 0.12 && (collisionControl || swingClearance(to) > 0)
+            const angle = fraction * Math.PI / (collisionControl ? 4 : 2)
+            const contact = capsuleHits(from, to, leafAt(angle), RADIUS, height)
+            if (collisionControl && contact) collisionObserved = true
+            return distance(to, wait) <= 0.12 && (collisionControl || !contact && swingClearance(to) > 0)
           }
+          if (capsuleHits(from, to, leafAt(phase === crossPhase ? Math.PI / 2 : 0), RADIUS, height)) return false
           const crossing = crossingZ([from, to], 4.2)
           if (crossing !== undefined) {
             crossingObserved = true
@@ -260,6 +278,7 @@ function crouchRun(variant: string, makeNavigator: RecipeNavigatorFactory): Reci
   const onRoof = variant === 'wrong-floor'
   const bottom = slab('roof underside', 4, 7, 2, 3.4, roofBottom).surface
   const roof = slab('roof', 4, 7, 2, 3.4, roofBottom + 0.12)
+  const ceiling = { ...roof.shape, kind: 'obstacle' as const }
   const geometry: Surface[] = [...tunnelFloors.map(({ surface }) => surface), roof.surface,
     { vertices: bottom.vertices, triangles: [0, 2, 1, 0, 3, 2] }]
   const standing = makeNavigator(geometry)
@@ -287,8 +306,7 @@ function crouchRun(variant: string, makeNavigator: RecipeNavigatorFactory): Reci
       const tunnelAllowed = clearance >= CROUCHING && affordable && standingPhasesClear
       const useTunnel = variant === 'crouch'
       const safeMotion = (from: Point, to: Point, height: number) =>
-        supportedTunnelPath([from, to]) && (!crossesCeiling([from, to]) ||
-          Math.max(from[1], to[1]) + height <= roofBottom)
+        !capsuleHits(from, to, ceiling, RADIUS, height) && supportedTunnelPath([from, to])
       // Feed an otherwise favorable path through the follower directly. Its runtime
       // oracle must fail even if the planning check is removed.
       let roofRejectedInMotion = false
@@ -311,7 +329,7 @@ function crouchRun(variant: string, makeNavigator: RecipeNavigatorFactory): Reci
         { phase: 'standing bypass', height: STANDING,
           points: bypass.points.length ? bypass.points : [TUNNEL_START] }
       ]
-      const shapes = [...tunnelFloors.map(({ shape }) => shape), { ...roof.shape, kind: 'obstacle' as const },
+      const shapes = [...tunnelFloors.map(({ shape }) => shape), ceiling,
         marker('crouch marker', TUNNEL_ENTRY, 'guide'), marker('stand marker', TUNNEL_EXIT, 'guide'),
         marker('unsafe stand marker', earlyRise, 'guide'), marker('goal', TUNNEL_END)]
       let stance = STANDING

@@ -8,7 +8,7 @@ import { readDotsNavReplay } from './dotsnav-replay'
 import replay from './dotsnav-width-replay'
 import { openWidthMap, WIDTH_MODES } from './planar-width-navigation'
 import {
-  checkWidthRoute, widthLeaf, widthStart, WIDTH_BOUNDS, WIDTH_GOAL, WIDTH_ISLAND, WIDTH_MOVED, WIDTH_PROFILES,
+  checkWidthRoute, followWidthRoute, widthLeaf, widthStart, WIDTH_BOUNDS, WIDTH_GOAL, WIDTH_ISLAND, WIDTH_MOVED, WIDTH_PROFILES,
   WIDTH_RADII, WIDTH_START, WIDTH_STEPS, type WidthProfile
 } from './planar-width'
 
@@ -32,7 +32,7 @@ export const planarWidthTest: LiveRecipe = {
     let busy = false
     let actorX: number | undefined
     let actors: Entity[] = []
-    let following: { points: Point[]; next: number }[] = []
+    let following: ReturnType<typeof followWidthRoute>[] = []
     let arrival: LiveRecipeResult | undefined
     const visuals: Entity[] = []
     const maps = new Map<WidthProfile, Awaited<ReturnType<typeof openWidthMap>>>()
@@ -130,7 +130,7 @@ export const planarWidthTest: LiveRecipe = {
             ).join('\n')
         }
         if (ok && move) {
-          following = routes.map(({ points }) => ({ points, next: 1 }))
+          following = routes.map(({ points, profile }) => followWidthRoute(points, start, width, WIDTH_RADII[profile]))
           arrival = { ...result, metrics: { step, width, arrived: routes.length }, detail: result.detail + '\nBoth NPCs arrived.' }
         } else {
           report(result)
@@ -153,24 +153,23 @@ export const planarWidthTest: LiveRecipe = {
         }
         return
       }
+      if (!following.length || dt <= 0) return
+      let allArrived = true
       for (const [i, route] of following.entries()) {
         const position = Transform.getMutable(actors[i]).position
-        let remaining = dt * 4
-        while (remaining > 0 && route.next < route.points.length) {
-          const [x, , z] = route.points[route.next]
-          const distance = Math.hypot(x - position.x, z - position.z)
-          if (distance <= remaining) {
-            position.x = x
-            position.z = z
-            route.next++
-          } else {
-            position.x += (x - position.x) * remaining / distance
-            position.z += (z - position.z) * remaining / distance
-          }
-          remaining -= distance
+        const { position: [x, , z], result } = route.advance(dt * 4 / 3)
+        position.x = x
+        position.z = z
+        if (result.status === 'blocked') {
+          following = []
+          arrival = undefined
+          report({ status: 'fail', detail: 'Box3D blocked the revised passage route.' })
+          actions()
+          return
         }
+        allArrived &&= result.status === 'arrived'
       }
-      if (following.length && following.every(({ points, next }) => next === points.length)) {
+      if (allArrived) {
         following = []
         if (arrival) report(arrival)
         arrival = undefined

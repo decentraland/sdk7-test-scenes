@@ -3,7 +3,7 @@ import { BRIDGE_METHODS, geometryHoles, openBridge } from '../src/procedural/des
 import {
   BRIDGE_BOUNDS, BRIDGE_FROM, BRIDGE_GOAL, BRIDGE_PROFILES, BRIDGE_RADIUS, supportedBridgeStep
 } from '../src/procedural/destructible-layout'
-import { createRandomBridge, runtimeBridgeRectangles, safeRandomBridgeRoute } from '../src/procedural/random-bridge'
+import { bridgeFloorProbe, createRandomBridge, runtimeBridgeRectangles, safeRandomBridgeRoute } from '../src/procedural/random-bridge'
 import type { Route } from '../src/navmesh/types'
 
 describe('random bridge damage', () => {
@@ -28,6 +28,19 @@ describe('random bridge damage', () => {
     expect(runtimeBridgeRectangles(state.holes).some(coversCenter)).toBe(false)
     state.repairLast()
     expect(runtimeBridgeRectangles(state.holes).some(coversCenter)).toBe(true)
+  })
+
+  it('matches a vertical SDK ray when a repaired hole is still covered by snapped damage', () => {
+    const state = createRandomBridge(1)
+    for (let i = 0; i < 7; i++) expect(state.breakNext()).toBeDefined()
+    const { center } = state.repairLast()!
+    const rectangles = runtimeBridgeRectangles(geometryHoles(state, 'cells'))
+    const hasFloor = bridgeFloorProbe(rectangles.map(([x0, z0, x1, z1]) => ({
+      min: [x0, -.12, z0], max: [x1, 0, z1]
+    })))
+    const [x0, z0, x1, z1] = rectangles[0]
+    expect(hasFloor(center)).toBe(false)
+    expect(hasFloor([(x0 + x1) / 2, 0, (z0 + z1) / 2])).toBe(true)
   })
 
   it.each([

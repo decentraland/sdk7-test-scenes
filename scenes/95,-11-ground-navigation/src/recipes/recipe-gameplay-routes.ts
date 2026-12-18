@@ -1,7 +1,9 @@
 import type { Point, Surface } from '../arena'
+import { meshSurfaces } from '../character-mover/surface-support'
+import { traversalBox } from '../traversal/fixtures/mantles-support'
 import { FLOOR, distance, marker, pathLength, slab } from './recipe-runtime-support'
 import {
-  hold, joinMotions, nativePath, pointAt, routeMarks, shape, showRun, walk, type GameplayNavigatorFactory
+  hold, joinMotions, nativePath, pointAt, routeMarks, shape, showRun, walkWithBox3D, type GameplayNavigatorFactory
 } from './recipe-gameplay-support'
 
 const pursuitStart: Point = [2, FLOOR, 5.8]
@@ -28,7 +30,9 @@ export function interceptRun(variant: string, makeNavigator: GameplayNavigatorFa
   const balcony = slab('upper gallery', 5.9, 10.1, 3, 5, meeting[1])
   const west = ramp('west ramp', 2.5, 5.9, FLOOR, meeting[1])
   const east = ramp('east ramp', 10.1, 13.5, meeting[1], FLOOR)
-  const nav = makeNavigator([ground.surface, balcony.surface, west.surface, east.surface])
+  const surfaces = [ground.surface, balcony.surface, west.surface, east.surface]
+  const collision = meshSurfaces(surfaces)
+  const nav = makeNavigator(surfaces)
   let near: Point[], patrol: Point[], obsolete: Point[], stationary: Point[]
   try {
     near = nativePath(nav, pursuitStart, [2.25, FLOOR, 4.2], meeting)
@@ -40,12 +44,16 @@ export function interceptRun(variant: string, makeNavigator: GameplayNavigatorFa
   }
   const meetingSeconds = 4
   const pursuerSpeed = 3
-  const predictive = near.length ? walk(near, pursuerSpeed) : hold(pursuitStart, meetingSeconds)
+  const march = (points: readonly Point[]) => walkWithBox3D(points, pursuerSpeed, { radius: .22, height: .8 }, collision)
+  const predictive = near.length ? march(near) : { ...hold(pursuitStart, meetingSeconds), reached: false }
   const patrolMetres = pathLength(patrol)
-  const target = patrolMetres ? walk(patrol, patrolMetres / meetingSeconds) : hold(patrolStart, meetingSeconds)
-  const reactive = obsolete.length && patrol.length
-    ? joinMotions(walk(obsolete, pursuerSpeed), walk(patrol, pursuerSpeed)) : hold(pursuitStart, 0)
-  const direct = stationary.length ? walk(stationary, pursuerSpeed) : hold(pursuitStart, 0)
+  const target = patrolMetres
+    ? walkWithBox3D(patrol, patrolMetres / meetingSeconds, { radius: .2, height: .75 }, collision)
+    : { ...hold(patrolStart, meetingSeconds), reached: false }
+  const obsoleteMotion = obsolete.length ? march(obsolete) : { ...hold(pursuitStart, 0), reached: false }
+  const farRampMotion = patrol.length ? march(patrol) : { ...hold(patrolStart, 0), reached: false }
+  const reactive = joinMotions(obsoleteMotion, farRampMotion)
+  const direct = stationary.length ? march(stationary) : { ...hold(pursuitStart, 0), reached: false }
   const captureRadius = 0.35
   const gapAtMeeting = distance(predictive.at(meetingSeconds), target.at(meetingSeconds))
   const lateGap = distance(reactive.at(4.5), target.at(4.5))
@@ -60,7 +68,8 @@ export function interceptRun(variant: string, makeNavigator: GameplayNavigatorFa
     marker('interception goal', isStill ? stationaryTarget : meeting),
     ...routeMarks('pursuer route', chosen)
   ]
-  const passed = crossedNearRamp && crossedFarRamp && gapAtMeeting < captureRadius && predictive.seconds < 3 &&
+  const passed = predictive.reached && target.reached && obsoleteMotion.reached && farRampMotion.reached && direct.reached &&
+    crossedNearRamp && crossedFarRamp && gapAtMeeting < captureRadius && predictive.seconds < 3 &&
     predictive.at(meetingSeconds)[1] > 2 && lateGap > captureRadius && reactive.seconds > 5 &&
     distance(direct.at(direct.seconds), stationaryTarget) < captureRadius &&
     stationary.every(([, y]) => y < FLOOR + 0.15)
@@ -152,7 +161,11 @@ export function coverRun(variant: string, makeNavigator: GameplayNavigatorFactor
     points, metres: pathLength(points), exposureMetres: watched ? exposureLength(points, hasCover) : 0,
   })).sort((a, b) => a.metres - b.metres)
   const selected = candidates.find(({ exposureMetres }) => exposureMetres < 1e-6)
-  const motion = selected ? walk(selected.points, 2.65) : hold(start, 1)
+  const wall = shape('cover wall', 'obstacle', [(coverWest + coverEast) / 2, FLOOR + coverHeight / 2, coverZ],
+    [coverEast - coverWest, coverHeight, 0.12])
+  const collision = [...meshSurfaces(surfaces.map(({ surface }) => surface)), ...(hasCover ? [traversalBox(wall)] : [])]
+  const motion = selected ? walkWithBox3D(selected.points, 2.65, { radius: .18, height: headOffset }, collision)
+    : { ...hold(start, 1), reached: true }
   // Independent ray-to-wall oracle checks selected and rejected candidates throughout their length.
   const sampled = (points: readonly Point[], covered: boolean) => {
     const length = pathLength(points)
@@ -164,15 +177,14 @@ export function coverRun(variant: string, makeNavigator: GameplayNavigatorFactor
   const exposedShort = sampled(short, true)
   const exposedLong = sampled(long, true)
   const exposedLongUncovered = sampled(long, false)
-  const passed = candidates.length === 2 && pathLength(short) + 1 < pathLength(long) &&
+  const passed = motion.reached && candidates.length === 2 && pathLength(short) + 1 < pathLength(long) &&
     !headVisible(start, false) && !headVisible(goal, false) &&
     exposedShort > 50 && exposedLong === 0 && exposedLongUncovered > 50 &&
     (variant === 'hidden' ? selected?.points === long
       : variant === 'unobserved' ? selected?.points === short : selected === undefined)
   const shapes = [
     ...surfaces.map(({ shape: surface }) => surface),
-    ...(hasCover ? [shape('cover wall', 'obstacle', [(coverWest + coverEast) / 2, FLOOR + coverHeight / 2, coverZ],
-      [coverEast - coverWest, coverHeight, 0.12])] : []),
+    ...(hasCover ? [wall] : []),
     marker('destination', goal), ...routeMarks('chosen path', selected?.points ?? [])
   ]
   return showRun(motion.seconds + 0.7, passed,
@@ -199,7 +211,9 @@ export function conveyorRun(variant: string, makeNavigator: GameplayNavigatorFac
   const hasBypass = variant !== 'no-bypass'
   const speed = 2
   const surfaces = lanes(from[0], to[0], 4, 6.5, hasBypass)
-  const nav = makeNavigator(surfaces.map(({ surface }) => surface))
+  const geometry = surfaces.map(({ surface }) => surface)
+  const collision = meshSurfaces(geometry)
+  const nav = makeNavigator(geometry)
   const candidates = (start: Point, goal: Point, direction: number) => {
     const direct = nativePath(nav, start, [5.5, FLOOR, 4], goal)
     const bypass = hasBypass ? nativePath(nav, start, [5.5, FLOOR, 6.5], goal) : []
@@ -207,7 +221,9 @@ export function conveyorRun(variant: string, makeNavigator: GameplayNavigatorFac
     const beltTime = direct.length && worldSpeed > 0 ? pathLength(direct) / worldSpeed : Infinity
     const bypassTime = bypass.length ? pathLength(bypass) / speed : Infinity
     const choice = Number.isFinite(beltTime) && beltTime <= bypassTime ? 'belt' : Number.isFinite(bypassTime) ? 'bypass' : 'blocked'
-    const motion = choice === 'belt' ? walk(direct, worldSpeed) : choice === 'bypass' ? walk(bypass, speed) : hold(start, 1)
+    const body = { radius: .2, height: .7 }
+    const motion = choice === 'belt' ? walkWithBox3D(direct, worldSpeed, body, collision)
+      : choice === 'bypass' ? walkWithBox3D(bypass, speed, body, collision) : { ...hold(start, 1), reached: true }
     return { choice, motion, direct, bypass }
   }
   let east, west
@@ -219,7 +235,8 @@ export function conveyorRun(variant: string, makeNavigator: GameplayNavigatorFac
   }
   const expected = variant === 'reversed' ? ['bypass', 'belt']
     : variant === 'stopped' ? ['belt', 'belt'] : ['belt', hasBypass ? 'bypass' : 'blocked']
-  const passed = east.choice === expected[0] && west.choice === expected[1] && east.direct.length > 0 && west.direct.length > 0 &&
+  const passed = east.motion.reached && west.motion.reached &&
+    east.choice === expected[0] && west.choice === expected[1] && east.direct.length > 0 && west.direct.length > 0 &&
     (!hasBypass || pathLength(east.bypass) > pathLength(east.direct) + 1.5) &&
     (east.choice === 'blocked' || distance(east.motion.at(east.motion.seconds), to) < 0.2) &&
     (west.choice === 'blocked' || distance(west.motion.at(west.motion.seconds), from) < 0.2)

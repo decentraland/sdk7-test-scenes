@@ -19,12 +19,18 @@ export type TwoFloorLayout = {
   isolated: { start: Point; goal: Point }
 }
 
+type RouteMovement = {
+  position(): Point
+  advance(metres: number): 'moving' | 'arrived' | 'blocked'
+}
+
 export function mountTwoFloorExample(
   openNavigation: OpenNavigation,
   data: PreparedMesh,
   onResult?: (result: TwoFloorResult) => void,
   queries = 0,
   layout?: TwoFloorLayout,
+  driveRoute?: (start: Point, path: readonly Point[]) => RouteMovement,
 ) {
   const entities: Entity[] = []
   let cancelled = false
@@ -91,6 +97,7 @@ export function mountTwoFloorExample(
     const navigator = await openNavigation(data)
     const openMs = Date.now() - opened
     let points: Vector3[]
+    let driver: RouteMovement | undefined
     let queryBatchMs: number
     try {
       if (cancelled) return
@@ -104,14 +111,39 @@ export function mountTwoFloorExample(
       for (let i = 0; i < queries; i++) navigator.route(start, goal)
       queryBatchMs = Date.now() - queryStarted
       points = route.points.map(([x, y, z]) => Vector3.create(x, y + .25, z))
+      driver = driveRoute?.(start, route.points)
     } finally {
       navigator.dispose()
     }
     TextShape.getMutable(label).text = names[data.backend] + ' · Following the upper-floor route'
     let waypoint = 0
+    function arrived(finalY: number) {
+      finish({
+        status: 'pass',
+        detail: 'Reached upper floor. Isolated platform rejected.\nOpen ' + openMs + ' ms' +
+          (queries ? ' · ' + queries + ' queries in ' + queryBatchMs + ' ms' : ''),
+        metrics: { openMs, queryBatchMs, queries, finalY }
+      })
+    }
+
+    function stop() {
+      if (movement) engine.removeSystem(movement)
+      movement = undefined
+    }
+
     movement = (dt: number) => {
       const transform = Transform.getMutable(npc)
       let budget = 3 * Math.min(.1, Math.max(0, dt))
+      if (driver) {
+        const status = driver.advance(budget)
+        const [x, y, z] = driver.position()
+        transform.position = Vector3.create(x, y + .25, z)
+        if (status === 'moving') return
+        stop()
+        if (status === 'arrived' && Math.hypot(x - goal[0], y - goal[1], z - goal[2]) <= .15) arrived(y)
+        else finish({ status: 'fail', detail: 'Movement stopped before the upper-floor goal.' })
+        return
+      }
       while (waypoint < points.length && budget > 0) {
         const target = points[waypoint]
         const distance = Vector3.distance(transform.position, target)
@@ -124,14 +156,8 @@ export function mountTwoFloorExample(
         waypoint++
       }
       if (waypoint === points.length) {
-        engine.removeSystem(movement!)
-        movement = undefined
-        finish({
-          status: 'pass',
-          detail: 'Reached upper floor. Isolated platform rejected.\nOpen ' + openMs + ' ms' +
-            (queries ? ' · ' + queries + ' queries in ' + queryBatchMs + ' ms' : ''),
-          metrics: { openMs, queryBatchMs, queries, finalY: transform.position.y - .25 }
-        })
+        stop()
+        arrived(transform.position.y - .25)
       }
     }
     engine.addSystem(movement)

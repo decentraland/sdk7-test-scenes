@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'vitest'
 import { AGENT_RADII, generateRound, ROUND_SEEDS, type Profile } from '../src/procedural/layout'
 import { openRound, ROUND_MODES, type Mode } from '../src/procedural/navigation'
-import { createRoomGrid, createRouteFollower, distance, type ProceduralRoute } from '../src/procedural/routes'
+import { createRoomGrid, distance, type ProceduralRoute } from '../src/procedural/routes'
+import { followRoundRoute, roundGateBox } from '../src/procedural/round-movement'
 import { bakeRoom } from '../tools/navmesh/bake-procedural-room'
 
 const seeds = ROUND_SEEDS.map((_, seed) => seed)
@@ -15,6 +16,13 @@ function updateUntilReady(nav: Awaited<ReturnType<typeof openRound>>) {
     if (nav.update()) return i
   }
   throw new Error('Gate never settled')
+}
+
+function expectCompleted(round: ReturnType<typeof generateRound>, profile: Profile, from: Parameters<typeof followRoundRoute>[2],
+  route: ProceduralRoute) {
+  const follower = followRoundRoute(round, profile, from, route, false)
+  for (let frame = 0; frame < 1800 && !follower.complete; frame++) follower.step(1 / 60)
+  expect(follower.complete).toBe(true)
 }
 
 function expectWalkingSupport(round: ReturnType<typeof generateRound>, route: ProceduralRoute) {
@@ -55,7 +63,7 @@ describe('Procedural floors', () => {
       expect(nav.plan(offMap, offMap)).toBeUndefined()
       if (!open) throw new Error('No initial route')
       if (nav.physicalGate) expect(nav.physicalGate()).toBe(true)
-      const beforeEdit = createRouteFollower(round.start.point, open)
+      const beforeEdit = followRoundRoute(round, profile, round.start.point, open, false)
       beforeEdit.step(.13)
       expect(beforeEdit.position[1]).toBeLessThan(.35)
       nav.setGate(true)
@@ -69,10 +77,12 @@ describe('Procedural floors', () => {
       expect(reroute?.portals).not.toContain(round.gatePortal)
       if (!reroute) throw new Error('No revised route')
       expectWalkingSupport(round, reroute)
-      const follower = createRouteFollower(beforeEdit.position, reroute)
+      const follower = followRoundRoute(round, profile, beforeEdit.position, reroute, false, roundGateBox(round))
       for (let frame = 0; frame < 1800 && !follower.complete; frame++) follower.step(1 / 60)
       expect(follower.complete).toBe(true)
       expect(distance(follower.position, round.goal.point)).toBeLessThan(.35)
+      const stale = followRoundRoute(round, profile, round.start.point, open, false, roundGateBox(round))
+      expect(() => stale.step(20)).toThrow('Box3D blocked stairs')
       nav.setGate(false)
       updateUntilReady(nav)
       expect(nav.plan()?.portals).toContain(round.gatePortal)
@@ -91,6 +101,7 @@ describe('Procedural floors', () => {
         const path = nav.plan(ladder.from, ladder.to)
         expect(path).toBeDefined()
         expect(path!.portals.includes(ladder.id)).toBe(profile === 'scout')
+        expectCompleted(room, profile, ladder.from.point, path!)
       } finally {
         nav.dispose()
       }
@@ -99,7 +110,9 @@ describe('Procedural floors', () => {
     const drop = dropRound.portals.find(({ kind }) => kind === 'drop')!
     const nav = await openRound(dropRound, 'scout', mode, rooms)
     try {
-      expect(nav.plan(drop.from, drop.to)?.portals).toContain(drop.id)
+      const route = nav.plan(drop.from, drop.to)
+      expect(route?.portals).toContain(drop.id)
+      expectCompleted(dropRound, 'scout', drop.from.point, route!)
       expect(nav.plan(drop.to, drop.from)?.portals).not.toContain(drop.id)
     } finally {
       nav.dispose()
@@ -111,6 +124,7 @@ describe('Procedural floors', () => {
       const route = elevatorNav.plan(lift.from, lift.to)
       expect(route?.portals).toContain(lift.id)
       expect(route?.legs.find((leg) => leg.portalId === lift.id)?.wait).toBeGreaterThan(0)
+      expectCompleted(liftRound, 'scout', lift.from.point, route!)
     } finally {
       elevatorNav.dispose()
     }

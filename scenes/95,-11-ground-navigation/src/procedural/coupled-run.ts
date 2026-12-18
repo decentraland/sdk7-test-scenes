@@ -1,6 +1,8 @@
+import { createCharacterMover } from '../character-mover/index'
+import { hasSurfaceSupport, meshSurfaces } from '../character-mover/surface-support'
 import type { Point, Route } from '../navmesh/types'
 import {
-  COUPLED_ACTORS, COUPLED_FLOORS, COUPLED_STATES, coupledFloor, isCoupledStepSafe, judgeCoupledRoute, openCoupledTopology
+  COUPLED_ACTORS, COUPLED_FLOORS, COUPLED_STATES, coupledFloor, coupledSurfaces, isCoupledStepSafe, judgeCoupledRoute, openCoupledTopology
 } from './coupled-topology'
 
 type Nav = Awaited<ReturnType<typeof openCoupledTopology>>
@@ -12,6 +14,11 @@ const revisedCrossings = ['bypass', 'shifted', 'bypass'] as const
 export function createCoupledRun(nav: Nav, reverse = false) {
   let step = 0
   let world = COUPLED_STATES[0]
+  function supportFor(topology: typeof world) {
+    return COUPLED_FLOORS.map(floor => createCharacterMover({ radius: .3, height: 1.6 },
+      meshSurfaces(coupledSurfaces(floor, topology[floor]))))
+  }
+  let support = supportFor(world)
   let held = false
   let staleRejected = 0
   let first: Job[] = []
@@ -37,7 +44,7 @@ export function createCoupledRun(nav: Nav, reverse = false) {
       const distance = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2])
       const fraction = distance > remaining ? remaining / distance : 1
       const candidate: Point = [p[0] + (q[0] - p[0]) * fraction, p[1] + (q[1] - p[1]) * fraction, p[2] + (q[2] - p[2]) * fraction]
-      if (!isCoupledStepSafe(world, actor.floor, p, candidate)) return false
+      if (!hasSurfaceSupport(support[actor.floor], candidate, .26) || !isCoupledStepSafe(world, actor.floor, p, candidate)) return false
       actor.position = candidate
       remaining -= Math.min(remaining, distance)
       if (fraction === 1) actor.next++
@@ -66,6 +73,7 @@ export function createCoupledRun(nav: Nav, reverse = false) {
     const outcome = completed && nav.finish(completed)
     if (step === 0) {
       world = COUPLED_STATES[1]
+      support = supportFor(world)
       first = nav.request(world)
       // Try the old bridge route with a long movement tick after its removal.
       held = !walkActor(actors[0], .6)
@@ -74,6 +82,7 @@ export function createCoupledRun(nav: Nav, reverse = false) {
       if (outcome !== 'staged') throw new Error('First revision was published with only one floor.')
     } else if (step === 2) {
       world = COUPLED_STATES[2]
+      support = supportFor(world)
       newest = nav.request(world)
     } else if (step === 3) {
       if (outcome !== 'stale') throw new Error('A result from the superseded revision was accepted.')

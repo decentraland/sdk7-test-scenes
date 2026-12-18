@@ -76,14 +76,14 @@ describe('two timed lifts with a one-NPC landing', () => {
           const { first, second } = plan!
           expect(run.frame(first.board - .125).actors[i].phase).toBe('lobby')
           expect(run.frame(first.board).actors[i].phase).toBe('board A')
-          expect(run.frame((first.trip.depart + first.trip.arrive) / 2).actors[i]).toEqual({
-            phase: 'ride A', point: liftCabinPoint(0, 1.5)
-          })
+          const halfwayA = run.frame((first.trip.depart + first.trip.arrive) / 2).actors[i]
+          expect(halfwayA.phase).toBe('ride A')
+          expect(distance(halfwayA.point, liftCabinPoint(0, 1.5))).toBeLessThan(1e-8)
           expect(run.frame(second.board - .125).actors[i].phase).toBe(waitsOnLanding ? 'wait on landing' : 'transfer')
           expect(run.frame(second.board).actors[i]).toEqual({ phase: 'board B', point: LANDING_EXIT })
-          expect(run.frame((second.trip.depart + second.trip.arrive) / 2).actors[i]).toEqual({
-            phase: 'ride B', point: liftCabinPoint(1, 4.5)
-          })
+          const halfwayB = run.frame((second.trip.depart + second.trip.arrive) / 2).actors[i]
+          expect(halfwayB.phase).toBe('ride B')
+          expect(distance(halfwayB.point, liftCabinPoint(1, 4.5))).toBeLessThan(1e-8)
         }
         expect(end.map(({ point }) => point)).toEqual(RIDERS.map(({ goal }) => goal))
       } else {

@@ -1,7 +1,7 @@
 import type { Point } from '../../arena'
 import type { TraversalScenario, TraversalShape } from '../types'
 import { walkPoints } from '../walk'
-import { capsuleHits, coversFootprint, interpolate } from './mantles-support'
+import { capsuleHits, coversFootprint, hasBoxSupport, interpolate } from './mantles-support'
 
 type Probe = { id: number; revision: number; due: number; supported: boolean }
 type Landing = { surface: TraversalShape; feet: Point; time: number }
@@ -144,7 +144,8 @@ export const interruptedJump: TraversalScenario = {
     }
 
     function startReplan(support: TraversalShape, nextGoal: Point) {
-      if (Math.abs(feet[1] - surfaceY(support)) > 1e-6 || !hasFootprint(feet, support) || !hasFootprint(nextGoal, support)) {
+      if (Math.abs(feet[1] - surfaceY(support)) > 1e-6 || !hasFootprint(feet, support) ||
+          !hasFootprint(nextGoal, support) || !hasBoxSupport(support, feet, radius, height)) {
         return fail('Replan did not start and end on the measured support.')
       }
       if (tookOff && (!contact || contact.feet !== feet || airborneClaim)) {

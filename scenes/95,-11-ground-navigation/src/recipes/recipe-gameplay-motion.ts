@@ -1,4 +1,5 @@
 import type { Point } from '../arena'
+import { createCharacterMover, type StaticBox } from '../character-mover/index'
 import { FLOOR, distance, marker, slab } from './recipe-runtime-support'
 import { hold, nativePath, routeMarks, shape, showRun, walk, type GameplayNavigatorFactory } from './recipe-gameplay-support'
 
@@ -9,6 +10,21 @@ const turnRadius = 0.15
 const course: readonly Bounds[] = [[3.77, 5.23, 2.77, 3.23], [4.77, 5.23, 2.77, 3.83], [4.77, 6.23, 3.37, 3.83]]
 const frameStart: Point = [4.75, FLOOR, 3]
 const waypoint: readonly Point[] = [[5, FLOOR, 3], [5, FLOOR, 3.6], [6, FLOOR, 3.6]]
+
+// The physical walls are the complement of the authored corridor union.
+function courseWalls() {
+  const xs = [...new Set(course.flatMap(([low, high]) => [low, high]))].sort((a, b) => a - b)
+  const zs = [...new Set(course.flatMap(([, , low, high]) => [low, high]))].sort((a, b) => a - b)
+  const walls: StaticBox[] = []
+  for (let i = 1; i < xs.length; i++) {
+    for (let j = 1; j < zs.length; j++) {
+      const x = (xs[i - 1] + xs[i]) / 2, z = (zs[j - 1] + zs[j]) / 2
+      if (course.some(([minX, maxX, minZ, maxZ]) => x >= minX && x <= maxX && z >= minZ && z <= maxZ)) continue
+      walls.push({ min: [xs[i - 1], FLOOR, zs[j - 1]], max: [xs[i], FLOOR + 1, zs[j]] })
+    }
+  }
+  return walls
+}
 
 function advance(position: Point, next: number, metres: number) {
   const trace = [position]
@@ -70,10 +86,13 @@ export function longFrameRun(variant: string) {
     shortTrace.push(...step.trace.slice(1))
     short = step
   }
-  const safe = (trace: readonly Point[]) => trace.slice(1).every((point, i) => sweepInsideCourse(trace[i], point))
+  const collision = createCharacterMover({ radius: turnRadius, height: .65 }, courseWalls())
+  const cast = (from: Point, to: Point) => collision.cast(from, [to[0] - from[0], to[1] - from[1], to[2] - from[2]])
+  const safe = (trace: readonly Point[]) => trace.slice(1).every((point, i) =>
+    sweepInsideCourse(trace[i], point) && !cast(trace[i], point))
   const endErrorMetres = distance(short.position, long.position)
   const chord = [frameStart, long.position]
-  const chordBlocked = !safe(chord)
+  const chordBlocked = !sweepInsideCourse(frameStart, long.position) && !!cast(frameStart, long.position)
   const control = variant === 'chord'
   const shown = control ? chord : long.trace
   const trace = walk(shown, 0.48)

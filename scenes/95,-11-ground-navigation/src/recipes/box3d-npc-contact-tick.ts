@@ -1,5 +1,5 @@
 import { createCharacterMover, type Capsule, type ColliderId, type MoveResult,
-  type StaticCapsule, type StaticCollider, type Vec3 } from '../character-mover/index'
+  type StaticCapsule, type WorldCollider, type Vec3 } from '../character-mover/index'
 
 export type NpcContactActor = { id: ColliderId; position: Vec3 }
 
@@ -19,7 +19,7 @@ function compareId(a: ColliderId, b: ColliderId): number {
 }
 
 /** Fixed roster of same-size NPCs. Update numeric IDs first, then string IDs, in ascending order. */
-export function createNpcContactTick({ radius, height }: Capsule, staticColliders: readonly StaticCollider[],
+export function createNpcContactTick({ radius, height }: Capsule, staticColliders: readonly WorldCollider[],
   actors: readonly NpcContactActor[]) {
   const mover = createCharacterMover({ radius, height }, staticColliders)
   const ordered = [...actors].sort((a, b) => compareId(a.id, b.id))

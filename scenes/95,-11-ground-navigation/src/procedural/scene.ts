@@ -1,12 +1,14 @@
 import { Billboard, ColliderLayer, engine, Material, MeshCollider, MeshRenderer, TextShape, Transform, type Entity } from '@dcl/sdk/ecs'
 import { Color4, Quaternion, Vector3 } from '@dcl/sdk/math'
+import { readSdkBoxCollider } from '../character-mover/sdk-box-collider'
 import rooms from '../generated/procedural-rooms'
 import type { Point } from '../navmesh/types'
 import type { LiveRecipe, LiveRecipeResult } from '../recipes/types'
 import { segmentPose, slabPose } from './drawing'
 import { ROUND_SEEDS, generateRound, type Portal, type Profile, type Round } from './layout'
 import { openRound, ROUND_MODES } from './navigation'
-import { createRouteFollower, distance, type ProceduralRoute } from './routes'
+import { followRoundRoute, roundGateBox, roundLiftSize } from './round-movement'
+import { distance, type ProceduralRoute } from './routes'
 
 const ROUND_CLOCK = Date.now
 const EDIT_AFTER_METRES = .45
@@ -25,12 +27,13 @@ export const proceduralRoundTest: LiveRecipe = {
     let edit: 'obstacle' | 'gap' = 'obstacle'
     let generation = 0
     let navigation: Navigation | undefined
-    let travel: ReturnType<typeof createRouteFollower> | undefined
+    let travel: ReturnType<typeof followRoundRoute> | undefined
     let round: Round
     let bot: Entity
     let targetMarker: Entity
     let text: Entity
     let gateSupport: Entity | undefined
+    let gateObstacle: Entity | undefined
     let changed = false
     let startPlatform: Entity | undefined
     let closingAt: number | undefined
@@ -75,7 +78,7 @@ export const proceduralRoundTest: LiveRecipe = {
       revisedPortals = []
       remove(lines)
       remove(geometry)
-      gateSupport = startPlatform = undefined
+      gateSupport = gateObstacle = startPlatform = undefined
       changed = false
       const started = ROUND_CLOCK()
       round = generateRound(seed)
@@ -95,7 +98,7 @@ export const proceduralRoundTest: LiveRecipe = {
       const lift = round.portals.find((portal) => portal.kind === 'lift')
       if (lift) {
         const [x, y, z] = lift.waypoints[1]
-        startPlatform = spawn([x, y - .06, z], [1.75, .12, 1.65], Color4.fromHexString('#f9c25b'))
+        startPlatform = spawn([x, y - roundLiftSize[1] / 2, z], roundLiftSize, Color4.fromHexString('#f9c25b'))
         MeshRenderer.setBox(startPlatform)
       }
       const [x, y, z] = round.start.point
@@ -131,12 +134,12 @@ export const proceduralRoundTest: LiveRecipe = {
         gateSupport = undefined
         return
       }
-      const { x0, x1, z0, z1, y0, y1 } = round.gate
-      const gate = spawn([(x0 + x1) / 2, (y0 + y1) / 2 + .35, (z0 + z1) / 2],
-        [x1 - x0, 2, z1 - z0], Color4.fromHexString('#c65c6f'))
-      MeshRenderer.setBox(gate)
+      const { min: [x0, y0, z0], max: [x1, y1, z1] } = roundGateBox(round)
+      gateObstacle = spawn([(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2],
+        [x1 - x0, y1 - y0, z1 - z0], Color4.fromHexString('#c65c6f'))
+      MeshRenderer.setBox(gateObstacle)
       // This is a navigation obstacle for the NPC. It also blocks the Explorer avatar.
-      MeshCollider.setBox(gate, ColliderLayer.CL_PHYSICS)
+      MeshCollider.setBox(gateObstacle, ColliderLayer.CL_PHYSICS)
     }
 
     function finish(result: LiveRecipeResult) {
@@ -179,7 +182,7 @@ export const proceduralRoundTest: LiveRecipe = {
         throw new Error('Connector permission or approach control failed.')
       }
       initialPortals = route.portals
-      travel = createRouteFollower(origin.point, route)
+      travel = followRoundRoute(round, profile, origin.point, route, false)
       drawRoute(route)
       setText('Following the original route')
     }
@@ -235,14 +238,15 @@ export const proceduralRoundTest: LiveRecipe = {
           revisedPortals = route.portals
           editMs = ROUND_CLOCK() - closingAt
           closingAt = undefined
-          travel = createRouteFollower(start, route)
+          travel = followRoundRoute(round, profile, start, route, edit === 'gap',
+            gateObstacle === undefined ? undefined : readSdkBoxCollider(gateObstacle, [0, 0, 0]))
           drawRoute(route)
           setText('Following the revised route')
         }
         travel.step(Math.min(FRAME_CLAMP, Math.max(0, dt)))
         const [x, y, z] = travel.position
         Transform.getMutable(bot).position = Vector3.create(x, y + .22, z)
-        if (startPlatform && travel.action === 'lift') Transform.getMutable(startPlatform).position.y = y - .06
+        if (startPlatform && travel.action === 'lift') Transform.getMutable(startPlatform).position.y = y - roundLiftSize[1] / 2
         if (!travel.complete) return
         if (distance(travel.position, (activePortal?.to ?? round.goal).point) > .35) throw new Error('NPC missed the target floor.')
         const outcome = activePortal

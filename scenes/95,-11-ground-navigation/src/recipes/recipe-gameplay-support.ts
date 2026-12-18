@@ -1,4 +1,6 @@
 import type { Point, Surface } from '../arena'
+import { createGroundRouteFollower } from '../character-mover/ground-route'
+import type { Capsule, WorldCollider } from '../character-mover/index'
 import type { Navigator } from '../navigation'
 import type { TraversalBot, TraversalShape } from '../traversal/types'
 import { distance, pathLength, type RecipeRun } from './recipe-runtime-support'
@@ -27,6 +29,32 @@ export function pointAt(points: readonly Point[], metres: number): Point {
 
 export function walk(points: readonly Point[], speed: number): Motion {
   return { seconds: pathLength(points) / speed, at: (time) => pointAt(points, time * speed) }
+}
+
+export function walkWithBox3D(points: readonly Point[], speed: number, body: Capsule, colliders: readonly WorldCollider[]) {
+  const seconds = pathLength(points) / speed
+  const ticks = Math.max(1, Math.ceil(seconds * 30))
+  const follower = createGroundRouteFollower(body, colliders)
+  follower.assign(points[0], points)
+  const positions = [follower.position()]
+  let outcome: ReturnType<typeof follower.advance> = 'moving'
+  for (let tick = 0; tick < ticks; tick++) {
+    if (outcome === 'moving') outcome = follower.advance(seconds * speed / ticks + (tick + 1 === ticks ? 1e-6 : 0))
+    positions.push(follower.position())
+  }
+  return {
+    seconds,
+    reached: outcome === 'arrived',
+    at(time: number): Point {
+      if (seconds === 0 || time >= seconds) return positions[ticks]
+      const sample = Math.max(0, time) * ticks / seconds
+      const index = Math.min(ticks - 1, Math.floor(sample))
+      const [x, y, z] = positions[index]
+      const [tx, ty, tz] = positions[index + 1]
+      const fraction = sample - index
+      return [x + (tx - x) * fraction, y + (ty - y) * fraction, z + (tz - z) * fraction]
+    }
+  }
 }
 
 export function hold(point: Point, seconds: number): Motion {

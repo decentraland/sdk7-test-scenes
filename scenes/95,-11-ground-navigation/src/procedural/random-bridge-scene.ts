@@ -1,12 +1,13 @@
 import { ColliderLayer, engine, Material, MeshCollider, MeshRenderer, Transform, type Entity } from '@dcl/sdk/ecs'
 import { Color4, Vector3 } from '@dcl/sdk/math'
+import { readSdkBoxCollider } from '../character-mover/sdk-box-collider'
 import { createProbeWorld, fromAbove } from '../sdk-collision-probes'
 import type { Point } from '../navmesh/types'
 import type { LiveRecipe } from '../recipes/types'
 import { BRIDGE_METHODS, geometryHoles, openBridge } from './destructible-bridge'
 import { BRIDGE_FROM, BRIDGE_GOAL, BRIDGE_PROFILES, BRIDGE_RADIUS, containsXZ, type Hole } from './destructible-layout'
 import { segmentPose } from './drawing'
-import { createRandomBridge, MAX_RANDOM_BRIDGE_HOLES, runtimeBridgeRectangles, safeRandomBridgeRoute, type BridgeDamage } from './random-bridge'
+import { bridgeFloorProbe, createRandomBridge, MAX_RANDOM_BRIDGE_HOLES, runtimeBridgeRectangles, safeRandomBridgeRoute, type BridgeDamage } from './random-bridge'
 
 const deckY = 1.65
 const vec = ([x, y, z]: Point) => Vector3.create(x, y, z)
@@ -95,7 +96,13 @@ export const randomBridgeTest: LiveRecipe = {
       const control = runtimeBridgeRectangles(holes).sort((a, b) => area(b) - area(a))[0]
       const checks: { point: Point; solid: boolean }[] = [{ point: damage.center, solid: expected }]
       if (control) checks.push({ point: [(control[0] + control[2]) / 2, 0, (control[1] + control[3]) / 2], solid: true })
+      const colliders = Array.from(floor.values(), entity => readSdkBoxCollider(entity, [0, deckY, 0]))
+        .filter(collider => collider !== undefined)
+      const hasFloor = bridgeFloorProbe(colliders)
       for (const { point, solid } of checks) {
+        if (hasFloor(point) !== solid) {
+          throw new Error('Box3D support did not match the edited SDK floor at ' + point.join(', '))
+        }
         let matched = false
         for (let attempt = 0; attempt < 10 && !matched; attempt++) {
           const sample = yield* probes.cast(fromAbove(vec(overDeck(point)), .35), Vector3.Down(), .6)

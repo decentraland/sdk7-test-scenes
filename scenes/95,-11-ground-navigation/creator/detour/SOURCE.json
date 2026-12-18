@@ -50,8 +50,8 @@
       "text": true
     },
     "src/navmesh/examples/two-floors.ts": {
-      "bytes": 6513,
-      "sha256": "e71b222d723d64fa52492f546af6fcd5fdab430e5563aec489ffc7f4879f7716",
+      "bytes": 7334,
+      "sha256": "23544338118c4ede769c089c74fb121e435ff25e551decdd213ef21733bbb4cd",
       "text": true
     },
     "src/navmesh/examples/mesh.ts": {

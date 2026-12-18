@@ -1,7 +1,7 @@
 import type { Point } from '../../arena'
 import type { TraversalRouter, TraversalRun, TraversalScenario, TraversalShape } from '../types'
 import { walkPoints } from '../walk'
-import { capsuleHits } from './mantles-support'
+import { capsuleHits, hasBoxSupport } from './mantles-support'
 
 type Stage = 'queued' | 'approach' | 'climb' | 'wait' | 'dismount' | 'retreat' | 'done'
 type Rider = {
@@ -60,16 +60,12 @@ function supported(feet: Point, shape: TraversalShape) {
   const [cx, cy, cz] = shape.center
   const [sx, sy, sz] = shape.size
   return Math.abs(y - (cy + sy / 2)) < 1e-6 &&
-    Math.abs(x - cx) + radius <= sx / 2 && Math.abs(z - cz) + radius <= sz / 2
+    Math.abs(x - cx) + radius <= sx / 2 && Math.abs(z - cz) + radius <= sz / 2 &&
+    hasBoxSupport(shape, feet, radius, height)
 }
 
 function collides(feet: Point, shape: TraversalShape) {
-  const [x, y, z] = feet
-  const [cx, cy, cz] = shape.center
-  const [sx, sy, sz] = shape.size
-  const dx = Math.max(0, Math.abs(x - cx) - sx / 2)
-  const dz = Math.max(0, Math.abs(z - cz) - sz / 2)
-  return y < cy + sy / 2 && y + height > cy - sy / 2 && Math.hypot(dx, dz) < radius
+  return capsuleHits(feet, feet, shape, radius, height)
 }
 
 function overlaps(a: Rider, b: Rider) {

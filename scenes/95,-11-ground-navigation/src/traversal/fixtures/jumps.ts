@@ -1,7 +1,7 @@
 import type { Point } from '../../arena'
 import type { TraversalFrame, TraversalRouter, TraversalRun, TraversalScenario, TraversalShape } from '../types'
 import { walkPoints } from '../walk'
-import { advance, capsuleHits, coversFootprint, interpolate } from './mantles-support'
+import { advance, capsuleHits, coversFootprint, hasBoxSupport, interpolate } from './mantles-support'
 
 const radius = 0.24
 const standingHeight = 1.65
@@ -52,10 +52,8 @@ function hasFootprint(shape: TraversalShape, [x, , z]: Point) {
 }
 
 function overlapsBody(shape: TraversalShape, [x, y, z]: Point, height: number) {
-  const dx = Math.max(0, Math.abs(x - shape.center[0]) - shape.size[0] / 2)
-  const dz = Math.max(0, Math.abs(z - shape.center[2]) - shape.size[2] / 2)
-  return dx * dx + dz * dz < radius * radius &&
-    y < top(shape) && y + height > shape.center[1] - shape.size[1] / 2
+  const feet: Point = [x, y, z]
+  return capsuleHits(feet, feet, shape, radius, height)
 }
 
 function trajectory({ start, speed, acceleration }: Flight, t: number): Point {
@@ -74,7 +72,7 @@ function findLanding(flight: Flight, surfaces: readonly TraversalShape[], until:
     const time = heightCrossing(flight, top(surface))
     if (time <= flight.time + epsilon || time >= earliest) continue
     const point = trajectory(flight, time)
-    if (hasFootprint(surface, point)) {
+    if (hasFootprint(surface, point) && hasBoxSupport(surface, point, radius, standingHeight)) {
       earliest = time
       result = { point: [point[0], top(surface), point[2]], surface }
     }
@@ -294,6 +292,7 @@ function createRunup(variantId: string, route?: TraversalRouter): TraversalRun {
     const displacement = predictedLanding[2] - launchZ
     const speedOracle = tooSlow ? 0.8 : 2.8
     if (Math.abs(displacement - speedOracle) > epsilon || Math.abs(feet[2] - launchZ) > epsilon ||
+        !hasBoxSupport(start, feet, radius, stance) ||
         launchZ + radius >= start.center[2] + start.size[2] / 2) {
       finish(false, 'Measured flight or launch pose differs from the independent 0.8 s velocity oracle.', 'Stopped')
       return

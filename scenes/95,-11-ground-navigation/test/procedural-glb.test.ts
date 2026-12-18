@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { collectGlbSurfaces } from '../creator/navcat/tools/glb-surfaces.mjs'
 import templates from '../src/generated/procedural-glb'
 import { initializeDetour } from '../src/navmesh/detour-runtime'
-import { checkGlbRound } from '../src/procedural/glb-round-navigation'
+import { checkGlbRound, createGlbRouteFollower } from '../src/procedural/glb-round-navigation'
 import { generateGlbRound, GLB_ASSETS, GLB_SEEDS, glbModelPath, glbRoundSurfaces } from '../src/procedural/glb-round-layout'
 
 beforeAll(initializeDetour)
@@ -37,8 +37,14 @@ it.each((['navcat', 'detour'] as const).flatMap((backend) => GLB_SEEDS.map((seed
   '$backend uses the current GLB geometry for every edit in seed $seed', ({ backend, seed }) => {
     const round = generateGlbRound(seed)
     for (const phase of [0, 1, 2] as const) {
-      const { checks } = checkGlbRound(round, phase, backend, templates)
+      const { checks, ground, upper } = checkGlbRound(round, phase, backend, templates)
       expect(checks, 'phase ' + phase).toEqual({ wall: true, ramp: true, deck: true, shelf: true })
+      for (const [label, route] of [['ground', ground], ['upper', upper]] as const) {
+        if (route.status !== 'complete') continue
+        const follower = createGlbRouteFollower(round, phase, templates, route.points)
+        const outcome = follower.advance(50)
+        expect(outcome, label + ' phase ' + phase + ' · ' + follower.position().join(', ')).toBe('arrived')
+      }
     }
   }
 )

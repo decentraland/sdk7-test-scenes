@@ -15,13 +15,15 @@ import {
 import { Color4, Quaternion, Vector3 } from '@dcl/sdk/math'
 import { GATE, GATE_SIZE, OPPOSING_GROUPS, SCENARIOS, SLABS, type Point, type Scenario, type Slab } from './arena'
 import { createCrowdObserver, createNavcatCrowd } from './crowd'
+import { readSdkBoxCollider } from './character-mover/sdk-box-collider'
 import meshes from './generated/meshes'
+import { arenaBody, createArenaRouteFollower, moveArenaCrowd } from './navmesh/examples/arena-mover'
 import { createNavcatNavigatorFromMesh, type Route } from './navigation'
 import referenceRoutes from './reference-routes.json'
 
 const WALK_SPEED = 3
 const ROUTE_LIFT = 0.12
-const BOT_HEIGHT = 0.9
+const BOT_HEIGHT = arenaBody.height
 const ink = Color4.fromHexString('#dcf4ffff')
 const routeColor = Color4.fromHexString('#43e6c6ff')
 const colors = {
@@ -151,16 +153,16 @@ export function mountGroundLab() {
   let doorOpen = true
   let route: Route = { status: 'unreachable', points: [] }
   let visual: Entity[] = []
-  let waypoint = 0
+  const follower = createArenaRouteFollower()
   let active = false
-  let group: ReturnType<typeof createNavcatCrowd> | undefined
+  let group: ReturnType<typeof moveArenaCrowd> | undefined
   let observer: ReturnType<typeof createCrowdObserver> | undefined
   let groupEntities: Entity[] = []
   let seconds = 0
   let steps = 0
 
   function status(message: string) {
-    TextShape.getMutable(board).text = 'Ground Navigation Lab  •  ' + BACKEND_NAMES[BACKENDS[backendIndex]] +
+    TextShape.getMutable(board).text = 'Ground Navigation Lab  •  ' + BACKEND_NAMES[BACKENDS[backendIndex]] + ' + Box3D' +
       '\n' + current.id + '  •  Gate ' +
       (doorOpen ? 'open' : 'closed') + '\n' + message
   }
@@ -195,7 +197,7 @@ export function mountGroundLab() {
     const elapsed = Date.now() - before
     clearRoute()
     visual = drawRoute(route.points)
-    waypoint = 0
+    follower.assign(start, route.points)
     active = route.status === 'complete' && route.points.length > 0
     status(active ? 'Following route' : 'No complete route')
     console.log('[ground-navigation] ' + JSON.stringify({
@@ -222,7 +224,7 @@ export function mountGroundLab() {
     showGate()
     VisibilityComponent.getMutable(bot).visible = false
     VisibilityComponent.getMutable(marker).visible = false
-    group = createNavcatCrowd(meshes.open)
+    group = moveArenaCrowd(createNavcatCrowd(meshes.open))
     observer = createCrowdObserver()
     seconds = 0
     steps = 0
@@ -236,7 +238,7 @@ export function mountGroundLab() {
       Material.setBasicMaterial(entity, { diffuseColor: i < 3 ? routeColor : Color4.fromHexString('#ffd05aff') })
       return entity
     })
-    TextShape.getMutable(board).text = 'Opposing groups  •  navcat live\n6 bots crossing the upper deck'
+    TextShape.getMutable(board).text = 'Opposing groups  •  navcat + Box3D\n6 bots crossing the upper deck'
   }
 
   button(3.4, 'Switch engine', () => {
@@ -300,30 +302,22 @@ export function mountGroundLab() {
         Transform.getMutable(groupEntities[i]).position = worldPoint(point, BOT_HEIGHT / 2)
       })
       const metrics = observer.metrics()
-      TextShape.getMutable(board).text = 'Opposing groups  •  navcat live\n' +
+      TextShape.getMutable(board).text = 'Opposing groups  •  navcat + Box3D\n' +
         metrics.arrived + '/' + metrics.total + ' reached  •  ' + metrics.overlapSteps + ' overlap steps'
       if (steps === OPPOSING_GROUPS.steps) console.log('[ground-navigation] crowd ' + JSON.stringify(metrics))
       return
     }
     if (!active) return
-    const pose = Transform.getMutable(bot)
-    let remaining = dt * WALK_SPEED
-    while (waypoint < route.points.length) {
-      const target = worldPoint(route.points[waypoint], BOT_HEIGHT / 2)
-      const displacement = Vector3.subtract(target, pose.position)
-      const distance = Vector3.length(displacement)
-      if (distance <= remaining || distance < 0.001) {
-        pose.position = target
-        remaining = Math.max(0, remaining - distance)
-        waypoint++
-      } else {
-        pose.position = Vector3.add(pose.position, Vector3.scale(displacement, remaining / distance))
-        return
-      }
-    }
+    follower.setObstacle(readSdkBoxCollider(gate, [0, 0, 0]))
+    const outcome = follower.advance(Math.min(dt, .1) * WALK_SPEED)
+    Transform.getMutable(bot).position = worldPoint(follower.position(), BOT_HEIGHT / 2)
+    if (outcome === 'moving') return
     active = false
-    status('Goal reached')
-    console.log('[ground-navigation] goal reached: ' + current.id)
+    status(outcome === 'arrived' ? 'Goal reached' : 'Box3D blocked the route')
+    console.log('[ground-navigation-movement] ' + JSON.stringify({
+      id: current.id, status: outcome === 'arrived' ? 'pass' : 'fail',
+      backend: BACKENDS[backendIndex], doorOpen, mover: 'box3d', outcome, feet: follower.position()
+    }))
   }
   engine.addSystem(tick)
   return () => {
