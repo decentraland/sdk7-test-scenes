@@ -1,8 +1,10 @@
 import { castBox, contactBox, contactSlop, prepareBox, type Capsule, type StaticBox, type Vec3 } from './geometry.js'
+import { castPolytope, contactPolytope, prepareConvex, prepareMesh, type PreparedPolytope, type StaticConvex, type StaticMesh } from './mesh.js'
 import { castRound, contactRound, prepareRound, type StaticCapsule, type StaticSphere } from './round.js'
 import { createSpatialIndex } from './spatial-index.js'
 
 export type { Capsule, StaticBox, Vec3 } from './geometry.js'
+export type { StaticConvex, StaticMesh } from './mesh.js'
 export type { StaticCapsule, StaticSphere } from './round.js'
 export type ColliderId = string | number
 
@@ -19,6 +21,7 @@ type ColliderOptions = Partial<Omit<ColliderInfo, 'oneWay'>>
 export type StaticCollider = ColliderOptions & (
   (StaticBox & { oneWay?: boolean }) | ((StaticSphere | StaticCapsule) & { oneWay?: never })
 )
+export type WorldCollider = StaticCollider | (ColliderOptions & (StaticConvex | StaticMesh) & { oneWay?: never })
 
 export type ColliderFilter = {
   categoryBits?: number
@@ -46,7 +49,7 @@ export type ColliderCast = MovingColliderHit & { collider: ColliderInfo }
 
 type Contact = { normal: Vec3; depth: number }
 type Plane = { normal: Vec3; offset: number }
-type PreparedCollider = (ReturnType<typeof prepareBox> | ReturnType<typeof prepareRound>) & {
+type PreparedCollider = (ReturnType<typeof prepareBox> | ReturnType<typeof prepareRound> | PreparedPolytope) & {
   info: ColliderInfo
   platformTop?: number
 }
@@ -87,11 +90,13 @@ function solidMatcher(start: Vec3, intent: Vec3, filter?: ColliderFilter) {
 }
 
 function contactAt(collider: PreparedCollider, position: Vec3) {
-  return 'kind' in collider ? contactRound(collider, position) : contactBox(collider, position)
+  if (!('kind' in collider)) return contactBox(collider, position)
+  return collider.kind === 'polytope' ? contactPolytope(collider, position) : contactRound(collider, position)
 }
 
 function castAgainst(collider: PreparedCollider, position: Vec3, delta: Vec3) {
-  return 'kind' in collider ? castRound(collider, position, delta) : castBox(collider, position, delta)
+  if (!('kind' in collider)) return castBox(collider, position, delta)
+  return collider.kind === 'polytope' ? castPolytope(collider, position, delta) : castRound(collider, position, delta)
 }
 
 function addScaled(a: Vec3, b: Vec3, scale: number): Vec3 {
@@ -195,12 +200,22 @@ function clip(displacement: Vec3, normals: Vec3[]): Vec3 {
  * Builds a collider index for an upright capsule. Positions are at the feet.
  * The caller supplies desired displacement and collider poses in metres.
  */
-export function createCharacterMover({ radius, height }: Capsule, colliders: readonly StaticCollider[]) {
+export function createCharacterMover({ radius, height }: Capsule, colliders: readonly WorldCollider[]) {
   if (!Number.isFinite(radius) || radius <= 0 || !Number.isFinite(height) || height / 2 < radius) {
     throw new RangeError('Capsule height must be at least its diameter, with finite positive dimensions')
   }
   const body = { radius, height }
   const slop = contactSlop(radius)
+  function colliderInfo(collider: WorldCollider, oneWay: boolean): ColliderInfo {
+    return Object.freeze({
+      id: collider.id,
+      categoryBits: categoryMask(collider.categoryBits ?? 1),
+      maskBits: categoryMask(collider.maskBits ?? allCategoryBits),
+      trigger: collider.trigger === true,
+      oneWay
+    })
+  }
+
   function prepareCollider(collider: StaticCollider): PreparedCollider {
     let result
     let platformTop: number | undefined
@@ -224,16 +239,19 @@ export function createCharacterMover({ radius, height }: Capsule, colliders: rea
     if (!finiteVector(result.boundsMin) || !finiteVector(result.boundsMax)) {
       throw new RangeError('Static collider and mover bounds exceed the numeric range')
     }
-    const info = Object.freeze({
-      id: collider.id,
-      categoryBits: categoryMask(collider.categoryBits ?? 1),
-      maskBits: categoryMask(collider.maskBits ?? allCategoryBits),
-      trigger: collider.trigger === true,
-      oneWay: platformTop !== undefined
-    })
-    return { ...result, info, platformTop }
+    return { ...result, info: colliderInfo(collider, platformTop !== undefined), platformTop }
   }
-  const queryStatic = createSpatialIndex(colliders.map(prepareCollider))
+  function prepareWorldCollider(collider: WorldCollider): PreparedCollider[] {
+    if ('kind' in collider && (collider.kind === 'mesh' || collider.kind === 'convex')) {
+      if (collider.oneWay) throw new RangeError('Only box top faces can be one-way platforms')
+      const info = colliderInfo(collider, false)
+      if (collider.kind === 'mesh') return prepareMesh(collider, body).map(part => ({ ...part, info }))
+      return [{ ...prepareConvex(collider, body), info }]
+    }
+    return [prepareCollider(collider)]
+  }
+
+  const queryStatic = createSpatialIndex(colliders.flatMap(prepareWorldCollider))
   let queryMoving: typeof queryStatic | undefined
 
   /** Replaces the moving colliders with their poses for the next move. */
@@ -257,19 +275,29 @@ export function createCharacterMover({ radius, height }: Capsule, colliders: rea
    * to advance them to contact. A step that can finish returns undefined.
    * Initial penetration deeper than the contact slop returns a separate result at t=0.
    */
-  function castMovingCollider(start: Vec3, displacement: Vec3, collider: StaticCollider,
+  function castMovingCollider(start: Vec3, displacement: Vec3, collider: WorldCollider,
     colliderDisplacement: Vec3, filter?: ColliderFilter): MovingColliderHit | undefined {
     const relative = addScaled(displacement, colliderDisplacement, -1)
-    const prepared = prepareCollider(collider)
+    const prepared = prepareWorldCollider(collider)
     if (!finiteVector(start) || !finiteVector(displacement) || !finiteVector(colliderDisplacement) ||
         !finiteVector(addScaled(start, displacement, 1)) || !finiteVector(addScaled(start, relative, 1)) ||
-        !finiteVector(addScaled(prepared.boundsMin, colliderDisplacement, 1)) ||
-        !finiteVector(addScaled(prepared.boundsMax, colliderDisplacement, 1))) {
+        prepared.some(shape => !finiteVector(addScaled(shape.boundsMin, colliderDisplacement, 1)) ||
+          !finiteVector(addScaled(shape.boundsMax, colliderDisplacement, 1)))) {
       throw new RangeError('Relative sweep requires finite XYZ poses and displacements')
     }
 
-    if (!solidMatcher(start, relative, filter)(prepared)) return undefined
-    return castAgainstCollider(prepared, start, relative)
+    const blocks = solidMatcher(start, relative, filter)
+    let best: MovingColliderHit | undefined
+    for (const shape of prepared) {
+      if (!blocks(shape)) continue
+      const hit = castAgainstCollider(shape, start, relative)
+      if (hit?.kind === 'initial-overlap') {
+        if (best?.kind !== 'initial-overlap' || hit.depth > best.depth) best = hit
+      } else if (hit && (!best || hit.fraction < best.fraction)) {
+        best = hit
+      }
+    }
+    return best
   }
 
   function query(start: Vec3, end = start) {
