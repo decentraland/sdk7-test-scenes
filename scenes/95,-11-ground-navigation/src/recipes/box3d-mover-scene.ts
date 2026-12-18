@@ -88,7 +88,7 @@ function comparisonRecipe(mode: MoverComparison, label: string): LiveRecipe {
           status: safe && compared ? 'pass' : 'fail',
           detail: mode === 'wall-slide'
             ? `Lab rejected the blocked step at Z = ${frame.lab[2].toFixed(2)} m. Lean slid to Z = ${frame.lean[2].toFixed(2)} m.`
-            : `Door closed mid-run. Lab stopped at ${frame.lab[0].toFixed(2)} m. Lean stopped at ${frame.lean[0].toFixed(2)} m after updating the collider.`,
+            : `Door closed mid-run. Lab stopped at ${frame.lab[0].toFixed(2)} m. Lean stopped at ${frame.lean[0].toFixed(2)} m with the updated collider.`,
           metrics: { labX: frame.lab[0], labZ: frame.lab[2], leanX: frame.lean[0], leanZ: frame.lean[2],
             maxOverlapMm: 1000 * frame.maxOverlap }
         })

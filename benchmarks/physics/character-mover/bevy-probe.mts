@@ -1,5 +1,5 @@
 import { canSweep } from '@lab-movement'
-import fixtures from './fixtures.json'
+import fixtures from '../../../scenes/95,-11-ground-navigation/src/character-mover/examples/box-fixtures.json'
 import { decodeBase64, openMoverWasm } from './mover-wasm.mjs'
 
 declare const BOX3D_BASE64: string

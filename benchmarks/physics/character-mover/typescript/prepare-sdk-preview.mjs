@@ -17,14 +17,12 @@ await mkdir(probe, { recursive: true })
 for (const name of await readdir(sources)) {
   if (name.endsWith('.ts')) await cp(join(sources, name), join(probe, name))
 }
-for (const name of await readdir(kernel)) {
-  if (name.endsWith('.ts')) await cp(join(kernel, name), join(probe, name))
+await cp(kernel, probe, { recursive: true })
+for (const name of ['box-fixtures', 'round-fixtures']) {
+  await writeFile(join(probe, `${name}.ts`), `export * from './examples/${name}.js'\n`)
 }
-for (const name of ['fixtures.json', 'results.windows-x64.json']) {
-  await cp(join(sources, '..', name), join(out, 'src', name))
-}
-await cp(join(sources, 'round-fixtures.json'), join(probe, 'round-fixtures.json'))
-const { cases } = JSON.parse(await readFile(join(sources, 'round-fixtures.json'), 'utf8'))
+await cp(join(sources, '..', 'results.windows-x64.json'), join(out, 'src', 'results.windows-x64.json'))
+const { cases } = JSON.parse(await readFile(join(kernel, 'examples', 'round-fixtures.json'), 'utf8'))
 const models = join(out, 'models')
 await mkdir(models)
 for (const fixture of cases) {

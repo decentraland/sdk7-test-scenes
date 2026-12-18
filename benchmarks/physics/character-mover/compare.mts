@@ -28,7 +28,8 @@ const movement = resolve(labRoot, 'src/recipes/authoritative-navigation/movement
 const { canSweep } = await import(pathToFileURL(movement).href) as {
   canSweep(layout: LabLayout, boxes: Box[], start: Point, end: Point): boolean
 }
-const fixtures: Fixtures = JSON.parse(readFileSync(new URL('./fixtures.json', import.meta.url), 'utf8'))
+const fixtures: Fixtures = JSON.parse(readFileSync(new URL(
+  '../../../scenes/95,-11-ground-navigation/src/character-mover/examples/box-fixtures.json', import.meta.url), 'utf8'))
 const { floor, body, cases } = fixtures
 const ground: Box = { min: [floor.min[0], floor.y - 1, floor.min[1]], max: [floor.max[0], floor.y, floor.max[1]] }
 

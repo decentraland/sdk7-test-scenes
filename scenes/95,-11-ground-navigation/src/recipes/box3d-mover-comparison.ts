@@ -17,7 +17,8 @@ const layout: Blockout = { floor: laneFloor, boxes: [], settings: moverBody }
 export function createMoverComparison(mode: MoverComparison) {
   const delta: Vec3 = mode === 'wall-slide' ? [0.07, 0, 0.07] : [0.07, 0, 0]
   let obstacle = mode === 'wall-slide' ? wall : openDoor
-  let mover = createCharacterMover(moverBody, [obstacle])
+  const mover = createCharacterMover(moverBody, mode === 'wall-slide' ? [wall] : [])
+  if (mode === 'closing-door') mover.setMovingColliders([openDoor])
   let tick = 0
   let lab = start
   let lean = start
@@ -31,7 +32,7 @@ export function createMoverComparison(mode: MoverComparison) {
     if (tick === moverComparisonTicks) return frame()
     if (mode === 'closing-door' && tick === doorClosesAt) {
       obstacle = closedDoor
-      mover = createCharacterMover(moverBody, [obstacle])
+      mover.setMovingColliders([obstacle])
     }
     const target: Vec3 = [lab[0] + delta[0], lab[1], lab[2] + delta[2]]
     if (canSweep(layout, [obstacle], lab, target)) lab = target

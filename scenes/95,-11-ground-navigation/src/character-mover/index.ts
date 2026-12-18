@@ -99,16 +99,16 @@ function clip(displacement: Vec3, normals: Vec3[]): Vec3 {
 }
 
 /**
- * Builds a static collision world. Positions are the feet of an upright capsule.
- * The caller supplies desired displacement in metres for each step.
+ * Builds a collider index for an upright capsule. Positions are at the feet.
+ * The caller supplies desired displacement and collider poses in metres.
  */
-export function createCharacterMover(body: Capsule, colliders: readonly StaticCollider[]) {
-  if (!Number.isFinite(body.radius) || body.radius <= 0 ||
-      !Number.isFinite(body.height) || body.height / 2 < body.radius) {
+export function createCharacterMover({ radius, height }: Capsule, colliders: readonly StaticCollider[]) {
+  if (!Number.isFinite(radius) || radius <= 0 || !Number.isFinite(height) || height / 2 < radius) {
     throw new RangeError('Capsule height must be at least its diameter, with finite positive dimensions')
   }
-  const slop = contactSlop(body.radius)
-  const prepared = colliders.map(collider => {
+  const body = { radius, height }
+  const slop = contactSlop(radius)
+  function prepareCollider(collider: StaticCollider) {
     let result
     if ('kind' in collider) {
       const a = collider.kind === 'sphere' ? collider.center : collider.a
@@ -129,8 +129,19 @@ export function createCharacterMover(body: Capsule, colliders: readonly StaticCo
       throw new RangeError('Static collider and mover bounds exceed the numeric range')
     }
     return result
-  })
-  const query = createSpatialIndex(prepared)
+  }
+  const queryStatic = createSpatialIndex(colliders.map(prepareCollider))
+  let queryMoving: typeof queryStatic | undefined
+
+  /** Replaces the moving colliders with their poses for the next move. */
+  function setMovingColliders(colliders: readonly StaticCollider[]) {
+    queryMoving = colliders.length ? createSpatialIndex(colliders.map(prepareCollider)) : undefined
+  }
+
+  function query(start: Vec3, end = start) {
+    const nearby = queryStatic(start, end)
+    return queryMoving ? nearby.concat(queryMoving(start, end)) : nearby
+  }
 
   function contactsAt(position: Vec3): Contact[] {
     const contacts: Contact[] = []
@@ -196,5 +207,5 @@ export function createCharacterMover(body: Capsule, colliders: readonly StaticCo
     return { position, firstFraction, casts, maxResidualOverlap }
   }
 
-  return { move }
+  return { move, setMovingColliders }
 }

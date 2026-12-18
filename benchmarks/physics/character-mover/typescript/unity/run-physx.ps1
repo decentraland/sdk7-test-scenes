@@ -2,7 +2,7 @@ param([Parameter(Mandatory)][string]$UnityEditor)
 
 $ErrorActionPreference = 'Stop'
 $editor = (Resolve-Path -LiteralPath $UnityEditor).Path
-$fixtureFile = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../round-fixtures.json')).Path
+$fixtureFile = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../../../../scenes/95,-11-ground-navigation/src/character-mover/examples/round-fixtures.json')).Path
 $count = (Get-Content -LiteralPath $fixtureFile -Raw | ConvertFrom-Json).cases.Count
 $project = Join-Path ([System.IO.Path]::GetTempPath()) ('box3d-physx-' + [guid]::NewGuid())
 $assets = Join-Path $project 'Assets/Editor'

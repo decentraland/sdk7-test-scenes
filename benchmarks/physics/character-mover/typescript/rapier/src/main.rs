@@ -25,7 +25,10 @@ struct Fixture {
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let fixtures: Fixtures = serde_json::from_str(include_str!("../../round-fixtures.json"))?;
+    let fixtures: Fixtures = serde_json::from_str(include_str!(concat!(
+        "../../../../../../scenes/95,-11-ground-navigation/",
+        "src/character-mover/examples/round-fixtures.json"
+    )))?;
     let mut failures = 0;
     for case in fixtures.cases {
         let a = Point3::from(case.a);

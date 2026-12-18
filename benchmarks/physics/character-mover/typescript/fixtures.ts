@@ -1,36 +1,18 @@
-import inputs from '../fixtures.json'
 import native from '../results.windows-x64.json'
-import type { Capsule, StaticBox, Vec3 } from './index.js'
+import { boxFixtures, checkBoxFinish, contactAllowance } from './box-fixtures.js'
+import type { Vec3 } from './index.js'
 
-type Fixture = {
-  id: string
-  start: Vec3
-  boxes: StaticBox[]
-  desired: Vec3[]
-  expect: { box3d: [Vec3, Vec3] }
-}
-
-const { body, floor, cases } = inputs as unknown as {
-  body: Capsule
-  floor: { min: [number, number]; max: [number, number]; y: number }
-  cases: Fixture[]
-}
+export { contactAllowance, ground } from './box-fixtures.js'
 const nativeCases = native.results as unknown as {
   id: string
   steps: { desired: Vec3; box3d: { position: Vec3; castFraction: number } }[]
 }[]
 
-export const contactAllowance = 0.006
 // The C solver can allow 5 mm of contact encroachment along each of two axes
 // before clipping a corner. An 8 mm travel tolerance covers their vector length.
 const parityToleranceM = 0.008
 const floatingPointAllowance = 1e-6
-export const ground: StaticBox = {
-  min: [floor.min[0], floor.y - 1, floor.min[1]],
-  max: [floor.max[0], floor.y, floor.max[1]],
-}
-
-export const fixtures = cases.map((fixture, index) => {
+export const fixtures = boxFixtures.map((fixture, index) => {
   const reference = nativeCases[index]
   if (reference?.id !== fixture.id || reference.steps.length !== fixture.desired.length ||
       reference.steps.some((step, stepIndex) => step.desired.some((value, axis) => value !== fixture.desired[stepIndex][axis]))) {
@@ -38,8 +20,6 @@ export const fixtures = cases.map((fixture, index) => {
   }
   return {
     ...fixture,
-    body,
-    boxes: [ground, ...fixture.boxes],
     reference: reference.steps.map(step => step.box3d),
   }
 })
@@ -66,10 +46,7 @@ export function compareStep(fixture: ComparisonFixture, stepIndex: number, step:
       `(limit ${parityToleranceM} m, TS ${step.position.join(', ')}, C ${nativeStep.position.join(', ')})`)
   }
   if (stepIndex === fixture.desired.length - 1) {
-    const [min, max] = fixture.expect.box3d
-    if (step.position.some((value, axis) => value < min[axis] - floatingPointAllowance || value > max[axis] + floatingPointAllowance)) {
-      throw new Error(`${fixture.id}: final position ${step.position.join(', ')} is outside the C fixture window`)
-    }
+    checkBoxFinish(fixture, step.position)
   }
   return { positionErrorM, firstCastErrorM, residualOverlapM: step.maxResidualOverlap }
 }
