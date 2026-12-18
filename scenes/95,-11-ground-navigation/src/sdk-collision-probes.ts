@@ -94,3 +94,13 @@ export function* awaitSurface(world: ProbeWorld, at: Vector3, entity: Entity, pr
   }
   throw new Error('Explorer surface at ' + JSON.stringify(at) + ' did not become ' + (present ? 'solid' : 'clear'))
 }
+
+export function* awaitHorizontalBoxRay(world: ProbeWorld, origin: Vector3, distance: number, target: Entity, expectedX?: number) {
+  for (let i = 0; i < 24; i++) {
+    const { hits } = yield* world.cast(origin, Vector3.Right(), distance)
+    const hit = hits.find(candidate => candidate.entityId === target)
+    if (expectedX === undefined ? !hit : hit?.position && Math.abs(hit.position.x - expectedX) <= 0.02) return
+    yield
+  }
+  throw new Error(`SDK physics ray disagreed with the mover box ${target} at x=${expectedX}`)
+}

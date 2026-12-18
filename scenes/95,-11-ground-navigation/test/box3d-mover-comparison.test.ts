@@ -1,11 +1,12 @@
 import { expect, test } from 'vitest'
 import { createCharacterMover } from '../src/character-mover/index'
 import { createMoverExample, moverExamples } from '../src/character-mover/examples/run'
-import { createMoverComparison, doorClosesAt, moverComparisonTicks } from '../src/recipes/box3d-mover-comparison'
+import { authoredObstacle, createMoverComparison, doorClosesAt, moverComparisonTicks } from '../src/recipes/box3d-mover-comparison'
 
 test('the same diagonal input stops Lab and slides the lean mover along the wall', () => {
   const run = createMoverComparison('wall-slide')
-  for (let tick = 0; tick < moverComparisonTicks; tick++) run.advance()
+  const wall = authoredObstacle('wall-slide', 0)
+  for (let tick = 0; tick < moverComparisonTicks; tick++) run.advance({ lab: wall, lean: wall })
   const { lab, lean, maxOverlap } = run.frame()
   expect(lab[0]).toBeCloseTo(1.68)
   expect(lab[2]).toBeCloseTo(1.68)
@@ -16,17 +17,38 @@ test('the same diagonal input stops Lab and slides the lean mover along the wall
 
 test('updating the door pose blocks the same step as the updated Lab sweep', () => {
   const run = createMoverComparison('closing-door')
-  for (let tick = 0; tick < doorClosesAt; tick++) run.advance()
+  const openDoor = authoredObstacle('closing-door', 0)
+  const closedDoor = authoredObstacle('closing-door', doorClosesAt)
+  for (let tick = 0; tick < doorClosesAt; tick++) run.advance({ lab: openDoor, lean: openDoor })
   const open = run.frame()
   expect(open.lab).toEqual(open.lean)
-  expect(open.obstacle.min[2]).toBeGreaterThan(0)
-  const closed = run.advance()
-  expect(closed.obstacle.min[2]).toBeLessThan(0)
-  for (let tick = closed.tick; tick < moverComparisonTicks; tick++) run.advance()
+  expect(open.obstacle?.min[2]).toBeGreaterThan(0)
+  const closed = run.advance({ lab: closedDoor, lean: closedDoor })
+  expect(closed.obstacle?.min[2]).toBeLessThan(0)
+  for (let tick = closed.tick; tick < moverComparisonTicks; tick++) run.advance({ lab: closedDoor, lean: closedDoor })
   const { lab, lean, maxOverlap } = run.frame()
   expect(lab[0]).toBeCloseTo(2.17)
   expect(lean[0]).toBeCloseTo(2.205, 4)
   expect(maxOverlap).toBeLessThanOrEqual(0.006)
+})
+
+test('the door comparison uses the supplied snapshots rather than its authored timeline', () => {
+  const open = { min: [0.9, 0, 0.75], max: [1.1, 1.8, 1.95] } as const
+  const closed = { min: [0.9, 0, -0.6], max: [1.1, 1.8, 0.6] } as const
+  const reopened = createMoverComparison('closing-door')
+  const removed = createMoverComparison('closing-door')
+  for (let tick = 0; tick < 16; tick++) {
+    reopened.advance({ lab: closed, lean: closed })
+    removed.advance({ lab: closed, lean: closed })
+  }
+  expect(reopened.frame().lean[0]).toBeCloseTo(0.605, 4)
+  expect(reopened.frame().lab[0]).toBeCloseTo(0.56, 4)
+  for (let tick = 16; tick < moverComparisonTicks; tick++) {
+    reopened.advance({ lab: open, lean: open })
+    removed.advance({ lab: open, lean: undefined })
+  }
+  expect(reopened.frame().lean[0]).toBeCloseTo(3.685, 4)
+  expect(removed.frame().lean).toEqual(reopened.frame().lean)
 })
 
 test('the same mover uses new obstacle poses and retains its static collision world', () => {

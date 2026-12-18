@@ -14,11 +14,16 @@ const openDoor: StaticBox = { min: [2.5, 0, 0.75], max: [2.7, 1.8, 1.95] }
 const closedDoor: StaticBox = { min: [2.5, 0, -0.6], max: [2.7, 1.8, 0.6] }
 const layout: Blockout = { floor: laneFloor, boxes: [], settings: moverBody }
 
+export function authoredObstacle(mode: MoverComparison, tick: number) {
+  return mode === 'wall-slide' ? wall : tick < doorClosesAt ? openDoor : closedDoor
+}
+
+type ObstacleSnapshots = { lab: StaticBox | undefined; lean: StaticBox | undefined }
+
 export function createMoverComparison(mode: MoverComparison) {
   const delta: Vec3 = mode === 'wall-slide' ? [0.07, 0, 0.07] : [0.07, 0, 0]
-  let obstacle = mode === 'wall-slide' ? wall : openDoor
-  const mover = createCharacterMover(moverBody, mode === 'wall-slide' ? [wall] : [])
-  if (mode === 'closing-door') mover.setMovingColliders([openDoor])
+  const mover = createCharacterMover(moverBody, [])
+  let obstacle: StaticBox | undefined = authoredObstacle(mode, 0)
   let tick = 0
   let lab = start
   let lean = start
@@ -28,14 +33,12 @@ export function createMoverComparison(mode: MoverComparison) {
     return { tick, obstacle, lab, lean, maxOverlap, done: tick === moverComparisonTicks }
   }
 
-  function advance() {
+  function advance({ lab: labObstacle, lean: leanObstacle }: ObstacleSnapshots) {
     if (tick === moverComparisonTicks) return frame()
-    if (mode === 'closing-door' && tick === doorClosesAt) {
-      obstacle = closedDoor
-      mover.setMovingColliders([obstacle])
-    }
+    obstacle = leanObstacle
+    mover.setMovingColliders(leanObstacle ? [leanObstacle] : [])
     const target: Vec3 = [lab[0] + delta[0], lab[1], lab[2] + delta[2]]
-    if (canSweep(layout, [obstacle], lab, target)) lab = target
+    if (canSweep(layout, labObstacle ? [labObstacle] : [], lab, target)) lab = target
     const moved = mover.move(lean, delta)
     lean = moved.position
     maxOverlap = Math.max(maxOverlap, moved.maxResidualOverlap)
