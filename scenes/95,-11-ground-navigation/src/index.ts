@@ -19,6 +19,7 @@ import { gameplayRecipeScenarios } from './recipes/recipe-gameplay'
 import { recipeRuntimeScenarios } from './recipes/recipe-runtime'
 import { remoteLandingTest } from './recipes/remote-landing'
 import { helperDeliveryTest } from './recipes/delivery/scene'
+import { box3dMoverRecipes } from './recipes/box3d-mover-scene'
 import { mountTraversalPlayground } from './traversal/playground'
 import { TRAVERSAL_SCENARIOS } from './traversal/registry'
 
@@ -31,7 +32,7 @@ export function mountNavigationLab(playbackRate = 1) {
     { id: 'gameplay', label: 'Gameplay', simulations: [...recipeRuntimeScenarios, ...gameplayRecipeScenarios] },
     { id: 'navigation-apis', label: 'Navigation APIs', simulations: engineRecipeScenarios },
     { id: 'runtime-operations', label: 'Runtime operations', simulations: creatorOpsRecipes }
-  ], playbackRate, [proceduralRoundTest, glbRoundTest, remoteLandingTest, helperDeliveryTest, ...twoFloorTests, nativeReferenceTest, planarWidthTest, coupledTopologyTest, liftTransferTest, destructibleBridgeTest, randomBridgeTest])
+  ], playbackRate, [...box3dMoverRecipes, proceduralRoundTest, glbRoundTest, remoteLandingTest, helperDeliveryTest, ...twoFloorTests, nativeReferenceTest, planarWidthTest, coupledTopologyTest, liftTransferTest, destructibleBridgeTest, randomBridgeTest])
 }
 
 export function main() {

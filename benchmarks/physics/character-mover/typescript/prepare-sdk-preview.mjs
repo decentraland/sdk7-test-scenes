@@ -8,6 +8,7 @@ if (!labInput || !outInput || extra.length) {
   throw new Error('Usage: pnpm exec node prepare-sdk-preview.mjs <Ground Navigation Lab> <new preview directory>')
 }
 const sources = dirname(fileURLToPath(import.meta.url))
+const kernel = resolve(sources, '../../../../scenes/95,-11-ground-navigation/src/character-mover')
 const lab = resolve(labInput)
 const out = resolve(outInput)
 const probe = join(out, 'src', 'mover')
@@ -15,6 +16,9 @@ await mkdir(out)
 await mkdir(probe, { recursive: true })
 for (const name of await readdir(sources)) {
   if (name.endsWith('.ts')) await cp(join(sources, name), join(probe, name))
+}
+for (const name of await readdir(kernel)) {
+  if (name.endsWith('.ts')) await cp(join(kernel, name), join(probe, name))
 }
 for (const name of ['fixtures.json', 'results.windows-x64.json']) {
   await cp(join(sources, '..', name), join(out, 'src', name))

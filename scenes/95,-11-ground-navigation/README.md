@@ -23,6 +23,8 @@ This cookbook helps you choose and implement ground navigation for NPCs in an SD
 
 In **Traversal tests → Creator recipes**, pick a group and the named example. A simulation offers **Run**, variants and **Reset**. Live panels provide their own controls. A pass can mean the NPC arrived, or that it correctly refused unsafe movement. [Menu walkthrough and how to read each result](docs/recipes.md#use-the-scene-to-make-a-choice)
 
+In **Traversal tests**, open **Box3D mover · wall slide** or **Box3D mover · closing door**. The orange Lab NPC and cyan lean NPC receive the same step commands in matching lanes. At the wall, Lab rejects a blocked step and lean continues along the wall. When the door closes, the example rebuilds lean from the new door position and both NPCs stop before it. Select **Restart** to repeat either run. [Mover source](src/character-mover/)
+
 If the closest recipe leaves a gap, start with the part that fails. You can keep the current navigator and add a movement rule, reuse a tile-update pattern from another engine, or compare a different search or geometry model on the same test. [Extend a recipe or compare another approach](docs/recipes.md#extend-or-replace-one-navigation-layer) · [Research candidates and port status](docs/future-work.md#what-runs-today-and-what-to-port)
 
 ## Choose an engine
