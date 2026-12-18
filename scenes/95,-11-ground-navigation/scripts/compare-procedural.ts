@@ -4,12 +4,14 @@ import { initializeDetour } from '../src/navmesh/detour-runtime'
 import { AGENT_RADII, generateRound, ROUND_SEEDS, type Profile } from '../src/procedural/layout'
 import { openRound, ROUND_MODES, type Mode, type PreparedRooms } from '../src/procedural/navigation'
 import type { PassageEdit } from '../src/procedural/retained-tiles'
-import { createRouteFollower, distance } from '../src/procedural/routes'
+import { followRoundRoute, roundGateBox } from '../src/procedural/round-movement'
+import { distance } from '../src/procedural/routes'
 import { bakeRoom } from '../tools/navmesh/bake-procedural-room'
 import versions from '../package.json'
 
 const now = () => performance.now()
-const trials = 5
+const verifyOnly = process.argv.includes('--verify-only')
+const trials = verifyOnly ? 1 : 5
 const repeatedQueries = 24
 
 function percentile(values: number[], fraction: number) {
@@ -36,8 +38,8 @@ async function measure(seed: number, profile: Profile, mode: Mode, event: Passag
       if (!next) throw new Error('Repeated query returned no route.')
       return now() - start
     })
-    const bot = createRouteFollower(round.start.point, initial)
-    bot.step(.13)
+    const bot = followRoundRoute(round, profile, round.start.point, initial, false)
+    bot.step(.45 / 3.5)
     const edit = now()
     nav.setGate(true, event)
     if (nav.plan()) throw new Error('Route accepted before revision commit.')
@@ -55,7 +57,8 @@ async function measure(seed: number, profile: Profile, mode: Mode, event: Passag
     const replanMs = now() - edit
     if (!revised || revised.revision <= initial.revision || revised.portals.includes(round.gatePortal) ||
         nav.physicalGate?.() === true) throw new Error('Gate change produced no valid revised route.')
-    const finish = createRouteFollower(bot.position, revised)
+    const finish = followRoundRoute(round, profile, bot.position, revised, event === 'gap',
+      event === 'obstacle' ? roundGateBox(round) : undefined)
     for (let step = 0; step < 1800 && !finish.complete; step++) finish.step(1 / 60)
     if (!finish.complete || distance(finish.position, round.goal.point) >= .35) throw new Error('NPC missed the target.')
     return {
@@ -92,7 +95,7 @@ for (let seed = 0; seed < ROUND_SEEDS.length; seed++) {
     for (const { id, event } of variants) {
       const samples = []
       try {
-        await measure(seed, profile, id, event)
+        if (!verifyOnly) await measure(seed, profile, id, event)
         for (let i = 0; i < trials; i++) samples.push(await measure(seed, profile, id, event))
       } catch (error) {
         throw new Error('Procedural comparison failed: seed ' + seed + ' · ' + profile + ' · ' + id + ' · ' + event + '\n' + String(error))
@@ -113,9 +116,10 @@ const report = {
   recordedUtc: new Date().toISOString(), runtime: process.version, host: [platform(), release(), arch(), cpus()[0]?.model],
   sdk: versions.devDependencies['@dcl/sdk'], packages: versions.dependencies,
   clock: 'performance.now()', trials, repeatedQueries, detourStartupMs, prepare,
-  semantics: 'Headless Node. Local search + shared portal graph and follower. Queued updates run immediately, so this is work time without Explorer frame or queue scheduling.',
+  semantics: 'Headless Node. Local search, shared portal graph and Box3D movement checks. Queued updates run immediately, so this is work time without Explorer frame or queue scheduling.',
   rows
 }
 await mkdir('.comparison', { recursive: true })
-await writeFile('.comparison/procedural-rounds.json', JSON.stringify(report, null, 2) + '\n')
+await writeFile(verifyOnly ? '.comparison/procedural-rounds-verification.json' : '.comparison/procedural-rounds.json',
+  JSON.stringify(report, null, 2) + '\n')
 console.log(rows.length + ' seed/profile/backend/event combinations reached the upper floor after closing the passage.')

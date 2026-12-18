@@ -26,7 +26,7 @@ These results support selecting a ground-navigation recipe for a specific worklo
 | Delivery and lifts | Verify movement against current corridor and door geometry. Carry riders between reserved landings and check support under the ramp alternative. |
 | Creator movement | Check both turns of a long frame, reject the blocked chord, apply the current revision after resume, follow named patrol markers, and move NPCs through intercept, concealment and conveyor routes. |
 
-`pnpm test` exercises the scene's movement functions, and `pnpm compare:traversal` runs each traversal variant with both planners. `pnpm compare:catalog --full-evidence --verify-only` also covers planner and scheduler cases, including path queries, tile builds and capacity decisions. Remote landing pads use native avatar raycasts. The long robot's turn uses its rectangular footprint.
+`pnpm test` exercises the scene's movement functions. `pnpm compare:traversal` runs each traversal variant with both planners. `pnpm compare:procedural --verify-only` runs all 104 seed, profile, method and passage edit combinations through the scene's Box3D movement checks. `pnpm compare:catalog --full-evidence --verify-only` also covers planner and scheduler cases, including path queries, tile builds and capacity decisions. Remote landing pads use native avatar raycasts. The long robot's turn uses its rectangular footprint.
 
 ## Reproduce or resume a port
 
