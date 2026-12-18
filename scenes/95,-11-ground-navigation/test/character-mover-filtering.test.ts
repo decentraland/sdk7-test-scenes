@@ -18,6 +18,7 @@ test('filtering selects the same shapes for sweep, recovery and overlap', () => 
   expect(mover.move(inside, origin, filtered).maxResidualOverlap).toBe(0)
   expect(mover.overlap(inside, filtered)).toEqual([])
   expect(mover.overlap(inside)[0].collider.id).toBe(near.id)
+  expect(mover.cast(origin, delta, filtered)?.collider.id).toBe(far.id)
   expect(mover.castMovingCollider(origin, delta, near, origin, filtered)).toBeUndefined()
 })
 
@@ -31,6 +32,7 @@ test('a trigger is observable without blocking sweep or contributing to recovery
   expect(mover.move(inside, origin).maxResidualOverlap).toBe(0)
   expect(mover.overlap(inside, { maskBits: 4 })[0]).toMatchObject({ collider: { id: 'sensor', trigger: true } })
   expect(mover.overlap(inside, { maskBits: 2 })).toEqual([])
+  expect(mover.cast(origin, delta)?.collider.id).toBe(far.id)
   expect(mover.castMovingCollider(inside, delta, sensor, origin)).toBeUndefined()
 })
 

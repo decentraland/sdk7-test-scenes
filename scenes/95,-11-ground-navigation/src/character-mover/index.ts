@@ -42,6 +42,8 @@ export type MovingColliderHit =
   | { kind: 'hit'; fraction: number; normal: Vec3 }
   | { kind: 'initial-overlap'; fraction: 0; normal: Vec3; depth: number }
 
+export type ColliderCast = MovingColliderHit & { collider: ColliderInfo }
+
 type Contact = { normal: Vec3; depth: number }
 type Plane = { normal: Vec3; offset: number }
 type PreparedCollider = (ReturnType<typeof prepareBox> | ReturnType<typeof prepareRound>) & {
@@ -239,6 +241,16 @@ export function createCharacterMover({ radius, height }: Capsule, colliders: rea
     queryMoving = colliders.length ? createSpatialIndex(colliders.map(prepareCollider)) : undefined
   }
 
+  function castAgainstCollider(prepared: PreparedCollider, start: Vec3,
+    displacement: Vec3): MovingColliderHit | undefined {
+    const initial = contactAt(prepared, start)
+    if (initial && initial.depth > slop + contactTolerance) {
+      return { kind: 'initial-overlap', fraction: 0, ...initial }
+    }
+    const hit = castAgainst(prepared, start, displacement)
+    return hit && { kind: 'hit', ...hit }
+  }
+
   /**
    * Queries first contact against one collider translating linearly during the step.
    * Both bodies start at their supplied poses. Apply the fraction to both displacements
@@ -257,12 +269,7 @@ export function createCharacterMover({ radius, height }: Capsule, colliders: rea
     }
 
     if (!solidMatcher(start, relative, filter)(prepared)) return undefined
-    const initial = contactAt(prepared, start)
-    if (initial && initial.depth > slop + contactTolerance) {
-      return { kind: 'initial-overlap', fraction: 0, ...initial }
-    }
-    const hit = castAgainst(prepared, start, relative)
-    return hit && { kind: 'hit', ...hit }
+    return castAgainstCollider(prepared, start, relative)
   }
 
   function query(start: Vec3, end = start) {
@@ -281,6 +288,23 @@ export function createCharacterMover({ radius, height }: Capsule, colliders: rea
       if (contact && contact.depth > 0) contacts.push({ collider: collider.info, ...contact })
     }
     return contacts
+  }
+
+  /** Queries the first obstruction in the current snapshot before sliding or depenetrating. */
+  function cast(start: Vec3, displacement: Vec3, filter?: ColliderFilter): ColliderCast | undefined {
+    const target = addScaled(start, displacement, 1)
+    if (!finiteVector(start) || !finiteVector(displacement) || !finiteVector(target)) {
+      throw new RangeError('Mover start, displacement and target must be finite XYZ vectors')
+    }
+    const blocks = solidMatcher(start, displacement, filter)
+    let first: ColliderCast | undefined
+    for (const collider of query(start, target)) {
+      if (!blocks(collider)) continue
+      const hit = castAgainstCollider(collider, start, displacement)
+      if (hit?.kind === 'initial-overlap') return { ...hit, collider: collider.info }
+      if (hit && (!first || hit.fraction < first.fraction)) first = { ...hit, collider: collider.info }
+    }
+    return first
   }
 
   function contactsAt(position: Vec3, blocks: (collider: PreparedCollider) => boolean): Contact[] {
@@ -371,5 +395,5 @@ export function createCharacterMover({ radius, height }: Capsule, colliders: rea
     return { position, firstFraction, casts, castLimitReached, remainingDisplacement, maxResidualOverlap }
   }
 
-  return { move, setMovingColliders, castMovingCollider, overlap }
+  return { move, cast, setMovingColliders, castMovingCollider, overlap }
 }
