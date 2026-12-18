@@ -15,6 +15,10 @@ export type MoveResult = {
   maxResidualOverlap: number
 }
 
+export type MovingColliderHit =
+  | { kind: 'hit'; fraction: number; normal: Vec3 }
+  | { kind: 'initial-overlap'; fraction: 0; normal: Vec3; depth: number }
+
 type Contact = { normal: Vec3; depth: number }
 type Plane = { normal: Vec3; offset: number }
 
@@ -166,6 +170,32 @@ export function createCharacterMover({ radius, height }: Capsule, colliders: rea
     queryMoving = colliders.length ? createSpatialIndex(colliders.map(prepareCollider)) : undefined
   }
 
+  /**
+   * Queries first contact against one collider translating linearly during the step.
+   * Both bodies start at their supplied poses. Apply the fraction to both displacements
+   * to advance them to contact. A step that can finish returns undefined.
+   * Initial penetration deeper than the contact slop returns a separate result at t=0.
+   */
+  function castMovingCollider(start: Vec3, displacement: Vec3, collider: StaticCollider,
+    colliderDisplacement: Vec3): MovingColliderHit | undefined {
+    const relative = addScaled(displacement, colliderDisplacement, -1)
+    const prepared = prepareCollider(collider)
+    if (!finiteVector(start) || !finiteVector(displacement) || !finiteVector(colliderDisplacement) ||
+        !finiteVector(addScaled(start, displacement, 1)) || !finiteVector(addScaled(start, relative, 1)) ||
+        !finiteVector(addScaled(prepared.boundsMin, colliderDisplacement, 1)) ||
+        !finiteVector(addScaled(prepared.boundsMax, colliderDisplacement, 1))) {
+      throw new RangeError('Relative sweep requires finite XYZ poses and displacements')
+    }
+
+    const round = 'kind' in prepared
+    const initial = round ? contactRound(prepared, start) : contactBox(prepared, start)
+    if (initial && initial.depth > slop + contactTolerance) {
+      return { kind: 'initial-overlap', fraction: 0, ...initial }
+    }
+    const hit = round ? castRound(prepared, start, relative) : castBox(prepared, start, relative)
+    return hit && { kind: 'hit', ...hit }
+  }
+
   function query(start: Vec3, end = start) {
     const nearby = queryStatic(start, end)
     return queryMoving ? nearby.concat(queryMoving(start, end)) : nearby
@@ -256,5 +286,5 @@ export function createCharacterMover({ radius, height }: Capsule, colliders: rea
     return { position, firstFraction, casts, castLimitReached, remainingDisplacement, maxResidualOverlap }
   }
 
-  return { move, setMovingColliders }
+  return { move, setMovingColliders, castMovingCollider }
 }
