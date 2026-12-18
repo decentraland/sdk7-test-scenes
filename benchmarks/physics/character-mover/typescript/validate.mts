@@ -149,6 +149,42 @@ assert.ok(distance(parallel.position, [0, 0, 1]) < 0.0055, 'ParallelPlanes must 
 assert.ok(distance(parallel.position, parallelReversed.position) < 1e-6, 'ParallelPlanes must agree in both orders')
 upstream.push('ParallelPlanes')
 
+// GamePlanes shifts the start to zero. Rotate both normals about Z so that the
+// two original planes can be represented by the front faces of yawed boxes.
+const gameStartZ = -73.6880798
+const gamePlanes: { normal: Vec3; offset: number }[] = [
+  { normal: [0.23941046, 0, 0.970918416], offset: 0.390724182 - 0.970918416 * gameStartZ },
+  { normal: [0, 0, 1], offset: 1.49998093 - gameStartZ }
+]
+const gameBoxes = gamePlanes.map(({ normal: [nx, , nz], offset }): StaticBox => {
+  const front = offset - planeBody.radius
+  const back = -100
+  const center = (front + back) / 2
+  const halfDepth = (front - back) / 2
+  return {
+    min: [nx * center - 100, -100, nz * center - halfDepth],
+    max: [nx * center + 100, 100, nz * center + halfDepth],
+    yaw: Math.atan2(-nx, nz)
+  }
+})
+for (const [index, box] of gameBoxes.entries()) {
+  const plane = gamePlanes[index]
+  const contact = contactBox(prepareBox(box, planeBody), zero)
+  assert.ok(contact && distance(contact.normal, plane.normal) < 1e-6 && Math.abs(contact.depth - plane.offset) < 1e-6,
+    'GamePlanes must reproduce the original deep contact planes')
+}
+for (const boxes of [gameBoxes, [...gameBoxes].reverse()]) {
+  const game = createCharacterMover(planeBody, boxes).move(zero, zero)
+  safe(game)
+  const [x, y, z] = game.position
+  assert.ok(Math.abs(y) < 1e-6 && Math.abs(z - gamePlanes[1].offset) <= contactAllowance,
+    'GamePlanes must resolve the deep contact without a vertical shift')
+  for (const { normal: [nx, , nz], offset } of gamePlanes) {
+    assert.ok(offset - (nx * x + nz * z) <= contactAllowance, 'GamePlanes must satisfy both contact planes')
+  }
+}
+upstream.push('GamePlanes')
+
 // Rotate the cube and capsule together by +90° about Z to make the capsule upright.
 const cube: StaticBox = { min: [-0.5, -0.5, -0.5], max: [0.5, 0.5, 0.5] }
 const hullBody = { radius: 0.2, height: 1 }

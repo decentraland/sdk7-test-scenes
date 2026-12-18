@@ -125,6 +125,21 @@ static void plane_limits_and_velocity(void)
     check(outward.x == 2 && outward.y == 3 && outward.z == 4, "Outward velocity must survive clipping");
 }
 
+// Box3D v0.1.0 test/test_mover.c, GamePlanes (Erin Catto, MIT).
+static void game_planes(void)
+{
+    b3CollisionPlane planes[] = {
+        {.plane = {{0.0f, -0.23941046f, 0.970918416f}, 0.390724182f}, .pushLimit = FLT_MAX},
+        {.plane = {{0.0f, 0.0f, 1.0f}, 1.49998093f}, .pushLimit = FLT_MAX}
+    };
+    const b3Vec3 start = {-2.5390625f, 0.0f, -73.6880798f};
+    for (int i = 0; i < 2; ++i) {
+        planes[i].plane.offset -= b3Dot(planes[i].plane.normal, start);
+    }
+    b3PlaneSolverResult result = b3SolvePlanes(b3Vec3_zero, planes, 2);
+    check(result.iterationCount == 20, "GamePlanes should exhaust the 20 Box3D solver iterations");
+}
+
 static void transformed_support(void)
 {
     b3WorldId world = world_new();
@@ -197,9 +212,10 @@ int main(void)
     filter_and_world_edits();
     touching_and_far_origin();
     plane_limits_and_velocity();
+    game_planes();
     transformed_support();
     primitive_overlap();
     triangle_ramp();
-    puts("6 native scenario groups passed");
+    puts("7 native scenario groups passed");
     return EXIT_SUCCESS;
 }
