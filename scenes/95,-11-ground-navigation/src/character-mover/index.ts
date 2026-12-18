@@ -51,7 +51,25 @@ function meetsPlanes(vector: Vec3, planes: readonly Plane[], tolerance: number) 
   return planes.every(({ normal, offset }) => dot(vector, normal) >= offset - tolerance)
 }
 
-function projectOnFacesAndEdges(target: Vec3, planes: readonly Plane[], tolerance: number): Vec3 | undefined {
+function closestFeasibleTime(origin: Vec3, direction: Vec3, targetTime: number,
+  planes: readonly Plane[], tolerance: number): number | undefined {
+  let first = -Infinity
+  let last = Infinity
+  for (const { normal, offset } of planes) {
+    const required = offset - dot(origin, normal)
+    const rate = dot(direction, normal)
+    if (Math.abs(rate) <= Number.EPSILON) {
+      if (required > tolerance) return undefined
+      continue
+    }
+    if (rate > 0) first = Math.max(first, required / rate)
+    else last = Math.min(last, required / rate)
+    if (first > last) return undefined
+  }
+  return Math.max(first, Math.min(last, targetTime))
+}
+
+function projectOnPlanes(target: Vec3, planes: readonly Plane[], tolerance: number, vertices = false): Vec3 | undefined {
   let best: Vec3 | undefined
   let bestDistance = Infinity
   const consider = (candidate: Vec3) => {
@@ -73,7 +91,15 @@ function projectOnFacesAndEdges(target: Vec3, planes: readonly Plane[], toleranc
       // The planes meet on a line. Find its point nearest the origin, then keep
       // the component of the requested motion along that line.
       const origin = scaled(addScaled(scaled(cross(b, edge), offsetA), cross(edge, a), offsetB), 1 / lengthSquared)
-      consider(addScaled(origin, edge, dot(target, edge) / lengthSquared))
+      if (vertices) {
+        // A third plane may bound the line at a vertex. Intersect the other
+        // half spaces along the line rather than enumerating every triple.
+        const direction = scaled(edge, 1 / Math.sqrt(lengthSquared))
+        const time = closestFeasibleTime(origin, direction, dot(target, direction), planes, tolerance)
+        if (time !== undefined) consider(addScaled(origin, direction, time))
+      } else {
+        consider(addScaled(origin, edge, dot(target, edge) / lengthSquared))
+      }
     }
   }
   return best
@@ -95,7 +121,7 @@ function clip(displacement: Vec3, normals: Vec3[]): Vec3 {
   }
   const planes = normals.map(normal => ({ normal, offset: 0 }))
   if (meetsPlanes(allowed, planes, tolerance)) return allowed
-  return projectOnFacesAndEdges(displacement, planes, tolerance) ?? zero
+  return projectOnPlanes(displacement, planes, tolerance) ?? zero
 }
 
 /**
@@ -164,7 +190,19 @@ export function createCharacterMover({ radius, height }: Capsule, colliders: rea
       if (!hasMotion(correction)) break
       if (contacts.some(({ normal, depth }) => dot(correction, normal) < depth - slop - contactTolerance)) {
         const planes = contacts.map(({ normal, depth }) => ({ normal, offset: depth - slop }))
-        correction = projectOnFacesAndEdges(zero, planes, contactTolerance) ?? correction
+        const projected = projectOnPlanes(zero, planes, contactTolerance)
+        if (projected) {
+          correction = projected
+        } else {
+          const vertex = projectOnPlanes(zero, planes, contactTolerance, true)
+          if (vertex) {
+            // Nearly parallel contact planes can meet far beyond the original
+            // shapes. Advance locally and refresh the contact planes there.
+            const length = Math.hypot(...vertex)
+            const limit = Math.max(radius, Math.hypot(...correction))
+            correction = length > limit ? scaled(vertex, limit / length) : vertex
+          }
+        }
       }
       position = addScaled(position, correction, 1)
     }
