@@ -2,7 +2,7 @@ import { ColliderLayer, engine, MeshCollider, Transform, type Entity } from '@dc
 import type { StaticBox, Vec3 } from './index'
 
 /** Project a scene-root SDK box in metres into the mover's coordinate frame. */
-export function readSdkBoxCollider(entity: Entity, origin: Vec3): StaticBox | undefined {
+export function readSdkBoxCollider(entity: Entity, origin: Vec3): (StaticBox & { id: Entity }) | undefined {
   const collider = MeshCollider.getOrNull(entity)
   const transform = Transform.getOrNull(entity)
   const collisionMask = collider?.collisionMask ?? (ColliderLayer.CL_POINTER | ColliderLayer.CL_PHYSICS)
@@ -20,6 +20,7 @@ export function readSdkBoxCollider(entity: Entity, origin: Vec3): StaticBox | un
   const x = position.x - origin[0], y = position.y - origin[1], z = position.z - origin[2]
   const hx = Math.abs(scale.x) / 2, hy = Math.abs(scale.y) / 2, hz = Math.abs(scale.z) / 2
   return {
+    id: entity,
     min: [x - hx, y - hy, z - hz],
     max: [x + hx, y + hy, z + hz],
     // The mover's XZ rotation has the opposite sign to SDK yaw.

@@ -38,8 +38,14 @@ export function runBox3dSdkColliderProbe() {
     Transform.getMutable(door).position = Vector3.create(8, 0.9, 8)
     const closedX = move()
     requireCheck(Math.abs(closedX - 0.605) < 0.001, 'Mover did not read the closed Transform before its next step')
+    const excludeDoor = { excludeId: door }
+    requireCheck(!mover.cast([0, 0, 0], [2, 0, 0], excludeDoor), 'SDK entity ID did not filter the cast')
+    requireCheck(Math.abs(mover.move([0, 0, 0], [2, 0, 0], excludeDoor).position[0] - 2) < 0.001,
+      'SDK entity ID did not filter the move')
+    requireCheck(mover.overlap([1, 0, 0])[0]?.collider.id === door && mover.overlap([1, 0, 0], excludeDoor).length === 0,
+      'SDK entity ID was lost in overlap')
     yield* awaitHorizontalBoxRay(world, ray, 2, door, 7.9)
-    report('closed', 'pass', 'Closing Transform blocks the same mover before the Explorer ray settles', closedX)
+    report('closed', 'pass', 'Closing Transform blocks the mover and the entity ID can exclude the collider', closedX)
 
     phase = 'reopened'
     Transform.getMutable(door).position = Vector3.create(8, 0.9, 9.35)
